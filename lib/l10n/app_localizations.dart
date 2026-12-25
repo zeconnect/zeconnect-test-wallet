@@ -103,13 +103,13 @@ abstract class AppLocalizations {
   /// Body of the first paragraph of the About screen.
   ///
   /// In en, this message translates to:
-  /// **'We built Keplr, the wallet used by millions across Cosmos, Ethereum, and Bitcoin. Vizor is our take on what a Zcash wallet should feel like.'**
+  /// **'zeconnect test wallet is based on Vizor\'s open-source code, with zeconnect added. It is not made or endorsed by Vizor.'**
   String get aboutBuiltByBody;
 
   /// Heading of the first paragraph of the About screen.
   ///
   /// In en, this message translates to:
-  /// **'Built by the Keplr team'**
+  /// **'Unofficial test build'**
   String get aboutBuiltByHeading;
 
   /// Body of the placeholder paragraphs on the Terms and Privacy Policy screens.
@@ -121,7 +121,7 @@ abstract class AppLocalizations {
   /// Heading of the placeholder paragraphs on the Terms and Privacy Policy screens.
   ///
   /// In en, this message translates to:
-  /// **'From the team that brought you Keplr Wallet.'**
+  /// **'Unofficial test build, for Zcash testnet only.'**
   String get aboutLegalPlaceholderHeading;
 
   /// Accessibility label of a link button on mobile About; {label} is the visible button label.
@@ -139,7 +139,7 @@ abstract class AppLocalizations {
   /// Body of the third paragraph of the About screen; the line break is intentional.
   ///
   /// In en, this message translates to:
-  /// **'Vizor is Apache licensed. Your keys stay on your device.\nWe don\'t see your balances or your transactions.'**
+  /// **'The code is Apache licensed. Your keys stay on your device.\nWe don\'t see your balances or your transactions.'**
   String get aboutOpenSourceBody;
 
   /// Heading of the third paragraph of the About screen.
@@ -151,19 +151,19 @@ abstract class AppLocalizations {
   /// Accessibility label of the button that opens the Vizor website.
   ///
   /// In en, this message translates to:
-  /// **'Open Vizor website'**
+  /// **'Open zeconnect GitHub'**
   String get aboutOpenWebsite;
 
   /// Body of the second paragraph of the About screen.
   ///
   /// In en, this message translates to:
-  /// **'Vizor is built around shielded transactions, where the sender, recipient, and amount stay private. Transparent Zcash works too, but private is the default.'**
+  /// **'It runs on Zcash testnet, whose coins are worth nothing. Never enter the recovery phrase of a real wallet here.'**
   String get aboutShieldedBody;
 
   /// Heading of the second paragraph of the About screen.
   ///
   /// In en, this message translates to:
-  /// **'Designed for shielded Zcash'**
+  /// **'Test coins only'**
   String get aboutShieldedHeading;
 
   /// Title of the Terms of Usage legal screen on desktop.
@@ -175,7 +175,7 @@ abstract class AppLocalizations {
   /// Title of the About screen, also its top-bar title on mobile.
   ///
   /// In en, this message translates to:
-  /// **'About Vizor Wallet'**
+  /// **'About zeconnect test wallet'**
   String get aboutTitle;
 
   /// Version line under the title of the About and legal screens; {version} is the app release number such as 1.2.3.
@@ -283,7 +283,7 @@ abstract class AppLocalizations {
   /// [security] Subtitle of the mobile passcode screen shown before removing the last account, which resets the wallet.
   ///
   /// In en, this message translates to:
-  /// **'Enter your passcode to reset Vizor.'**
+  /// **'Enter your passcode to reset the test wallet.'**
   String get accountsRemovalPasscodeResetSubtitle;
 
   /// [security] Reason line in the operating system's biometric prompt before removing an account.
@@ -325,7 +325,7 @@ abstract class AppLocalizations {
   /// [security] Body of the mobile remove-account sheet. Removal deletes the account's local data irreversibly.
   ///
   /// In en, this message translates to:
-  /// **'Removing this account deletes its local data from Vizor. Make sure you can re-import it before continuing.'**
+  /// **'Removing this account deletes its local data from the test wallet. Make sure you can re-import it before continuing.'**
   String get accountsRemoveBody;
 
   /// Message in the desktop remove-account dialog while the wallet looks for gift cards being received.
@@ -379,7 +379,7 @@ abstract class AppLocalizations {
   /// [security] Body of the mobile remove-account sheet when that account has an active Ironwood migration. Removal deletes the account's local data.
   ///
   /// In en, this message translates to:
-  /// **'This account\'s migration will no longer continue in Vizor. Transactions already submitted to the Zcash network may still complete. After re-importing, let the account fully sync before starting migration again.'**
+  /// **'This account\'s migration will no longer continue in the test wallet. Transactions already submitted to the Zcash network may still complete. After re-importing, let the account fully sync before starting migration again.'**
   String get accountsRemoveMigrationBody;
 
   /// [security] Body of the desktop remove-account confirmation dialog. Two lines; removal is irreversible.
@@ -421,31 +421,31 @@ abstract class AppLocalizations {
   /// [security] Body of the mobile reset confirmation sheet shown when the last account is removed. Resetting deletes all local wallet data irreversibly.
   ///
   /// In en, this message translates to:
-  /// **'Resetting Vizor deletes every account and all local wallet data. Make sure you can re-import your accounts before continuing.'**
+  /// **'Resetting the test wallet deletes every account and all local wallet data. Make sure you can re-import your accounts before continuing.'**
   String get accountsResetBody;
 
   /// [security] Error in the desktop remove-account dialog when resetting the whole wallet failed.
   ///
   /// In en, this message translates to:
-  /// **'Couldn\'t reset Vizor.'**
+  /// **'Couldn\'t reset the test wallet.'**
   String get accountsResetFailed;
 
   /// [security] Toast on the mobile Accounts screen when resetting the whole wallet failed.
   ///
   /// In en, this message translates to:
-  /// **'Couldn\'t reset Vizor'**
+  /// **'Couldn\'t reset the test wallet'**
   String get accountsResetFailedToast;
 
   /// [security] Body of the mobile reset confirmation sheet when an Ironwood migration is active. Resetting deletes all local wallet data irreversibly.
   ///
   /// In en, this message translates to:
-  /// **'Resetting Vizor stops migrations on this device and deletes every account and all local wallet data. Transactions already submitted to the Zcash network may still complete. After re-importing, let each account fully sync before starting migration again.'**
+  /// **'Resetting the test wallet stops migrations on this device and deletes every account and all local wallet data. Transactions already submitted to the Zcash network may still complete. After re-importing, let each account fully sync before starting migration again.'**
   String get accountsResetMigrationBody;
 
   /// [security] Body of the desktop dialog for removing the last account, which resets the whole app. Three lines; the last says the deletion is irreversible.
   ///
   /// In en, this message translates to:
-  /// **'Removing this account will completely reset the Vizor app. This means deleting all accounts and requiring you to import accounts again.\nUnshared gift card links will also be permanently lost.\nThis cannot be undone.'**
+  /// **'Removing this account will completely reset the test wallet app. This means deleting all accounts and requiring you to import accounts again.\nUnshared gift card links will also be permanently lost.\nThis cannot be undone.'**
   String get accountsResetModalBody;
 
   /// [security] Label of the confirm button in the desktop remove-account dialog while the wallet is reset.
@@ -852,7 +852,7 @@ abstract class AppLocalizations {
   /// Body of the dialog that confirms loading one transaction's details from the server.
   ///
   /// In en, this message translates to:
-  /// **'Vizor will ask the server for this one transaction to show what private lookups leave out.'**
+  /// **'The test wallet will ask the server for this one transaction to show what private lookups leave out.'**
   String get activityPublicLookupBody;
 
   /// Title of the dialog that confirms loading one transaction's details from the server.
@@ -882,7 +882,7 @@ abstract class AppLocalizations {
   /// Help for a receipt whose private check stopped before it finished; the reason follows as its own paragraph.
   ///
   /// In en, this message translates to:
-  /// **'Vizor stopped checking this transaction privately before it finished. The amount shown may change.'**
+  /// **'The test wallet stopped checking this transaction privately before it finished. The amount shown may change.'**
   String get activityReceiptCheckStoppedHelp;
 
   /// Value of the Details row on a receipt, and the title of its help sheet, while Private queries is still checking the transaction. Short.
@@ -894,7 +894,7 @@ abstract class AppLocalizations {
   /// Explains a receipt whose Details row says Private queries is still checking it.
   ///
   /// In en, this message translates to:
-  /// **'A transaction can also involve your transparent funds. Vizor is still checking this one privately, and the check finishes on its own. The amount shown may change.'**
+  /// **'A transaction can also involve your transparent funds. The test wallet is still checking this one privately, and the check finishes on its own. The amount shown may change.'**
   String get activityReceiptCheckingPrivatelyHelp;
 
   /// Label of a row on the receipt of a received transaction that cannot be spent yet: how many network confirmations it has.
@@ -1740,13 +1740,13 @@ abstract class AppLocalizations {
   /// Snackbar on Linux announcing a new version is available.
   ///
   /// In en, this message translates to:
-  /// **'Vizor {version} is available.'**
+  /// **'The test wallet {version} is available.'**
   String appLinuxUpdateAvailable(String version);
 
   /// Snackbar on Linux announcing a new version when Tor is on; warns that the release page opens in the browser outside Tor.
   ///
   /// In en, this message translates to:
-  /// **'Vizor {version} is available. The release page opens in your browser, outside Vizor’s Tor connection.'**
+  /// **'The test wallet {version} is available. The release page opens in your browser, outside the test wallet’s Tor connection.'**
   String appLinuxUpdateAvailableTor(String version);
 
   /// Snackbar action on Linux that opens the release page in the browser (shown when Tor is on).
@@ -1764,7 +1764,7 @@ abstract class AppLocalizations {
   /// Title when Vizor cannot start because storage is unavailable.
   ///
   /// In en, this message translates to:
-  /// **'Unable to open Vizor'**
+  /// **'Unable to open the test wallet'**
   String get appOpenFailedTitle;
 
   /// Title of the Privacy Policy legal screen on mobile.
@@ -1782,7 +1782,7 @@ abstract class AppLocalizations {
   /// Message of the in-app update prompt while the update is applied after the app closes.
   ///
   /// In en, this message translates to:
-  /// **'Applying after Vizor closes.'**
+  /// **'Applying after the test wallet closes.'**
   String get appUpdateApplyingMessage;
 
   /// Message of the in-app update prompt when an update can be downloaded.
@@ -1854,7 +1854,7 @@ abstract class AppLocalizations {
   /// Title of the in-app update prompt while the app restarts to apply the update.
   ///
   /// In en, this message translates to:
-  /// **'Restarting Vizor'**
+  /// **'Restarting the test wallet'**
   String get appUpdateRestartingTitle;
 
   /// [security] Message on the unlock screen after the device's biometrics changed, so the passcode is required. {kind} is the device's biometric type: face, touchId, fingerprint or none. Face ID and Touch ID are Apple product names and stay in English.
@@ -1949,7 +1949,7 @@ abstract class AppLocalizations {
   /// [security] Part of a hardware-wallet broadcast result shown on the send, shield, swap and Gift Card screens; it tells the user whether the transaction may already be on the network. The device approval took so long that the transaction would expire; nothing was sent. {expiryHeight} and {chainHeight} are block heights.
   ///
   /// In en, this message translates to:
-  /// **'Hardware signing request expired before broadcast: txid={txid}, expiry height {expiryHeight}, current chain height {chainHeight}. Start the signing flow again so Vizor can build a fresh transaction.'**
+  /// **'Hardware signing request expired before broadcast: txid={txid}, expiry height {expiryHeight}, current chain height {chainHeight}. Start the signing flow again so the test wallet can build a fresh transaction.'**
   String broadcastNoticeExpired(
     String txid,
     String expiryHeight,
@@ -2606,7 +2606,7 @@ abstract class AppLocalizations {
   /// Instruction in the desktop Keystone shield dialog while the transaction is being sent. Shared by: home, payment.
   ///
   /// In en, this message translates to:
-  /// **'Keep Vizor open while the transaction is sent.'**
+  /// **'Keep the test wallet open while the transaction is sent.'**
   String get commonKeepVizorOpenWhileTheTransaction;
 
   /// [security] Instruction in the desktop Keystone modal after proofs are ready. Shared by: send, swap. Shared by: common, migration.
@@ -3020,7 +3020,7 @@ abstract class AppLocalizations {
   /// [security] Button that erases every account and wallet data on this device.
   ///
   /// In en, this message translates to:
-  /// **'Reset Vizor'**
+  /// **'Reset wallet'**
   String get commonResetVizor;
 
   /// Back-link name of the voting results screen. Shared by: app, voting.
@@ -3272,7 +3272,7 @@ abstract class AppLocalizations {
   /// Back link label on the donation review screen. Shared by: send, settings.
   ///
   /// In en, this message translates to:
-  /// **'Support Vizor'**
+  /// **'Support the test wallet'**
   String get commonSupportVizor;
 
   /// Title of a failed swap activity row. Shared by: activity, swap.
@@ -3410,7 +3410,7 @@ abstract class AppLocalizations {
   /// [security] Button and system biometric prompt reason for unlocking the wallet.
   ///
   /// In en, this message translates to:
-  /// **'Unlock Vizor'**
+  /// **'Unlock wallet'**
   String get commonUnlockVizor;
 
   /// Button that applies a setting chosen in a picker modal or sheet (theme, language).
@@ -3440,7 +3440,7 @@ abstract class AppLocalizations {
   /// Message while Vizor checks that the Zcash app on the Ledger is ready. Shared by: ledger, voting.
   ///
   /// In en, this message translates to:
-  /// **'Vizor is checking whether the Zcash app is ready.'**
+  /// **'The test wallet is checking whether the Zcash app is ready.'**
   String get commonVizorIsCheckingWhetherTheZcash;
 
   /// Back-link name of a coinholder voting round screen. Shared by: app, voting.
@@ -3548,7 +3548,7 @@ abstract class AppLocalizations {
   /// Headline of the desktop screen shown after a donation succeeded.
   ///
   /// In en, this message translates to:
-  /// **'Thank you for supporting Vizor'**
+  /// **'Thank you for supporting the test wallet'**
   String get donationThanksTitle;
 
   /// Name of the automatic endpoint selection option, and the Settings value while it is on.
@@ -3773,19 +3773,19 @@ abstract class AppLocalizations {
   /// Body of the mobile Home import-progress screen asking the user to keep the app open.
   ///
   /// In en, this message translates to:
-  /// **'Hang tight ... It might take some time. Keep Vizor open & running.'**
+  /// **'Hang tight ... It might take some time. Keep the test wallet open & running.'**
   String get homeImportingBodyMobile;
 
   /// Two-line detail on desktop Home while an imported wallet scans and the account has no name.
   ///
   /// In en, this message translates to:
-  /// **'It might take some time.\nKeep Vizor open & running.'**
+  /// **'It might take some time.\nKeep the test wallet open & running.'**
   String get homeImportingDetail;
 
   /// Two-line detail on desktop Home while an imported account scans. {name} is the account name entered by the user.
   ///
   /// In en, this message translates to:
-  /// **'Importing {name}\nKeep Vizor open & running.'**
+  /// **'Importing {name}\nKeep the test wallet open & running.'**
   String homeImportingDetailNamed(String name);
 
   /// Two-line title on desktop Home while an imported wallet scans the chain.
@@ -3971,7 +3971,7 @@ abstract class AppLocalizations {
   /// [security] Notice on desktop Home when the outcome of an earlier wallet password change could not be confirmed.
   ///
   /// In en, this message translates to:
-  /// **'We couldn\'t verify the previous password change. Try again or restart Vizor.'**
+  /// **'We couldn\'t verify the previous password change. Try again or restart the test wallet.'**
   String get homePasswordChangeUnverified;
 
   /// Screen-reader and tooltip label of the icon-only Pay button on desktop Home.
@@ -4115,7 +4115,7 @@ abstract class AppLocalizations {
   /// Warning on the Keystone shield dialog when the transaction was broadcast but not saved in the wallet; retrying could send it twice.
   ///
   /// In en, this message translates to:
-  /// **'The shield transaction reached the network, but Vizor could not store it locally. Do not try again until sync or an explorer confirms the latest status.'**
+  /// **'The shield transaction reached the network, but the test wallet could not store it locally. Do not try again until sync or an explorer confirms the latest status.'**
   String get homeShieldBroadcastNotStored;
 
   /// Warning on the Keystone shield dialog when broadcasting timed out and the outcome is unknown.
@@ -4301,7 +4301,7 @@ abstract class AppLocalizations {
   /// Message when a Keystone shield must wait for the wallet to catch up with the latest block; the signature is kept for the retry.
   ///
   /// In en, this message translates to:
-  /// **'Vizor is catching up with the latest block. Try again in a moment; your Keystone signature is kept.'**
+  /// **'The test wallet is catching up with the latest block. Try again in a moment; your Keystone signature is kept.'**
   String get homeShieldWaitingForPrivateRecovery;
 
   /// Status text on the mobile shield screens while the transparent balance is being shielded.
@@ -4319,7 +4319,7 @@ abstract class AppLocalizations {
   /// Tooltip on Home's transparent balance while Vizor confirms the funds were not spent elsewhere since it last looked; the Shield button is hidden meanwhile.
   ///
   /// In en, this message translates to:
-  /// **'Shield is unavailable while Vizor checks that these funds are still unspent.'**
+  /// **'Shield is unavailable while the test wallet checks that these funds are still unspent.'**
   String get homeTransparentCatchingUp;
 
   /// Transparent balance row showing the last amount Vizor knew. {amount} is a formatted ZEC amount.
@@ -4343,7 +4343,7 @@ abstract class AppLocalizations {
   /// Home balance hint, Activity notice and receipt help when private recovery cannot use the selected server. The server or the app may need an update.
   ///
   /// In en, this message translates to:
-  /// **'This private query server couldn\'t be used. Choose another in Settings or update Vizor.'**
+  /// **'This private query server couldn\'t be used. Choose another in Settings or update the test wallet.'**
   String get homeTransparentStopIncompatibleServer;
 
   /// [security] Why private transparent recovery stopped: earlier public records disagree.
@@ -4367,13 +4367,13 @@ abstract class AppLocalizations {
   /// Why private transparent recovery stopped: no progress.
   ///
   /// In en, this message translates to:
-  /// **'Private recovery can\'t make progress for this account. Vizor will try again later.'**
+  /// **'Private recovery can\'t make progress for this account. The test wallet will try again later.'**
   String get homeTransparentStopStalled;
 
   /// Why private transparent recovery stopped: the service withdrew data.
   ///
   /// In en, this message translates to:
-  /// **'The private recovery service withdrew data for this account. Vizor will try again later.'**
+  /// **'The private recovery service withdrew data for this account. The test wallet will try again later.'**
   String get homeTransparentStopWithdrawn;
 
   /// Transparent balance row when the amount is unknown.
@@ -4427,7 +4427,7 @@ abstract class AppLocalizations {
   /// [security] Body of the Linux keyring screen when the system keyring is locked; mentions the keyring password prompt.
   ///
   /// In en, this message translates to:
-  /// **'Vizor cannot access your system keyring. Unlock the keyring, then choose Retry. A system prompt may ask for your keyring password.'**
+  /// **'The test wallet cannot access your system keyring. Unlock the keyring, then choose Retry. A system prompt may ask for your keyring password.'**
   String get keyringLockedBody;
 
   /// Message on the Linux keyring screen when a retry or cancel request failed.
@@ -4439,25 +4439,25 @@ abstract class AppLocalizations {
   /// Title of the startup screen on Linux while the app loads.
   ///
   /// In en, this message translates to:
-  /// **'Opening Vizor'**
+  /// **'Opening the test wallet'**
   String get keyringOpeningTitle;
 
   /// Body of the Linux keyring screen while waiting for the user to answer a system keyring prompt.
   ///
   /// In en, this message translates to:
-  /// **'Complete any system keyring prompt to continue in Vizor.'**
+  /// **'Complete any system keyring prompt to continue in the test wallet.'**
   String get keyringPromptBody;
 
   /// Body of the startup failure screen on Linux.
   ///
   /// In en, this message translates to:
-  /// **'Quit and restart Vizor to try again.'**
+  /// **'Quit and restart the test wallet to try again.'**
   String get keyringRestartHint;
 
   /// Body of the Linux keyring screen when it is unknown whether a save succeeded.
   ///
   /// In en, this message translates to:
-  /// **'Vizor could not confirm whether your changes were saved. Quit and restart Vizor before continuing.'**
+  /// **'The test wallet could not confirm whether your changes were saved. Quit and restart the test wallet before continuing.'**
   String get keyringSaveUnconfirmedBody;
 
   /// Title of the Linux keyring screen when it is unknown whether a save to secure storage succeeded.
@@ -4475,7 +4475,7 @@ abstract class AppLocalizations {
   /// Body of the Linux keyring screen when the system keyring service is unreachable.
   ///
   /// In en, this message translates to:
-  /// **'Vizor cannot connect to the system keyring. Try again, or quit and restart Vizor.'**
+  /// **'The test wallet cannot connect to the system keyring. Try again, or quit and restart the test wallet.'**
   String get keyringUnavailableBody;
 
   /// Title of the Linux keyring screen when the system keyring service cannot be reached.
@@ -4493,7 +4493,7 @@ abstract class AppLocalizations {
   /// Body of the Linux keyring screen when the stored keyring data is unreadable.
   ///
   /// In en, this message translates to:
-  /// **'Vizor could not read the data in your system keyring. Retry after restoring access, or quit Vizor.'**
+  /// **'The test wallet could not read the data in your system keyring. Retry after restoring access, or quit the test wallet.'**
   String get keyringUnreadableBody;
 
   /// Title of the Linux keyring screen when the stored keyring data is unreadable.
@@ -4613,7 +4613,7 @@ abstract class AppLocalizations {
   /// Second step heading in the desktop Keystone public key request.
   ///
   /// In en, this message translates to:
-  /// **'Scan with Vizor'**
+  /// **'Scan with the test wallet'**
   String get keystoneBonsaiScanWithVizor;
 
   /// Receive action in place of Copy address when Keystone has not shared its public key.
@@ -4751,7 +4751,7 @@ abstract class AppLocalizations {
   /// Heading of the group of steps the user performs in the Vizor app.
   ///
   /// In en, this message translates to:
-  /// **'On Vizor'**
+  /// **'On the test wallet'**
   String get keystoneOnVizor;
 
   /// Heading of the group of steps the user performs on the Keystone device itself.
@@ -4871,7 +4871,7 @@ abstract class AppLocalizations {
   /// Device step: pick Vizor (or ZODL) from the software wallet list shown on the Keystone device. Vizor and ZODL are wallet names and stay in Latin script.
   ///
   /// In en, this message translates to:
-  /// **'Select Vizor (or ZODL)'**
+  /// **'Select the test wallet (or ZODL)'**
   String get keystoneStepSelectVizor;
 
   /// Label next to a spinner while a signed transaction is submitted.
@@ -4937,7 +4937,7 @@ abstract class AppLocalizations {
   /// [security] Note under the Add account step explaining that the Ledger account can only be viewed in Vizor; spending still requires device approval.
   ///
   /// In en, this message translates to:
-  /// **'View your balance and activity in Vizor. Transactions still need approval on Ledger.'**
+  /// **'View your balance and activity in the test wallet. Transactions still need approval on Ledger.'**
   String get ledgerAddAccountNote;
 
   /// Title of the mobile sheet that finds a Ledger device and adds its account.
@@ -4967,7 +4967,7 @@ abstract class AppLocalizations {
   /// [security] Ledger account setup. Ask for both keys named in the combined device prompt.
   ///
   /// In en, this message translates to:
-  /// **'Approve sharing your viewing key and Bonsai public key with Vizor.'**
+  /// **'Approve sharing your viewing key and Bonsai public key with the test wallet.'**
   String get ledgerApproveShareAccountKeys;
 
   /// [security] Ledger account setup. Both keys in the device prompt belong to the displayed account number.
@@ -4979,7 +4979,7 @@ abstract class AppLocalizations {
   /// [security] Instruction to approve on the Ledger sharing the viewing key with Vizor.
   ///
   /// In en, this message translates to:
-  /// **'Approve sharing your viewing key with Vizor.'**
+  /// **'Approve sharing your viewing key with the test wallet.'**
   String get ledgerApproveShareViewingKey;
 
   /// [security] Instruction to approve on the Ledger sharing the viewing key. {number} is the account number shown on the device.
@@ -4991,7 +4991,7 @@ abstract class AppLocalizations {
   /// Two-line note under the Connect Ledger form explaining that Vizor shows balance and activity while transactions are approved on the device. Keep the line break.
   ///
   /// In en, this message translates to:
-  /// **'See your balance and activity in Vizor.\nApprove transactions on Ledger.'**
+  /// **'See your balance and activity in the test wallet.\nApprove transactions on Ledger.'**
   String get ledgerBalanceActivityNote;
 
   /// Error in the desktop Bluetooth dialog when the user declined opening the Zcash app on the Ledger.
@@ -5009,13 +5009,13 @@ abstract class AppLocalizations {
   /// Error in the desktop Bluetooth dialog when reading the Ledger account failed over Bluetooth.
   ///
   /// In en, this message translates to:
-  /// **'Vizor could not read this Ledger account. Try again.'**
+  /// **'The test wallet could not read this Ledger account. Try again.'**
   String get ledgerBleReadFailedTryAgain;
 
   /// [security] Error in the desktop dialog when reading the Ledger account over USB failed for an unknown reason; lists recovery steps.
   ///
   /// In en, this message translates to:
-  /// **'Vizor could not read this Ledger account. Reconnect Ledger with a USB cable, unlock it with your PIN, and open the Zcash app. Then try again.'**
+  /// **'The test wallet could not read this Ledger account. Reconnect Ledger with a USB cable, unlock it with your PIN, and open the Zcash app. Then try again.'**
   String get ledgerBleReadFailedUsb;
 
   /// Subtitle identifying that the picker is for a Bluetooth connection.
@@ -5057,7 +5057,7 @@ abstract class AppLocalizations {
   /// Shown when Bluetooth access is denied on mobile.
   ///
   /// In en, this message translates to:
-  /// **'Allow Bluetooth access for Vizor in your device settings.'**
+  /// **'Allow Bluetooth access for the test wallet in your device settings.'**
   String get ledgerBtAccessBluetoothSettings;
 
   /// Permission name 'Location' inserted into the restricted-access sentence.
@@ -5075,13 +5075,13 @@ abstract class AppLocalizations {
   /// Shown on Android when location permission is denied and must be changed in Settings.
   ///
   /// In en, this message translates to:
-  /// **'This Android version needs location permission to find your Ledger. Allow location access for Vizor in Settings.'**
+  /// **'This Android version needs location permission to find your Ledger. Allow location access for the test wallet in Settings.'**
   String get ledgerBtAccessLocationSettings;
 
   /// Shown on macOS when Bluetooth access is denied. 'System Settings', 'Privacy & Security' and 'Bluetooth' are macOS menu names; use the localized macOS names.
   ///
   /// In en, this message translates to:
-  /// **'Open System Settings > Privacy & Security > Bluetooth and allow access for Vizor.'**
+  /// **'Open System Settings > Privacy & Security > Bluetooth and allow access for the test wallet.'**
   String get ledgerBtAccessMacosSettings;
 
   /// Shown in the access checker when the permission is restricted. {kind} is the permission name, Location or Bluetooth.
@@ -5111,13 +5111,13 @@ abstract class AppLocalizations {
   /// Error when the system settings could not be opened.
   ///
   /// In en, this message translates to:
-  /// **'Could not open Settings. Open your device settings manually and allow access for Vizor.'**
+  /// **'Could not open Settings. Open your device settings manually and allow access for the test wallet.'**
   String get ledgerBtCouldNotOpenSettingsAllow;
 
   /// Error when the system settings could not be opened while Bluetooth access is restricted.
   ///
   /// In en, this message translates to:
-  /// **'Could not open Settings. Open your device settings manually to review access for Vizor.'**
+  /// **'Could not open Settings. Open your device settings manually to review access for the test wallet.'**
   String get ledgerBtCouldNotOpenSettingsRestricted;
 
   /// Button label that asks the system to show the permission prompt.
@@ -5141,13 +5141,13 @@ abstract class AppLocalizations {
   /// Message explaining why Bluetooth access is needed.
   ///
   /// In en, this message translates to:
-  /// **'Vizor needs Bluetooth access to connect to your Ledger.'**
+  /// **'The test wallet needs Bluetooth access to connect to your Ledger.'**
   String get ledgerBtMsgBluetoothNeeded;
 
   /// Message while Vizor checks if it can connect to the Ledger.
   ///
   /// In en, this message translates to:
-  /// **'Checking whether Vizor can connect to your Ledger.'**
+  /// **'Checking whether the test wallet can connect to your Ledger.'**
   String get ledgerBtMsgChecking;
 
   /// Message explaining why Android asks for location access.
@@ -5165,13 +5165,13 @@ abstract class AppLocalizations {
   /// Help when Bluetooth access is restricted.
   ///
   /// In en, this message translates to:
-  /// **'Check Vizor’s Bluetooth access in Settings. Device restrictions or your administrator may prevent changes.'**
+  /// **'Check the test wallet’s Bluetooth access in Settings. Device restrictions or your administrator may prevent changes.'**
   String get ledgerBtRestrictedGeneric;
 
   /// Help on Android when location access is restricted.
   ///
   /// In en, this message translates to:
-  /// **'Check location access for Vizor in Settings. Device restrictions or your administrator may prevent changes.'**
+  /// **'Check location access for the test wallet in Settings. Device restrictions or your administrator may prevent changes.'**
   String get ledgerBtRestrictedLocation;
 
   /// Help on macOS when Bluetooth access is restricted. Use the localized macOS menu names.
@@ -5183,25 +5183,25 @@ abstract class AppLocalizations {
   /// Help on Android when Nearby devices access is restricted.
   ///
   /// In en, this message translates to:
-  /// **'Check Nearby devices access for Vizor in Settings. Device restrictions or your administrator may prevent changes.'**
+  /// **'Check Nearby devices access for the test wallet in Settings. Device restrictions or your administrator may prevent changes.'**
   String get ledgerBtRestrictedNearby;
 
   /// Message in the mobile Bluetooth sheet when permission is denied during account import.
   ///
   /// In en, this message translates to:
-  /// **'Allow Bluetooth access for Vizor in your phone settings to add your account.'**
+  /// **'Allow Bluetooth access for the test wallet in your phone settings to add your account.'**
   String get ledgerBtSheetAllowAddAccount;
 
   /// Generic message in the mobile Bluetooth sheet when permission is denied.
   ///
   /// In en, this message translates to:
-  /// **'Allow Bluetooth access for Vizor in your phone settings to continue.'**
+  /// **'Allow Bluetooth access for the test wallet in your phone settings to continue.'**
   String get ledgerBtSheetAllowContinue;
 
   /// Message in the mobile Bluetooth sheet when permission is denied and signing was interrupted.
   ///
   /// In en, this message translates to:
-  /// **'Allow Bluetooth access for Vizor in your phone settings to continue signing.'**
+  /// **'Allow Bluetooth access for the test wallet in your phone settings to continue signing.'**
   String get ledgerBtSheetAllowSigning;
 
   /// Message in the mobile Bluetooth sheet during account import.
@@ -5339,7 +5339,7 @@ abstract class AppLocalizations {
   /// Shown when Ledger is not available on this operating system.
   ///
   /// In en, this message translates to:
-  /// **'Ledger is supported on Vizor for macOS, Windows, Linux, iOS, and Android.'**
+  /// **'Ledger is supported on the test wallet for macOS, Windows, Linux, iOS, and Android.'**
   String get ledgerCapabilityUnsupportedPlatform;
 
   /// Message when a different Ledger or app was found than the one verified earlier.
@@ -5501,7 +5501,7 @@ abstract class AppLocalizations {
   /// Fallback error in the mobile device sheet when the Ledger search failed for an unknown reason.
   ///
   /// In en, this message translates to:
-  /// **'Vizor could not find Ledger devices. Try again.'**
+  /// **'The test wallet could not find Ledger devices. Try again.'**
   String get ledgerDiscoveryFailed;
 
   /// Step 2 of the Ledger preparation list for a Bluetooth connection (the number is added by the app).
@@ -5513,19 +5513,19 @@ abstract class AppLocalizations {
   /// Error when the Ledger account the user is adding already exists in the wallet.
   ///
   /// In en, this message translates to:
-  /// **'This Ledger account is already in Vizor.'**
+  /// **'This Ledger account is already in the test wallet.'**
   String get ledgerErrorAlreadyAdded;
 
   /// Generic error in the mobile Add Ledger account sheet when reading the account failed.
   ///
   /// In en, this message translates to:
-  /// **'Vizor could not read this Ledger account. Check the connection and try again.'**
+  /// **'The test wallet could not read this Ledger account. Check the connection and try again.'**
   String get ledgerErrorCannotReadCheckConnection;
 
   /// Generic error when reading the Ledger account failed. {instruction} is a full English sentence produced elsewhere, such as 'Open the Zcash app on your Ledger.'.
   ///
   /// In en, this message translates to:
-  /// **'Vizor could not read this Ledger account. {instruction} Then try again.'**
+  /// **'The test wallet could not read this Ledger account. {instruction} Then try again.'**
   String ledgerErrorCannotReadWithInstruction(String instruction);
 
   /// Error when the Ledger connection was lost. {instruction} is a full English sentence produced elsewhere, such as 'Open the Zcash app on your Ledger.'.
@@ -5609,7 +5609,7 @@ abstract class AppLocalizations {
   /// Message when a migration step is too large for the Ledger to sign.
   ///
   /// In en, this message translates to:
-  /// **'This migration step is too large for your Ledger to sign. Vizor can’t split it yet.'**
+  /// **'This migration step is too large for your Ledger to sign. The test wallet can’t split it yet.'**
   String get ledgerFailureMsgMigrationTooLarge;
 
   /// Message asking the user to open the Zcash app on the Ledger. 'Zcash' is the app name shown on the device.
@@ -5849,7 +5849,7 @@ abstract class AppLocalizations {
   /// Second check in the Ledger connection help.
   ///
   /// In en, this message translates to:
-  /// **'Leave Ledger on its home screen. Open the Zcash app when Vizor asks.'**
+  /// **'Leave Ledger on its home screen. Open the Zcash app when the test wallet asks.'**
   String get ledgerHelpChecksHomeScreen;
 
   /// First check in the Ledger connection help.
@@ -5927,7 +5927,7 @@ abstract class AppLocalizations {
   /// Button label that moves to the last step of the Ledger help.
   ///
   /// In en, this message translates to:
-  /// **'Next: search in Vizor'**
+  /// **'Next: search in the test wallet'**
   String get ledgerHelpNextSearchInVizor;
 
   /// Title of the first and last step of the Ledger help.
@@ -5969,7 +5969,7 @@ abstract class AppLocalizations {
   /// Second instruction of the last step in the Ledger help.
   ///
   /// In en, this message translates to:
-  /// **'Search in Vizor and select your Ledger. Open the Zcash app when Vizor asks.'**
+  /// **'Search in the test wallet and select your Ledger. Open the Zcash app when the test wallet asks.'**
   String get ledgerHelpSearchSelectOpenZcash;
 
   /// Hint shown until a Ledger model is selected.
@@ -5993,7 +5993,7 @@ abstract class AppLocalizations {
   /// Step indicator in the Ledger connection help; this step is done back in the app.
   ///
   /// In en, this message translates to:
-  /// **'Step {step} of 3 · Back in Vizor'**
+  /// **'Step {step} of 3 · Back in the test wallet'**
   String ledgerHelpStepBackInVizor(String step);
 
   /// Step indicator in the Ledger connection help; this step is done on the device.
@@ -6047,7 +6047,7 @@ abstract class AppLocalizations {
   /// Status text in the mobile sheet while Vizor checks whether the Zcash app is open on the Ledger.
   ///
   /// In en, this message translates to:
-  /// **'Keep Ledger connected while Vizor checks the app.'**
+  /// **'Keep Ledger connected while the test wallet checks the app.'**
   String get ledgerKeepConnectedWhileChecking;
 
   /// Hint under the open-the-app instruction.
@@ -6077,7 +6077,7 @@ abstract class AppLocalizations {
   /// Hint shown while checking Bluetooth access on macOS.
   ///
   /// In en, this message translates to:
-  /// **'macOS may ask for Bluetooth access. If prompted, allow access for Vizor.'**
+  /// **'macOS may ask for Bluetooth access. If prompted, allow access for the test wallet.'**
   String get ledgerMacosBluetoothPrompt;
 
   /// [security] Message when the connected Ledger is not the one that holds this account.
@@ -6173,7 +6173,7 @@ abstract class AppLocalizations {
   /// Fallback guidance when the Bluetooth connection to the Ledger failed for an unknown reason.
   ///
   /// In en, this message translates to:
-  /// **'Vizor could not reach your Ledger. Make sure it is on, unlocked and nearby, then try again.'**
+  /// **'The test wallet could not reach your Ledger. Make sure it is on, unlocked and nearby, then try again.'**
   String get ledgerMobileUnavailable;
 
   /// Error on the Ledger connection sheet when the Bluetooth device search reported something Vizor does not recognize.
@@ -6263,13 +6263,13 @@ abstract class AppLocalizations {
   /// Ledger error when the Zcash app version could not be read. 'Zcash' is the device app name.
   ///
   /// In en, this message translates to:
-  /// **'Vizor could not verify the Ledger Zcash app. Try again.'**
+  /// **'The test wallet could not verify the Ledger Zcash app. Try again.'**
   String get ledgerReadinessAppNotVerified;
 
   /// Fallback message when preparing the Zcash app on the Ledger failed.
   ///
   /// In en, this message translates to:
-  /// **'Vizor could not prepare the Ledger Zcash app. Try again.'**
+  /// **'The test wallet could not prepare the Ledger Zcash app. Try again.'**
   String get ledgerReadinessCouldNotPrepare;
 
   /// Ledger error when another app or the dashboard is open on the device. 'Zcash' is the device app name.
@@ -6449,7 +6449,7 @@ abstract class AppLocalizations {
   /// Step message after the user approved on the Ledger.
   ///
   /// In en, this message translates to:
-  /// **'Approved on Ledger. Vizor is finishing the transaction.'**
+  /// **'Approved on Ledger. The test wallet is finishing the transaction.'**
   String get ledgerSigningApprovedFinishing;
 
   /// Back button label in the Ledger signing dialog that returns to the connection options.
@@ -6473,7 +6473,7 @@ abstract class AppLocalizations {
   /// [security] Message asking the user to confirm on the Ledger; Vizor reconnects by itself afterwards.
   ///
   /// In en, this message translates to:
-  /// **'Confirm the request on your Ledger. Vizor will reconnect automatically.'**
+  /// **'Confirm the request on your Ledger. The test wallet will reconnect automatically.'**
   String get ledgerSigningConfirmRequestReconnect;
 
   /// [security] Step message in the Ledger signing dialog after the user declined signing on the device.
@@ -6497,25 +6497,25 @@ abstract class AppLocalizations {
   /// Message while the Ledger request is being cancelled.
   ///
   /// In en, this message translates to:
-  /// **'Keep Vizor open while the Ledger request is cancelled.'**
+  /// **'Keep the test wallet open while the Ledger request is cancelled.'**
   String get ledgerSigningKeepOpenWhileCancelling;
 
   /// Reminder not to close Vizor while a Ledger operation finishes.
   ///
   /// In en, this message translates to:
-  /// **'Keep Vizor open.'**
+  /// **'Keep the test wallet open.'**
   String get ledgerSigningKeepVizorOpen;
 
   /// Status chip reminding the user not to close Vizor while the transaction finishes.
   ///
   /// In en, this message translates to:
-  /// **'Keep Vizor open'**
+  /// **'Keep the test wallet open'**
   String get ledgerSigningKeepVizorOpenShort;
 
   /// Body while Vizor prepares a transaction.
   ///
   /// In en, this message translates to:
-  /// **'Please wait while Vizor prepares your transaction.'**
+  /// **'Please wait while the test wallet prepares your transaction.'**
   String get ledgerSigningMsgPreparing;
 
   /// [security] Body asking the user to review and approve on the Ledger when prompted.
@@ -6821,13 +6821,13 @@ abstract class AppLocalizations {
   /// USB error when another app may be holding the Ledger.
   ///
   /// In en, this message translates to:
-  /// **'Vizor found your Ledger but could not open it. Close other wallet apps that use the Ledger, reconnect it, then try again.'**
+  /// **'The test wallet found your Ledger but could not open it. Close other wallet apps that use the Ledger, reconnect it, then try again.'**
   String get ledgerUsbCouldNotOpen;
 
   /// USB error when the USB stack failed to start.
   ///
   /// In en, this message translates to:
-  /// **'Vizor could not start USB access for your Ledger. Reconnect the device, then try again.'**
+  /// **'The test wallet could not start USB access for your Ledger. Reconnect the device, then try again.'**
   String get ledgerUsbCouldNotStart;
 
   /// USB error after the connection dropped. {instruction} is a full sentence produced elsewhere, such as 'Open the Zcash app on your Ledger.'.
@@ -6839,13 +6839,13 @@ abstract class AppLocalizations {
   /// Linux USB permission error. Keep the URL github.com/LedgerHQ/udev-rules unchanged.
   ///
   /// In en, this message translates to:
-  /// **'Vizor cannot access your Ledger over USB. Install Ledger\'s udev rules for Linux (github.com/LedgerHQ/udev-rules), then reconnect your Ledger and try again.'**
+  /// **'The test wallet cannot access your Ledger over USB. Install Ledger\'s udev rules for Linux (github.com/LedgerHQ/udev-rules), then reconnect your Ledger and try again.'**
   String get ledgerUsbPermissionLinux;
 
   /// USB permission error on macOS and Windows.
   ///
   /// In en, this message translates to:
-  /// **'Vizor cannot access your Ledger over USB. Check USB device permissions, then reconnect and try again.'**
+  /// **'The test wallet cannot access your Ledger over USB. Check USB device permissions, then reconnect and try again.'**
   String get ledgerUsbPermissionOther;
 
   /// [security] Message while verifying a new Ledger: the user approves sharing the viewing key on the device.
@@ -6863,7 +6863,7 @@ abstract class AppLocalizations {
   /// Status message while Vizor checks whether the Zcash app is open on the Ledger.
   ///
   /// In en, this message translates to:
-  /// **'Vizor is checking the Zcash app.'**
+  /// **'The test wallet is checking the Zcash app.'**
   String get ledgerVizorCheckingZcash;
 
   /// [security] Status while waiting for the user to approve on the Ledger.
@@ -6875,13 +6875,13 @@ abstract class AppLocalizations {
   /// [security] Body of the passcode entry screen after sync was interrupted.
   ///
   /// In en, this message translates to:
-  /// **'Sync paused. Unlock Vizor to continue.'**
+  /// **'Sync paused. Unlock wallet to continue.'**
   String get lockBodyPaused;
 
   /// [security] Body of the passcode entry screen after sync has finished.
   ///
   /// In en, this message translates to:
-  /// **'Synced successfully. Unlock Vizor to continue.'**
+  /// **'Synced successfully. Unlock wallet to continue.'**
   String get lockBodySynced;
 
   /// [security] Balance check inside the mobile privacy lock ring. Place {lineBreak} once between the two lines.
@@ -6899,7 +6899,7 @@ abstract class AppLocalizations {
   /// [security] Screen-reader label of the passcode entry screen that unlocks the wallet.
   ///
   /// In en, this message translates to:
-  /// **'Confirm passcode to unlock Vizor'**
+  /// **'Confirm passcode to unlock the test wallet'**
   String get lockConfirmPasscodeSemantics;
 
   /// Title on the sync lock screen when sync has finished.
@@ -6911,7 +6911,7 @@ abstract class AppLocalizations {
   /// Screen-reader label of the sync lock screen when sync was interrupted.
   ///
   /// In en, this message translates to:
-  /// **'Vizor sync is paused'**
+  /// **'The test wallet sync is paused'**
   String get lockSyncPausedSemantics;
 
   /// Title on the sync lock screen and passcode screen header when sync was interrupted.
@@ -6941,7 +6941,7 @@ abstract class AppLocalizations {
   /// Screen-reader label and caption on the sync lock screen while sync is running.
   ///
   /// In en, this message translates to:
-  /// **'Vizor is syncing'**
+  /// **'Wallet is syncing'**
   String get lockSyncingMessage;
 
   /// Body under the Sync Complete title on the sync lock screen while the wallet catches up to newly mined blocks.
@@ -6965,13 +6965,13 @@ abstract class AppLocalizations {
   /// [security] Body on the sync lock screen asking the user to unlock the wallet to continue.
   ///
   /// In en, this message translates to:
-  /// **'Unlock Vizor to continue'**
+  /// **'Unlock wallet to continue'**
   String get lockUnlockToContinueBody;
 
   /// [security] Body on the sync lock screen after an interrupted sync asking the user to unlock the wallet.
   ///
   /// In en, this message translates to:
-  /// **'Unlock Vizor to continue.'**
+  /// **'Unlock wallet to continue.'**
   String get lockUnlockToContinuePausedBody;
 
   /// Approximate time left before the next migration step, without 'in' (shown as a value, e.g. in a status row).
@@ -6989,7 +6989,7 @@ abstract class AppLocalizations {
   /// Caption under the analysis animation, split over two lines.
   ///
   /// In en, this message translates to:
-  /// **'Vizor is working hard to find a perfect balance\nof safety, privacy, and speed for your migration'**
+  /// **'The test wallet is working hard to find a perfect balance\nof safety, privacy, and speed for your migration'**
   String get migrationAnalyzingCaption;
 
   /// Rotating status message while the private migration plan is being computed.
@@ -7217,13 +7217,13 @@ abstract class AppLocalizations {
   /// [security] Error shown when migration cannot continue because the wallet is locked.
   ///
   /// In en, this message translates to:
-  /// **'Unlock Vizor before continuing migration.'**
+  /// **'Unlock the test wallet before continuing migration.'**
   String get migrationErrorUnlockBeforeContinue;
 
   /// [security] Error shown when migration cannot start because the wallet is locked.
   ///
   /// In en, this message translates to:
-  /// **'Unlock Vizor before starting migration.'**
+  /// **'Unlock the test wallet before starting migration.'**
   String get migrationErrorUnlockBeforeStart;
 
   /// Error shown when a migration action needs the wallet to finish syncing first.
@@ -7283,7 +7283,7 @@ abstract class AppLocalizations {
   /// [security] Explains that the computer must stay unlocked with Vizor running so the next migration transaction can be sent.
   ///
   /// In en, this message translates to:
-  /// **'Your computer needs to be unlocked with Vizor running so we can send the next migration transaction'**
+  /// **'Your computer needs to be unlocked with the test wallet running so we can send the next migration transaction'**
   String get migrationExpectKeepRunningBody;
 
   /// Explains that the duration depends on the migrated amount.
@@ -7337,7 +7337,7 @@ abstract class AppLocalizations {
   /// Explains that parts are sent slowly at staggered times to make tracing harder.
   ///
   /// In en, this message translates to:
-  /// **'Vizor slowly sends parts at staggered intervals across multiple batches to reduce traceability.'**
+  /// **'The test wallet slowly sends parts at staggered intervals across multiple batches to reduce traceability.'**
   String get migrationHowDelayedBody;
 
   /// Heading of the third step of "How the Migration Works".
@@ -7361,7 +7361,7 @@ abstract class AppLocalizations {
   /// Explains that the balance is split into smaller standard notes before migrating.
   ///
   /// In en, this message translates to:
-  /// **'Vizor splits your total balance into many smaller notes (e.g. 0.1 ZEC / 1 ZEC / 5 ZEC) before migrating.'**
+  /// **'The test wallet splits your total balance into many smaller notes (e.g. 0.1 ZEC / 1 ZEC / 5 ZEC) before migrating.'**
   String get migrationHowPreparationBody;
 
   /// Heading of the second step of "How the Migration Works".
@@ -7642,19 +7642,19 @@ abstract class AppLocalizations {
   /// [security] Error shown when local proof preparation failed.
   ///
   /// In en, this message translates to:
-  /// **'Vizor could not prepare local proofs. Go back and prepare this request again.'**
+  /// **'The test wallet could not prepare local proofs. Go back and prepare this request again.'**
   String get migrationKeystoneProofFailed;
 
   /// [security] Message after the signature was captured while proofs are being prepared; asks the user to keep the screen open.
   ///
   /// In en, this message translates to:
-  /// **'Signature captured. Vizor is still preparing local proofs. Keep this screen open.'**
+  /// **'Signature captured. The test wallet is still preparing local proofs. Keep this screen open.'**
   String get migrationKeystoneProofWaiting;
 
   /// [security] Message after the signature was captured while proofs are being prepared; asks the user to keep the screen open.
   ///
   /// In en, this message translates to:
-  /// **'Signature captured. Vizor is still preparing local proofs ({ready}/{total}). Keep this screen open.'**
+  /// **'Signature captured. The test wallet is still preparing local proofs ({ready}/{total}). Keep this screen open.'**
   String migrationKeystoneProofWaitingProgress(String ready, String total);
 
   /// Status while the wallet prepares zero-knowledge proofs on this device.
@@ -7834,13 +7834,13 @@ abstract class AppLocalizations {
   /// [security] Error shown when the wallet is locked while signing the migration.
   ///
   /// In en, this message translates to:
-  /// **'Unlock Vizor before signing migration.'**
+  /// **'Unlock the test wallet before signing migration.'**
   String get migrationKeystoneUnlockFirst;
 
   /// [security] Status after the signature was captured; Vizor continues once local proofs are ready.
   ///
   /// In en, this message translates to:
-  /// **'Signature captured. Vizor will continue when local proofs are ready.'**
+  /// **'Signature captured. The test wallet will continue when local proofs are ready.'**
   String get migrationKeystoneWaitingForProofsLong;
 
   /// [security] Status after the Keystone signature was captured while proofs are still being prepared.
@@ -7888,7 +7888,7 @@ abstract class AppLocalizations {
   /// Error shown when the local proofs for the Ledger migration could not be prepared.
   ///
   /// In en, this message translates to:
-  /// **'Vizor could not finish preparing migration proofs.'**
+  /// **'The test wallet could not finish preparing migration proofs.'**
   String get migrationLedgerProofs;
 
   /// [security] Error shown when the user rejected the migration transaction on the Ledger device.
@@ -8206,7 +8206,7 @@ abstract class AppLocalizations {
   /// Warning on the Immediate migration success screen when the network accepted the transaction but storing it on the device failed. Raw details follow on the next line.
   ///
   /// In en, this message translates to:
-  /// **'The network accepted this migration, but Vizor couldn\'t record it on this device. Sync will recover it.'**
+  /// **'The network accepted this migration, but the test wallet couldn\'t record it on this device. Sync will recover it.'**
   String get migrationMobileFastSubmittedNotTracked;
 
   /// Heading of the success screen after the Immediate migration was broadcast.
@@ -8218,7 +8218,7 @@ abstract class AppLocalizations {
   /// Warning on the Immediate migration success screen when the broadcast response was lost, so the transaction may or may not be on the network. Raw details follow on the next line.
   ///
   /// In en, this message translates to:
-  /// **'Vizor couldn\'t confirm that the network received this migration. It may already be on the network, so don\'t start it again until sync shows the result.'**
+  /// **'The test wallet couldn\'t confirm that the network received this migration. It may already be on the network, so don\'t start it again until sync shows the result.'**
   String get migrationMobileFastSubmittedUnconfirmed;
 
   /// Title-case top bar title of the mobile Immediate (fast) migration success screen.
@@ -8254,13 +8254,13 @@ abstract class AppLocalizations {
   /// [security] First line on the mobile migration progress screen telling the user to keep the app open and unlocked so a step needing input can proceed.
   ///
   /// In en, this message translates to:
-  /// **'Keep Vizor open & unlocked.'**
+  /// **'Keep the test wallet open & unlocked.'**
   String get migrationMobileKeepOpenUnlocked;
 
   /// [security] Second line on the mobile migration progress screens telling the user to keep the app open and running so the migration continues.
   ///
   /// In en, this message translates to:
-  /// **'But keep Vizor open & running.'**
+  /// **'But keep the test wallet open & running.'**
   String get migrationMobileKeepRunning;
 
   /// [security] Screen reader label of the Keystone request screen for the preparation (note split) signing round.
@@ -8422,7 +8422,7 @@ abstract class AppLocalizations {
   /// Migration status text while transactions wait for confirmations; the second sentence is on its own line.
   ///
   /// In en, this message translates to:
-  /// **'Confirmations are still arriving.\nYou can leave Vizor and check again later.'**
+  /// **'Confirmations are still arriving.\nYou can leave the test wallet and check again later.'**
   String get migrationMobileNextConfirmationsArriving;
 
   /// First lines of the migration status text; the timing is on its own line. {timing} is a duration such as ~5 minutes.
@@ -8434,25 +8434,25 @@ abstract class AppLocalizations {
   /// [security] Status text when notifications are off: the user must open the app after the given block and approve the next batch. {height} is a block height; {timing} is an estimated time such as ~in 5 minutes.
   ///
   /// In en, this message translates to:
-  /// **'Notifications are disabled. Open Vizor after block {height} ({timing}) and approve the next migration batch.'**
+  /// **'Notifications are disabled. Open the test wallet after block {height} ({timing}) and approve the next migration batch.'**
   String migrationMobileNextNotificationsOffBlock(int height, String timing);
 
   /// [security] Status text when notifications are off and the next step's timing is not known: the user must open the app again and approve the next batch.
   ///
   /// In en, this message translates to:
-  /// **'Notifications are disabled. Open Vizor again when the timing is available and approve the next migration batch.'**
+  /// **'Notifications are disabled. Open the test wallet again when the timing is available and approve the next migration batch.'**
   String get migrationMobileNextNotificationsOffNoTiming;
 
   /// [security] Line of the migration status text saying notifications are off, so the user must reopen the app to continue.
   ///
   /// In en, this message translates to:
-  /// **'Notifications are disabled. Open Vizor again to continue.'**
+  /// **'Notifications are disabled. Open the test wallet again to continue.'**
   String get migrationMobileNextNotificationsOffOpen;
 
   /// Line of the migration status text saying notifications are on, so the user may leave the app.
   ///
   /// In en, this message translates to:
-  /// **'Notifications are on. You can leave Vizor and check back later.'**
+  /// **'Notifications are on. You can leave the test wallet and check back later.'**
   String get migrationMobileNextNotificationsOnLeave;
 
   /// First line of the migration status text while a step is being sent.
@@ -8464,25 +8464,25 @@ abstract class AppLocalizations {
   /// [security] Migration status text when the scheduled transaction is ready to be sent automatically; the app must stay open.
   ///
   /// In en, this message translates to:
-  /// **'The scheduled transaction is ready for automatic submission. Keep Vizor open.'**
+  /// **'The scheduled transaction is ready for automatic submission. Keep the test wallet open.'**
   String get migrationMobileNextReadyAuto;
 
   /// [security] Migration status text when the next step is ready now; the app must stay open.
   ///
   /// In en, this message translates to:
-  /// **'The next migration step is ready. Keep Vizor open to continue.'**
+  /// **'The next migration step is ready. Keep the test wallet open to continue.'**
   String get migrationMobileNextStepReady;
 
   /// Migration status text with the wait until the next step; the notification sentence is on its own line. {timing} is a duration such as ~5 minutes, or the migrationMobileTimingUpdating text when it is unknown.
   ///
   /// In en, this message translates to:
-  /// **'Time until the next migration step: {timing}.\nNotifications are on; you can leave Vizor and check back later.'**
+  /// **'Time until the next migration step: {timing}.\nNotifications are on; you can leave the test wallet and check back later.'**
   String migrationMobileNextTimingUntil(String timing);
 
   /// [security] Sentence for iOS users with Tor on, appended on a new line to the migration status text: the background migration uses a direct connection, not Tor, while the app is closed.
   ///
   /// In en, this message translates to:
-  /// **'While Vizor is closed, migration continues over a direct connection.'**
+  /// **'While the test wallet is closed, migration continues over a direct connection.'**
   String get migrationMobileNextTorDisclosure;
 
   /// Button that asks the system permission for notifications, or opens Settings.
@@ -8500,7 +8500,7 @@ abstract class AppLocalizations {
   /// [security] Body of the confirmation shown when the user declines notifications: they must open the app regularly to approve steps. The apostrophes are curly.
   ///
   /// In en, this message translates to:
-  /// **'Without notifications, you’ll need to remember to open Vizor regularly and approve the next migration step when it’s ready.'**
+  /// **'Without notifications, you’ll need to remember to open the test wallet regularly and approve the next migration step when it’s ready.'**
   String get migrationMobileNotifyConfirmBody;
 
   /// Second paragraph of the confirmation shown when the user declines notifications.
@@ -8638,19 +8638,19 @@ abstract class AppLocalizations {
   /// [security] Text inside the preparation ring while the next preparation transactions are being made; the app must stay open.
   ///
   /// In en, this message translates to:
-  /// **'Preparing the next transactions. Keep Vizor open.'**
+  /// **'Preparing the next transactions. Keep the test wallet open.'**
   String get migrationMobilePrepAdvancing;
 
   /// Text inside the preparation ring while confirmations are tracked in the background; keep it two short sentences.
   ///
   /// In en, this message translates to:
-  /// **'Confirming in the background. You can close Vizor.'**
+  /// **'Confirming in the background. You can close the test wallet.'**
   String get migrationMobilePrepBackgroundTracking;
 
   /// [security] Text inside the preparation ring on a device that cannot track preparation while the app is closed; the app must stay open. The apostrophe is curly.
   ///
   /// In en, this message translates to:
-  /// **'This device can’t confirm in the background. Keep Vizor open.'**
+  /// **'This device can’t confirm in the background. Keep the test wallet open.'**
   String get migrationMobilePrepBackgroundUnsupported;
 
   /// Button that resumes a paused preparation.
@@ -8698,7 +8698,7 @@ abstract class AppLocalizations {
   /// [security] Text inside the preparation ring when notifications are off and the preparation cannot continue in the background.
   ///
   /// In en, this message translates to:
-  /// **'Allow notifications to continue in the background, or keep Vizor open.'**
+  /// **'Allow notifications to continue in the background, or keep the test wallet open.'**
   String get migrationMobilePrepNotificationsDisabled;
 
   /// Text inside the preparation ring when the preparation paused because the user left the app.
@@ -8752,7 +8752,7 @@ abstract class AppLocalizations {
   /// Body of step 2 on the how migration works screen.
   ///
   /// In en, this message translates to:
-  /// **'Vizor reorganizes your balance into common-sized parts before migration begins.'**
+  /// **'The test wallet reorganizes your balance into common-sized parts before migration begins.'**
   String get migrationMobileProcessPrepareBody;
 
   /// Title of step 2 on the how migration works screen.
@@ -8842,7 +8842,7 @@ abstract class AppLocalizations {
   /// Body of the rebuild migration confirmation dialog.
   ///
   /// In en, this message translates to:
-  /// **'Vizor will first check that the pending transactions were not sent. It will then rebuild the migration for only your remaining balance. Any confirmed transfers will stay unchanged.'**
+  /// **'The test wallet will first check that the pending transactions were not sent. It will then rebuild the migration for only your remaining balance. Any confirmed transfers will stay unchanged.'**
   String get migrationMobileRebuildBody;
 
   /// Title of the confirmation dialog for rebuilding the migration.
@@ -8878,7 +8878,7 @@ abstract class AppLocalizations {
   /// Second line on the mobile migration progress screen saying the app retries on its own.
   ///
   /// In en, this message translates to:
-  /// **'Vizor will retry automatically.'**
+  /// **'The test wallet will retry automatically.'**
   String get migrationMobileRetryAutomatically;
 
   /// Second line on the mobile migration progress screen explaining why recovery is required.
@@ -8986,7 +8986,7 @@ abstract class AppLocalizations {
   /// Body of the error state of the migration schedule screen.
   ///
   /// In en, this message translates to:
-  /// **'Vizor couldn\'t load the latest schedule. Your saved migration state is unchanged.'**
+  /// **'The test wallet couldn\'t load the latest schedule. Your saved migration state is unchanged.'**
   String get migrationMobileScheduleUnavailableBody;
 
   /// Label of the row showing the balance that can be spent right now while a migration is running.
@@ -9010,7 +9010,7 @@ abstract class AppLocalizations {
   /// Body under the loading indicator while Vizor prepares the private migration.
   ///
   /// In en, this message translates to:
-  /// **'Vizor is preparing your migration. This may take a moment.'**
+  /// **'The test wallet is preparing your migration. This may take a moment.'**
   String get migrationMobileStartLoadingBody;
 
   /// Second rotating loading message on the mobile private migration preparation screen.
@@ -9400,7 +9400,7 @@ abstract class AppLocalizations {
   /// [security] Text on the lock screen shown during a running migration, explaining that the wallet auto-locked after inactivity.
   ///
   /// In en, this message translates to:
-  /// **'We auto-locked Vizor after 10 minutes of inactivity.'**
+  /// **'We auto-locked the test wallet after 10 minutes of inactivity.'**
   String get migrationPrivacyLockDescription;
 
   /// Carousel tip about block time; {seconds} is the average number of seconds per block.
@@ -9412,13 +9412,13 @@ abstract class AppLocalizations {
   /// [security] Carousel tip on the migration progress screen: closing the app pauses the migration and it can be resumed later.
   ///
   /// In en, this message translates to:
-  /// **'You can close Vizor anytime. Migration will pause, and you can resume it when you return.'**
+  /// **'You can close the test wallet anytime. Migration will pause, and you can resume it when you return.'**
   String get migrationProgressTipClose;
 
   /// [security] Carousel tip: leaving Vizor open lets the migration continue automatically in the background.
   ///
   /// In en, this message translates to:
-  /// **'Keep Vizor running and the migration will automatically run in the background.'**
+  /// **'Keep the test wallet running and the migration will automatically run in the background.'**
   String get migrationProgressTipKeepRunning;
 
   /// Lowercase status: the migration step can start now.
@@ -9466,7 +9466,7 @@ abstract class AppLocalizations {
   /// [security] Heading of a notice asking the user to keep Vizor open while the migration runs.
   ///
   /// In en, this message translates to:
-  /// **'Keep Vizor running'**
+  /// **'Keep the test wallet running'**
   String get migrationReviewKeepRunningTitle;
 
   /// Button that starts the private migration.
@@ -9598,7 +9598,7 @@ abstract class AppLocalizations {
   /// Toast shown when the migration cannot start because the wallet sync failed.
   ///
   /// In en, this message translates to:
-  /// **'Sync could not finish. Try again once Vizor is synced.'**
+  /// **'Sync could not finish. Try again once the test wallet is synced.'**
   String get migrationRouteSyncFailed;
 
   /// Status of a split transaction that is being sent to the network.
@@ -9848,7 +9848,7 @@ abstract class AppLocalizations {
   /// [security] Explains that the schedule could not be loaded and the saved migration state is unchanged.
   ///
   /// In en, this message translates to:
-  /// **'Vizor couldn\'t load the latest migration schedule. Your saved migration state is unchanged.'**
+  /// **'The test wallet couldn\'t load the latest migration schedule. Your saved migration state is unchanged.'**
   String get migrationScheduleUnavailableBody;
 
   /// Heading shown when the migration schedule cannot be loaded.
@@ -9920,13 +9920,13 @@ abstract class AppLocalizations {
   /// Explains that a recoverable error interrupted the migration.
   ///
   /// In en, this message translates to:
-  /// **'Vizor hit a recoverable migration error before completing the Ironwood transition.'**
+  /// **'The test wallet hit a recoverable migration error before completing the Ironwood transition.'**
   String get migrationStatusAttentionBody;
 
   /// [security] Reassures that no funds are lost and tells the user to retry once Vizor is synced and online.
   ///
   /// In en, this message translates to:
-  /// **'No funds are lost. Retry migration after checking that Vizor is synced and online.'**
+  /// **'No funds are lost. Retry migration after checking that the test wallet is synced and online.'**
   String get migrationStatusAttentionFooter;
 
   /// Heading of the migration status screen after a recoverable error.
@@ -9944,7 +9944,7 @@ abstract class AppLocalizations {
   /// Explains that Vizor is sending the prepared migration transaction.
   ///
   /// In en, this message translates to:
-  /// **'Vizor is broadcasting the prepared Ironwood migration transaction.'**
+  /// **'The test wallet is broadcasting the prepared Ironwood migration transaction.'**
   String get migrationStatusBroadcastingBody;
 
   /// Confirms the funds were moved into the Ironwood pool.
@@ -9956,7 +9956,7 @@ abstract class AppLocalizations {
   /// Footer note after migration completes.
   ///
   /// In en, this message translates to:
-  /// **'You can return home and continue using Vizor.'**
+  /// **'You can return home and continue using the test wallet.'**
   String get migrationStatusCompleteFooter;
 
   /// Heading of the migration status screen when migration is finished.
@@ -9968,13 +9968,13 @@ abstract class AppLocalizations {
   /// Explains that the migration transaction was sent and is waiting for confirmations.
   ///
   /// In en, this message translates to:
-  /// **'The migration transaction was broadcast. Vizor is waiting for network confirmations.'**
+  /// **'The migration transaction was broadcast. The test wallet is waiting for network confirmations.'**
   String get migrationStatusConfirmingBody;
 
   /// Explains that Vizor is tracking the migration state.
   ///
   /// In en, this message translates to:
-  /// **'Vizor is tracking the current Ironwood migration state.'**
+  /// **'The test wallet is tracking the current Ironwood migration state.'**
   String get migrationStatusDefaultBody;
 
   /// Disabled button label in an unrecognized migration state.
@@ -9998,7 +9998,7 @@ abstract class AppLocalizations {
   /// [security] Footer note: the user may leave the screen but must keep the app open so the migration continues.
   ///
   /// In en, this message translates to:
-  /// **'You can leave this screen.\nBut keep Vizor open & running.'**
+  /// **'You can leave this screen.\nBut keep the test wallet open & running.'**
   String get migrationStatusLeaveFooter;
 
   /// Footer note on the migration status screen for Ledger accounts, whose device flow cannot do batched signing.
@@ -10070,7 +10070,7 @@ abstract class AppLocalizations {
   /// [security] Footer note: scheduled sends only progress while Vizor is open.
   ///
   /// In en, this message translates to:
-  /// **'When Vizor is open, scheduled broadcasts will be advanced by the migration worker.'**
+  /// **'When the test wallet is open, scheduled broadcasts will be advanced by the migration worker.'**
   String get migrationStatusScheduledFooter;
 
   /// Heading of the migration status screen when the transaction waits for its send time.
@@ -10088,13 +10088,13 @@ abstract class AppLocalizations {
   /// Explains that the migration state could not be verified and no new migration will start meanwhile.
   ///
   /// In en, this message translates to:
-  /// **'Vizor couldn\'t verify the current Ironwood migration state. No new migration will start until the status can be checked.'**
+  /// **'The test wallet couldn\'t verify the current Ironwood migration state. No new migration will start until the status can be checked.'**
   String get migrationStatusUnavailableBody;
 
   /// Advice on the migration-status-unavailable screen.
   ///
   /// In en, this message translates to:
-  /// **'Return home and try again after sync refreshes. If a migration is already in progress, Vizor will continue from the saved state after it can be read.'**
+  /// **'Return home and try again after sync refreshes. If a migration is already in progress, the test wallet will continue from the saved state after it can be read.'**
   String get migrationStatusUnavailableHint;
 
   /// Heading of the screen shown when the migration state cannot be read.
@@ -10190,7 +10190,7 @@ abstract class AppLocalizations {
   /// Body of the iOS notification posted by background work when the next Ironwood migration transfer can be prepared in the app.
   ///
   /// In en, this message translates to:
-  /// **'Open Vizor to prepare the next migration transfer.'**
+  /// **'Open the test wallet to prepare the next migration transfer.'**
   String get nativeIronwoodContinueBody;
 
   /// Title of the iOS notification posted by background work when the next Ironwood migration transfer can be prepared in the app.
@@ -10202,7 +10202,7 @@ abstract class AppLocalizations {
   /// Body of the iOS notification posted by background work when the Ironwood migration stopped and needs the user in the app.
   ///
   /// In en, this message translates to:
-  /// **'Open Vizor to review and continue your migration.'**
+  /// **'Open the test wallet to review and continue your migration.'**
   String get nativeIronwoodNeedsAttentionBody;
 
   /// Title of the iOS notification posted by background work when the Ironwood migration stopped and needs the user in the app.
@@ -10226,7 +10226,7 @@ abstract class AppLocalizations {
   /// Error the iOS Ledger Bluetooth layer returns when the app timed out waiting for the Ledger to finish opening its Zcash app.
   ///
   /// In en, this message translates to:
-  /// **'Vizor could not resume after opening the Zcash app. Try again.'**
+  /// **'The test wallet could not resume after opening the Zcash app. Try again.'**
   String get nativeLedgerAppSwitchTimedOut;
 
   /// Error the iOS Ledger Bluetooth layer returns when the phone has no Bluetooth Low Energy support, so it cannot reach a Ledger.
@@ -10286,7 +10286,7 @@ abstract class AppLocalizations {
   /// Body of the iOS notification shown by the OS when the migration of several accounts stopped; {count} is always 2 or more.
   ///
   /// In en, this message translates to:
-  /// **'{count} accounts need attention. Open Vizor to continue.'**
+  /// **'{count} accounts need attention. Open the test wallet to continue.'**
   String nativeMigrationAccountsNeedAttentionBody(String count);
 
   /// Title of the iOS notification shown by the OS when the migration preparation of one account stopped and needs the user in the app.
@@ -10298,7 +10298,7 @@ abstract class AppLocalizations {
   /// Body of the iOS notification posted by background work when a network upgrade stopped the migration before the whole balance moved.
   ///
   /// In en, this message translates to:
-  /// **'Open Vizor to move the rest of your balance.'**
+  /// **'Open the test wallet to move the rest of your balance.'**
   String get nativeMigrationStoppedByUpgradeBody;
 
   /// Title of the iOS notification posted by background work when a network upgrade stopped the migration before the whole balance moved.
@@ -10310,7 +10310,7 @@ abstract class AppLocalizations {
   /// Body of the iOS notification posted by background work after it broadcast every scheduled migration transfer.
   ///
   /// In en, this message translates to:
-  /// **'All scheduled transfers were submitted. Open Vizor to check the status.'**
+  /// **'All scheduled transfers were submitted. Open the test wallet to check the status.'**
   String get nativeMigrationTransfersSentBody;
 
   /// Title of the iOS notification posted by background work after it broadcast every scheduled migration transfer.
@@ -10328,7 +10328,7 @@ abstract class AppLocalizations {
   /// Body of the iOS notification shown by the OS when the migration preparation of one account stopped and needs the user in the app.
   ///
   /// In en, this message translates to:
-  /// **'Open Vizor to continue.'**
+  /// **'Open the test wallet to continue.'**
   String get nativeOpenToContinue;
 
   /// Subtitle of the iOS system background-task progress item when tracking stopped because the user added or removed an account; no trailing period.
@@ -10340,7 +10340,7 @@ abstract class AppLocalizations {
   /// Body of the iOS notification shown by the OS when the preparation transactions of several accounts confirmed; {count} is always 2 or more.
   ///
   /// In en, this message translates to:
-  /// **'{count} accounts are ready for the next step. Open Vizor to continue.'**
+  /// **'{count} accounts are ready for the next step. Open the test wallet to continue.'**
   String nativePrepAccountsReadyBody(String count);
 
   /// Subtitle of the iOS system background-task progress item while it waits for migration preparation transactions to confirm; no trailing period.
@@ -10364,25 +10364,25 @@ abstract class AppLocalizations {
   /// Subtitle of the iOS system background-task progress item when every migration preparation transaction confirmed; no trailing period.
   ///
   /// In en, this message translates to:
-  /// **'Open Vizor to continue your migration'**
+  /// **'Open the test wallet to continue your migration'**
   String get nativePrepOpenToContinueMigration;
 
   /// Subtitle of the iOS system background-task progress item when iOS paused confirmation tracking; no trailing period.
   ///
   /// In en, this message translates to:
-  /// **'Open Vizor to resume'**
+  /// **'Open the test wallet to resume'**
   String get nativePrepOpenToResume;
 
   /// Subtitle of the iOS system background-task progress item when the current wave of migration preparation transactions confirmed; no trailing period.
   ///
   /// In en, this message translates to:
-  /// **'Open Vizor to start the next step'**
+  /// **'Open the test wallet to start the next step'**
   String get nativePrepOpenToStartNextStep;
 
   /// Body of the iOS notification shown by the OS when the migration preparation transactions of one account confirmed.
   ///
   /// In en, this message translates to:
-  /// **'Open Vizor to start the next step.'**
+  /// **'Open the test wallet to start the next step.'**
   String get nativePrepOpenToStartNextStepBody;
 
   /// Progress line of the iOS system background-task item while migration preparation transactions confirm, used as title or subtitle; no trailing period.
@@ -10406,7 +10406,7 @@ abstract class AppLocalizations {
   /// Body of the iOS notification shown by the OS when iOS stopped confirmation tracking for migration preparation before it finished.
   ///
   /// In en, this message translates to:
-  /// **'Open Vizor to resume migration preparation.'**
+  /// **'Open the test wallet to resume migration preparation.'**
   String get nativePrepTrackingPausedBody;
 
   /// Title of the iOS notification and system background-task item when iOS stopped confirmation tracking for migration preparation before it finished.
@@ -10424,7 +10424,7 @@ abstract class AppLocalizations {
   /// Body of the macOS alert shown before downloading an app update while Tor is on.
   ///
   /// In en, this message translates to:
-  /// **'Updating over Tor may take longer. Turning Tor off switches all Vizor network requests to a direct connection.'**
+  /// **'Updating over Tor may take longer. Turning Tor off switches all test wallet network requests to a direct connection.'**
   String get nativeTorUpdateBody;
 
   /// Button in the macOS update alert: skip this update.
@@ -10526,7 +10526,7 @@ abstract class AppLocalizations {
   /// Status line under the Enhance swap privacy switch when the saved setting was unreadable and the new choice applies for this session but could not be saved.
   ///
   /// In en, this message translates to:
-  /// **'Couldn\'t save this choice. It applies until you close Vizor.'**
+  /// **'Couldn\'t save this choice. It applies until you close the test wallet.'**
   String get nearSwapPrivacyUnsaved;
 
   /// Toast when the user turns off Tor while a software update is in progress.
@@ -10943,7 +10943,7 @@ abstract class AppLocalizations {
   /// [security] Explains that a forgotten passcode can only be fixed by wiping the app, which deletes all accounts and unshared gift card links.
   ///
   /// In en, this message translates to:
-  /// **'If you can\'t remember your passcode, the only way to recover your account is to completely reset the Vizor app, which means deleting all accounts and requiring you to import accounts again. Unshared gift card links will be permanently lost.'**
+  /// **'If you can\'t remember your passcode, the only way to recover your account is to completely reset the test wallet app, which means deleting all accounts and requiring you to import accounts again. Unshared gift card links will be permanently lost.'**
   String get onboardingForgotPasscodeBody;
 
   /// [security] First line of the final reset confirmation, shown in red; the trailing line break separates it from the next sentence.
@@ -10955,7 +10955,7 @@ abstract class AppLocalizations {
   /// [security] Destructive-flow button in the forgot-passcode sheet that goes on to the final reset confirmation.
   ///
   /// In en, this message translates to:
-  /// **'Continue to reset Vizor'**
+  /// **'Continue to reset wallet'**
   String get onboardingForgotPasscodeContinueToReset;
 
   /// [security] Second line of the final reset confirmation; the user accepts responsibility for the loss of data.
@@ -10973,7 +10973,7 @@ abstract class AppLocalizations {
   /// [security] Warning in the forgot-passcode sheet: without a backed-up secret passphrase, the funds are lost after a reset.
   ///
   /// In en, this message translates to:
-  /// **'If you haven’t backed up an account’s secret passphrase, you can’t recover its funds after resetting Vizor.'**
+  /// **'If you haven’t backed up an account’s secret passphrase, you can’t recover its funds after resetting the test wallet.'**
   String get onboardingForgotPasscodeUnbackedWarning;
 
   /// Button on the desktop unlock screen that opens the lost-password flow.
@@ -11111,7 +11111,7 @@ abstract class AppLocalizations {
   /// Heading of the screen where the user picks how to import an account; the line break is intentional.
   ///
   /// In en, this message translates to:
-  /// **'Import Account\nto Vizor'**
+  /// **'Import Account\nto the test wallet'**
   String get onboardingImportMethodTitle;
 
   /// [security] Toast on the mobile import step when the pasted text contains no secret passphrase.
@@ -11147,13 +11147,13 @@ abstract class AppLocalizations {
   /// Description of the secret passphrase option on the desktop import method picker.
   ///
   /// In en, this message translates to:
-  /// **'Vizor or any other Zcash wallet'**
+  /// **'The test wallet or any other Zcash wallet'**
   String get onboardingImportSecretPassphraseDescriptionDesktop;
 
   /// Description of the secret passphrase option on the mobile import method picker.
   ///
   /// In en, this message translates to:
-  /// **'Vizor, ZODL, or any other wallet'**
+  /// **'The test wallet, ZODL, or any other wallet'**
   String get onboardingImportSecretPassphraseDescriptionMobile;
 
   /// Heading of the desktop step where the user enters their secret passphrase.
@@ -11219,13 +11219,13 @@ abstract class AppLocalizations {
   /// Option on the mobile import method picker for linking accounts from the Vizor desktop app.
   ///
   /// In en, this message translates to:
-  /// **'Link Vizor Desktop'**
+  /// **'Link the test wallet Desktop'**
   String get onboardingLinkVizorDesktop;
 
   /// Description of the option that links accounts from the Vizor desktop app by scanning a QR code.
   ///
   /// In en, this message translates to:
-  /// **'Scan & connect to Vizor Desktop'**
+  /// **'Scan & connect to the test wallet Desktop'**
   String get onboardingLinkVizorDesktopDescription;
 
   /// [security] Explanation on the lost-password screen. {resetAction} and {importAction} are bold phrases supplied by onboardingLostPasswordResetAction and onboardingLostPasswordImportAction; keep them in the sentence. The line breaks match the design.
@@ -11243,7 +11243,7 @@ abstract class AppLocalizations {
   /// [security] Bold phrase inside onboardingLostPasswordBody; the action of wiping the whole app. Written so that it fits after 'the only way ... is to'.
   ///
   /// In en, this message translates to:
-  /// **'completely reset Vizor app'**
+  /// **'completely reset the test wallet app'**
   String get onboardingLostPasswordResetAction;
 
   /// Disabled label of the destructive reset button while its safety countdown runs; {seconds} is the number of seconds left.
@@ -11489,7 +11489,7 @@ abstract class AppLocalizations {
   /// Subtitle under the set-password heading on desktop.
   ///
   /// In en, this message translates to:
-  /// **'Set password for signing in to Vizor wallet.'**
+  /// **'Set password for signing in to the test wallet.'**
   String get onboardingSetPasswordSubtitle;
 
   /// Disabled primary button label while the wallet password is being saved.
@@ -11543,7 +11543,7 @@ abstract class AppLocalizations {
   /// Body of the startup failure screen when the wallet database migration failed.
   ///
   /// In en, this message translates to:
-  /// **'Vizor needs to update the local wallet database before opening this version. Try again, or quit and restart Vizor.'**
+  /// **'The test wallet needs to update the local wallet database before opening this version. Try again, or quit and restart the test wallet.'**
   String get onboardingStorageDbMigrationBody;
 
   /// Title of the startup failure screen when the wallet database could not be migrated.
@@ -11555,7 +11555,7 @@ abstract class AppLocalizations {
   /// Body of the Linux startup screen when the system keyring is locked.
   ///
   /// In en, this message translates to:
-  /// **'Vizor needs access to the system keyring before it can open your wallet. Unlock the keyring, then try again.'**
+  /// **'The test wallet needs access to the system keyring before it can open your wallet. Unlock the keyring, then try again.'**
   String get onboardingStorageKeyringLockedBody;
 
   /// Error shown on the startup failure screen after the user retried and the device secure storage could still not be opened.
@@ -11573,7 +11573,7 @@ abstract class AppLocalizations {
   /// Body of the startup screen when the device secure storage is locked or unavailable.
   ///
   /// In en, this message translates to:
-  /// **'Vizor needs access to secure storage before it can open your wallet. Unlock secure storage, then try again.'**
+  /// **'The test wallet needs access to secure storage before it can open your wallet. Unlock secure storage, then try again.'**
   String get onboardingStorageSecureStorageLockedBody;
 
   /// Title of the startup screen when the device secure storage is locked or unavailable.
@@ -11585,13 +11585,13 @@ abstract class AppLocalizations {
   /// Body of the startup failure screen when the app's local startup state could not be loaded.
   ///
   /// In en, this message translates to:
-  /// **'Vizor could not load the local startup state. Try again, or quit and restart Vizor.'**
+  /// **'The test wallet could not load the local startup state. Try again, or quit and restart the test wallet.'**
   String get onboardingStorageStartupFailureBody;
 
   /// Detail line on the startup failure screen.
   ///
   /// In en, this message translates to:
-  /// **'Vizor could not load its startup state.'**
+  /// **'The test wallet could not load its startup state.'**
   String get onboardingStorageStartupFailureDetail;
 
   /// Inline onboarding error when creating or importing an account failed for a reason Vizor has no message for. Shown on one line; the cause is only logged.
@@ -11645,7 +11645,7 @@ abstract class AppLocalizations {
   /// Explains that skipping the wallet birthday makes Vizor scan from the earliest supported shielded block, which is safe but slow.
   ///
   /// In en, this message translates to:
-  /// **'If you continue without a wallet birthday, Vizor will scan from the earliest supported shielded height. This is safe, but the first sync can take a very long time.'**
+  /// **'If you continue without a wallet birthday, the test wallet will scan from the earliest supported shielded height. This is safe, but the first sync can take a very long time.'**
   String get onboardingUnknownHeightBody;
 
   /// Tip under the unknown-birthday explanation; an approximate date speeds up the first sync.
@@ -11669,13 +11669,13 @@ abstract class AppLocalizations {
   /// Subtitle on the desktop unlock screen asking for the wallet password.
   ///
   /// In en, this message translates to:
-  /// **'Enter your password to open Vizor.'**
+  /// **'Enter your password to open the test wallet.'**
   String get onboardingUnlockDescription;
 
   /// Subtitle of the mobile unlock screen asking for the 6-digit passcode.
   ///
   /// In en, this message translates to:
-  /// **'Enter your passcode to open Vizor'**
+  /// **'Enter your passcode to open the test wallet'**
   String get onboardingUnlockEnterPasscode;
 
   /// [security] Error under the password field on the desktop unlock screen when the typed wallet password is wrong.
@@ -12392,7 +12392,7 @@ abstract class AppLocalizations {
   /// [security] Error shown when the funding for a group was sent but the cards could not be saved; the user must retry before closing the app or the links are lost.
   ///
   /// In en, this message translates to:
-  /// **'Funding was sent, but the cards could not be saved. Try again before closing Vizor.'**
+  /// **'Funding was sent, but the cards could not be saved. Try again before closing the test wallet.'**
   String get paymentLinkBatchFundedNotSaved;
 
   /// Title of a batch detail page; {count} is the number of cards in the group.
@@ -12440,7 +12440,7 @@ abstract class AppLocalizations {
   /// [security] Warning on a batch whose payment could not be confirmed; the links must not be shared until the payment is confirmed.
   ///
   /// In en, this message translates to:
-  /// **'Vizor hasn’t confirmed that the payment was sent. Keep these cards and check again before sharing any links.'**
+  /// **'The test wallet hasn’t confirmed that the payment was sent. Keep these cards and check again before sharing any links.'**
   String get paymentLinkBatchPaymentUnconfirmed;
 
   /// Error shown when preparing the cards of a group failed.
@@ -12552,7 +12552,7 @@ abstract class AppLocalizations {
   /// [security] Error shown when Vizor could not confirm that the funding payment for a group was sent; the user must check before creating another group.
   ///
   /// In en, this message translates to:
-  /// **'Vizor couldn’t confirm the payment was sent. Check this group in Gift Cards before creating another.'**
+  /// **'The test wallet couldn’t confirm the payment was sent. Check this group in Gift Cards before creating another.'**
   String get paymentLinkBatchUncertain;
 
   /// Status line of a batch whose cards have not been checked yet.
@@ -13092,7 +13092,7 @@ abstract class AppLocalizations {
   /// Explanation on the desktop redeem screen when redeeming creates a new wallet.
   ///
   /// In en, this message translates to:
-  /// **'Once the card is redeemed, we will create a new Vizor wallet with the card’s balance.'**
+  /// **'Once the card is redeemed, we will create a new test wallet with the card’s balance.'**
   String get paymentLinkEntryExplainWalletDesktop;
 
   /// Explanation on the redeem screen when redeeming creates a new account in an existing wallet.
@@ -13104,7 +13104,7 @@ abstract class AppLocalizations {
   /// Explanation on the redeem screen when redeeming creates a new wallet.
   ///
   /// In en, this message translates to:
-  /// **'Create a new Vizor wallet to receive the card’s balance.'**
+  /// **'Create a new test wallet to receive the card’s balance.'**
   String get paymentLinkEntryExplanationWallet;
 
   /// Two-line instruction to paste the received Gift Card link; the line break is intentional.
@@ -13116,13 +13116,13 @@ abstract class AppLocalizations {
   /// Title of the screen shown before an account exists; redeeming a Gift Card creates a new account.
   ///
   /// In en, this message translates to:
-  /// **'Create account by redeeming Vizor Gift Card'**
+  /// **'Create account by redeeming the test wallet Gift Card'**
   String get paymentLinkEntryTitleAccount;
 
   /// Title of the screen shown to a user with no wallet; redeeming a Gift Card creates a new wallet.
   ///
   /// In en, this message translates to:
-  /// **'Create wallet by redeeming Vizor Gift Card'**
+  /// **'Create wallet by redeeming the test wallet Gift Card'**
   String get paymentLinkEntryTitleWallet;
 
   /// [security] Message shown when exporting links of a group is not possible because not every card is ready.
@@ -13200,13 +13200,13 @@ abstract class AppLocalizations {
   /// [security] Error shown when the funding transaction was sent but the Gift Card could not be saved; the user must retry before closing the app or the card link is lost.
   ///
   /// In en, this message translates to:
-  /// **'Funding was sent, but the gift card could not be saved. Try again before closing Vizor.'**
+  /// **'Funding was sent, but the gift card could not be saved. Try again before closing the test wallet.'**
   String get paymentLinkFundingSentCardNotSaved;
 
   /// Message shown while the Gift Card funding transaction is still being verified.
   ///
   /// In en, this message translates to:
-  /// **'Funding is still being verified. Vizor will keep checking it.'**
+  /// **'Funding is still being verified. The test wallet will keep checking it.'**
   String get paymentLinkFundingStillVerifying;
 
   /// Message shown when the funding transaction was sent but the wallet has not yet stored it locally.
@@ -13332,7 +13332,7 @@ abstract class AppLocalizations {
   /// Third step of the Gift Cards explainer on desktop.
   ///
   /// In en, this message translates to:
-  /// **'Recipient can redeem the Card in their Vizor wallet using the Link. The sender covers the deposit and redeem fees, so the recipient receives the full Card amount.'**
+  /// **'Recipient can redeem the Card in their test wallet using the Link. The sender covers the deposit and redeem fees, so the recipient receives the full Card amount.'**
   String get paymentLinkHowDesktopStepRedeem;
 
   /// [security] Second step of the Gift Cards explainer on desktop; the link contains a secret that gives access to the funds and must only be sent to the recipient.
@@ -13368,7 +13368,7 @@ abstract class AppLocalizations {
   /// Third step of the Gift Cards explainer on mobile.
   ///
   /// In en, this message translates to:
-  /// **'The recipient opens the link in Vizor and claims the full card amount. The sender covers both fees.'**
+  /// **'The recipient opens the link in the test wallet and claims the full card amount. The sender covers both fees.'**
   String get paymentLinkHowStepRedeem;
 
   /// [security] Second step of the Gift Cards explainer on mobile; warns that the link is a secret that gives access to the funds and must only be sent to the recipient.
@@ -13524,7 +13524,7 @@ abstract class AppLocalizations {
   /// Body of the long-scan warning shown before checking a received Gift Card.
   ///
   /// In en, this message translates to:
-  /// **'Vizor needs to scan more history than usual before it can verify the balance. This is safe, but it may take a long time.'**
+  /// **'The test wallet needs to scan more history than usual before it can verify the balance. This is safe, but it may take a long time.'**
   String get paymentLinkLongSyncBody;
 
   /// Button in the long-scan warning that starts checking the Gift Card.
@@ -13782,13 +13782,13 @@ abstract class AppLocalizations {
   /// [security] Warning in the remove-account and reset dialogs when the app could not check for funded Gift Card links that were never shared; {action} is reset or remove.
   ///
   /// In en, this message translates to:
-  /// **'Couldn\'t check for unshared gift card links. Copy any links you still need before {action, select, reset{resetting Vizor} other{removing this account}}.'**
+  /// **'Couldn\'t check for unshared gift card links. Copy any links you still need before {action, select, reset{resetting the test wallet} other{removing this account}}.'**
   String paymentLinkRemovalWarningCheckFailed(String action);
 
   /// [security] Warning in the remove-account and reset dialogs that funded Gift Card links which were never shared will be permanently lost; {count} is how many, {subject} is reset or remove.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{1 funded gift card link has not been shared. {subject, select, reset{Resetting Vizor} other{Removing this account}} loses it. Copy the link first.} other{{count} funded gift card links have not been shared. {subject, select, reset{Resetting Vizor} other{Removing this account}} loses them. Copy the links first.}}'**
+  /// **'{count, plural, =1{1 funded gift card link has not been shared. {subject, select, reset{Resetting the test wallet} other{Removing this account}} loses it. Copy the link first.} other{{count} funded gift card links have not been shared. {subject, select, reset{Resetting the test wallet} other{Removing this account}} loses them. Copy the links first.}}'**
   String paymentLinkRemovalWarningUnshared(int count, String subject);
 
   /// Confirm button of the dialog for removing a Gift Card from the list.
@@ -13920,13 +13920,13 @@ abstract class AppLocalizations {
   /// [security] Instruction on the Gift Card ready screen; the link is a secret that gives access to the funds and must only be shared with the intended recipient.
   ///
   /// In en, this message translates to:
-  /// **'Share this link with the intended recipient so they can claim the Card using their Vizor app.'**
+  /// **'Share this link with the intended recipient so they can claim the Card using their test wallet app.'**
   String get paymentLinkShareLinkInstruction;
 
   /// [security] Two-line instruction on the desktop Gift Card ready screen; the link is a secret that gives access to the funds and must only be shared with the intended recipient. The line break is intentional.
   ///
   /// In en, this message translates to:
-  /// **'Share this link with the intended recipient so they\ncan claim the Card using their Vizor app.'**
+  /// **'Share this link with the intended recipient so they\ncan claim the Card using their test wallet app.'**
   String get paymentLinkShareLinkInstructionDesktop;
 
   /// Title of the sheet where a created Gift Card is shared.
@@ -14010,7 +14010,7 @@ abstract class AppLocalizations {
   /// [security] Error shown when saving a Gift Card failed again; the user must retry before closing the app or the card link is lost.
   ///
   /// In en, this message translates to:
-  /// **'The gift card still could not be saved. Try again before closing Vizor.'**
+  /// **'The gift card still could not be saved. Try again before closing the test wallet.'**
   String get paymentLinkStillNotSaved;
 
   /// Hint under a received Gift Card on touch devices explaining how to read its message.
@@ -14255,13 +14255,13 @@ abstract class AppLocalizations {
   /// Toast shown when a payment request link cannot be opened because of a storage failure or a wallet load error.
   ///
   /// In en, this message translates to:
-  /// **'Vizor couldn\'t open this request link. Open it again once your wallet has loaded.'**
+  /// **'The test wallet couldn\'t open this request link. Open it again once your wallet has loaded.'**
   String get paymentUriUnavailable;
 
   /// Message shown when a payment request link or QR code asks for a feature Vizor does not support, such as several recipients.
   ///
   /// In en, this message translates to:
-  /// **'This request link uses a feature Vizor doesn\'t support yet.'**
+  /// **'This request link uses a feature the test wallet doesn\'t support yet.'**
   String get paymentUriUnsupported;
 
   /// Home banner that opens the migration out of an older pool, on one line. {amount} is a ZEC amount with its ticker; {from} is the pool name, such as Sapling.
@@ -14303,7 +14303,7 @@ abstract class AppLocalizations {
   /// [security] Message on the migration review when a transaction was made but it is unknown whether the network has it. The wallet sends it again by itself.
   ///
   /// In en, this message translates to:
-  /// **'Not confirmed yet. Vizor will keep trying.'**
+  /// **'Not confirmed yet. The test wallet will keep trying.'**
   String get poolMigrationQueued;
 
   /// [security] Message on the migration review after a server refused the transaction because the pool is paused. It is likely, not certain. {from} is the pool name.
@@ -14921,19 +14921,19 @@ abstract class AppLocalizations {
   /// Receive. Second desktop Ledger step. {appName} is the device app. {action} is Prepare address.
   ///
   /// In en, this message translates to:
-  /// **'Open {appName} on your Ledger, then click {action} in Vizor.'**
+  /// **'Open {appName} on your Ledger, then click {action} in the test wallet.'**
   String receiveHardwarePrepareDesktop(String appName, String action);
 
   /// Receive. Second Ledger step on macOS. {appName} is the Ledger app. {action} is Prepare address.
   ///
   /// In en, this message translates to:
-  /// **'Open {appName} on your Ledger. In Vizor, click {action} and choose USB or Bluetooth.'**
+  /// **'Open {appName} on your Ledger. In the test wallet, click {action} and choose USB or Bluetooth.'**
   String receiveHardwarePrepareMac(String appName, String action);
 
   /// Receive. Second mobile Ledger step. {appName} is the device app. {action} is Prepare address.
   ///
   /// In en, this message translates to:
-  /// **'Open {appName} on your Ledger, then tap {action} in Vizor.'**
+  /// **'Open {appName} on your Ledger, then tap {action} in the test wallet.'**
   String receiveHardwarePrepareMobile(String appName, String action);
 
   /// Receive. Guidance when the hardware wallet has no more specific error.
@@ -14945,7 +14945,7 @@ abstract class AppLocalizations {
   /// Receive. Last Keystone step title.
   ///
   /// In en, this message translates to:
-  /// **'Scan with Vizor'**
+  /// **'Scan with the test wallet'**
   String get receiveHardwareScanReply;
 
   /// Receive. Last desktop Keystone step. {action} is Open camera.
@@ -14969,13 +14969,13 @@ abstract class AppLocalizations {
   /// Receive. Second Keystone step, scanning the request.
   ///
   /// In en, this message translates to:
-  /// **'Use your Keystone camera to scan the QR code in Vizor.'**
+  /// **'Use your Keystone camera to scan the QR code in the test wallet.'**
   String get receiveHardwareScanRequestBody;
 
   /// Receive. First Keystone step title.
   ///
   /// In en, this message translates to:
-  /// **'Start in Vizor'**
+  /// **'Start in the test wallet'**
   String get receiveHardwareStart;
 
   /// Receive. First desktop Keystone step. {action} is Share public key.
@@ -15059,13 +15059,13 @@ abstract class AppLocalizations {
   /// [security] Bullet in the transparent address explainer: the transparent address rotates after receiving funds.
   ///
   /// In en, this message translates to:
-  /// **'After this address receives ZEC and Vizor syncs, your next transparent address will automatically change. Previous addresses still belong to this wallet.'**
+  /// **'After this address receives ZEC and the test wallet syncs, your next transparent address will automatically change. Previous addresses still belong to this wallet.'**
   String get receiveInfoTransparentRotates;
 
   /// [security] Bullet in the transparent address explainer: funds must be shielded before sending. {ticker} is the currency ticker.
   ///
   /// In en, this message translates to:
-  /// **'After receiving {ticker} to your transparent address, Vizor will guide you to shield the balance. Otherwise, you won\'t be able to send it.'**
+  /// **'After receiving {ticker} to your transparent address, the test wallet will guide you to shield the balance. Otherwise, you won\'t be able to send it.'**
   String receiveInfoTransparentShieldFirst(String ticker);
 
   /// [security] Subtitle of the transparent address explainer; its activity is public.
@@ -15407,7 +15407,7 @@ abstract class AppLocalizations {
   /// [security] Ledger-flow status when the transaction was broadcast but could not be stored locally; the user must not send again until sync or an explorer confirms the status.
   ///
   /// In en, this message translates to:
-  /// **'The transaction reached the network, but Vizor could not store it locally. Do not send again until sync or an explorer confirms the latest status.'**
+  /// **'The transaction reached the network, but the test wallet could not store it locally. Do not send again until sync or an explorer confirms the latest status.'**
   String get sendBroadcastLedgerNotStored;
 
   /// Ledger-flow status when the network rejected the transaction.
@@ -15497,7 +15497,7 @@ abstract class AppLocalizations {
   /// Guidance shown under the progress bar while note consolidation batches are executing.
   ///
   /// In en, this message translates to:
-  /// **'Do not close Vizor while consolidation is running.'**
+  /// **'Do not close the test wallet while consolidation is running.'**
   String get sendConsolidateDoNotClose;
 
   /// Completion summary in the note consolidation modal when the per-run batch cap is reached and more consolidation is still needed.
@@ -15699,7 +15699,7 @@ abstract class AppLocalizations {
   /// Instruction line in the desktop Keystone consolidation modal while signed transactions are broadcasting.
   ///
   /// In en, this message translates to:
-  /// **'Do not close Vizor while transactions are being submitted.'**
+  /// **'Do not close the test wallet while transactions are being submitted.'**
   String get sendConsolidateKeystoneSubmittingInstruction;
 
   /// Subtitle in the desktop Keystone consolidation modal while signed transactions are broadcasting.
@@ -15879,7 +15879,7 @@ abstract class AppLocalizations {
   /// [security] Title of the sheet that shows the full Vizor donation address so the user can verify it.
   ///
   /// In en, this message translates to:
-  /// **'Vizor donation address'**
+  /// **'The test wallet donation address'**
   String get sendDonationAddressTitle;
 
   /// Label of the disabled primary button on the mobile recipient step before an address is entered.
@@ -16160,7 +16160,7 @@ abstract class AppLocalizations {
   /// Ledger failure message when Vizor failed to prepare the transaction proofs before the device signed.
   ///
   /// In en, this message translates to:
-  /// **'Vizor could not prepare the transaction. Try again.'**
+  /// **'The test wallet could not prepare the transaction. Try again.'**
   String get sendLedgerCouldNotPrepare;
 
   /// Title shown when the signed transaction could not be saved locally after the Ledger signed it.
@@ -16172,7 +16172,7 @@ abstract class AppLocalizations {
   /// [security] Warning that the saved signed transaction could not be verified; the user must not sign or send it again to avoid a duplicate payment.
   ///
   /// In en, this message translates to:
-  /// **'Vizor could not verify the saved transaction. Do not sign or send it again.'**
+  /// **'The test wallet could not verify the saved transaction. Do not sign or send it again.'**
   String get sendLedgerCouldNotVerifySaved;
 
   /// Button on a Ledger failure panel that discards the failed transaction and returns to build a new one.
@@ -16190,13 +16190,13 @@ abstract class AppLocalizations {
   /// [security] Ledger failure message: the device already signed, so the user only needs to retry in Vizor without approving again on the Ledger.
   ///
   /// In en, this message translates to:
-  /// **'Keep Vizor open and try again. No new Ledger approval needed.'**
+  /// **'Keep the test wallet open and try again. No new Ledger approval needed.'**
   String get sendLedgerKeepOpenRetry;
 
   /// [security] Message telling the user to keep Vizor open and retry saving the signed transaction; no new Ledger approval is needed.
   ///
   /// In en, this message translates to:
-  /// **'Keep Vizor open and retry saving. No new Ledger approval needed.'**
+  /// **'Keep the test wallet open and retry saving. No new Ledger approval needed.'**
   String get sendLedgerKeepOpenRetrySaving;
 
   /// [security] Failure message when the user declined the transaction on their Ledger device.
@@ -16556,7 +16556,7 @@ abstract class AppLocalizations {
   /// [security] Advice in the check-before-you-pay notice to scan the requester's original QR code in Vizor instead of trusting a link.
   ///
   /// In en, this message translates to:
-  /// **'Scan the original QR code directly in Vizor.'**
+  /// **'Scan the original QR code directly in the test wallet.'**
   String get sendPaymentRequestScanOriginalHint;
 
   /// [security] Accessibility label of the control that expands the full recipient address so the user can verify it.
@@ -16892,7 +16892,7 @@ abstract class AppLocalizations {
   /// [security] Error when scanning or pasting a payment request that names multiple recipients in Send.
   ///
   /// In en, this message translates to:
-  /// **'Vizor doesn’t support payment requests with multiple recipients.'**
+  /// **'The test wallet doesn’t support payment requests with multiple recipients.'**
   String get sendScanMultipleRecipientsUnsupported;
 
   /// [security] Error in the mobile scanner when the scanned QR code does not hold a Zcash address.
@@ -17030,13 +17030,13 @@ abstract class AppLocalizations {
   /// Subtitle on the mobile status screen after a donation succeeded.
   ///
   /// In en, this message translates to:
-  /// **'Your support keeps Vizor going.'**
+  /// **'Your support keeps the test wallet going.'**
   String get sendStatusMobileDonationSupport;
 
   /// Title on the mobile status screen after a donation succeeded; the line break is intentional.
   ///
   /// In en, this message translates to:
-  /// **'Thank you for\nsupporting Vizor'**
+  /// **'Thank you for\nsupporting the test wallet'**
   String get sendStatusMobileDonationThanks;
 
   /// [security] Subtitle on the mobile status screen after a failed send: nothing left the wallet, so the user's funds are unchanged.
@@ -17258,7 +17258,7 @@ abstract class AppLocalizations {
   /// [security] Body of the sheet that confirms turning off biometric unlock; the placeholder is the lowercase unlock feature name.
   ///
   /// In en, this message translates to:
-  /// **'You will use your passcode to unlock Vizor. You can turn {feature} back on in settings anytime.'**
+  /// **'You will use your passcode to unlock the test wallet. You can turn {feature} back on in settings anytime.'**
   String settingsBiometricTurnOffBody(String feature);
 
   /// Title of the sheet that confirms turning off biometric unlock; the placeholder is the lowercase unlock feature name.
@@ -17606,7 +17606,7 @@ abstract class AppLocalizations {
   /// Body of the "What changes" section of the Enhance swap privacy explanation.
   ///
   /// In en, this message translates to:
-  /// **'Swaps that send ZEC are paid from your Ironwood balance only. A swap can take a few minutes to prepare while Vizor checks its address\'s history.'**
+  /// **'Swaps that send ZEC are paid from your Ironwood balance only. A swap can take a few minutes to prepare while the test wallet checks its address\'s history.'**
   String get settingsNearSwapPrivacyInfoChangesBody;
 
   /// Section heading in the Enhance swap privacy explanation.
@@ -17696,7 +17696,7 @@ abstract class AppLocalizations {
   /// Subtitle under the Enhance swap privacy setting when its saved value could not be read. Swaps are blocked until the user chooses again.
   ///
   /// In en, this message translates to:
-  /// **'Vizor couldn\'t read your saved choice. Set it again to swap.'**
+  /// **'The test wallet couldn\'t read your saved choice. Set it again to swap.'**
   String get settingsNearSwapPrivacyUnknown;
 
   /// Small pill next to a Settings row label that flags a recently added feature (gift cards).
@@ -17936,7 +17936,7 @@ abstract class AppLocalizations {
   /// Extra sentence on iOS under the Private queries description: migration confirmations are not checked in the background while it is on.
   ///
   /// In en, this message translates to:
-  /// **'While on, migration confirmations are checked only when Vizor is open.'**
+  /// **'While on, migration confirmations are checked only when the test wallet is open.'**
   String get settingsPrivateQueriesIosNote;
 
   /// Label of the Settings toggle row and its accessibility label for the private queries feature, which sends wallet lookups to a privacy-preserving server.
@@ -17948,7 +17948,7 @@ abstract class AppLocalizations {
   /// [security] Explains that turning off private queries makes the wallet rebuild its transparent history through public lookups, exposing addresses to the server.
   ///
   /// In en, this message translates to:
-  /// **'Vizor will rebuild your transparent history publicly, allowing the server to learn all your addresses.'**
+  /// **'The test wallet will rebuild your transparent history publicly, allowing the server to learn all your addresses.'**
   String get settingsPrivateQueriesTurnOffBody;
 
   /// [security] Warning listing what the server learns once private queries are off: addresses, transaction IDs, and linkage to the IP address when Tor is not used.
@@ -17972,7 +17972,7 @@ abstract class AppLocalizations {
   /// Settings row that opens the About screen.
   ///
   /// In en, this message translates to:
-  /// **'About Vizor'**
+  /// **'About zeconnect test wallet'**
   String get settingsRowAboutVizor;
 
   /// Mobile Settings row that opens the account rename sheet (title case).
@@ -18008,7 +18008,7 @@ abstract class AppLocalizations {
   /// Settings row that links the desktop wallet with the Vizor mobile app.
   ///
   /// In en, this message translates to:
-  /// **'Link Vizor mobile'**
+  /// **'Link the test wallet mobile'**
   String get settingsRowLinkMobile;
 
   /// Settings row that opens the user's gift cards.
@@ -18200,7 +18200,7 @@ abstract class AppLocalizations {
   /// Status under the swap history check button when the check takes longer and continues in later rounds while the app is open.
   ///
   /// In en, this message translates to:
-  /// **'The check will keep going while Vizor is open.'**
+  /// **'The check will keep going while the test wallet is open.'**
   String get settingsSwapHistoryContinuing;
 
   /// Status under the swap history check button when it finished.
@@ -18302,25 +18302,25 @@ abstract class AppLocalizations {
   /// [security] Tor status description on mobile when connecting failed; requests fail closed.
   ///
   /// In en, this message translates to:
-  /// **'Vizor could not connect to Tor. Requests stay blocked until it connects or you turn Tor off.'**
+  /// **'The test wallet could not connect to Tor. Requests stay blocked until it connects or you turn Tor off.'**
   String get settingsTorDescBootstrapFailed;
 
   /// Tor status description when connected.
   ///
   /// In en, this message translates to:
-  /// **'Vizor uses Tor to protect your IP address. Links opened in other apps use those apps’ network settings.'**
+  /// **'The test wallet uses Tor to protect your IP address. Links opened in other apps use those apps’ network settings.'**
   String get settingsTorDescConnected;
 
   /// [security] Tor status description on iOS: the background Ironwood migration is direct while the app is closed.
   ///
   /// In en, this message translates to:
-  /// **'Vizor uses Tor to protect your IP address. Ironwood private migration uses a direct connection while Vizor is closed. Links opened in other apps use those apps’ network settings.'**
+  /// **'The test wallet uses Tor to protect your IP address. Ironwood private migration uses a direct connection while the test wallet is closed. Links opened in other apps use those apps’ network settings.'**
   String get settingsTorDescConnectedIos;
 
   /// Tor status description when connected but software updates cannot be reached.
   ///
   /// In en, this message translates to:
-  /// **'Vizor uses Tor to protect your IP address, but software updates are unavailable.'**
+  /// **'The test wallet uses Tor to protect your IP address, but software updates are unavailable.'**
   String get settingsTorDescConnectedNoUpdates;
 
   /// Tor status description while connecting; it names the way out for networks that block Tor.
@@ -18350,13 +18350,13 @@ abstract class AppLocalizations {
   /// [security] Tor status description on mobile when requests are direct but the setting could not be saved; Tor returns at the next launch.
   ///
   /// In en, this message translates to:
-  /// **'Requests now use a direct connection, but Vizor could not save the change. Tor turns back on the next time you open the app.'**
+  /// **'Requests now use a direct connection, but the test wallet could not save the change. Tor turns back on the next time you open the app.'**
   String get settingsTorDescDisableNotSaved;
 
   /// Tor status description on mobile when the enable toggle could not be saved.
   ///
   /// In en, this message translates to:
-  /// **'Vizor could not save the change, so Tor was not turned on. Requests keep using a direct connection.'**
+  /// **'The test wallet could not save the change, so Tor was not turned on. Requests keep using a direct connection.'**
   String get settingsTorDescEnableNotSaved;
 
   /// Tor status description when Tor is off (desktop).
@@ -18368,7 +18368,7 @@ abstract class AppLocalizations {
   /// Tor status description when Tor is off on Linux; update pages and downloads open in another app.
   ///
   /// In en, this message translates to:
-  /// **'Tor is off. Vizor requests, including software update checks, connect directly. Update pages and downloads open in another app.'**
+  /// **'Tor is off. The test wallet requests, including software update checks, connect directly. Update pages and downloads open in another app.'**
   String get settingsTorDescOffLinux;
 
   /// Tor status description on mobile when Tor is off.
@@ -18380,31 +18380,31 @@ abstract class AppLocalizations {
   /// Tor status description when switching to direct failed (desktop).
   ///
   /// In en, this message translates to:
-  /// **'Vizor could not switch to a direct connection. Try again.'**
+  /// **'The test wallet could not switch to a direct connection. Try again.'**
   String get settingsTorDescSwitchFailed;
 
   /// Tor status description on mobile when switching to direct failed and Tor is still carrying traffic.
   ///
   /// In en, this message translates to:
-  /// **'Vizor could not switch to a direct connection. Tor is still on and requests keep going through it.'**
+  /// **'The test wallet could not switch to a direct connection. Tor is still on and requests keep going through it.'**
   String get settingsTorDescSwitchFailedStillOn;
 
   /// Tor status description while switching to direct (desktop).
   ///
   /// In en, this message translates to:
-  /// **'Vizor is switching network requests and software updates to a direct connection.'**
+  /// **'The test wallet is switching network requests and software updates to a direct connection.'**
   String get settingsTorDescSwitching;
 
   /// Tor status description while switching to direct on Linux.
   ///
   /// In en, this message translates to:
-  /// **'Vizor is switching its requests, including software update checks, to a direct connection.'**
+  /// **'The test wallet is switching its requests, including software update checks, to a direct connection.'**
   String get settingsTorDescSwitchingLinux;
 
   /// Tor status description while switching to direct (mobile).
   ///
   /// In en, this message translates to:
-  /// **'Vizor is switching network requests to a direct connection.'**
+  /// **'The test wallet is switching network requests to a direct connection.'**
   String get settingsTorDescSwitchingMobile;
 
   /// Short general description of the Tor setting on mobile.
@@ -18416,7 +18416,7 @@ abstract class AppLocalizations {
   /// [security] Sentence appended (with a leading space) to the general Tor description on iOS.
   ///
   /// In en, this message translates to:
-  /// **' Ironwood private migration connects directly while Vizor is closed.'**
+  /// **' Ironwood private migration connects directly while the test wallet is closed.'**
   String get settingsTorGeneralIosSuffix;
 
   /// Button that retries making software updates available after they were blocked.
@@ -18506,7 +18506,7 @@ abstract class AppLocalizations {
   /// Button that quits the app after wallet data was removed.
   ///
   /// In en, this message translates to:
-  /// **'Close Vizor'**
+  /// **'Close wallet'**
   String get settingsUninstallCloseApp;
 
   /// Phrase naming the current computer on other platforms, inserted into the uninstall warning.
@@ -18536,25 +18536,25 @@ abstract class AppLocalizations {
   /// Final instruction on other platforms after wallet data was removed.
   ///
   /// In en, this message translates to:
-  /// **'To finish uninstallation, remove the Vizor app from this device.'**
+  /// **'To finish uninstallation, remove the test wallet app from this device.'**
   String get settingsUninstallFinishGeneric;
 
   /// Final instruction on macOS after wallet data was removed.
   ///
   /// In en, this message translates to:
-  /// **'To finish uninstallation, remove the Vizor app from Applications.'**
+  /// **'To finish uninstallation, remove the test wallet app from Applications.'**
   String get settingsUninstallFinishMac;
 
   /// Final instruction on Windows after wallet data was removed.
   ///
   /// In en, this message translates to:
-  /// **'To finish uninstallation, uninstall Vizor from Windows settings.'**
+  /// **'To finish uninstallation, uninstall the test wallet from Windows settings.'**
   String get settingsUninstallFinishWindows;
 
   /// Subtitle of the access confirmation card on the uninstall screen.
   ///
   /// In en, this message translates to:
-  /// **'To uninstall Vizor.'**
+  /// **'To uninstall the test wallet.'**
   String get settingsUninstallPasswordSubtitle;
 
   /// Title shown while wallet data is being deleted.
@@ -18572,7 +18572,7 @@ abstract class AppLocalizations {
   /// [security] Title and destructive button label of the screen that wipes all wallet data from this device.
   ///
   /// In en, this message translates to:
-  /// **'Uninstall Vizor'**
+  /// **'Uninstall app'**
   String get settingsUninstallTitle;
 
   /// Error shown when wiping wallet data failed part way.
@@ -18584,7 +18584,7 @@ abstract class AppLocalizations {
   /// [security] Irreversible-deletion warning on the uninstall screen. {device} is one of the phrases 'this Mac', 'this PC' or 'this device'.
   ///
   /// In en, this message translates to:
-  /// **'Vizor will delete wallet data and secure storage from {device}. Unshared gift card links will be permanently lost.'**
+  /// **'The test wallet will delete wallet data and secure storage from {device}. Unshared gift card links will be permanently lost.'**
   String settingsUninstallWipeSubtitle(String device);
 
   /// Short value on the Updates row while an update is being applied.
@@ -18686,7 +18686,7 @@ abstract class AppLocalizations {
   /// Status line in the Updates dialog while the app restarts.
   ///
   /// In en, this message translates to:
-  /// **'Restarting Vizor.'**
+  /// **'Restarting the test wallet.'**
   String get settingsUpdateStatusRestarting;
 
   /// Status line in the Updates dialog for builds that cannot update themselves.
@@ -18698,7 +18698,7 @@ abstract class AppLocalizations {
   /// Status line in the Updates dialog when no newer version exists.
   ///
   /// In en, this message translates to:
-  /// **'Vizor is up to date.'**
+  /// **'The test wallet is up to date.'**
   String get settingsUpdateStatusUpToDate;
 
   /// Short value on the Updates row when updates are not supported in this build.
@@ -18722,7 +18722,7 @@ abstract class AppLocalizations {
   /// Accessibility label of the version footer at the bottom of mobile Settings.
   ///
   /// In en, this message translates to:
-  /// **'Vizor, version {version}'**
+  /// **'zeconnect test wallet, version {version}'**
   String settingsVersionFooterLabel(String version);
 
   /// [security] Reason text shown in the system biometric prompt before revealing the viewing key.
@@ -18890,7 +18890,7 @@ abstract class AppLocalizations {
   /// Body of the error dialog when updates are unavailable over Tor; direct requests were deliberately not used.
   ///
   /// In en, this message translates to:
-  /// **'Vizor kept direct requests blocked. Retry updates in Settings, or turn off Tor and try the download again.'**
+  /// **'The test wallet kept direct requests blocked. Retry updates in Settings, or turn off Tor and try the download again.'**
   String get settingsWinUpdateTorBlockedBody;
 
   /// Title of the error dialog shown when the user picked Tor for a Windows update but updates cannot go through Tor.
@@ -18902,7 +18902,7 @@ abstract class AppLocalizations {
   /// [security] Explains that updating over Tor is slower and that turning Tor off makes every Vizor request direct.
   ///
   /// In en, this message translates to:
-  /// **'Updating over Tor may take longer. Turning Tor off switches all Vizor network requests to a direct connection.'**
+  /// **'Updating over Tor may take longer. Turning Tor off switches all test wallet network requests to a direct connection.'**
   String get settingsWinUpdateTorChoiceBody;
 
   /// Title of the dialog that asks whether to download the Windows update over Tor.
@@ -18914,7 +18914,7 @@ abstract class AppLocalizations {
   /// Body of the error dialog when turning off Tor failed and the update stayed blocked.
   ///
   /// In en, this message translates to:
-  /// **'Tor remains on, so Vizor kept the update blocked. Try again, or turn off Tor in Settings before downloading.'**
+  /// **'Tor remains on, so the test wallet kept the update blocked. Try again, or turn off Tor in Settings before downloading.'**
   String get settingsWinUpdateTorOffFailedBody;
 
   /// Title of the error dialog when turning off Tor for the update failed.
@@ -18956,7 +18956,7 @@ abstract class AppLocalizations {
   /// Toast shown when an image shared into Vizor from another app cannot be read.
   ///
   /// In en, this message translates to:
-  /// **'Vizor couldn\'t read the shared image.'**
+  /// **'The test wallet couldn\'t read the shared image.'**
   String get sharedPaymentImageUnreadable;
 
   /// Toast shown when text shared into Vizor from another app holds no Zcash address or payment link.
@@ -19446,7 +19446,7 @@ abstract class AppLocalizations {
   /// Description of the last swap status step while the wallet looks for a payout NEAR sent to a one-time address.
   ///
   /// In en, this message translates to:
-  /// **'NEAR sent it to your one-time address. Vizor is finding it.'**
+  /// **'NEAR sent it to your one-time address. The test wallet is finding it.'**
   String get swapActivityStepFindingPayoutDescription;
 
   /// Title of the last payment progress step.
@@ -20112,25 +20112,25 @@ abstract class AppLocalizations {
   /// [security] Body of the swap Ledger modal when a background operation already owns the transaction.
   ///
   /// In en, this message translates to:
-  /// **'Vizor is already finishing this transaction in the background.'**
+  /// **'The test wallet is already finishing this transaction in the background.'**
   String get swapLedgerMessageBackground;
 
   /// [security] Body of the swap Ledger recovery modal when the transaction expired and funds are still reserved.
   ///
   /// In en, this message translates to:
-  /// **'The transaction expired before it was sent. Vizor still needs to release its reserved funds.'**
+  /// **'The transaction expired before it was sent. The test wallet still needs to release its reserved funds.'**
   String get swapLedgerMessageExpired;
 
   /// [security] Body of the swap Ledger recovery modal when the transaction was sent but local saving failed.
   ///
   /// In en, this message translates to:
-  /// **'The transaction was sent, but Vizor could not finish saving it.'**
+  /// **'The transaction was sent, but the test wallet could not finish saving it.'**
   String get swapLedgerMessageSentNotSaved;
 
   /// [security] Body of the swap Ledger recovery modal when it is unknown whether the transaction was sent.
   ///
   /// In en, this message translates to:
-  /// **'Vizor could not confirm whether the transaction was sent, and still needs to save its status.'**
+  /// **'The test wallet could not confirm whether the transaction was sent, and still needs to save its status.'**
   String get swapLedgerMessageUncertain;
 
   /// [security] Button in the swap Ledger recovery modal that retries releasing reserved funds.
@@ -20196,7 +20196,7 @@ abstract class AppLocalizations {
   /// [security] Swap or Pay deposit notice: the deposit was broadcast but the wallet failed to save it. Warns against sending again until the status is confirmed.
   ///
   /// In en, this message translates to:
-  /// **'The transaction reached the network, but Vizor could not store it locally. Do not try again until sync or an explorer confirms the latest status.'**
+  /// **'The transaction reached the network, but the test wallet could not store it locally. Do not try again until sync or an explorer confirms the latest status.'**
   String get swapNoticeBroadcastNotStored;
 
   /// [security] Swap or Pay deposit notice: only part of a multi-transaction deposit was broadcast. Warns against sending again before checking.
@@ -20268,7 +20268,7 @@ abstract class AppLocalizations {
   /// Swap quote error when the saved Enhance swap privacy setting could not be read. Enhance swap privacy is the name of the setting.
   ///
   /// In en, this message translates to:
-  /// **'Vizor couldn\'t read Enhance swap privacy. Set it again in Settings.'**
+  /// **'The test wallet couldn\'t read Enhance swap privacy. Set it again in Settings.'**
   String get swapNoticeNearSwapPrivacyUnknown;
 
   /// Swap or Pay quote error shown above the primary button when the confidential route has no quote for the entered amount. Up to two lines.
@@ -20346,7 +20346,7 @@ abstract class AppLocalizations {
   /// Shown for a swap whose wallet start couldn't be confirmed, in place of its funding instructions and as its activity status. Its deposit instructions may have been shown, so the user may already have paid it.
   ///
   /// In en, this message translates to:
-  /// **'Vizor couldn\'t confirm this swap started. Check whether you already sent its deposit before starting another.'**
+  /// **'The test wallet couldn\'t confirm this swap started. Check whether you already sent its deposit before starting another.'**
   String get swapNoticeStartNotFinished;
 
   /// Button that opens the NEAR Intents status web page.
@@ -20382,7 +20382,7 @@ abstract class AppLocalizations {
   /// Tooltip of the composer's address label while the wallet checks a one-time address's history.
   ///
   /// In en, this message translates to:
-  /// **'Vizor is checking this address\'s history before using it. This can take a few minutes.'**
+  /// **'The test wallet is checking this address\'s history before using it. This can take a few minutes.'**
   String get swapOneTimeAddressPreparingExplanation;
 
   /// Screen reader label of the composer's address label while the wallet checks a one-time address's history.
@@ -20460,7 +20460,7 @@ abstract class AppLocalizations {
   /// Notice on a pending private swap into ZEC while the swap recovery service needs a newer app version.
   ///
   /// In en, this message translates to:
-  /// **'Update Vizor to keep checking this swap\'s payout. Your funds are safe.'**
+  /// **'Update the test wallet to keep checking this swap\'s payout. Your funds are safe.'**
   String get swapPayoutUpdateRequired;
 
   /// Accessibility label of the "Powered by" artwork in the NEAR Intents attribution.
@@ -20496,13 +20496,13 @@ abstract class AppLocalizations {
   /// Shown in the swap history check and as a swap quote error when the swap recovery service needs a newer app version.
   ///
   /// In en, this message translates to:
-  /// **'Update Vizor to keep using private swaps.'**
+  /// **'Update the test wallet to keep using private swaps.'**
   String get swapRecoveryUpdateRequired;
 
   /// Notice on a pending private swap that sends ZEC while the swap recovery service needs a newer app version.
   ///
   /// In en, this message translates to:
-  /// **'Update Vizor to keep checking this swap\'s refund. Your funds are safe.'**
+  /// **'Update the test wallet to keep checking this swap\'s refund. Your funds are safe.'**
   String get swapRefundUpdateRequired;
 
   /// Back link label on the review screen that returns to the Pay composer.
@@ -21071,13 +21071,13 @@ abstract class AppLocalizations {
   /// Sync status, and screen-reader label, when the wallet is up to date. Shared by: lock, sync.
   ///
   /// In en, this message translates to:
-  /// **'Vizor is synced'**
+  /// **'Wallet is synced'**
   String get syncVizorSynced;
 
   /// Error shown when this build of the app cannot operate on the wallet's transparent funds and the user must update Vizor.
   ///
   /// In en, this message translates to:
-  /// **'This wallet needs a newer version of Vizor to use its transparent funds.'**
+  /// **'This wallet needs a newer version of the test wallet to use its transparent funds.'**
   String get transparentLedgerNeedsNewerBuild;
 
   /// Error shown when transparent funds cannot be used yet because private recovery of the transparent history has not finished.
@@ -21095,7 +21095,7 @@ abstract class AppLocalizations {
   /// Body of the transaction fee info sheet.
   ///
   /// In en, this message translates to:
-  /// **'The network fee is set by the Zcash protocol (ZIP 317) based on the transaction size. Vizor adds no extra fee.'**
+  /// **'The network fee is set by the Zcash protocol (ZIP 317) based on the transaction size. The test wallet adds no extra fee.'**
   String get txFeeInfoDescription;
 
   /// Title of the transaction fee info sheet. Shared by: activity, swap, tx.
@@ -21329,7 +21329,7 @@ abstract class AppLocalizations {
   /// Intro text in the mobile voting config sheet.
   ///
   /// In en, this message translates to:
-  /// **'Choose where Vizor gets authenticated voting rounds.'**
+  /// **'Choose where the test wallet gets authenticated voting rounds.'**
   String get votingConfigMobileIntro;
 
   /// Button on the mobile voting config sheet that saves the custom source.
@@ -21915,7 +21915,7 @@ abstract class AppLocalizations {
   /// [security] Notice on the Ledger panel: approving on the device authorizes the delegation, and the memo must be checked in Vizor because the device may not show it verbatim.
   ///
   /// In en, this message translates to:
-  /// **'Approving on Ledger authorizes this voting delegation. Review the memo below in Vizor before continuing; the device may not display this memo verbatim.'**
+  /// **'Approving on Ledger authorizes this voting delegation. Review the memo below in the test wallet before continuing; the device may not display this memo verbatim.'**
   String get votingLedgerApprovalNotice;
 
   /// Body of the Ledger panel asking the user to approve opening the Zcash app on the device.
@@ -21939,7 +21939,7 @@ abstract class AppLocalizations {
   /// Body of the Ledger panel while the request is prepared.
   ///
   /// In en, this message translates to:
-  /// **'Please wait while Vizor prepares your request.'**
+  /// **'Please wait while the test wallet prepares your request.'**
   String get votingLedgerPleaseWait;
 
   /// Title of the Ledger panel while the delegation request is prepared.
@@ -22533,7 +22533,7 @@ abstract class AppLocalizations {
   /// Body of the dialog offering to submit with only the signed bundles.
   ///
   /// In en, this message translates to:
-  /// **'Vizor can submit now using only signatures already scanned from Keystone.'**
+  /// **'The test wallet can submit now using only signatures already scanned from Keystone.'**
   String get votingSignedOnlyBody;
 
   /// Title of the dialog offering to submit the vote with only the bundles already signed on Keystone; a bundle is a group of notes signed together.
@@ -22611,7 +22611,7 @@ abstract class AppLocalizations {
   /// Body of the voting status screen while Ledger approvals are pending.
   ///
   /// In en, this message translates to:
-  /// **'Keep Vizor open. Follow the instructions below for each voting bundle.'**
+  /// **'Keep the test wallet open. Follow the instructions below for each voting bundle.'**
   String get votingStatusBodyLedger;
 
   /// Status badge of a voting round that has closed.
@@ -22833,7 +22833,7 @@ abstract class AppLocalizations {
   /// [security] Subtitle of the desktop password prompt that explains why the password is needed before linking Vizor Mobile.
   ///
   /// In en, this message translates to:
-  /// **'To link Vizor Mobile.'**
+  /// **'To link the test wallet Mobile.'**
   String get walletLinkDesktopConfirmSubtitle;
 
   /// First sentence of the privacy note on the placeholder shown before the QR code appears; followed by a bold sentence.
@@ -22917,13 +22917,13 @@ abstract class AppLocalizations {
   /// Body text on the desktop link screen before a code is generated.
   ///
   /// In en, this message translates to:
-  /// **'Connect this wallet to your Vizor mobile app by scanning a one-time QR code.'**
+  /// **'Connect this wallet to your test wallet mobile app by scanning a one-time QR code.'**
   String get walletLinkDesktopInitialBody;
 
   /// Body of the success screen when the number of imported items is unknown.
   ///
   /// In en, this message translates to:
-  /// **'Vizor Mobile was linked to this wallet.'**
+  /// **'The test wallet Mobile was linked to this wallet.'**
   String get walletLinkDesktopLinkedBody;
 
   /// Body of the success screen reporting how many accounts and contacts the phone imported.
@@ -22935,7 +22935,7 @@ abstract class AppLocalizations {
   /// Title of the success screen after the phone finished linking.
   ///
   /// In en, this message translates to:
-  /// **'Vizor Mobile linked successfully'**
+  /// **'The test wallet Mobile linked successfully'**
   String get walletLinkDesktopLinkedTitle;
 
   /// Status line under the QR code saying the single code is ready to be scanned.
@@ -22953,13 +22953,13 @@ abstract class AppLocalizations {
   /// Instruction under the QR title; the arrows separate menu steps in the mobile app and 'Link Vizor Desktop' is a menu name.
   ///
   /// In en, this message translates to:
-  /// **'Open Vizor on your phone → Add a wallet → Link Vizor Desktop'**
+  /// **'Open the test wallet on your phone → Add a wallet → Link the test wallet Desktop'**
   String get walletLinkDesktopScanBody;
 
   /// Title above the one-time QR code on the desktop link screen.
   ///
   /// In en, this message translates to:
-  /// **'Scan with Vizor mobile'**
+  /// **'Scan with the test wallet mobile'**
   String get walletLinkDesktopScanTitle;
 
   /// Button on the desktop link screen that generates the one-time QR code.
@@ -22971,7 +22971,7 @@ abstract class AppLocalizations {
   /// Title of the desktop screen that starts linking the desktop wallet to the Vizor mobile app.
   ///
   /// In en, this message translates to:
-  /// **'Link Vizor Mobile'**
+  /// **'Link test wallet mobile'**
   String get walletLinkDesktopTitle;
 
   /// Title of the desktop link error screen.
@@ -23007,7 +23007,7 @@ abstract class AppLocalizations {
   /// Body of the invalid QR error; 'Settings' and 'Link Vizor Mobile' are menu names in the desktop app.
   ///
   /// In en, this message translates to:
-  /// **'The code you scanned isn\'t a Vizor desktop link. On your computer, open Settings → Link Vizor Mobile.'**
+  /// **'The code you scanned isn\'t a test wallet desktop link. On your computer, open Settings → Link test wallet mobile.'**
   String get walletLinkErrorInvalidBody;
 
   /// Title of the scan error card when the scanned QR is not a Vizor desktop link.
@@ -23079,7 +23079,7 @@ abstract class AppLocalizations {
   /// Caption under the camera view and title of the camera permission card while scanning the desktop link QR code.
   ///
   /// In en, this message translates to:
-  /// **'Scan the Vizor desktop QR'**
+  /// **'Scan the test wallet desktop QR'**
   String get walletLinkScanCaption;
 
   /// Subtitle of the scan screen when the scan error card is shown.
@@ -23097,7 +23097,7 @@ abstract class AppLocalizations {
   /// Step 2 of the desktop link instructions; 'Settings' and 'Link Vizor Mobile' are menu names in the desktop app (the arrow separates the menu path).
   ///
   /// In en, this message translates to:
-  /// **'Go to Settings → Link Vizor Mobile'**
+  /// **'Go to Settings → Link test wallet mobile'**
   String get walletLinkStepOpenSettings;
 
   /// Step 3 of the desktop link instructions.
@@ -23109,7 +23109,7 @@ abstract class AppLocalizations {
   /// Step 1 of the desktop link instructions (the number is added by the app).
   ///
   /// In en, this message translates to:
-  /// **'Open & unlock your Vizor desktop app'**
+  /// **'Open & unlock your test wallet desktop app'**
   String get walletLinkStepUnlockDesktop;
 
   /// Toast shown when another wallet change, such as switching an account or toggling Private queries, is still running.
@@ -23127,19 +23127,19 @@ abstract class AppLocalizations {
   /// Reason line in the operating system's device-authentication prompt when the user resets the wallet.
   ///
   /// In en, this message translates to:
-  /// **'Confirm reset Vizor'**
+  /// **'Confirm reset the test wallet'**
   String get walletResetDeviceAuthReason;
 
   /// [security] Error when the user skipped the device passcode check before resetting the wallet.
   ///
   /// In en, this message translates to:
-  /// **'Device authentication is required to reset Vizor.'**
+  /// **'Device authentication is required to reset the test wallet.'**
   String get walletResetDeviceAuthRequired;
 
   /// Error when erasing the wallet failed.
   ///
   /// In en, this message translates to:
-  /// **'Couldn\'t reset Vizor. Please try again.'**
+  /// **'Couldn\'t reset the test wallet. Please try again.'**
   String get walletResetFailed;
 
   /// [security] Reset or account removal is refused while a gift card claim is in progress. Keep it to one short line.
@@ -23169,7 +23169,7 @@ abstract class AppLocalizations {
   /// [security] Shown on the review screens of a payment or swap request from a connected app, under the sentence that names the app; {app} is the name the app sent.
   ///
   /// In en, this message translates to:
-  /// **'“{app}” is the name the app gave itself. Vizor has not checked it.'**
+  /// **'“{app}” is the name the app gave itself. The test wallet has not checked it.'**
   String zeconnectAppNameClaim(String app);
 
   /// Shown after the outcome of a request from a connected app (sent, not sent or not confirmed) when the connection ended before the app could be told of it.
@@ -23187,7 +23187,7 @@ abstract class AppLocalizations {
   /// Shown in place of the review of a request from a connected app when the wallet disconnected the app before the person approved it.
   ///
   /// In en, this message translates to:
-  /// **'Vizor disconnected the app, so nothing was paid.'**
+  /// **'The test wallet disconnected the app, so nothing was paid.'**
   String get zeconnectEndedByWallet;
 
   /// Title over zeconnectEndedByApp and zeconnectEndedByWallet.
@@ -23211,7 +23211,7 @@ abstract class AppLocalizations {
   /// [security] Reason a payment request from a connected app is refused; also sent to the app. At most 200 bytes of UTF-8.
   ///
   /// In en, this message translates to:
-  /// **'It carries a memo Vizor cannot show.'**
+  /// **'It carries a memo the test wallet cannot show.'**
   String get zeconnectMemoUnshown;
 
   /// [security] Label over the message the app wrote for the person paying, on the review screen of a payment request from a connected app. The message is not sent to the payee.
@@ -23223,7 +23223,7 @@ abstract class AppLocalizations {
   /// [security] Reason a payment request from a connected app is refused; also sent to the app. At most 200 bytes of UTF-8.
   ///
   /// In en, this message translates to:
-  /// **'It carries a message Vizor cannot show.'**
+  /// **'It carries a message the test wallet cannot show.'**
   String get zeconnectMessageUnshown;
 
   /// Shown on the review screen of a payment request from a connected app when no account was chosen for that app at pairing.
@@ -23235,13 +23235,13 @@ abstract class AppLocalizations {
   /// [security] Shown in place of the outcome of a swap request from a connected app when the wallet's own records could not be read, so it was neither paid nor answered. The request stays.
   ///
   /// In en, this message translates to:
-  /// **'Vizor could not read what it did with this request, so nothing was sent. Unlock Vizor and open the request again.'**
+  /// **'The test wallet could not read what it did with this request, so nothing was sent. Unlock the test wallet and open the request again.'**
   String get zeconnectRecordsUnreadable;
 
   /// Developer builds only: shown on the review screen of a payment request when a wallet on the regtest network is asked to pay an address that is not a testnet Sapling address. Regtest is a developer network name and stays in English.
   ///
   /// In en, this message translates to:
-  /// **'A regtest Vizor pays testnet Sapling addresses only.'**
+  /// **'A regtest the test wallet pays testnet Sapling addresses only.'**
   String get zeconnectRegtestSaplingOnly;
 
   /// Shown in place of the review of a request from a connected app when the app already has an answer to it.
@@ -23271,19 +23271,19 @@ abstract class AppLocalizations {
   /// [security] Shown in place of the review of a request from a connected app when signing began earlier and it is not known whether it was paid. Activity is the wallet's list of transactions.
   ///
   /// In en, this message translates to:
-  /// **'Vizor already started to pay this request. Check Activity before you pay it another way.'**
+  /// **'The test wallet already started to pay this request. Check Activity before you pay it another way.'**
   String get zeconnectRequestMayBePaid;
 
   /// Shown when a payment request from a connected app could not be saved before signing, so nothing was sent; {error} is technical error text.
   ///
   /// In en, this message translates to:
-  /// **'Vizor could not record the request: {error}'**
+  /// **'The test wallet could not record the request: {error}'**
   String zeconnectRequestNotRecorded(String error);
 
   /// Shown on the review screen of a payment request from a connected app when the wallet cannot read the payment request; {error} is technical error text.
   ///
   /// In en, this message translates to:
-  /// **'Vizor cannot read this request: {error}'**
+  /// **'The test wallet cannot read this request: {error}'**
   String zeconnectRequestUnreadable(String error);
 
   /// Shown in place of the review of a request from a connected app when the app took the request back; {app} is the name the app sent.
@@ -23307,7 +23307,7 @@ abstract class AppLocalizations {
   /// Shown after a payment request from a connected app when sending stopped part way, so it is not known whether the transaction went out; {error} is technical error text.
   ///
   /// In en, this message translates to:
-  /// **'Vizor stopped while sending: {error}'**
+  /// **'The test wallet stopped while sending: {error}'**
   String zeconnectStoppedWhileSending(String error);
 
   /// [security] Label over the amount the recipient is owed, as the connected app says it, on the review of a swap payment; next to it is the amount the swap is quoted to deliver. {app} is the name the app sent.
@@ -23319,7 +23319,7 @@ abstract class AppLocalizations {
   /// Shown after a payment request from a connected app when the transaction was not built, so nothing was sent.
   ///
   /// In en, this message translates to:
-  /// **'Vizor did not build the transaction.'**
+  /// **'The test wallet did not build the transaction.'**
   String get zeconnectTransactionNotBuilt;
 
   /// Shown on the Connect an app screen when this build of the wallet does not include the feature.

@@ -230,7 +230,7 @@ void main() {
         container.read(paymentLinkIntakeProvider.notifier).takePending();
         container.read(paymentUriPrefillProvider.notifier).clear();
 
-        incoming.emit('https://link.vizor.cash');
+        incoming.emit('https://zeconnect-test-wallet.invalid');
         await tester.pumpAndSettle();
         expect(router.state.matchedLocation, path);
         expect(

@@ -541,7 +541,7 @@ Future<AppBootstrapState> loadAppBootstrap({
     return AppBootstrapState.blocked(
       failureKind: AppBootstrapFailureKind.secureStorageUnavailable,
       failureMessage:
-          'Vizor needs access to secure storage before it can open your wallet.', // l10n-ignore: diagnostic; the screen words it by failureKind
+          'The test wallet needs access to secure storage before it can open your wallet.', // l10n-ignore: diagnostic; the screen words it by failureKind
     );
   } catch (e) {
     log('bootstrap: failed, blocking startup: $e');
@@ -551,7 +551,7 @@ Future<AppBootstrapState> loadAppBootstrap({
     return AppBootstrapState.blocked(
       failureKind: AppBootstrapFailureKind.startupFailure,
       failureMessage:
-          'Vizor could not load its startup state.', // l10n-ignore: diagnostic; the screen words it by failureKind
+          'The test wallet could not load its startup state.', // l10n-ignore: diagnostic; the screen words it by failureKind
     );
   }
 }

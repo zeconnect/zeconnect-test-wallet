@@ -200,10 +200,10 @@ final kTestnetRpcEndpointPresets = List<RpcEndpointPreset>.unmodifiable([
     isDefault: true,
   ),
   const RpcEndpointPreset(
-    id: 'fastz-use-testnet',
+    id: 'zecrocks-testnet',
     region: RpcEndpointRegion.testnet,
-    label: 'FastZ Testnet US East', // l10n-ignore: provider name
-    url: 'https://use.testnet.fastz.cash:443',
+    label: 'zec.rocks Testnet', // l10n-ignore: provider name
+    url: 'https://testnet.zec.rocks:443',
   ),
 ]);
 

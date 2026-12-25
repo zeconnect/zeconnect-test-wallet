@@ -74,7 +74,7 @@ impl From<RecoveryError> for ReceiveError {
     fn from(error: RecoveryError) -> Self {
         match error {
             RecoveryError::UpgradeRequired => Self {
-                message: "Update Vizor to keep checking private swap addresses. Your saved progress is kept.".into(),
+                message: "Update the test wallet to keep checking private swap addresses. Your saved progress is kept.".into(),
                 kind: ReceiveErrorKind::UpgradeRequired,
                 history_started: None,
             },

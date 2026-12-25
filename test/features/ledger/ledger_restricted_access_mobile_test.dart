@@ -90,7 +90,7 @@ void main() {
               location
                   ? 'Check location access'
                   : platform == TargetPlatform.iOS
-                  ? 'Check Vizor’s Bluetooth access'
+                  ? 'Check the test wallet’s Bluetooth access'
                   : 'Check Nearby devices access',
             ),
             findsOneWidget,

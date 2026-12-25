@@ -30,7 +30,7 @@ void main() {
       );
       expect(find.text('Scan original QR'), findsOneWidget);
       expect(
-        find.text('Scan the original QR code directly in Vizor.'),
+        find.text('Scan the original QR code directly in the test wallet.'),
         findsOneWidget,
       );
     });

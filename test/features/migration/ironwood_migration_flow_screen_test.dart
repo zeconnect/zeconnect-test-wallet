@@ -309,7 +309,7 @@ void main() {
     expect(find.text('Migrations can take a long time'), findsOneWidget);
     expect(find.text('You can spend as funds arrive'), findsOneWidget);
     expect(find.text('Use a VPN for extra privacy'), findsOneWidget);
-    expect(find.text('Keep Vizor running'), findsOneWidget);
+    expect(find.text('Keep the test wallet running'), findsOneWidget);
     expect(find.textContaining('VPN or network privacy layer'), findsOneWidget);
     expect(
       find.textContaining('send the next migration transaction'),
@@ -945,7 +945,7 @@ void main() {
           tester.widget<DecoratedBox>(iconTile).decoration as BoxDecoration;
       expect(tileDecoration.color, const Color(0xFFB90A4A));
       expect(tileDecoration.borderRadius, BorderRadius.circular(12));
-      expect(find.text('Keep Vizor running'), findsOneWidget);
+      expect(find.text('Keep the test wallet running'), findsOneWidget);
       expect(
         find.text(
           'Preparation continues while the app is minimized, then migration '
@@ -1395,7 +1395,7 @@ void main() {
     expect(ironwoodMigrationKeystoneProofFailed(failed), isTrue);
     expect(
       ironwoodMigrationKeystoneProofWaitingMessage(testL10n, pending),
-      'Signature captured. Vizor is still preparing local proofs (1/3). '
+      'Signature captured. The test wallet is still preparing local proofs (1/3). '
       'Keep this screen open.',
     );
     expect(
@@ -1856,7 +1856,7 @@ void main() {
     );
     expect(
       find.text(
-        'You can close Vizor anytime. Migration will pause, and you can '
+        'You can close the test wallet anytime. Migration will pause, and you can '
         'resume it when you return.',
       ),
       findsOneWidget,

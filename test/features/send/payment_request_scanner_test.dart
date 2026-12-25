@@ -83,7 +83,7 @@ void main() {
   test('malformed terms and Gift links cannot become a payment request', () {
     for (final raw in [
       'zcash:u1recipient?amount=bad',
-      'https://link.vizor.cash/payment-links/open#fixture',
+      'https://zeconnect-test-wallet.invalid/payment-links/open#fixture',
     ]) {
       expect(
         () => parsePaymentRequestQr(raw),

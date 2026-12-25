@@ -91,7 +91,7 @@ String? _caipReference(SwapAsset x) {
   final colon = slash < 0 ? -1 : asset.indexOf(':', slash);
   final reference = colon < 0 ? null : caipDecoded(asset.substring(colon + 1));
   if (reference == null) {
-    return (null, 'The app named the asset in a form Vizor cannot read.');
+    return (null, 'The app named the asset in a form the test wallet cannot read.');
   }
   final chain = asset.substring(0, slash);
   final namespace = asset.substring(slash + 1, colon);
@@ -260,14 +260,14 @@ Future<(PreparedSwap?, String?)> prepareSwap({
   // The recipient as the provider pays it: escapes decoded (rule 3).
   final payee = caipDecoded(spec.recipient);
   if (payee == null) {
-    return (null, 'The app named the recipient in a form Vizor cannot read.');
+    return (null, 'The app named the recipient in a form the test wallet cannot read.');
   }
   final SwapZecStagingAddress refund;
   try {
     refund = await deps.reserveRefundAddress(account);
   } on Object catch (e) {
     debugPrint('zeconnect: refund address not prepared: ${e.runtimeType}');
-    return (null, 'Vizor could not prepare a refund address. Try again.');
+    return (null, 'The test wallet could not prepare a refund address. Try again.');
   }
   final amountText = zatDecimalText(spec.zat);
   final SwapQuote quote;
@@ -305,7 +305,7 @@ Future<(PreparedSwap?, String?)> prepareSwap({
   }
   final memo = quote.depositInstruction.memo ?? '';
   if (memo.isNotEmpty) {
-    return (null, 'This deposit needs a memo, which Vizor cannot send yet.');
+    return (null, 'This deposit needs a memo, which the test wallet cannot send yet.');
   }
   final address = quote.depositInstruction.address;
   if (!isPrintableAscii(address, 128)) {
@@ -376,7 +376,7 @@ Future<PayEnd> paySwapAndAnswer({
     (window) => _deposit(deps, hub, p, window, expired),
     outputs: [(p.deposit.depositAddress, p.request.payment.zat)],
     notRecorded: (_) =>
-        'Vizor could not record the request, so nothing was sent.',
+        'The test wallet could not record the request, so nothing was sent.',
     deposit: p.deposit,
   );
 }
@@ -419,7 +419,7 @@ Future<Answer?> _deposit(
     return answerForSend(
       SendEnd.storedNotSent,
       reason:
-          'Vizor stopped while sending the deposit. Check its history before '
+          'The test wallet stopped while sending the deposit. Check its history before '
           'paying again.',
     );
   }

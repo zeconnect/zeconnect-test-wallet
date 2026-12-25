@@ -247,16 +247,16 @@ void main() {
     expect(router.canPop(), isTrue);
     expect(cardDismissals, 0);
     expect(find.text('Go back again to exit'), findsNothing);
-    await tester.tap(find.text('Unlock Vizor'));
+    await tester.tap(find.text('Unlock wallet'));
     await tester.pump();
     expect(find.text('Welcome Back'), findsOneWidget);
     await tester.binding.handlePopRoute();
     await tester.pump();
     expect(find.text('Welcome Back'), findsNothing);
-    expect(find.text('Unlock Vizor'), findsOneWidget);
+    expect(find.text('Unlock wallet'), findsOneWidget);
     expect(container.read(syncKeepAwakePrivacyLockProvider).isLocked, isTrue);
     expect(router.canPop(), isTrue);
-    await tester.tap(find.text('Unlock Vizor'));
+    await tester.tap(find.text('Unlock wallet'));
     await tester.pump();
     await _enterPasscode(tester, '123456');
     expect(container.read(syncKeepAwakePrivacyLockProvider).isLocked, isFalse);
@@ -296,7 +296,7 @@ void main() {
     await _settleInitialSync(tester);
     container.read(syncKeepAwakePrivacyLockProvider.notifier).lock();
     await tester.pump();
-    await tester.tap(find.text('Unlock Vizor'));
+    await tester.tap(find.text('Unlock wallet'));
     await tester.pump();
     for (final digit in '123456'.split('')) {
       await tester.tap(find.text(digit));
@@ -374,7 +374,7 @@ void main() {
     expect(find.textContaining('%'), findsNothing);
     expect(find.text('Unlock to continue'), findsNothing);
     expect(_findAppIcon(AppIcons.shieldKeyhole), findsNothing);
-    expect(find.text('Unlock Vizor'), findsOneWidget);
+    expect(find.text('Unlock wallet'), findsOneWidget);
 
     // At 25%, tick 23 was the last filled tick. Only the path from
     // there to the advancing head should be lit after the handoff.
@@ -489,7 +489,7 @@ void main() {
     expect(_ringTicks(tester), frozen);
     await tester.pump(const Duration(milliseconds: 525));
     expect(_ringTicks(tester), isNot(frozen));
-    await tester.tap(find.text('Unlock Vizor'));
+    await tester.tap(find.text('Unlock wallet'));
     await tester.pumpAndSettle();
     expect(find.text('Checking balance…'), findsOneWidget);
     expect(find.text('Unlock to continue'), findsOneWidget);
@@ -555,7 +555,7 @@ void main() {
     await _settleInitialSync(tester);
     await tester.pump(const Duration(milliseconds: 60));
     await tester.pump();
-    expect(find.text('Vizor is syncing'), findsOneWidget);
+    expect(find.text('Wallet is syncing'), findsOneWidget);
     notifier.emit(
       SyncState(
         percentage: 1,
@@ -585,7 +585,7 @@ void main() {
       await _settleInitialSync(tester);
       await tester.pump(const Duration(milliseconds: 60));
       await tester.pump();
-      expect(find.text('Vizor is syncing'), findsOneWidget);
+      expect(find.text('Wallet is syncing'), findsOneWidget);
 
       final mainDrained = initial.copyWith(
         percentage: 1,
@@ -596,7 +596,7 @@ void main() {
       notifier.emit(mainDrained);
       await tester.pump();
       expect(find.text('Sync Complete'), findsOneWidget);
-      expect(find.text('Vizor is syncing'), findsNothing);
+      expect(find.text('Wallet is syncing'), findsNothing);
       final container = ProviderScope.containerOf(
         tester.element(find.byType(SyncKeepAwakePrivacyLockHost)),
       );
@@ -614,9 +614,9 @@ void main() {
       notifier.emit(checking);
       await tester.pump();
       expect(find.text('Sync Complete'), findsOneWidget);
-      expect(find.text('Vizor is checking'), findsNothing);
+      expect(find.text('The test wallet is checking'), findsNothing);
       expect(find.textContaining('%'), findsNothing);
-      await tester.tap(find.text('Unlock Vizor'));
+      await tester.tap(find.text('Unlock wallet'));
       await tester.pumpAndSettle();
       expect(find.text('Synced'), findsOneWidget);
       expect(tester.takeException(), isNull);
@@ -709,7 +709,7 @@ void main() {
       expect(calls.last.arguments['visible'], true);
       await tester.pump(const Duration(seconds: 61));
       await tester.pump();
-      expect(find.text('Unlock Vizor'), findsOneWidget);
+      expect(find.text('Unlock wallet'), findsOneWidget);
       expect(tester.testTextInput.isVisible, false);
       expect(calls.last.arguments['visible'], false);
       expect(
@@ -746,9 +746,9 @@ void main() {
     await tester.pump(const Duration(milliseconds: 60));
     await tester.pump();
 
-    expect(find.text('Vizor is syncing'), findsOneWidget);
+    expect(find.text('Wallet is syncing'), findsOneWidget);
     expect(find.text('25%'), findsOneWidget);
-    expect(find.text('Unlock Vizor'), findsOneWidget);
+    expect(find.text('Unlock wallet'), findsOneWidget);
   });
 
   testWidgets('with animations reduced, the percentage ring jumps to each '
@@ -802,7 +802,7 @@ void main() {
       final numberRect = tester.getRect(
         find.byKey(const ValueKey('sync_keep_awake_privacy_number')),
       );
-      final bodyRect = tester.getRect(find.text('Vizor is syncing'));
+      final bodyRect = tester.getRect(find.text('Wallet is syncing'));
       final noteRect = tester.getRect(
         find.byKey(const ValueKey('sync_keep_awake_privacy_slowdown')),
       );
@@ -929,7 +929,7 @@ void main() {
       const ValueKey('sync_keep_awake_privacy_status_body'),
     );
 
-    testWidgets('idle Sync Complete still reads Unlock Vizor to continue', (
+    testWidgets('idle Sync Complete still reads Unlock wallet to continue', (
       tester,
     ) async {
       await lockedComplete(tester);
@@ -938,7 +938,7 @@ void main() {
         find.byKey(const ValueKey('sync_keep_awake_privacy_done_check')),
         findsOneWidget,
       );
-      expect(tester.widget<Text>(body).data, 'Unlock Vizor to continue');
+      expect(tester.widget<Text>(body).data, 'Unlock wallet to continue');
     });
 
     testWidgets('the subtitle says new blocks are syncing during a short '
@@ -963,7 +963,7 @@ void main() {
 
       sync.emit(completed());
       await tester.pump();
-      expect(tester.widget<Text>(body).data, 'Unlock Vizor to continue');
+      expect(tester.widget<Text>(body).data, 'Unlock wallet to continue');
       semantics.dispose();
     });
 
@@ -992,7 +992,7 @@ void main() {
 
       sync.emit(completed());
       await tester.pump();
-      expect(tester.widget<Text>(body).data, 'Unlock Vizor to continue');
+      expect(tester.widget<Text>(body).data, 'Unlock wallet to continue');
     });
   });
 
@@ -1018,7 +1018,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 80));
     await tester.pump();
 
-    expect(find.text('Vizor is syncing'), findsNothing);
+    expect(find.text('Wallet is syncing'), findsNothing);
   });
 
   testWidgets('recent interaction delays the privacy screen', (tester) async {
@@ -1039,12 +1039,12 @@ void main() {
     await tester.pump(const Duration(seconds: 30));
     await tester.pump();
 
-    expect(find.text('Vizor is syncing'), findsNothing);
+    expect(find.text('Wallet is syncing'), findsNothing);
 
     await tester.pump(const Duration(seconds: 31));
     await tester.pump();
 
-    expect(find.text('Vizor is syncing'), findsOneWidget);
+    expect(find.text('Wallet is syncing'), findsOneWidget);
   });
 
   testWidgets(
@@ -1066,17 +1066,17 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(minutes: 5));
 
-      expect(find.text('Vizor is syncing'), findsNothing);
+      expect(find.text('Wallet is syncing'), findsNothing);
 
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
       await tester.pump();
 
-      expect(find.text('Vizor is syncing'), findsNothing);
+      expect(find.text('Wallet is syncing'), findsNothing);
 
       await tester.pump(const Duration(milliseconds: 60));
       await tester.pump();
 
-      expect(find.text('Vizor is syncing'), findsOneWidget);
+      expect(find.text('Wallet is syncing'), findsOneWidget);
     },
   );
 
@@ -1095,14 +1095,14 @@ void main() {
     await tester.pump(const Duration(milliseconds: 60));
     await tester.pump();
 
-    expect(find.text('Vizor is syncing'), findsOneWidget);
+    expect(find.text('Wallet is syncing'), findsOneWidget);
 
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
     await tester.pump(const Duration(minutes: 5));
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     await tester.pump();
 
-    expect(find.text('Vizor is syncing'), findsOneWidget);
+    expect(find.text('Wallet is syncing'), findsOneWidget);
   });
 
   testWidgets('passcode confirmation clears the virtual privacy lock', (
@@ -1135,7 +1135,7 @@ void main() {
 
     expect(container.read(syncKeepAwakePrivacyLockProvider).isLocked, isTrue);
 
-    await tester.tap(find.text('Unlock Vizor'));
+    await tester.tap(find.text('Unlock wallet'));
     await tester.pump();
 
     expect(find.text('Welcome Back'), findsOneWidget);
@@ -1198,8 +1198,8 @@ void main() {
       expect(find.semantics.byLabel(_coveredBalance), findsNothing);
       expect(find.semantics.byLabel('Send'), findsNothing);
       expect(find.semantics.byLabel(RegExp('Sent 1')), findsNothing);
-      expect(find.semantics.byLabel(RegExp('Unlock Vizor')), findsOneWidget);
-      expect(_routeLabels(), ['Vizor is syncing']);
+      expect(find.semantics.byLabel(RegExp('Unlock wallet')), findsOneWidget);
+      expect(_routeLabels(), ['Wallet is syncing']);
       sendFocus.requestFocus();
       await tester.pump();
       expect(sendFocus.hasFocus, isFalse);
@@ -1207,9 +1207,9 @@ void main() {
       await tester.pump();
       expect(find.text('Sent 1'), findsOneWidget);
 
-      await tester.tap(find.text('Unlock Vizor'));
+      await tester.tap(find.text('Unlock wallet'));
       await tester.pump();
-      expect(_routeLabels(), ['Confirm passcode to unlock Vizor']);
+      expect(_routeLabels(), ['Confirm passcode to unlock the test wallet']);
       expect(find.semantics.byLabel(_coveredBalance), findsNothing);
       await _enterPasscode(tester, '123456');
       expect(
@@ -1276,7 +1276,7 @@ void main() {
       expect(container.read(syncKeepAwakePrivacyLockProvider).isLocked, isTrue);
       expect(_findAppIcon(AppIcons.faceId), findsOneWidget);
 
-      await tester.tap(find.text('Unlock Vizor'));
+      await tester.tap(find.text('Unlock wallet'));
       await tester.pump();
       await tester.pump();
 
@@ -1337,7 +1337,7 @@ void main() {
     expect(container.read(syncKeepAwakePrivacyLockProvider).isLocked, isTrue);
     expect(_findAppIcon(AppIcons.faceId), findsOneWidget);
 
-    await tester.tap(find.text('Unlock Vizor'));
+    await tester.tap(find.text('Unlock wallet'));
     await tester.pump();
     await tester.pump();
 
@@ -1352,7 +1352,7 @@ void main() {
     expect(find.text('Welcome Back'), findsNothing);
     expect(find.byType(PasscodeNumpad), findsNothing);
     expect(container.read(syncKeepAwakePrivacyLockProvider).isLocked, isTrue);
-    await tester.tap(find.text('Unlock Vizor'));
+    await tester.tap(find.text('Unlock wallet'));
     await tester.pump();
     await tester.pump();
     expect(biometric.reads, 2);
@@ -1391,8 +1391,8 @@ void main() {
       await tester.pump(const Duration(milliseconds: 60));
       await tester.pump();
 
-      await tester.tap(find.text('Unlock Vizor'));
-      await tester.tap(find.text('Unlock Vizor'));
+      await tester.tap(find.text('Unlock wallet'));
+      await tester.tap(find.text('Unlock wallet'));
 
       buildCompleter.complete(_faceBiometricState);
       await tester.pump();
@@ -1434,7 +1434,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 60));
     await tester.pump();
 
-    await tester.tap(find.text('Unlock Vizor'));
+    await tester.tap(find.text('Unlock wallet'));
     await tester.pump();
     await tester.pump();
 
@@ -1479,7 +1479,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 60));
     await tester.pump();
 
-    await tester.tap(find.text('Unlock Vizor'));
+    await tester.tap(find.text('Unlock wallet'));
     await tester.pump();
     await tester.pump();
 
@@ -1551,7 +1551,7 @@ void main() {
           ),
         );
         await tester.pump();
-        await tester.tap(find.text('Unlock Vizor'));
+        await tester.tap(find.text('Unlock wallet'));
         await tester.pumpAndSettle();
         expect(find.text('Synced'), findsOneWidget);
         await _enterPasscode(tester, '999999');
@@ -1605,7 +1605,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 60));
     await tester.pump();
 
-    await tester.tap(find.text('Unlock Vizor'));
+    await tester.tap(find.text('Unlock wallet'));
     await tester.pump();
     await _enterPasscode(tester, '999999');
 
@@ -1640,7 +1640,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 60));
     await tester.pump();
 
-    expect(find.text('Vizor is syncing'), findsOneWidget);
+    expect(find.text('Wallet is syncing'), findsOneWidget);
 
     syncNotifier.emit(
       _sync(
@@ -1658,10 +1658,10 @@ void main() {
       container.read(syncKeepAwakePrivacyLockModeProvider),
       SyncKeepAwakePrivacyLockMode.done,
     );
-    expect(find.text('Vizor is syncing'), findsNothing);
+    expect(find.text('Wallet is syncing'), findsNothing);
     expect(find.text('Sync Complete'), findsOneWidget);
-    expect(find.text('Unlock Vizor to continue'), findsOneWidget);
-    expect(find.text('Unlock Vizor'), findsOneWidget);
+    expect(find.text('Unlock wallet to continue'), findsOneWidget);
+    expect(find.text('Unlock wallet'), findsOneWidget);
   });
 
   testWidgets('keeps the privacy screen across near-tip follow-up syncs', (
@@ -1720,7 +1720,7 @@ void main() {
     );
     expect(find.text('Sync Complete'), findsNothing);
     expect(find.text('0%'), findsOneWidget);
-    expect(find.text('Vizor is syncing'), findsOneWidget);
+    expect(find.text('Wallet is syncing'), findsOneWidget);
 
     syncNotifier.emit(
       _sync(
@@ -1738,7 +1738,7 @@ void main() {
       SyncKeepAwakePrivacyLockMode.done,
     );
     expect(find.text('Sync Complete'), findsOneWidget);
-    expect(find.text('Unlock Vizor'), findsOneWidget);
+    expect(find.text('Unlock wallet'), findsOneWidget);
   });
 
   testWidgets(
@@ -1783,10 +1783,10 @@ void main() {
         SyncKeepAwakePrivacyLockMode.interrupted,
       );
       expect(find.text('Sync Complete'), findsNothing);
-      expect(find.text('Unlock Vizor to continue'), findsNothing);
+      expect(find.text('Unlock wallet to continue'), findsNothing);
       expect(find.text('Sync paused'), findsOneWidget);
-      expect(find.text('Unlock Vizor to continue.'), findsOneWidget);
-      expect(find.text('Unlock Vizor'), findsOneWidget);
+      expect(find.text('Unlock wallet to continue.'), findsOneWidget);
+      expect(find.text('Unlock wallet'), findsOneWidget);
     },
   );
 
@@ -1885,7 +1885,7 @@ void main() {
       notifier.updateDevicePower(SyncScanSlowdown.heat);
       await tester.pump();
       expect(find.text('Slowed down so your phone can cool'), findsOneWidget);
-      expect(find.text('Vizor is syncing'), findsOneWidget);
+      expect(find.text('Wallet is syncing'), findsOneWidget);
 
       notifier.updateDevicePower(null);
       await tester.pump();
@@ -2271,7 +2271,7 @@ void _expectLockupTextInsideRingTicks(WidgetTester tester, {double inset = 2}) {
   final center = _ringRect(tester).center;
   final limit = 122.5 - 1.25 - inset;
   for (final finder in [
-    find.text('Vizor is syncing'),
+    find.text('Wallet is syncing'),
     find.descendant(
       of: find.byKey(const ValueKey('sync_keep_awake_privacy_slowdown')),
       matching: find.byType(RichText),

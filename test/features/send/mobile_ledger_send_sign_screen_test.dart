@@ -302,11 +302,13 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
       expect(
-        find.text('Approved on Ledger. Vizor is finishing the transaction.'),
+        find.text(
+          'Approved on Ledger. The test wallet is finishing the transaction.',
+        ),
         findsOneWidget,
       );
       expect(find.text('Finish transaction'), findsOneWidget);
-      expect(find.text('Keep Vizor open.'), findsOneWidget);
+      expect(find.text('Keep the test wallet open.'), findsOneWidget);
       expect(find.text('Keep Ledger connected.'), findsNothing);
       expect(
         find.byWidgetPredicate(
@@ -566,7 +568,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(
         find.text(
-          'Keep Vizor open and try again. No new Ledger approval needed.',
+          'Keep the test wallet open and try again. No new Ledger approval needed.',
         ),
         findsOneWidget,
       );
@@ -728,7 +730,9 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
       expect(
-        find.text('Approved on Ledger. Vizor is finishing the transaction.'),
+        find.text(
+          'Approved on Ledger. The test wallet is finishing the transaction.',
+        ),
         findsOneWidget,
       );
       expect(service.checkpointCalls, 0);
@@ -1156,7 +1160,7 @@ void main() {
 
     expect(
       find.text(
-        'Keep Vizor open and retry saving. No new Ledger approval needed.',
+        'Keep the test wallet open and retry saving. No new Ledger approval needed.',
       ),
       findsOneWidget,
     );
@@ -1336,7 +1340,7 @@ void main() {
 
     expect(
       find.text(
-        'Keep Vizor open and retry saving. No new Ledger approval needed.',
+        'Keep the test wallet open and retry saving. No new Ledger approval needed.',
       ),
       findsOneWidget,
     );

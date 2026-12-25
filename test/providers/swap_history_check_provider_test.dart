@@ -558,7 +558,7 @@ void main() {
         swapHistoryApiProvider.overrideWithValue(
           SwapHistoryApi(
             begin: () async => throw const ReceiveError(
-              message: 'Update Vizor',
+              message: 'Update the test wallet',
               kind: ReceiveErrorKind.upgradeRequired,
             ),
             cancel: () async {},

@@ -55,7 +55,7 @@ void main() {
           final theme = dark ? AppThemeData.dark : AppThemeData.light;
           final label = switch (kind) {
             SyncStatusKind.syncing => '4% Syncing...',
-            SyncStatusKind.synced => 'Vizor is synced',
+            SyncStatusKind.synced => 'Wallet is synced',
             SyncStatusKind.failed => 'Syncing failed',
             SyncStatusKind.partial => testL10n.syncPartiallySynced,
             SyncStatusKind.checkingBalance => testL10n.syncCheckingBalance,

@@ -83,7 +83,7 @@ void main() {
       final source = card(entropyBytes: entry.key, presentation: decorated);
       final uri = source.toShareUri();
       expect(uri.fragment, 'v3=${entry.value}');
-      expect(uri.toString().length, entry.key == 32 ? 230 : 202);
+      expect(uri.toString().length, entry.key == 32 ? 244 : 216);
       expect(uri.path, '/payment-links/open');
       expect(uri.query, isEmpty);
       final restored = VizorPaymentLink.parse(uri.toString());
@@ -101,7 +101,7 @@ void main() {
     }
     for (final n in [16, 32]) {
       final extra = n == 32 ? 28 : 0;
-      expect(wire(card(entropyBytes: n)).length, 114 + extra);
+      expect(wire(card(entropyBytes: n)).length, 128 + extra);
       expect(
         wire(
           card(
@@ -112,7 +112,7 @@ void main() {
             ),
           ),
         ).length,
-        141 + extra,
+        155 + extra,
       );
       expect(
         wire(
@@ -125,7 +125,7 @@ void main() {
             ),
           ),
         ).length,
-        828 + extra,
+        842 + extra,
       );
     }
   });
@@ -727,7 +727,7 @@ void main() {
       final token = base64UrlEncode(payload).replaceAll('=', '');
       try {
         VizorPaymentLink.parse(
-          'https://link.vizor.cash/payment-links/open#v3=$token',
+          'https://zeconnect-test-wallet.invalid/payment-links/open#v3=$token',
         );
         fail('Random payload unexpectedly accepted');
       } on FormatException catch (error) {

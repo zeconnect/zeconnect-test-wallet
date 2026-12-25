@@ -238,7 +238,7 @@ void main() {
       await _frames(tester);
       expect(find.text('Step 2 of 3 · On your phone'), findsOneWidget);
       expect(ble.calls.where((c) => c == 'scan'), hasLength(1));
-      await _press(tester, 'Next: search in Vizor');
+      await _press(tester, 'Next: search in the test wallet');
       await _press(tester, 'Search again');
       expect(find.text('Turn on Bluetooth'), findsOneWidget);
       expect(ble.calls.where((c) => c == 'scan'), hasLength(1));
@@ -295,7 +295,7 @@ void main() {
         expect(find.text('Step 1 of 3 · On your Ledger'), findsOneWidget);
         expect(closes, 0);
         await _press(tester, 'Next: phone settings');
-        await _press(tester, 'Next: search in Vizor');
+        await _press(tester, 'Next: search in the test wallet');
         await _press(tester, 'Search again');
         expect(find.text('No Ledger devices found'), findsOneWidget);
         expect(find.text('Connection help'), findsOneWidget);
@@ -517,7 +517,7 @@ void main() {
         await tester.ensureVisible(find.text(model.nameHelp(testL10n)));
         await _frames(tester);
         expect(find.text(model.nameHelp(testL10n)), findsOneWidget);
-        await _press(tester, 'Next: search in Vizor');
+        await _press(tester, 'Next: search in the test wallet');
         expect(find.text('Search again'), findsOneWidget);
         expect(tester.takeException(), isNull);
       },

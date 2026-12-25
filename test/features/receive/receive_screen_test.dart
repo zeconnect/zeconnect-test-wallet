@@ -1120,7 +1120,9 @@ void main() {
       findsOneWidget,
     );
     expect(
-      find.textContaining('Vizor will guide you to shield the balance'),
+      find.textContaining(
+        'the test wallet will guide you to shield the balance',
+      ),
       findsOneWidget,
     );
     expect(_findAppIcon(AppIcons.renew), findsOneWidget);

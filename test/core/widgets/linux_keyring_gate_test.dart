@@ -41,7 +41,7 @@ void main() {
     var appBuilds = 0;
     Future<Widget> loadApp() {
       loadCalls++;
-      expect(find.text('Opening Vizor'), findsOneWidget);
+      expect(find.text('Opening the test wallet'), findsOneWidget);
       expect(
         SchedulerBinding.instance.schedulerPhase,
         SchedulerPhase.postFrameCallbacks,
@@ -96,7 +96,7 @@ void main() {
         ),
       );
       await tester.pump();
-      expect(find.text('Unable to open Vizor'), findsOneWidget);
+      expect(find.text('Unable to open the test wallet'), findsOneWidget);
       expect(find.textContaining('Private native'), findsNothing);
       expect(find.text('Quit'), findsOneWidget);
       await tester.pump(const Duration(minutes: 5));

@@ -195,7 +195,7 @@ void main() {
         await setWidgetTestViewport(tester, size, devicePixelRatio: 3);
         const insets = EdgeInsets.fromLTRB(0, 44, 0, 34);
         final longLink =
-            'https://link.vizor.cash/payment-links/open#v3='
+            'https://zeconnect-test-wallet.invalid/payment-links/open#v3='
             '${List.filled(1100, 'A').join()}';
         await tester.pumpWidget(
           MaterialApp(

@@ -140,7 +140,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text(testL10n.syncConnectingToTor), findsOneWidget);
-    expect(find.text('Vizor is synced'), findsNothing);
+    expect(find.text('Wallet is synced'), findsNothing);
   });
 
   testWidgets('sidebar shows primary navigation', (tester) async {
@@ -183,7 +183,7 @@ void main() {
     expect(find.text('Send'), findsNothing);
     expect(find.text('Receive'), findsNothing);
     expect(find.text('Address book'), findsNothing);
-    expect(find.text('About Vizor'), findsNothing);
+    expect(find.text('About zeconnect test wallet'), findsNothing);
   });
 
   testWidgets('sidebar preserves completed holdings while sync reads zero', (

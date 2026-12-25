@@ -17,7 +17,7 @@ void main() {
       location: '/import/method',
       labels: {
         'desktop_import_secret_passphrase_card':
-            'Import secret passphrase\nVizor or any other Zcash wallet',
+            'Import secret passphrase\nThe test wallet or any other Zcash wallet',
         'desktop_import_hardware_card':
             'Connect hardware wallet\nLedger or Keystone wallet',
       },
@@ -69,13 +69,16 @@ void main() {
     );
     await tester.pump();
 
-    expect(find.text('Import Account\nto Vizor'), findsOneWidget);
+    expect(find.text('Import Account\nto the test wallet'), findsOneWidget);
     expect(find.text('Select the method you want.'), findsOneWidget);
     expect(find.text('Import secret passphrase'), findsOneWidget);
-    expect(find.text('Vizor or any other Zcash wallet'), findsOneWidget);
+    expect(
+      find.text('The test wallet or any other Zcash wallet'),
+      findsOneWidget,
+    );
     expect(find.text('Connect hardware wallet'), findsOneWidget);
     expect(find.text('Ledger or Keystone wallet'), findsOneWidget);
-    expect(find.text('Link Vizor Desktop'), findsNothing);
+    expect(find.text('Link the test wallet Desktop'), findsNothing);
     expect(find.text('Cancel'), findsOneWidget);
 
     final background = find.byKey(
@@ -146,7 +149,7 @@ void main() {
 
     await tester.tap(find.text('Back'));
     await tester.pumpAndSettle();
-    expect(find.text('Import Account\nto Vizor'), findsOneWidget);
+    expect(find.text('Import Account\nto the test wallet'), findsOneWidget);
 
     await tester.tap(find.text('Cancel'));
     await tester.pumpAndSettle();
@@ -206,7 +209,7 @@ void main() {
 
     await tester.tap(find.text('Back'));
     await tester.pumpAndSettle();
-    expect(find.text('Import Account\nto Vizor'), findsOneWidget);
+    expect(find.text('Import Account\nto the test wallet'), findsOneWidget);
   });
 }
 

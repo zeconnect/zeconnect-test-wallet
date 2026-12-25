@@ -1481,7 +1481,7 @@ void main() {
     );
     expect(
       find.text(
-        'Recipient can redeem the Card in their Vizor wallet using the Link. '
+        'Recipient can redeem the Card in their test wallet using the Link. '
         'The sender covers the deposit and redeem fees, so the recipient '
         'receives the full Card amount.',
       ),
@@ -3162,7 +3162,7 @@ void main() {
     expect(find.text('This gift card may take a while'), findsOneWidget);
     expect(
       find.text(
-        'Vizor needs to scan more history than usual before it can verify the '
+        'The test wallet needs to scan more history than usual before it can verify the '
         'balance. This is safe, but it may take a long time.',
       ),
       findsOneWidget,

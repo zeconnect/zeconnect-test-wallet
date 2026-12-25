@@ -18,7 +18,7 @@ void main() {
     ),
     (
       buildMobileAccountsUnbackedUpResetUseCase,
-      'Reset Vizor',
+      'Reset wallet',
       'mobile_accounts_menu_preview-account-1',
     ),
   ]) {
@@ -55,7 +55,7 @@ void main() {
       }
       await tester.pumpAndSettle();
       expect(find.byKey(ValueKey(removedMenu)), findsNothing);
-      if (action == 'Reset Vizor') {
+      if (action == 'Reset wallet') {
         expect(find.text('Navigated to /welcome'), findsOneWidget);
       }
       expect(tester.takeException(), isNull);

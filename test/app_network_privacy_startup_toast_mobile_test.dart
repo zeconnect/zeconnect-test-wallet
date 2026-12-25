@@ -36,7 +36,7 @@ void main() {
       expect(find.text(testL10n.networkPrivacyTorStartupFailed), findsNothing);
       expect(
         find.text(
-          'Vizor could not connect to Tor. Requests stay blocked until it connects or you turn Tor off.',
+          'The test wallet could not connect to Tor. Requests stay blocked until it connects or you turn Tor off.',
         ),
         findsOneWidget,
       );

@@ -82,7 +82,7 @@ void main() {
             if (state.startsWith('ledger')) return;
             await press('Next: phone settings');
             if (state.startsWith('phone')) return;
-            await press('Next: search in Vizor');
+            await press('Next: search in the test wallet');
           },
         );
       }

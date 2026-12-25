@@ -245,7 +245,8 @@ void main() {
         await tester.pump(const Duration(milliseconds: 800));
         expect(
           find.text(switch (phase) {
-            SendBroadcastPhase.succeeded => 'Thank you for\nsupporting Vizor',
+            SendBroadcastPhase.succeeded =>
+              'Thank you for\nsupporting the test wallet',
             SendBroadcastPhase.pendingBroadcast => 'Donation queued',
             _ => 'Donation failed',
           }),

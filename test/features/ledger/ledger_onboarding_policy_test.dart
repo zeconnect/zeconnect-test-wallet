@@ -36,7 +36,7 @@ void main() {
     for (final version in [null, 'unknown']) {
       expect(
         ledgerViewingKeyApprovalMessage(testL10n, 3, version),
-        'Approve sharing your viewing key with Vizor.',
+        'Approve sharing your viewing key with the test wallet.',
       );
     }
   });

@@ -7,10 +7,12 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:zeconnect_wallet/zeconnect_wallet.dart';
 
-/// `--dart-define=VIZOR_ZECONNECT=true` builds the "Connect an app" entry.
-/// Without it nothing of zeconnect runs, and the native library is never
-/// opened.
-const kZeconnectEnabled = bool.fromEnvironment('VIZOR_ZECONNECT');
+/// The "Connect an app" entry, on unless built with
+/// `--dart-define=VIZOR_ZECONNECT=false`.
+const kZeconnectEnabled = bool.fromEnvironment(
+  'VIZOR_ZECONNECT',
+  defaultValue: true,
+);
 
 bool _loaded = false;
 

@@ -96,7 +96,7 @@ void main() {
       final h = await _Harness.create(
         reserve: (_, _) async => throw const api.ReceiveError(
           message:
-              'Update Vizor to keep checking private swap addresses. '
+              'Update the test wallet to keep checking private swap addresses. '
               'Your saved progress is kept.',
           kind: api.ReceiveErrorKind.upgradeRequired,
         ),

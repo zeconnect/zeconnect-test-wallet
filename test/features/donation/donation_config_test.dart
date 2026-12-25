@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcash_wallet/src/features/donation/donation_config.dart';
 
@@ -11,11 +9,5 @@ void main() {
     expect(donationFeatureEnabledForNetwork('regtest'), isFalse);
     expect(donationFeatureEnabledForNetwork('unknown'), isFalse);
     expect(donationFeatureEnabledForNetwork(''), isFalse);
-  });
-
-  test('donation address stays aligned with README', () {
-    final readme = File('README.md').readAsStringSync();
-    expect(kVizorDonationAddress, startsWith('u1'));
-    expect(readme, contains(kVizorDonationAddress));
   });
 }

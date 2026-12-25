@@ -160,6 +160,13 @@ class TestRpc extends RpcEndpointNotifier {
       const RpcEndpointConfig(networkName: 'test', lightwalletdUrl: 'https://rpc.example:443');
 }
 
+/// Mainnet, the one network a swap is declared on (vizorHello).
+class MainRpc extends RpcEndpointNotifier {
+  @override
+  RpcEndpointConfig build() =>
+      const RpcEndpointConfig(networkName: 'main', lightwalletdUrl: 'https://rpc.example:443');
+}
+
 class TestSecrets implements SecretStrings {
   final m = <String, String>{};
   @override

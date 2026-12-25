@@ -46,7 +46,15 @@ require(vizorDegoogledValue == "true" || vizorDegoogledValue == "false") {
 }
 val vizorDegoogled = vizorDegoogledValue == "true"
 
-val defaultVizorDeeplinkBaseUrl = "https://link.vizor.cash"
+// zeconnect test wallet: installs beside the official Vizor under its own
+// application id and name, and exists for testnet and regtest only. The
+// Kotlin namespace stays `com.keplr.vizor`.
+val testWalletNetwork = dartDefines["ZCASH_DEFAULT_NETWORK"] ?: "test"
+require(testWalletNetwork == "test" || testWalletNetwork == "regtest") {
+    "zeconnect test wallet runs on testnet or regtest only."
+}
+
+val defaultVizorDeeplinkBaseUrl = "https://zeconnect-test-wallet.invalid"
 val vizorDeeplinkBaseUrl = (
     dartDefines["VIZOR_DEEPLINK_BASE_URL"] ?: defaultVizorDeeplinkBaseUrl
     ).trim()
@@ -65,7 +73,7 @@ require(
 val vizorDeeplinkHost = vizorDeeplinkUri.host.lowercase()
 
 // The zeconnect PAIR intent filter exists only where Dart builds the feature.
-val vizorZeconnectValue = dartDefines["VIZOR_ZECONNECT"] ?: "false"
+val vizorZeconnectValue = dartDefines["VIZOR_ZECONNECT"] ?: "true"
 require(vizorZeconnectValue == "true" || vizorZeconnectValue == "false") {
     "VIZOR_ZECONNECT must be true or false."
 }
@@ -140,7 +148,7 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.keplr.vizor"
+        applicationId = "io.github.zeconnect.testwallet"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         // Ledger Mobile DMK 0.0.4 publishes an Android AAR with minSdk 30.

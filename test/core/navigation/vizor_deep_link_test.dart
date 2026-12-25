@@ -9,7 +9,10 @@ void main() {
         defaultValue: kDefaultVizorDeeplinkBaseUrl,
       );
 
-      expect(kDefaultVizorDeeplinkBaseUrl, 'https://link.vizor.cash');
+      expect(
+        kDefaultVizorDeeplinkBaseUrl,
+        'https://zeconnect-test-wallet.invalid',
+      );
       expect(VizorDeepLink.baseUrl, configuredBaseUrl);
       expect(VizorDeepLink.host, Uri.parse(configuredBaseUrl).host);
     });

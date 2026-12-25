@@ -51,18 +51,18 @@ void main() {
         MobileTopNav.account(
           accountName: 'Account1',
           balanceLabel: '140.12 ZEC',
-          syncLabel: 'Vizor is synced',
+          syncLabel: 'Wallet is synced',
         ),
       ),
     );
 
     expect(find.text('Account1'), findsOneWidget);
     expect(find.text('140.12 ZEC'), findsOneWidget);
-    expect(find.text('Vizor is synced'), findsOneWidget);
+    expect(find.text('Wallet is synced'), findsOneWidget);
 
     final name = tester.widget<Text>(find.text('Account1'));
     expect(name.style?.color, AppThemeData.dark.colors.text.accent);
-    final sync = tester.widget<Text>(find.text('Vizor is synced'));
+    final sync = tester.widget<Text>(find.text('Wallet is synced'));
     expect(sync.style?.color, AppThemeData.dark.colors.sync.text);
   });
 
@@ -79,7 +79,7 @@ void main() {
       );
     }
 
-    final synced = await slotFor('Vizor is synced');
+    final synced = await slotFor('Wallet is synced');
     expect(await slotFor('Syncing\u2026'), synced);
     expect(await slotFor('45% Syncing\u2026'), synced);
     // The label sits at the slot's trailing edge, next to the bar.

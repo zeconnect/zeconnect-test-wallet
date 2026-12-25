@@ -199,7 +199,7 @@ void main() {
     (
       'an unreachable network',
       null,
-      'Not confirmed yet. Vizor will keep trying.',
+      'Not confirmed yet. The test wallet will keep trying.',
     ),
   ]) {
     testWidgets('stops at $name and leads home', (tester) async {

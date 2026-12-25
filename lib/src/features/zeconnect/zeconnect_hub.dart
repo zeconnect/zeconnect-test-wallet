@@ -33,16 +33,17 @@ Network? zeconnectNetwork(String vizorNetworkName) => switch (vizorNetworkName) 
 /// once NU6.3 is active, whose Orchard bundle is the Ironwood pool
 /// (rust/src/wallet/sync/send.rs `proposed_tx_version_for_send`).
 /// `swaps`: a swap payment request is paid through Vizor's NEAR Intents
-/// 1Click adapter and its ZEC deposit sender (zeconnect_swap.dart).
+/// 1Click adapter and its ZEC deposit sender (zeconnect_swap.dart), on
+/// mainnet only (`isSwapFeatureEnabledForNetwork`).
 /// `lifecycle`: requests end, pairings are confirmed to the app and doubts
 /// are settled as §6.3, §6.4 and §6.7 say.
 WalletHello vizorHello(Network network) => WalletHello(
-  walletName: 'Vizor', // l10n-ignore: product name sent to the app at pairing
+  walletName: 'zeconnect test wallet', // l10n-ignore: product name sent to the app at pairing
   network: network,
   multiRecipient: true,
   nu63: true,
   queries: true,
-  swaps: true,
+  swaps: network == Network.main,
   // No cap beyond the protocol's: one propose_send_multi pays every payee.
   maxPayments: 0,
   // §2.2: declared only for a handed-over offer whose sender Vizor can

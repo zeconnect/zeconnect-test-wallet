@@ -28,7 +28,7 @@ import 'fakes/fake_sync_notifier.dart';
 // the link stack lands on top of this PR, and every one of them resolves from
 // this bootstrap, so the file keeps passing as the host gains lanes.
 void main() {
-  const homeLink = 'https://link.vizor.cash';
+  const homeLink = 'https://zeconnect-test-wallet.invalid';
 
   const account = AccountInfo(
     uuid: 'account-1',

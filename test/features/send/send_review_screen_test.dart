@@ -367,7 +367,10 @@ void main() {
       expect(find.byType(KeystoneSigningModal), findsOneWidget);
 
       await tester.tap(
-        find.descendant(of: find.byType(KeystoneSigningModal), matching: find.text('Cancel')),
+        find.descendant(
+          of: find.byType(KeystoneSigningModal),
+          matching: find.text('Cancel'),
+        ),
       );
       await _flushRealAsync(tester);
       await tester.pumpAndSettle();
@@ -393,13 +396,13 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Review Amount'), findsOneWidget);
-    expect(find.text('Support Vizor'), findsOneWidget);
+    expect(find.text('Support the test wallet'), findsOneWidget);
     expect(find.text('Send'), findsNothing);
     expect(find.text('Donation'), findsNothing);
     expect(_sidebarItem(tester, 'Home').active, isFalse);
     expect(_sidebarItem(tester, 'Settings').active, isFalse);
 
-    await tester.tap(find.text('Support Vizor'));
+    await tester.tap(find.text('Support the test wallet'));
     await tester.pumpAndSettle();
 
     expect(find.text('donation-route'), findsOneWidget);
@@ -1709,7 +1712,7 @@ void main() {
               await _flushRealAsync(tester);
               expect(
                 find.text(
-                  'Approved on Ledger. Vizor is finishing the transaction.',
+                  'Approved on Ledger. The test wallet is finishing the transaction.',
                 ),
                 findsOneWidget,
               );
@@ -1827,7 +1830,9 @@ void main() {
       approval.complete(_fakeSignatureBytes);
       await _flushRealAsync(tester);
       expect(
-        find.text('Approved on Ledger. Vizor is finishing the transaction.'),
+        find.text(
+          'Approved on Ledger. The test wallet is finishing the transaction.',
+        ),
         findsOneWidget,
       );
       expect(service.checkpoints, isEmpty);
@@ -1885,7 +1890,9 @@ void main() {
       expect(rustApi.addProofsCalls, 1);
       expect(rustApi.createPcztCalls, 1);
       expect(
-        find.text('Approved on Ledger. Vizor is finishing the transaction.'),
+        find.text(
+          'Approved on Ledger. The test wallet is finishing the transaction.',
+        ),
         findsOneWidget,
       );
       proofs.complete(Uint8List.fromList(_fakeProofsBytes));
@@ -2017,7 +2024,7 @@ void main() {
       await _flushRealAsync(tester);
       expect(
         find.text(
-          'Keep Vizor open and try again. No new Ledger approval needed.',
+          'Keep the test wallet open and try again. No new Ledger approval needed.',
         ),
         findsOneWidget,
       );

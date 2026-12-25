@@ -1,7 +1,7 @@
 enum VizorDeepLinkRoute { home, paymentLink, votingRequest, zeconnectPair }
 
 const kVizorDeeplinkBaseUrlEnvKey = 'VIZOR_DEEPLINK_BASE_URL';
-const kDefaultVizorDeeplinkBaseUrl = 'https://link.vizor.cash';
+const kDefaultVizorDeeplinkBaseUrl = 'https://zeconnect-test-wallet.invalid';
 
 /// The trusted HTTPS boundary and exact in-app route allowlist for Vizor links.
 abstract final class VizorDeepLink {

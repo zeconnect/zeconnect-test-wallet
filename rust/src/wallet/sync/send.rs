@@ -601,7 +601,7 @@ fn accepted_migration_processing_failure_result(
 ) -> MigrationBroadcastAdvance {
     let accepted_txid_list = accepted_txids.join(",");
     let message = format!(
-        "Migration transaction {accepted_txid_list} was accepted by lightwalletd, but local migration bookkeeping failed: {error}. Vizor will reconcile it on the next advance."
+        "Migration transaction {accepted_txid_list} was accepted by lightwalletd, but local migration bookkeeping failed: {error}. The test wallet will reconcile it on the next advance."
     );
     log::warn!("migration: {message}");
     MigrationBroadcastAdvance {
@@ -1031,7 +1031,7 @@ fn retry_store_then_pending_migration_policy_rebuild_message(
     .len();
     if still_missing > 0 {
         return Err(format!(
-            "{still_missing} accepted migration transaction(s) are still missing from local wallet storage. Vizor will retry until local state is recorded."
+            "{still_missing} accepted migration transaction(s) are still missing from local wallet storage. The test wallet will retry until local state is recorded."
         ));
     }
     pending_migration_policy_rebuild_message(db_path, network, run_id, chain_tip_height)
@@ -3282,7 +3282,7 @@ async fn reconcile_migration_stop_candidates(
             MigrationStopDisposition::Block => {
                 return Err(format!(
                     "Migration cannot stop until transaction {} is recorded locally or expires at block {}. \
-                     Vizor records a submitted transaction after the wallet syncs.",
+                     The test wallet records a submitted transaction after the wallet syncs.",
                     candidate.txid_hex, candidate.expiry_height
                 ));
             }
@@ -6433,7 +6433,7 @@ fn finalize_presigned_migration_children(
         super::migration::legacy_expiry_signed_child_count(db_path, network, run_id, next_height)?;
     if legacy_count > 0 {
         let message = format!(
-            "{legacy_count} migration transaction(s) were signed by an earlier version of Vizor with an outdated expiry. Review and approve a fresh schedule for the remaining Orchard balance."
+            "{legacy_count} migration transaction(s) were signed by an earlier version of the test wallet with an outdated expiry. Review and approve a fresh schedule for the remaining Orchard balance."
         );
         super::migration::retire_run_for_rebuild(db_path, network, run_id, &message)?;
         return Err(message);
@@ -7729,7 +7729,7 @@ fn reconcile_orchard_migration_outbox_receipt(
 
 fn migration_storage_retry_message(tx_label: &str, txid_hex: &str, error: &str) -> String {
     format!(
-        "{tx_label} {txid_hex} was accepted by lightwalletd, but local wallet storage failed: {error}. Vizor will retry until local state is recorded."
+        "{tx_label} {txid_hex} was accepted by lightwalletd, but local wallet storage failed: {error}. The test wallet will retry until local state is recorded."
     )
 }
 

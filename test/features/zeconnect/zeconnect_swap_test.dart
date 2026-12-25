@@ -281,7 +281,7 @@ void main() {
       );
       final (p, why) = await prepareSwap(deps: d, accountUuid: 'acct', request: incoming(usdcBase));
       expect(p, isNull);
-      expect(why, startsWith('Vizor could not prepare a refund address'));
+      expect(why, startsWith('The test wallet could not prepare a refund address'));
       expect(t.posts, isEmpty);
     });
 
@@ -370,7 +370,7 @@ void main() {
         ref.onDispose(hub.dispose);
         return hub;
       });
-      final c = ProviderContainer(overrides: [rpcEndpointProvider.overrideWith(TestRpc.new)]);
+      final c = ProviderContainer(overrides: [rpcEndpointProvider.overrideWith(MainRpc.new)]);
       return (c, c.read(p));
     }
 
@@ -406,6 +406,13 @@ void main() {
       final ev = await app.nextEvent(tries: 100);
       return (ev! as EventSwapPaymentResult).result;
     }
+
+    test('swaps are declared on mainnet only, where the swap service runs', () {
+      expect(vizorHello(Network.main).swaps, isTrue);
+      expect(vizorHello(Network.test).swaps, isFalse);
+      expect(vizorHello(Network.regtest).swaps, isFalse);
+      expect(vizorHello(Network.test).walletName, 'zeconnect test wallet');
+    });
 
     test('an honest swap is answered broadcast with its deposit', () async {
       final (c, hub, app) = await paired(TestSecrets());
@@ -519,7 +526,7 @@ void main() {
     }, timeout: const Timeout(Duration(minutes: 2)), skip: skipNoZc);
 
     const orchardPayee =
-        'utest1dgxp9ecyjckf62qra442g6dhhsgn6eer85eje7d279zjnyawqmh8dp70lrx82advlw5es3d5c3meyh39rc50c55xyeh6clmugg5hgwga';
+        'u1xsr8tnx5d2ayfzgp09e0x9tt3cyepx3yzsx4nrvv0wezkj4puc9g88pfhq2tswlu779spkwke8vzja6ymgafpqe20uwd7fn8dyvq2hpp';
 
     /// Closes [hub], changes the saved requests listed under [list] and
     /// opens the wallet again, as a release with other rules leaves it.

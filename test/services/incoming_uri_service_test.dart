@@ -19,7 +19,8 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   const channel = MethodChannel(kIncomingUriChannelName);
-  const coldStartUri = 'https://link.vizor.cash/payment-links/open#v1=cold';
+  const coldStartUri =
+      'https://zeconnect-test-wallet.invalid/payment-links/open#v1=cold';
   late List<String> nativeCalls;
 
   void mockNative({List<String> pending = const [coldStartUri]}) {
@@ -121,10 +122,13 @@ void main() {
     await service.initialize();
 
     await pushNative(<String>[
-      'https://link.vizor.cash/payment-links/open#v1=warm',
+      'https://zeconnect-test-wallet.invalid/payment-links/open#v1=warm',
     ]);
 
-    expect(received.last, 'https://link.vizor.cash/payment-links/open#v1=warm');
+    expect(
+      received.last,
+      'https://zeconnect-test-wallet.invalid/payment-links/open#v1=warm',
+    );
   });
 
   test('a cold-start batch keeps native order', () async {

@@ -60,9 +60,6 @@ VotingDiscoveryScope? votingDiscoveryScopeForSource(
       kProductionStaticVotingConfigMirrors.contains(source)) {
     return VotingDiscoveryScope.prod;
   }
-  if (network == 'test' && kStageStaticVotingConfigMirrors.contains(source)) {
-    return VotingDiscoveryScope.stage;
-  }
   return null;
 }
 

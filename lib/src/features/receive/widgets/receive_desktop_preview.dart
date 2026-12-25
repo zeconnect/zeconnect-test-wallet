@@ -1107,13 +1107,13 @@ class _ReceiveInfoModal extends StatelessWidget {
               iconName: AppIcons.renew,
               height: 105,
               text:
-                  'After this address receives ZEC and Vizor syncs, your next transparent address will automatically change. Previous addresses still belong to this wallet.',
+                  'After this address receives ZEC and the test wallet syncs, your next transparent address will automatically change. Previous addresses still belong to this wallet.',
             ),
             _InfoItemData(
               iconName: AppIcons.shieldAsset,
               height: 105,
               text:
-                  "After receiving ZEC to your transparent address, Vizor will guide you to shield the balance. Otherwise, you won't be able to send it.",
+                  "After receiving ZEC to your transparent address, the test wallet will guide you to shield the balance. Otherwise, you won't be able to send it.",
             ),
           ];
 

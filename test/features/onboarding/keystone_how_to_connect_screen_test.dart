@@ -34,8 +34,8 @@ void main() {
       find.text('Tap ••• (top right), then Connect software wallet.'),
       findsOneWidget,
     );
-    expect(find.text('Select Vizor (or ZODL)'), findsOneWidget);
-    expect(find.text('On Vizor'), findsOneWidget);
+    expect(find.text('Select the test wallet (or ZODL)'), findsOneWidget);
+    expect(find.text('On the test wallet'), findsOneWidget);
     expect(
       find.text('Scan the dynamic QR code on your Keystone.'),
       findsOneWidget,

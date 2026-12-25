@@ -196,7 +196,9 @@ void main() {
       tester.element(find.byType(SendScreen)),
     );
 
-    incomingUris.emit('https://link.vizor.cash/payment-links/open#malformed');
+    incomingUris.emit(
+      'https://zeconnect-test-wallet.invalid/payment-links/open#malformed',
+    );
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
     await tester.pump();

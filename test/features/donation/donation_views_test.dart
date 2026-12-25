@@ -41,7 +41,7 @@ void main() {
       ),
     );
 
-    expect(find.text('Support Vizor'), findsOneWidget);
+    expect(find.text('Support the test wallet'), findsOneWidget);
     expect(find.text('0.02 ZEC'), findsOneWidget);
     expect(find.text('0.12 ZEC'), findsOneWidget);
     expect(find.text('Shielded balance'), findsOneWidget);
@@ -231,8 +231,14 @@ void main() {
     await tester.pumpWidget(
       _host(SizedBox.expand(child: DonationSuccessView(onDone: () {}))),
     );
-    expect(find.text('Thank you for supporting Vizor'), findsOneWidget);
-    expect(find.text('Your support keeps Vizor going.'), findsOneWidget);
+    expect(
+      find.text('Thank you for supporting the test wallet'),
+      findsOneWidget,
+    );
+    expect(
+      find.text('Your support keeps the test wallet going.'),
+      findsOneWidget,
+    );
     expect(find.text('Done'), findsOneWidget);
   });
 }

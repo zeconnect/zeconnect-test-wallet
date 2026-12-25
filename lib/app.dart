@@ -1988,7 +1988,7 @@ class ZcashWalletApp extends ConsumerWidget {
     final languages = ref.watch(availableAppLanguagesProvider);
 
     return MaterialApp.router(
-      title: 'Vizor', // l10n-ignore: product name
+      title: 'zeconnect test wallet', // l10n-ignore: product name
       debugShowCheckedModeBanner: false,
       theme: buildLegacyLightTheme(),
       darkTheme: buildLegacyDarkTheme(),

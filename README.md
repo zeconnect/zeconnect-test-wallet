@@ -1,178 +1,85 @@
-![Vizor banner](.github/assets/gh-vizor-banner.png)
+# zeconnect test wallet (based on Vizor)
 
-# Vizor
+An unofficial Android wallet for trying
+[zeconnect](https://github.com/zeconnect/zeconnect), the protocol that
+connects an app to a Zcash wallet, with test coins.
 
-Vizor is a self-custody Zcash wallet for shielded ZEC, with a polished desktop
-experience built around clarity, privacy, and ease of use. It is for users who
-want to create, receive, shield, and send ZEC without giving a hosted wallet
-service control over their funds.
+- It is based on the open-source code of
+  [Vizor](https://github.com/chainapsis/vizor-wallet). It is not made or
+  endorsed by Vizor or the Keplr team; do not ask them for help with it.
+- It runs on Zcash testnet, whose coins are worth nothing. An Android build
+  for mainnet is refused.
+- Never enter the recovery phrase of a real wallet.
 
-Official public releases currently focus on signed and notarized macOS DMGs.
+For everyday use, get [Vizor](https://github.com/chainapsis/vizor-wallet)
+itself.
 
-## Features
+## What differs from Vizor
 
-- Create or import a Zcash wallet.
-- Use a clean, modern interface designed to make shielded Zcash easier to use.
-- Receive to shielded Unified Addresses or transparent addresses.
-- Send ZEC from shielded balance.
-- Add memos when sending to shielded recipients.
-- Shield funds received to a transparent address.
-- Use multiple accounts in one wallet.
-- Import Keystone hardware wallet accounts.
-- Choose from preset or custom lightwalletd endpoints.
-- View balances, sync progress, and transaction history in a focused desktop
-  UI.
-- Protect local access with an app password and privacy mode.
+- **Connect an app**: an app such as Splitz pairs with the wallet over
+  zeconnect and asks it for payments. The wallet shows each request, and
+  nothing is sent until you approve it. The code is in
+  `lib/src/features/zeconnect/`, with `ZeconnectPairActivity.kt` and
+  `ZeconnectPairHandler.kt` on Android.
+- **Sending**: a request can pay several recipients in one transaction, and an
+  error after a transaction was stored no longer reads as "not sent".
+- **Left out**: testnet voting, and links that belong to the official Vizor.
+- **Name, icon and network**: its own name, icon and application id
+  (`io.github.zeconnect.testwallet`), so it installs beside Vizor; testnet by
+  default.
 
-## Build From Source
+`git diff 47c382a86` lists every change against the Vizor commit it starts
+from.
 
-Use the release tag that matches the DMG you want to verify:
+Only the Android build is prepared. The iOS, macOS, Windows and Linux folders
+are Vizor's and still carry its name and settings.
+
+## Build
+
+You need [fvm](https://fvm.app), Rust, the Android SDK, and macOS: the
+script that builds zeconnect's native library runs there. Its other
+requirements are in the
+[zeconnect_wallet README](https://github.com/zeconnect/zeconnect/blob/786b260347ee1661226ba3e0b417ffdf5402cb22/dart/zeconnect_wallet/README.md).
+
+Put zeconnect beside this repository, at the commit `pubspec.yaml` names:
 
 ```bash
-git fetch --tags
-git checkout release/vX.Y.Z
-git rev-parse HEAD
+git clone https://github.com/zeconnect/zeconnect.git ../zeconnect
+git -C ../zeconnect checkout 786b260347ee1661226ba3e0b417ffdf5402cb22
 ```
 
-Make sure the commit matches the GitHub release, then build:
+Build its native library, then the app:
 
 ```bash
 fvm install
 fvm flutter pub get
-fvm flutter build macos --release \
-  --dart-define=ZCASH_DEFAULT_NETWORK=main \
-  --dart-define=VIZOR_COINGECKO_PRICE_BASE_URL=https://api.coingecko.com/api/v3
+PROFILE=release ANDROID_ABIS=arm64-v8a tool/zeconnect-native.sh stage
+export ZECONNECT_NATIVE_DIR="$(cd ../zeconnect && pwd)/ffi/target/native-release/stage"
+fvm flutter build apk --release --target-platform android-arm64 \
+  --dart-define=VIZOR_FORM_FACTOR=mobile
 ```
 
-For testnet:
+A release build is signed with your key: set `ANDROID_KEYSTORE_PATH`,
+`ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` and `ANDROID_KEY_PASSWORD`.
+The APK is written to `build/app/outputs/flutter-apk/app-release.apk`.
+
+## Tests
 
 ```bash
-fvm flutter build macos --release \
-  --dart-define=ZCASH_DEFAULT_NETWORK=test
-```
-
-`VIZOR_COINGECKO_PRICE_BASE_URL` controls the home screen ZEC price and 24h
-change source. Open-source builds should use the public CoinGecko base URL
-above; production builds can point this define at a Vizor-operated proxy.
-
-The built app is at:
-
-```text
-build/macos/Build/Products/Release/Vizor.app
-```
-
-Local builds may not use the same Apple signing identity as the official
-release. That is expected. The goal is to verify the source and behavior, not
-to produce a byte-for-byte identical app.
-
-## Package a Local DMG
-
-```bash
-mkdir -p dist/macos
-
-scripts/package-macos-release-dmg.sh \
-  --app-path build/macos/Build/Products/Release/Vizor.app \
-  --output dist/macos/Vizor-local-macos.dmg
-```
-
-The DMG packaging script must run on macOS in a GUI session.
-
-## Verify an Official DMG
-
-Check the hash:
-
-```bash
-shasum -a 256 Vizor-macos.dmg
-```
-
-Then verify Apple signing and notarization:
-
-```bash
-DMG="Vizor-macos.dmg"
-
-spctl --assess --type open --context context:primary-signature -vv "$DMG"
-xcrun stapler validate "$DMG"
-
-hdiutil attach "$DMG" -readonly
-APP="/Volumes/Install Vizor Wallet/Vizor.app"
-
-codesign --verify --deep --strict --verbose=2 "$APP"
-codesign -dv --verbose=4 "$APP" 2>&1 | egrep 'Identifier|TeamIdentifier|Authority'
-spctl --assess --type execute -vv "$APP"
-xcrun stapler validate "$APP"
-
-hdiutil detach "/Volumes/Install Vizor Wallet"
-```
-
-Expected mainnet identity:
-
-```text
-Identifier=com.keplr.vizor
-TeamIdentifier=SZTB68DXM4
-Authority=Developer ID Application: Chainapsis Inc. (SZTB68DXM4)
-```
-
-For testnet, the app path and identifier are:
-
-```text
-/Volumes/Install Vizor Testnet Wallet/Vizor Testnet.app
-Identifier=com.keplr.vizor.testnet
-TeamIdentifier=SZTB68DXM4
-```
-
-## Notes
-
-- Back up your mnemonic. Vizor cannot recover funds if you lose it.
-- The local password protects this device only. It does not replace the
-  mnemonic backup.
-- Shielded transactions are scanned locally, but your lightwalletd endpoint can
-  still see network metadata such as IP address and request timing.
-- Transparent Zcash addresses and transactions are public on-chain.
-- Some exchanges only support transparent withdrawals. Shield those funds after
-  they arrive.
-- Sending uses shielded balance. Transparent funds must be shielded first.
-- Local rebuilds are not expected to match the official DMG byte-for-byte
-  because Apple signing, notarization, timestamps, and DMG metadata differ.
-
-## Development
-
-```bash
-fvm flutter run
-fvm flutter test
-fvm flutter analyze
-
+tool/zeconnect-native.sh host
+(cd ../zeconnect/mailbox && cargo build --locked --bin zeconnect-mailbox --bin zeconnect-ohttp-relay)
+fvm flutter test --dart-define=ZC="$(cd ../zeconnect && pwd)" test/features/zeconnect
 cd rust && cargo test
 ```
 
-Reviewing a quote calls the configured 1Click/proxy quote API and can return a
-real one-time deposit instruction. Reviewing a quote does not move funds by
-itself. Starting a ZEC-to-external swap sends the software-wallet deposit by
-default; hardware-wallet accounts wait for Keystone signing.
+## Problems
 
-After changing Rust API files in `rust/src/api/`, regenerate bindings from the
-repo root:
-
-```bash
-scripts/generate-rust-bridge.sh
-```
-
-## Support Vizor
-
-If Vizor is useful to you, consider supporting its continued development with
-a ZEC donation.
-
-<p align="center">
-  <img src=".github/assets/zcash-donation-qr.png"
-       alt="Zcash donation QR code"
-       width="280">
-</p>
-
-**Zcash Unified Address**
-
-```text
-u15kdlm6j5tp4tptue4fdra4qa50d6zfl76anf7dagzu9y0yz875qhtvxgd6dju7l7epjwwxvuzh7z67gnxfw9msqxtnjg96x77x4y3vmzfehm0p9l6q2yhuskztxl8dlrswp6nf3u2j35krarnntc85h92h64g29f73ze5tewugq8tg3y
-```
+Open an issue here for this wallet, and in
+[zeconnect](https://github.com/zeconnect/zeconnect) for the protocol. For a
+vulnerability, see [SECURITY.md](SECURITY.md).
 
 ## License
 
-Apache License 2.0. See [LICENSE](LICENSE).
+Apache License 2.0, as Vizor. See [LICENSE](LICENSE). The files that differ
+from Vizor's were changed for this wallet. Vizor's name and marks belong to
+their owners and are used here only to say where the code comes from.

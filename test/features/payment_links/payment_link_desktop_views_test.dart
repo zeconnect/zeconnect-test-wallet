@@ -1382,7 +1382,8 @@ void main() {
       tester,
       PaymentLinkShareQrDesktopView(
         artwork: PaymentLinkCardArtwork.diamond,
-        qrData: 'https://link.vizor.cash/payment-links/open#v1=test',
+        qrData:
+            'https://zeconnect-test-wallet.invalid/payment-links/open#v1=test',
         onBack: () {},
         onSaveQr: () => saved = true,
         onCopyLink: () => copied = true,

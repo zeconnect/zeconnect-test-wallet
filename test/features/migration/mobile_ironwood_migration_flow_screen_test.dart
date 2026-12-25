@@ -265,7 +265,7 @@ class _RecoveryScreenTestMigrationCoordinator
       errors: {
         'account-1':
             'Bad state: Ironwood migration credential is missing for the '
-            'active run. Vizor will only continue transactions preserved in '
+            'active run. The test wallet will only continue transactions preserved in '
             'the verified iOS outbox.',
       },
     );
@@ -4010,11 +4010,11 @@ void main() {
     );
     expect(find.text('4.12 ZEC'), findsWidgets);
     expect(
-      find.text('Keep Vizor open & unlocked.').hitTestable(),
+      find.text('Keep the test wallet open & unlocked.').hitTestable(),
       findsOneWidget,
     );
     expect(
-      find.text('Vizor will retry automatically.').hitTestable(),
+      find.text('The test wallet will retry automatically.').hitTestable(),
       findsOneWidget,
     );
     await tester.ensureVisible(find.text('Go home'));
@@ -6291,7 +6291,7 @@ void main() {
     expect(
       find.text(
         'Allow notifications to continue in the background, or keep '
-        'Vizor open.',
+        'the test wallet open.',
       ),
       findsOneWidget,
     );
@@ -6394,7 +6394,9 @@ void main() {
       await tester.pump(const Duration(milliseconds: 400));
       expect(find.text('Syncing your wallet…'), findsNothing);
       expect(
-        find.text('Confirming in the background. You can close Vizor.'),
+        find.text(
+          'Confirming in the background. You can close the test wallet.',
+        ),
         findsOneWidget,
       );
     },
@@ -6715,7 +6717,9 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(
-        find.text('Confirming in the background. You can close Vizor.'),
+        find.text(
+          'Confirming in the background. You can close the test wallet.',
+        ),
         findsOneWidget,
       );
       expect(find.text('Continue preparation'), findsNothing);
@@ -6748,7 +6752,9 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(
-        find.text('Confirming in the background. You can close Vizor.'),
+        find.text(
+          'Confirming in the background. You can close the test wallet.',
+        ),
         findsOneWidget,
       );
     },
@@ -6787,11 +6793,15 @@ void main() {
       // until the next reentry. That must outrank the "safe to leave" copy
       // even though background tracking is also armed.
       expect(
-        find.text('Preparing the next transactions. Keep Vizor open.'),
+        find.text(
+          'Preparing the next transactions. Keep the test wallet open.',
+        ),
         findsOneWidget,
       );
       expect(
-        find.text('Confirming in the background. You can close Vizor.'),
+        find.text(
+          'Confirming in the background. You can close the test wallet.',
+        ),
         findsNothing,
       );
     },
@@ -6825,7 +6835,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(
-      find.text('Confirming in the background. You can close Vizor.'),
+      find.text('Confirming in the background. You can close the test wallet.'),
       findsOneWidget,
     );
 
@@ -6836,11 +6846,11 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
 
     expect(
-      find.text('Preparing the next transactions. Keep Vizor open.'),
+      find.text('Preparing the next transactions. Keep the test wallet open.'),
       findsNothing,
     );
     expect(
-      find.text('Confirming in the background. You can close Vizor.'),
+      find.text('Confirming in the background. You can close the test wallet.'),
       findsOneWidget,
     );
 
@@ -6849,11 +6859,11 @@ void main() {
     await tester.pump(const Duration(milliseconds: 600));
 
     expect(
-      find.text('Preparing the next transactions. Keep Vizor open.'),
+      find.text('Preparing the next transactions. Keep the test wallet open.'),
       findsNothing,
     );
     expect(
-      find.text('Confirming in the background. You can close Vizor.'),
+      find.text('Confirming in the background. You can close the test wallet.'),
       findsOneWidget,
     );
   });
@@ -6888,18 +6898,18 @@ void main() {
     await tester.pump(const Duration(milliseconds: 700));
 
     expect(
-      find.text('Preparing the next transactions. Keep Vizor open.'),
+      find.text('Preparing the next transactions. Keep the test wallet open.'),
       findsNothing,
     );
 
     await tester.pump(const Duration(milliseconds: 150));
 
     expect(
-      find.text('Preparing the next transactions. Keep Vizor open.'),
+      find.text('Preparing the next transactions. Keep the test wallet open.'),
       findsOneWidget,
     );
     expect(
-      find.text('Confirming in the background. You can close Vizor.'),
+      find.text('Confirming in the background. You can close the test wallet.'),
       findsNothing,
     );
   });
@@ -6936,7 +6946,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 850));
 
     expect(
-      find.text('Preparing the next transactions. Keep Vizor open.'),
+      find.text('Preparing the next transactions. Keep the test wallet open.'),
       findsOneWidget,
     );
 
@@ -6946,18 +6956,18 @@ void main() {
     await tester.pump(const Duration(milliseconds: 500));
 
     expect(
-      find.text('Preparing the next transactions. Keep Vizor open.'),
+      find.text('Preparing the next transactions. Keep the test wallet open.'),
       findsOneWidget,
     );
 
     await tester.pump(const Duration(milliseconds: 1600));
 
     expect(
-      find.text('Preparing the next transactions. Keep Vizor open.'),
+      find.text('Preparing the next transactions. Keep the test wallet open.'),
       findsNothing,
     );
     expect(
-      find.text('Confirming in the background. You can close Vizor.'),
+      find.text('Confirming in the background. You can close the test wallet.'),
       findsOneWidget,
     );
   });
@@ -6995,7 +7005,7 @@ void main() {
       expect(
         find.text(
           'Allow notifications to continue in the background, or keep '
-          'Vizor open.',
+          'the test wallet open.',
         ),
         findsOneWidget,
       );
@@ -7031,7 +7041,7 @@ void main() {
 
     expect(
       find.text(
-        'This device can\u2019t confirm in the background. Keep Vizor open.',
+        'This device can\u2019t confirm in the background. Keep the test wallet open.',
       ),
       findsOneWidget,
     );
@@ -7040,12 +7050,12 @@ void main() {
     expect(
       find.text(
         'Allow notifications to continue in the background, or keep '
-        'Vizor open.',
+        'the test wallet open.',
       ),
       findsNothing,
     );
     expect(
-      find.text('Confirming in the background. You can close Vizor.'),
+      find.text('Confirming in the background. You can close the test wallet.'),
       findsNothing,
     );
   });
@@ -7082,7 +7092,9 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(
-        find.text('Confirming in the background. You can close Vizor.'),
+        find.text(
+          'Confirming in the background. You can close the test wallet.',
+        ),
         findsOneWidget,
       );
       expect(find.text('Continue preparation'), findsNothing);
@@ -7308,7 +7320,7 @@ void main() {
     expect(find.text('Est. completion'), findsOneWidget);
     expect(
       find.text(
-        'Confirmations are still arriving.\nYou can leave Vizor and check '
+        'Confirmations are still arriving.\nYou can leave the test wallet and check '
         'again later.',
       ),
       findsOneWidget,
@@ -8155,76 +8167,75 @@ void main() {
       find.text(
         'Next migration step expected in\n'
         '~25 minutes.\n'
-        'Notifications are on. You can leave Vizor and check back later.',
+        'Notifications are on. You can leave the test wallet and check back later.',
       ),
       findsOneWidget,
     );
   });
 
-  testWidgets(
-    'the backgrounding invitation discloses the direct route on Tor',
-    (tester) async {
-      // The background transport is pinned direct by design, so the moment
-      // this screen invites a Tor user to background the app is the moment
-      // their coverage expectation and the wire part ways. iOS only: Android
-      // has no background migration lane to disclose.
-      debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
-      _useMobileViewport(tester);
-      await tester.pumpWidget(
-        _productionApp(
-          initialLocation: '/migration/private/status',
-          migrationService: _migrationService(
-            ios: true,
-            getNotificationAuthorizationStatus: () async =>
-                IronwoodMigrationNotificationAuthorizationStatus.authorized,
+  testWidgets('the backgrounding invitation discloses the direct route on Tor', (
+    tester,
+  ) async {
+    // The background transport is pinned direct by design, so the moment
+    // this screen invites a Tor user to background the app is the moment
+    // their coverage expectation and the wire part ways. iOS only: Android
+    // has no background migration lane to disclose.
+    debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+    _useMobileViewport(tester);
+    await tester.pumpWidget(
+      _productionApp(
+        initialLocation: '/migration/private/status',
+        migrationService: _migrationService(
+          ios: true,
+          getNotificationAuthorizationStatus: () async =>
+              IronwoodMigrationNotificationAuthorizationStatus.authorized,
+        ),
+        extraOverrides: [
+          networkPrivacyProvider.overrideWith(
+            _TorRouteNetworkPrivacyNotifier.new,
           ),
-          extraOverrides: [
-            networkPrivacyProvider.overrideWith(
-              _TorRouteNetworkPrivacyNotifier.new,
-            ),
+        ],
+        status: _status(
+          phase: kIronwoodMigrationBroadcastingPhase,
+          nextActionHeight: 3_000_020,
+          targetValues: List<int>.filled(9, 100_000_000),
+          parts: [
+            for (var index = 0; index < 9; index++)
+              rust_sync.MigrationPartStatus(
+                partIndex: index,
+                valueZatoshi: BigInt.from(100_000_000),
+                state: index < 8
+                    ? rust_sync.MigrationPartState.completed
+                    : rust_sync.MigrationPartState.scheduled,
+                txidHex: 'tx-$index',
+                scheduledHeight: 3_000_000 + index,
+                confirmationCount: index < 8 ? 3 : 0,
+                confirmationTarget: 3,
+              ),
           ],
-          status: _status(
-            phase: kIronwoodMigrationBroadcastingPhase,
-            nextActionHeight: 3_000_020,
-            targetValues: List<int>.filled(9, 100_000_000),
-            parts: [
-              for (var index = 0; index < 9; index++)
-                rust_sync.MigrationPartStatus(
-                  partIndex: index,
-                  valueZatoshi: BigInt.from(100_000_000),
-                  state: index < 8
-                      ? rust_sync.MigrationPartState.completed
-                      : rust_sync.MigrationPartState.scheduled,
-                  txidHex: 'tx-$index',
-                  scheduledHeight: 3_000_000 + index,
-                  confirmationCount: index < 8 ? 3 : 0,
-                  confirmationTarget: 3,
-                ),
-            ],
-          ),
-          syncState: SyncState(
-            accountUuid: 'account-1',
-            hasAccountScopedData: true,
-            scannedHeight: 3_000_000,
-            chainTipHeight: 3_000_000,
-          ),
         ),
-      );
-      await tester.pumpAndSettle();
+        syncState: SyncState(
+          accountUuid: 'account-1',
+          hasAccountScopedData: true,
+          scannedHeight: 3_000_000,
+          chainTipHeight: 3_000_000,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
 
-      expect(
-        find.text(
-          'Next migration step expected in\n'
-          '~25 minutes.\n'
-          'Notifications are on. You can leave Vizor and check back later.\n'
-          'While Vizor is closed, migration continues over a direct '
-          'connection.',
-        ),
-        findsOneWidget,
-      );
-      debugDefaultTargetPlatformOverride = null;
-    },
-  );
+    expect(
+      find.text(
+        'Next migration step expected in\n'
+        '~25 minutes.\n'
+        'Notifications are on. You can leave the test wallet and check back later.\n'
+        'While the test wallet is closed, migration continues over a direct '
+        'connection.',
+      ),
+      findsOneWidget,
+    );
+    debugDefaultTargetPlatformOverride = null;
+  });
 
   testWidgets('keeps the actual batch number for Keystone broadcasting', (
     tester,
@@ -8300,7 +8311,7 @@ void main() {
       find.text(
         'Next migration step expected in\n'
         '~25 minutes.\n'
-        'Notifications are disabled. Open Vizor again to continue.',
+        'Notifications are disabled. Open the test wallet again to continue.',
       ),
       findsOneWidget,
     );
@@ -8656,7 +8667,7 @@ void main() {
 
     expect(
       find.textContaining(
-        'Notifications are disabled. Open Vizor after block 3000020',
+        'Notifications are disabled. Open the test wallet after block 3000020',
       ),
       findsOneWidget,
     );

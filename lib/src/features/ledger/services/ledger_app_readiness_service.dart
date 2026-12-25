@@ -271,7 +271,7 @@ class LedgerAppReadinessService {
         if (version == null) {
           throw const LedgerAppReadinessException(
             LedgerAppReadinessFailure.unavailable,
-            'Vizor could not verify the Ledger Zcash app. Try again.', // l10n-ignore: exception text
+            'The test wallet could not verify the Ledger Zcash app. Try again.', // l10n-ignore: exception text
             reason: LedgerAppReadinessReason.appNotVerified,
           );
         }
@@ -349,7 +349,7 @@ class LedgerAppReadinessService {
       LedgerFailureKind.transportLost =>
         'Reconnect and unlock your Ledger, then try again.', // l10n-ignore: exception text
       _ =>
-        'Vizor could not prepare the Ledger Zcash app. Try again.', // l10n-ignore: exception text
+        'The test wallet could not prepare the Ledger Zcash app. Try again.', // l10n-ignore: exception text
     };
     return LedgerAppReadinessException(
       ledgerReadinessFailureFor(kind),

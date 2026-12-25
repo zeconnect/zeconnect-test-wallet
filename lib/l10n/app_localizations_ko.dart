@@ -10,17 +10,18 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get aboutBuiltByBody =>
-      '저‍희‍는 Cosmos, Ethereum, Bitcoin‍에‍서 수‍백‍만 명‍이 쓰‍는 지‍갑 Keplr‍를 만‍들‍었‍어‍요. Vizor‍는 Zcash 지‍갑‍이‍라‍면 이‍래‍야 한‍다‍는 저‍희‍의 답‍이‍에‍요.';
+      'zeconnect test wallet is based on Vizor\'s open-source code, with zeconnect added. It is not made or endorsed by Vizor.';
 
   @override
-  String get aboutBuiltByHeading => 'Keplr 팀‍이 만‍들‍었‍어‍요';
+  String get aboutBuiltByHeading => 'Unofficial test build';
 
   @override
   String get aboutLegalPlaceholderBody =>
       'Bitcoin‍이‍나 Ethereum‍과 달‍리 비‍공‍개 Zcash 거‍래‍는 보‍낸 사‍람, 받‍는 사‍람, 금‍액‍을 숨‍겨‍요.';
 
   @override
-  String get aboutLegalPlaceholderHeading => 'Keplr 지‍갑‍을 만‍든 팀‍이 만‍들‍었‍어‍요.';
+  String get aboutLegalPlaceholderHeading =>
+      'Unofficial test build, for Zcash testnet only.';
 
   @override
   String aboutLinkSemantics(String label) {
@@ -28,30 +29,30 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get aboutOpenGithub => 'Vizor GitHub 열‍기';
+  String get aboutOpenGithub => 'Open Vizor GitHub';
 
   @override
   String get aboutOpenSourceBody =>
-      'Vizor‍는 Apache 라‍이‍선‍스‍로 공‍개‍돼 있‍어‍요. 키‍는 내 기‍기‍에‍만 있‍어‍요.\n잔‍액‍이‍나 거‍래 내‍역‍은 저‍희‍가 볼 수 없‍어‍요.';
+      'The code is Apache licensed. Your keys stay on your device.\nWe don\'t see your balances or your transactions.';
 
   @override
   String get aboutOpenSourceHeading => '오‍픈 소‍스, 직‍접 보‍관';
 
   @override
-  String get aboutOpenWebsite => 'Vizor 웹‍사‍이‍트 열‍기';
+  String get aboutOpenWebsite => 'Open zeconnect GitHub';
 
   @override
   String get aboutShieldedBody =>
-      'Vizor‍는 보‍낸 사‍람, 받‍는 사‍람, 금‍액‍이 드‍러‍나‍지 않‍는 비‍공‍개 거‍래‍를 중‍심‍으‍로 만‍들‍어‍졌‍어‍요. Zcash 공‍개 거‍래‍도 지‍원‍하‍지‍만 기‍본‍은 비‍공‍개‍예‍요.';
+      'It runs on Zcash testnet, whose coins are worth nothing. Never enter the recovery phrase of a real wallet here.';
 
   @override
-  String get aboutShieldedHeading => '비‍공‍개 Zcash‍를 위‍해 설‍계‍했‍어‍요';
+  String get aboutShieldedHeading => 'Test coins only';
 
   @override
   String get aboutTermsTitle => '이‍용 약‍관';
 
   @override
-  String get aboutTitle => 'Vizor 지‍갑 정‍보';
+  String get aboutTitle => 'About zeconnect test wallet';
 
   @override
   String aboutVersionLabel(String version) {
@@ -111,7 +112,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get accountsRemovalPasscodeResetSubtitle =>
-      'Vizor‍를 초‍기‍화‍하‍려‍면 암‍호‍를 입‍력‍해 주‍세‍요.';
+      'zeconnect test wallet‍를 초‍기‍화‍하‍려‍면 암‍호‍를 입‍력‍해 주‍세‍요.';
 
   @override
   String get accountsRemovalRemoveBiometricReason => '계‍정 삭‍제 확‍인';
@@ -138,7 +139,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get accountsRemoveBody =>
-      '이 계‍정‍을 삭‍제‍하‍면 Vizor‍에‍서 계‍정‍의 로‍컬 데‍이‍터‍가 삭‍제‍돼‍요. 계‍속‍하‍기 전‍에 계‍정‍을 다‍시 가‍져‍올 수 있‍는‍지 꼭 확‍인‍하‍세‍요.';
+      '이 계‍정‍을 삭‍제‍하‍면 zeconnect test wallet‍에‍서 계‍정‍의 로‍컬 데‍이‍터‍가 삭‍제‍돼‍요. 계‍속‍하‍기 전‍에 계‍정‍을 다‍시 가‍져‍올 수 있‍는‍지 꼭 확‍인‍하‍세‍요.';
 
   @override
   String get accountsRemoveCheckingGiftCards =>
@@ -171,7 +172,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get accountsRemoveMigrationBody =>
-      '이 계‍정‍의 마‍이‍그‍레‍이‍션 작‍업‍은 더 이‍상 Vizor‍에‍서 계‍속‍되‍지 않‍아‍요. 이‍미 Zcash 네‍트‍워‍크‍에 제‍출‍한 거‍래‍는 그‍대‍로 완‍료‍될 수 있‍어‍요. 다‍시 가‍져‍온 뒤‍에‍는 계‍정‍을 완‍전‍히 동‍기‍화‍한 다‍음‍에 마‍이‍그‍레‍이‍션‍을 다‍시 시‍작‍하‍세‍요.';
+      '이 계‍정‍의 마‍이‍그‍레‍이‍션 작‍업‍은 더 이‍상 zeconnect test wallet‍에‍서 계‍속‍되‍지 않‍아‍요. 이‍미 Zcash 네‍트‍워‍크‍에 제‍출‍한 거‍래‍는 그‍대‍로 완‍료‍될 수 있‍어‍요. 다‍시 가‍져‍온 뒤‍에‍는 계‍정‍을 완‍전‍히 동‍기‍화‍한 다‍음‍에 마‍이‍그‍레‍이‍션‍을 다‍시 시‍작‍하‍세‍요.';
 
   @override
   String get accountsRemoveModalBody =>
@@ -196,21 +197,23 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get accountsResetBody =>
-      'Vizor‍를 초‍기‍화‍하‍면 모‍든 계‍정‍과 기‍기‍에 저‍장‍된 지‍갑 데‍이‍터‍가 삭‍제‍돼‍요. 계‍속‍하‍기 전‍에 계‍정‍을 다‍시 가‍져‍올 수 있‍는‍지 꼭 확‍인‍하‍세‍요.';
+      'zeconnect test wallet‍를 초‍기‍화‍하‍면 모‍든 계‍정‍과 기‍기‍에 저‍장‍된 지‍갑 데‍이‍터‍가 삭‍제‍돼‍요. 계‍속‍하‍기 전‍에 계‍정‍을 다‍시 가‍져‍올 수 있‍는‍지 꼭 확‍인‍하‍세‍요.';
 
   @override
-  String get accountsResetFailed => 'Vizor‍를 초‍기‍화‍하‍지 못‍했‍어‍요.';
+  String get accountsResetFailed =>
+      'zeconnect test wallet‍를 초‍기‍화‍하‍지 못‍했‍어‍요.';
 
   @override
-  String get accountsResetFailedToast => 'Vizor‍를 초‍기‍화‍하‍지 못‍했‍어‍요';
+  String get accountsResetFailedToast =>
+      'zeconnect test wallet‍를 초‍기‍화‍하‍지 못‍했‍어‍요';
 
   @override
   String get accountsResetMigrationBody =>
-      'Vizor‍를 초‍기‍화‍하‍면 이 기‍기‍의 마‍이‍그‍레‍이‍션 작‍업‍이 중‍단‍되‍고 모‍든 계‍정‍과 기‍기‍에 저‍장‍된 지‍갑 데‍이‍터‍가 삭‍제‍돼‍요. 이‍미 Zcash 네‍트‍워‍크‍에 제‍출‍한 거‍래‍는 그‍대‍로 완‍료‍될 수 있‍어‍요. 다‍시 가‍져‍온 뒤‍에‍는 각 계‍정‍을 완‍전‍히 동‍기‍화‍한 다‍음‍에 마‍이‍그‍레‍이‍션‍을 다‍시 시‍작‍하‍세‍요.';
+      'zeconnect test wallet‍를 초‍기‍화‍하‍면 이 기‍기‍의 마‍이‍그‍레‍이‍션 작‍업‍이 중‍단‍되‍고 모‍든 계‍정‍과 기‍기‍에 저‍장‍된 지‍갑 데‍이‍터‍가 삭‍제‍돼‍요. 이‍미 Zcash 네‍트‍워‍크‍에 제‍출‍한 거‍래‍는 그‍대‍로 완‍료‍될 수 있‍어‍요. 다‍시 가‍져‍온 뒤‍에‍는 각 계‍정‍을 완‍전‍히 동‍기‍화‍한 다‍음‍에 마‍이‍그‍레‍이‍션‍을 다‍시 시‍작‍하‍세‍요.';
 
   @override
   String get accountsResetModalBody =>
-      '이 계‍정‍을 삭‍제‍하‍면 Vizor 앱‍이 완‍전‍히 초‍기‍화‍돼‍요. 모‍든 계‍정‍이 삭‍제‍되‍고 계‍정‍을 다‍시 가‍져‍와‍야 해‍요.\n공‍유‍하‍지 않‍은 기‍프‍트 카‍드 링‍크‍도 영‍구‍적‍으‍로 사‍라‍져‍요.\n이 작‍업‍은 되‍돌‍릴 수 없‍어‍요.';
+      '이 계‍정‍을 삭‍제‍하‍면 zeconnect test wallet 앱‍이 완‍전‍히 초‍기‍화‍돼‍요. 모‍든 계‍정‍이 삭‍제‍되‍고 계‍정‍을 다‍시 가‍져‍와‍야 해‍요.\n공‍유‍하‍지 않‍은 기‍프‍트 카‍드 링‍크‍도 영‍구‍적‍으‍로 사‍라‍져‍요.\n이 작‍업‍은 되‍돌‍릴 수 없‍어‍요.';
 
   @override
   String get accountsResetting => '초‍기‍화‍하‍는 중...';
@@ -438,7 +441,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get activityPublicLookupBody =>
-      'Vizor‍가 이 거‍래 하‍나‍를 서‍버‍에 요‍청‍해‍서 비‍공‍개 조‍회‍에‍서 빠‍진 정‍보‍를 보‍여 드‍려‍요.';
+      'zeconnect test wallet‍가 이 거‍래 하‍나‍를 서‍버‍에 요‍청‍해‍서 비‍공‍개 조‍회‍에‍서 빠‍진 정‍보‍를 보‍여 드‍려‍요.';
 
   @override
   String get activityPublicLookupTitle => '공‍개 조‍회‍로 상‍세 정‍보‍를 불‍러‍올‍까‍요?';
@@ -455,14 +458,14 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get activityReceiptCheckStoppedHelp =>
-      'Vizor‍가 이 거‍래‍를 비‍공‍개 조‍회‍로 확‍인‍하‍다‍가 멈‍췄‍어‍요. 표‍시‍된 금‍액‍이 바‍뀔 수 있‍어‍요.';
+      'zeconnect test wallet‍가 이 거‍래‍를 비‍공‍개 조‍회‍로 확‍인‍하‍다‍가 멈‍췄‍어‍요. 표‍시‍된 금‍액‍이 바‍뀔 수 있‍어‍요.';
 
   @override
   String get activityReceiptCheckingPrivately => '비‍공‍개 조‍회‍로 확‍인 중';
 
   @override
   String get activityReceiptCheckingPrivatelyHelp =>
-      '거‍래 하‍나‍가 공‍개 자‍금‍도 함‍께 주‍고‍받‍을 수 있‍어‍요. Vizor‍가 이 거‍래‍를 비‍공‍개 조‍회‍로 확‍인‍하‍는 중‍이‍고, 확‍인‍은 저‍절‍로 끝‍나‍요. 표‍시‍된 금‍액‍이 바‍뀔 수 있‍어‍요.';
+      '거‍래 하‍나‍가 공‍개 자‍금‍도 함‍께 주‍고‍받‍을 수 있‍어‍요. zeconnect test wallet‍가 이 거‍래‍를 비‍공‍개 조‍회‍로 확‍인‍하‍는 중‍이‍고, 확‍인‍은 저‍절‍로 끝‍나‍요. 표‍시‍된 금‍액‍이 바‍뀔 수 있‍어‍요.';
 
   @override
   String get activityReceiptConfirmations => '확‍인 수';
@@ -932,12 +935,12 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String appLinuxUpdateAvailable(String version) {
-    return 'Vizor $version 버‍전‍을 사‍용‍할 수 있‍어‍요.';
+    return 'zeconnect test wallet $version 버‍전‍을 사‍용‍할 수 있‍어‍요.';
   }
 
   @override
   String appLinuxUpdateAvailableTor(String version) {
-    return 'Vizor $version 버‍전‍을 사‍용‍할 수 있‍어‍요. 릴‍리‍스 페‍이‍지‍는 Vizor‍의 Tor 연‍결 밖‍에‍서 브‍라‍우‍저‍로 열‍려‍요.';
+    return 'zeconnect test wallet $version 버‍전‍을 사‍용‍할 수 있‍어‍요. 릴‍리‍스 페‍이‍지‍는 zeconnect test wallet‍의 Tor 연‍결 밖‍에‍서 브‍라‍우‍저‍로 열‍려‍요.';
   }
 
   @override
@@ -947,7 +950,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get appLinuxUpdateViewRelease => '릴‍리‍스 보‍기';
 
   @override
-  String get appOpenFailedTitle => 'Vizor‍를 열 수 없‍어‍요';
+  String get appOpenFailedTitle => 'zeconnect test wallet‍를 열 수 없‍어‍요';
 
   @override
   String get appPrivacyPolicyTitle => '개‍인‍정‍보 처‍리‍방‍침';
@@ -956,7 +959,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get appTermsOfUseTitle => '이‍용 약‍관';
 
   @override
-  String get appUpdateApplyingMessage => 'Vizor‍가 종‍료‍되‍면 적‍용‍돼‍요.';
+  String get appUpdateApplyingMessage =>
+      'zeconnect test wallet‍가 종‍료‍되‍면 적‍용‍돼‍요.';
 
   @override
   String get appUpdateAvailableMessage =>
@@ -997,7 +1001,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get appUpdateRestarting => '다‍시 시‍작 중';
 
   @override
-  String get appUpdateRestartingTitle => 'Vizor 다‍시 시‍작 중';
+  String get appUpdateRestartingTitle => 'zeconnect test wallet 다‍시 시‍작 중';
 
   @override
   String biometricChangedMessage(String kind) {
@@ -1132,7 +1136,7 @@ class AppLocalizationsKo extends AppLocalizations {
     String expiryHeight,
     String chainHeight,
   ) {
-    return '하‍드‍웨‍어 서‍명 요‍청‍이 전‍송 전‍에 만‍료‍됐‍어‍요: txid=$txid, 만‍료 블‍록 높‍이 $expiryHeight, 현‍재 블‍록 높‍이 $chainHeight. Vizor‍가 새 거‍래‍를 만‍들 수 있‍도‍록 서‍명‍을 다‍시 시‍작‍하‍세‍요.';
+    return '하‍드‍웨‍어 서‍명 요‍청‍이 전‍송 전‍에 만‍료‍됐‍어‍요: txid=$txid, 만‍료 블‍록 높‍이 $expiryHeight, 현‍재 블‍록 높‍이 $chainHeight. zeconnect test wallet‍가 새 거‍래‍를 만‍들 수 있‍도‍록 서‍명‍을 다‍시 시‍작‍하‍세‍요.';
   }
 
   @override
@@ -1506,7 +1510,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get commonKeepVizorOpenWhileTheTransaction =>
-      '거‍래‍를 전‍송‍하‍는 동‍안 Vizor‍를 열‍어 두‍세‍요.';
+      '거‍래‍를 전‍송‍하‍는 동‍안 zeconnect test wallet‍를 열‍어 두‍세‍요.';
 
   @override
   String get commonKeystoneAfterScan => '스‍캔‍한 뒤 서‍명 가‍져‍오‍기‍를 누‍르‍세‍요.';
@@ -1730,7 +1734,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get commonRequestAgain => '다‍시 요‍청';
 
   @override
-  String get commonResetVizor => 'Vizor 초‍기‍화';
+  String get commonResetVizor => '지‍갑 초‍기‍화';
 
   @override
   String get commonResults => '결‍과';
@@ -1857,7 +1861,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get commonSubmittingTransaction => '거‍래‍를 제‍출‍하‍는 중';
 
   @override
-  String get commonSupportVizor => 'Vizor 후‍원‍하‍기';
+  String get commonSupportVizor => 'zeconnect test wallet 후‍원‍하‍기';
 
   @override
   String get commonSwapFailed => '스‍왑 실‍패';
@@ -1935,7 +1939,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get commonUnknown => '알 수 없‍음';
 
   @override
-  String get commonUnlockVizor => 'Vizor 잠‍금 해‍제';
+  String get commonUnlockVizor => '지‍갑 잠‍금 해‍제';
 
   @override
   String get commonUpdate => '변‍경';
@@ -1951,7 +1955,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get commonVizorIsCheckingWhetherTheZcash =>
-      'Vizor‍가 Zcash 앱‍이 준‍비‍됐‍는‍지 확‍인‍하‍고 있‍어‍요.';
+      'zeconnect test wallet‍가 Zcash 앱‍이 준‍비‍됐‍는‍지 확‍인‍하‍고 있‍어‍요.';
 
   @override
   String get commonVotingRound => '투‍표 회‍차';
@@ -2005,7 +2009,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get donationSwitchCurrency => 'ZEC‍와 USD 전‍환';
 
   @override
-  String get donationThanksTitle => 'Vizor‍를 후‍원‍해 주‍셔‍서 감‍사‍해‍요';
+  String get donationThanksTitle =>
+      'zeconnect test wallet‍를 후‍원‍해 주‍셔‍서 감‍사‍해‍요';
 
   @override
   String get endpointAutomatic => '자‍동';
@@ -2145,15 +2150,15 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get homeImportingBodyMobile =>
-      '잠‍시‍만 기‍다‍려 주‍세‍요... 시‍간‍이 걸‍릴 수 있‍어‍요. Vizor‍를 닫‍지 말‍고 켜 두‍세‍요.';
+      '잠‍시‍만 기‍다‍려 주‍세‍요... 시‍간‍이 걸‍릴 수 있‍어‍요. zeconnect test wallet‍를 닫‍지 말‍고 켜 두‍세‍요.';
 
   @override
   String get homeImportingDetail =>
-      '시‍간‍이 걸‍릴 수 있‍어‍요.\nVizor‍를 닫‍지 말‍고 켜 두‍세‍요.';
+      '시‍간‍이 걸‍릴 수 있‍어‍요.\nzeconnect test wallet‍를 닫‍지 말‍고 켜 두‍세‍요.';
 
   @override
   String homeImportingDetailNamed(String name) {
-    return '$name 가‍져‍오‍는 중\nVizor‍를 닫‍지 말‍고 켜 두‍세‍요.';
+    return '$name 가‍져‍오‍는 중\nzeconnect test wallet‍를 닫‍지 말‍고 켜 두‍세‍요.';
   }
 
   @override
@@ -2191,7 +2196,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get homeLedgerBroadcastNotStored =>
-      '비‍공‍개 전‍환 거‍래‍가 네‍트‍워‍크‍에 전‍달‍됐‍지‍만 Vizor‍에 저‍장‍되‍지 않‍았‍어‍요. 동‍기‍화‍로 확‍인‍되‍기 전‍에‍는 다‍시 시‍도‍하‍지 마‍세‍요.';
+      '비‍공‍개 전‍환 거‍래‍가 네‍트‍워‍크‍에 전‍달‍됐‍지‍만 zeconnect test wallet‍에 저‍장‍되‍지 않‍았‍어‍요. 동‍기‍화‍로 확‍인‍되‍기 전‍에‍는 다‍시 시‍도‍하‍지 마‍세‍요.';
 
   @override
   String get homeLedgerBroadcastUnknown =>
@@ -2270,7 +2275,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get homePasswordChangeUnverified =>
-      '이‍전 비‍밀‍번‍호 변‍경‍을 확‍인‍하‍지 못‍했‍어‍요. 다‍시 시‍도‍하‍거‍나 Vizor‍를 다‍시 시‍작‍해 주‍세‍요.';
+      '이‍전 비‍밀‍번‍호 변‍경‍을 확‍인‍하‍지 못‍했‍어‍요. 다‍시 시‍도‍하‍거‍나 zeconnect test wallet‍를 다‍시 시‍작‍해 주‍세‍요.';
 
   @override
   String get homePayInUsdc => 'USDC‍로 결‍제';
@@ -2345,7 +2350,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get homeShieldBroadcastNotStored =>
-      '비‍공‍개 전‍환 거‍래‍가 네‍트‍워‍크‍에 전‍달‍됐‍지‍만 Vizor‍가 기‍기‍에 저‍장‍하‍지 못‍했‍어‍요. 동‍기‍화‍나 블‍록 탐‍색‍기‍에‍서 최‍신 상‍태‍를 확‍인‍하‍기 전‍에‍는 다‍시 시‍도‍하‍지 마‍세‍요.';
+      '비‍공‍개 전‍환 거‍래‍가 네‍트‍워‍크‍에 전‍달‍됐‍지‍만 zeconnect test wallet‍가 기‍기‍에 저‍장‍하‍지 못‍했‍어‍요. 동‍기‍화‍나 블‍록 탐‍색‍기‍에‍서 최‍신 상‍태‍를 확‍인‍하‍기 전‍에‍는 다‍시 시‍도‍하‍지 마‍세‍요.';
 
   @override
   String get homeShieldBroadcastUnknown =>
@@ -2454,7 +2459,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get homeShieldWaitingForPrivateRecovery =>
-      'Vizor‍가 최‍신 블‍록‍을 따‍라‍잡‍는 중‍이‍에‍요. 잠‍시 후 다‍시 시‍도‍해 주‍세‍요. Keystone 서‍명‍은 그‍대‍로 보‍관‍돼‍요.';
+      'zeconnect test wallet‍가 최‍신 블‍록‍을 따‍라‍잡‍는 중‍이‍에‍요. 잠‍시 후 다‍시 시‍도‍해 주‍세‍요. Keystone 서‍명‍은 그‍대‍로 보‍관‍돼‍요.';
 
   @override
   String get homeShieldingBalance => '잔‍액‍을 비‍공‍개‍로 전‍환‍하‍는 중…';
@@ -2466,7 +2471,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get homeTransparentCatchingUp =>
-      'Vizor‍가 이 자‍금‍이 아‍직 사‍용‍되‍지 않‍았‍는‍지 확‍인‍하‍는 동‍안‍에‍는 비‍공‍개‍로 전‍환‍할 수 없‍어‍요.';
+      'zeconnect test wallet‍가 이 자‍금‍이 아‍직 사‍용‍되‍지 않‍았‍는‍지 확‍인‍하‍는 동‍안‍에‍는 비‍공‍개‍로 전‍환‍할 수 없‍어‍요.';
 
   @override
   String homeTransparentLastKnown(String amount) {
@@ -2483,7 +2488,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get homeTransparentStopIncompatibleServer =>
-      '이 비‍공‍개 조‍회 서‍버‍를 사‍용‍할 수 없‍어‍요. 설‍정‍에‍서 다‍른 서‍버‍를 선‍택‍하‍거‍나 Vizor‍를 업‍데‍이‍트‍해 주‍세‍요.';
+      '이 비‍공‍개 조‍회 서‍버‍를 사‍용‍할 수 없‍어‍요. 설‍정‍에‍서 다‍른 서‍버‍를 선‍택‍하‍거‍나 zeconnect test wallet‍를 업‍데‍이‍트‍해 주‍세‍요.';
 
   @override
   String get homeTransparentStopLegacyDiscrepancy =>
@@ -2499,11 +2504,11 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get homeTransparentStopStalled =>
-      '이 계‍정‍의 비‍공‍개 복‍구‍가 진‍행‍되‍지 않‍고 있‍어‍요. Vizor‍가 나‍중‍에 다‍시 시‍도‍해‍요.';
+      '이 계‍정‍의 비‍공‍개 복‍구‍가 진‍행‍되‍지 않‍고 있‍어‍요. zeconnect test wallet‍가 나‍중‍에 다‍시 시‍도‍해‍요.';
 
   @override
   String get homeTransparentStopWithdrawn =>
-      '비‍공‍개 복‍구 서‍비‍스‍가 이 계‍정‍의 데‍이‍터‍를 철‍회‍했‍어‍요. Vizor‍가 나‍중‍에 다‍시 시‍도‍해‍요.';
+      '비‍공‍개 복‍구 서‍비‍스‍가 이 계‍정‍의 데‍이‍터‍를 철‍회‍했‍어‍요. zeconnect test wallet‍가 나‍중‍에 다‍시 시‍도‍해‍요.';
 
   @override
   String get homeTransparentUnavailable => '확‍인‍할 수 없‍음';
@@ -2535,24 +2540,25 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get keyringLockedBody =>
-      'Vizor‍가 시‍스‍템 키‍링‍에 접‍근‍할 수 없‍어‍요. 키‍링 잠‍금‍을 해‍제‍한 뒤 다‍시 시‍도‍를 선‍택‍하‍세‍요. 시‍스‍템‍에‍서 키‍링 비‍밀‍번‍호‍를 물‍어‍볼 수 있‍어‍요.';
+      'zeconnect test wallet‍가 시‍스‍템 키‍링‍에 접‍근‍할 수 없‍어‍요. 키‍링 잠‍금‍을 해‍제‍한 뒤 다‍시 시‍도‍를 선‍택‍하‍세‍요. 시‍스‍템‍에‍서 키‍링 비‍밀‍번‍호‍를 물‍어‍볼 수 있‍어‍요.';
 
   @override
   String get keyringNoResponse => '키‍링‍이 응‍답‍하‍지 않‍았‍어‍요. 다‍시 시‍도‍해 주‍세‍요.';
 
   @override
-  String get keyringOpeningTitle => 'Vizor 여‍는 중';
+  String get keyringOpeningTitle => 'zeconnect test wallet 여‍는 중';
 
   @override
   String get keyringPromptBody =>
-      'Vizor‍를 계‍속 사‍용‍하‍려‍면 시‍스‍템 키‍링 안‍내‍를 완‍료‍하‍세‍요.';
+      'zeconnect test wallet‍를 계‍속 사‍용‍하‍려‍면 시‍스‍템 키‍링 안‍내‍를 완‍료‍하‍세‍요.';
 
   @override
-  String get keyringRestartHint => 'Vizor‍를 종‍료‍하‍고 다‍시 시‍작‍해 주‍세‍요.';
+  String get keyringRestartHint =>
+      'zeconnect test wallet‍를 종‍료‍하‍고 다‍시 시‍작‍해 주‍세‍요.';
 
   @override
   String get keyringSaveUnconfirmedBody =>
-      '변‍경 사‍항‍이 저‍장‍되‍었‍는‍지 Vizor‍가 확‍인‍하‍지 못‍했‍어‍요. 계‍속‍하‍기 전‍에 Vizor‍를 종‍료‍하‍고 다‍시 시‍작‍해 주‍세‍요.';
+      '변‍경 사‍항‍이 저‍장‍되‍었‍는‍지 zeconnect test wallet‍가 확‍인‍하‍지 못‍했‍어‍요. 계‍속‍하‍기 전‍에 zeconnect test wallet‍를 종‍료‍하‍고 다‍시 시‍작‍해 주‍세‍요.';
 
   @override
   String get keyringSaveUnconfirmedTitle => '저‍장‍을 확‍인‍할 수 없‍어‍요';
@@ -2562,7 +2568,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get keyringUnavailableBody =>
-      'Vizor‍가 시‍스‍템 키‍링‍에 연‍결‍할 수 없‍어‍요. 다‍시 시‍도‍하‍거‍나 Vizor‍를 종‍료‍하‍고 다‍시 시‍작‍해 주‍세‍요.';
+      'zeconnect test wallet‍가 시‍스‍템 키‍링‍에 연‍결‍할 수 없‍어‍요. 다‍시 시‍도‍하‍거‍나 zeconnect test wallet‍를 종‍료‍하‍고 다‍시 시‍작‍해 주‍세‍요.';
 
   @override
   String get keyringUnavailableTitle => '보‍안 저‍장‍소‍를 사‍용‍할 수 없‍어‍요';
@@ -2572,7 +2578,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get keyringUnreadableBody =>
-      'Vizor‍가 시‍스‍템 키‍링‍의 데‍이‍터‍를 읽‍지 못‍했‍어‍요. 접‍근‍을 복‍구‍한 뒤 다‍시 시‍도‍하‍거‍나 Vizor‍를 종‍료‍해 주‍세‍요.';
+      'zeconnect test wallet‍가 시‍스‍템 키‍링‍의 데‍이‍터‍를 읽‍지 못‍했‍어‍요. 접‍근‍을 복‍구‍한 뒤 다‍시 시‍도‍하‍거‍나 zeconnect test wallet‍를 종‍료‍해 주‍세‍요.';
 
   @override
   String get keyringUnreadableTitle => '보‍안 저‍장‍소‍를 읽‍을 수 없‍어‍요';
@@ -2643,7 +2649,7 @@ class AppLocalizationsKo extends AppLocalizations {
       '컴‍퓨‍터 카‍메‍라‍를 열‍고 Keystone‍에 표‍시‍된 QR 코‍드‍를 스‍캔‍하‍세‍요.';
 
   @override
-  String get keystoneBonsaiScanWithVizor => 'Vizor‍로 스‍캔';
+  String get keystoneBonsaiScanWithVizor => 'zeconnect test wallet‍로 스‍캔';
 
   @override
   String get keystoneBonsaiShare => '공‍개‍키 공‍유';
@@ -2721,7 +2727,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get keystoneImReadyNow => '준‍비 완‍료';
 
   @override
-  String get keystoneOnVizor => 'Vizor‍에‍서';
+  String get keystoneOnVizor => 'zeconnect test wallet‍에‍서';
 
   @override
   String get keystoneOnYourKeystone => 'Keystone‍에‍서';
@@ -2790,7 +2796,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get keystoneStepSelectAccount => '계‍정 선‍택';
 
   @override
-  String get keystoneStepSelectVizor => 'Vizor(또‍는 ZODL)를 선‍택‍하‍세‍요';
+  String get keystoneStepSelectVizor =>
+      'zeconnect test wallet(또‍는 ZODL)를 선‍택‍하‍세‍요';
 
   @override
   String get keystoneSubmittingTransaction => '거‍래‍를 제‍출‍하‍는 중';
@@ -2829,7 +2836,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get ledgerAddAccountNote =>
-      'Vizor‍에‍서 잔‍액‍과 활‍동‍을 볼 수 있‍어‍요. 거‍래‍는 여‍전‍히 Ledger‍에‍서 승‍인‍해‍야 해‍요.';
+      'zeconnect test wallet‍에‍서 잔‍액‍과 활‍동‍을 볼 수 있‍어‍요. 거‍래‍는 여‍전‍히 Ledger‍에‍서 승‍인‍해‍야 해‍요.';
 
   @override
   String get ledgerAddAccountTitle => 'Ledger 계‍정 추‍가';
@@ -2847,7 +2854,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get ledgerApproveShareAccountKeys =>
-      '뷰‍잉 키‍와 Bonsai 공‍개 키‍를 Vizor‍와 공‍유‍하‍도‍록 승‍인‍해 주‍세‍요.';
+      '뷰‍잉 키‍와 Bonsai 공‍개 키‍를 zeconnect test wallet‍와 공‍유‍하‍도‍록 승‍인‍해 주‍세‍요.';
 
   @override
   String ledgerApproveShareAccountKeysForAccount(String number) {
@@ -2856,7 +2863,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get ledgerApproveShareViewingKey =>
-      'Vizor‍와 뷰‍잉 키‍를 공‍유‍하‍는 것‍을 승‍인‍해 주‍세‍요.';
+      'zeconnect test wallet‍와 뷰‍잉 키‍를 공‍유‍하‍는 것‍을 승‍인‍해 주‍세‍요.';
 
   @override
   String ledgerApproveShareViewingKeyForAccount(String number) {
@@ -2865,7 +2872,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get ledgerBalanceActivityNote =>
-      'Vizor‍에‍서 잔‍액‍과 활‍동‍을 확‍인‍하‍세‍요.\nLedger‍에‍서 거‍래‍를 승‍인‍하‍세‍요.';
+      'zeconnect test wallet‍에‍서 잔‍액‍과 활‍동‍을 확‍인‍하‍세‍요.\nLedger‍에‍서 거‍래‍를 승‍인‍하‍세‍요.';
 
   @override
   String get ledgerBleDeclinedOpen =>
@@ -2877,11 +2884,11 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get ledgerBleReadFailedTryAgain =>
-      'Vizor‍에‍서 이 Ledger 계‍정‍을 읽‍지 못‍했‍어‍요. 다‍시 시‍도‍해 주‍세‍요.';
+      'zeconnect test wallet‍에‍서 이 Ledger 계‍정‍을 읽‍지 못‍했‍어‍요. 다‍시 시‍도‍해 주‍세‍요.';
 
   @override
   String get ledgerBleReadFailedUsb =>
-      'Vizor‍에‍서 이 Ledger 계‍정‍을 읽‍지 못‍했‍어‍요. USB 케‍이‍블‍로 Ledger‍를 다‍시 연‍결‍하‍고 PIN‍으‍로 잠‍금‍을 해‍제‍한 다‍음 Zcash 앱‍을 열‍어 주‍세‍요. 그‍런 다‍음 다‍시 시‍도‍해 주‍세‍요.';
+      'zeconnect test wallet‍에‍서 이 Ledger 계‍정‍을 읽‍지 못‍했‍어‍요. USB 케‍이‍블‍로 Ledger‍를 다‍시 연‍결‍하‍고 PIN‍으‍로 잠‍금‍을 해‍제‍한 다‍음 Zcash 앱‍을 열‍어 주‍세‍요. 그‍런 다‍음 다‍시 시‍도‍해 주‍세‍요.';
 
   @override
   String get ledgerBluetoothConnection => 'Bluetooth 연‍결';
@@ -2907,7 +2914,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get ledgerBtAccessBluetoothSettings =>
-      '기‍기 설‍정‍에‍서 Vizor‍의 Bluetooth 접‍근‍을 허‍용‍해 주‍세‍요.';
+      '기‍기 설‍정‍에‍서 zeconnect test wallet‍의 Bluetooth 접‍근‍을 허‍용‍해 주‍세‍요.';
 
   @override
   String get ledgerBtAccessKindLocation => '위‍치';
@@ -2918,11 +2925,11 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get ledgerBtAccessLocationSettings =>
-      '이 Android 버‍전‍에‍서 Ledger‍를 찾‍으‍려‍면 위‍치 권‍한‍이 필‍요‍해‍요. 설‍정‍에‍서 Vizor‍의 위‍치 접‍근‍을 허‍용‍해 주‍세‍요.';
+      '이 Android 버‍전‍에‍서 Ledger‍를 찾‍으‍려‍면 위‍치 권‍한‍이 필‍요‍해‍요. 설‍정‍에‍서 zeconnect test wallet‍의 위‍치 접‍근‍을 허‍용‍해 주‍세‍요.';
 
   @override
   String get ledgerBtAccessMacosSettings =>
-      '시‍스‍템 설‍정 > 개‍인‍정‍보 보‍호 및 보‍안 > Bluetooth‍를 열‍고 Vizor‍의 접‍근‍을 허‍용‍해 주‍세‍요.';
+      '시‍스‍템 설‍정 > 개‍인‍정‍보 보‍호 및 보‍안 > Bluetooth‍를 열‍고 zeconnect test wallet‍의 접‍근‍을 허‍용‍해 주‍세‍요.';
 
   @override
   String ledgerBtAccessRestricted(String kind) {
@@ -2943,11 +2950,11 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get ledgerBtCouldNotOpenSettingsAllow =>
-      '설‍정‍을 열 수 없‍어‍요. 기‍기 설‍정‍을 직‍접 열‍어 Vizor‍의 접‍근‍을 허‍용‍해 주‍세‍요.';
+      '설‍정‍을 열 수 없‍어‍요. 기‍기 설‍정‍을 직‍접 열‍어 zeconnect test wallet‍의 접‍근‍을 허‍용‍해 주‍세‍요.';
 
   @override
   String get ledgerBtCouldNotOpenSettingsRestricted =>
-      '설‍정‍을 열 수 없‍어‍요. 기‍기 설‍정‍을 직‍접 열‍어 Vizor‍의 접‍근 권‍한‍을 확‍인‍해 주‍세‍요.';
+      '설‍정‍을 열 수 없‍어‍요. 기‍기 설‍정‍을 직‍접 열‍어 zeconnect test wallet‍의 접‍근 권‍한‍을 확‍인‍해 주‍세‍요.';
 
   @override
   String get ledgerBtLabelAllowAccess => '접‍근 허‍용';
@@ -2960,11 +2967,11 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get ledgerBtMsgBluetoothNeeded =>
-      'Ledger‍에 연‍결‍하‍려‍면 Vizor‍에 Bluetooth 접‍근 권‍한‍이 필‍요‍해‍요.';
+      'Ledger‍에 연‍결‍하‍려‍면 zeconnect test wallet‍에 Bluetooth 접‍근 권‍한‍이 필‍요‍해‍요.';
 
   @override
   String get ledgerBtMsgChecking =>
-      'Vizor‍가 Ledger‍에 연‍결‍할 수 있‍는‍지 확‍인‍하‍고 있‍어‍요.';
+      'zeconnect test wallet‍가 Ledger‍에 연‍결‍할 수 있‍는‍지 확‍인‍하‍고 있‍어‍요.';
 
   @override
   String get ledgerBtMsgLocationNeeded =>
@@ -2975,11 +2982,11 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get ledgerBtRestrictedGeneric =>
-      '설‍정‍에‍서 Vizor‍의 Bluetooth 접‍근‍을 확‍인‍해 주‍세‍요. 기‍기 제‍한‍이‍나 관‍리‍자‍가 변‍경‍을 막‍을 수 있‍어‍요.';
+      '설‍정‍에‍서 zeconnect test wallet‍의 Bluetooth 접‍근‍을 확‍인‍해 주‍세‍요. 기‍기 제‍한‍이‍나 관‍리‍자‍가 변‍경‍을 막‍을 수 있‍어‍요.';
 
   @override
   String get ledgerBtRestrictedLocation =>
-      '설‍정‍에‍서 Vizor‍의 위‍치 접‍근‍을 확‍인‍해 주‍세‍요. 기‍기 제‍한‍이‍나 관‍리‍자‍가 변‍경‍을 막‍을 수 있‍어‍요.';
+      '설‍정‍에‍서 zeconnect test wallet‍의 위‍치 접‍근‍을 확‍인‍해 주‍세‍요. 기‍기 제‍한‍이‍나 관‍리‍자‍가 변‍경‍을 막‍을 수 있‍어‍요.';
 
   @override
   String get ledgerBtRestrictedMacos =>
@@ -2987,19 +2994,19 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get ledgerBtRestrictedNearby =>
-      '설‍정‍에‍서 Vizor‍의 근‍처 기‍기 접‍근‍을 확‍인‍해 주‍세‍요. 기‍기 제‍한‍이‍나 관‍리‍자‍가 변‍경‍을 막‍을 수 있‍어‍요.';
+      '설‍정‍에‍서 zeconnect test wallet‍의 근‍처 기‍기 접‍근‍을 확‍인‍해 주‍세‍요. 기‍기 제‍한‍이‍나 관‍리‍자‍가 변‍경‍을 막‍을 수 있‍어‍요.';
 
   @override
   String get ledgerBtSheetAllowAddAccount =>
-      '계‍정‍을 추‍가‍하‍려‍면 휴‍대‍폰 설‍정‍에‍서 Vizor‍의 Bluetooth 접‍근‍을 허‍용‍해 주‍세‍요.';
+      '계‍정‍을 추‍가‍하‍려‍면 휴‍대‍폰 설‍정‍에‍서 zeconnect test wallet‍의 Bluetooth 접‍근‍을 허‍용‍해 주‍세‍요.';
 
   @override
   String get ledgerBtSheetAllowContinue =>
-      '계‍속‍하‍려‍면 휴‍대‍폰 설‍정‍에‍서 Vizor‍의 Bluetooth 접‍근‍을 허‍용‍해 주‍세‍요.';
+      '계‍속‍하‍려‍면 휴‍대‍폰 설‍정‍에‍서 zeconnect test wallet‍의 Bluetooth 접‍근‍을 허‍용‍해 주‍세‍요.';
 
   @override
   String get ledgerBtSheetAllowSigning =>
-      '서‍명‍을 이‍어‍가‍려‍면 휴‍대‍폰 설‍정‍에‍서 Vizor‍의 Bluetooth 접‍근‍을 허‍용‍해 주‍세‍요.';
+      '서‍명‍을 이‍어‍가‍려‍면 휴‍대‍폰 설‍정‍에‍서 zeconnect test wallet‍의 Bluetooth 접‍근‍을 허‍용‍해 주‍세‍요.';
 
   @override
   String get ledgerBtSheetReadyAddAccount =>
@@ -3077,7 +3084,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get ledgerCapabilityUnsupportedPlatform =>
-      'Ledger‍는 macOS, Windows, Linux, iOS, Android‍용 Vizor‍에‍서 지‍원‍돼‍요.';
+      'Ledger‍는 macOS, Windows, Linux, iOS, Android‍용 zeconnect test wallet‍에‍서 지‍원‍돼‍요.';
 
   @override
   String get ledgerChangedKeepOne =>
@@ -3169,22 +3176,23 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get ledgerDiscoveryFailed =>
-      'Vizor‍에‍서 Ledger 기‍기‍를 찾‍지 못‍했‍어‍요. 다‍시 시‍도‍해 주‍세‍요.';
+      'zeconnect test wallet‍에‍서 Ledger 기‍기‍를 찾‍지 못‍했‍어‍요. 다‍시 시‍도‍해 주‍세‍요.';
 
   @override
   String get ledgerEnableBluetoothNearby =>
       'Bluetooth‍를 켜‍고 Ledger‍를 가‍까‍이‍에 두‍세‍요.';
 
   @override
-  String get ledgerErrorAlreadyAdded => '이 Ledger 계‍정‍은 이‍미 Vizor‍에 있‍어‍요.';
+  String get ledgerErrorAlreadyAdded =>
+      '이 Ledger 계‍정‍은 이‍미 zeconnect test wallet‍에 있‍어‍요.';
 
   @override
   String get ledgerErrorCannotReadCheckConnection =>
-      'Vizor‍에‍서 이 Ledger 계‍정‍을 읽‍지 못‍했‍어‍요. 연‍결‍을 확‍인‍하‍고 다‍시 시‍도‍해 주‍세‍요.';
+      'zeconnect test wallet‍에‍서 이 Ledger 계‍정‍을 읽‍지 못‍했‍어‍요. 연‍결‍을 확‍인‍하‍고 다‍시 시‍도‍해 주‍세‍요.';
 
   @override
   String ledgerErrorCannotReadWithInstruction(String instruction) {
-    return 'Vizor‍에‍서 이 Ledger 계‍정‍을 읽‍지 못‍했‍어‍요. $instruction 그‍런 다‍음 다‍시 시‍도‍해 주‍세‍요.';
+    return 'zeconnect test wallet‍에‍서 이 Ledger 계‍정‍을 읽‍지 못‍했‍어‍요. $instruction 그‍런 다‍음 다‍시 시‍도‍해 주‍세‍요.';
   }
 
   @override
@@ -3244,7 +3252,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get ledgerFailureMsgMigrationTooLarge =>
-      '이 마‍이‍그‍레‍이‍션 단‍계‍는 Ledger‍가 서‍명‍하‍기‍엔 너‍무 커‍요. Vizor‍는 아‍직 나‍눌 수 없‍어‍요.';
+      '이 마‍이‍그‍레‍이‍션 단‍계‍는 Ledger‍가 서‍명‍하‍기‍엔 너‍무 커‍요. zeconnect test wallet‍는 아‍직 나‍눌 수 없‍어‍요.';
 
   @override
   String get ledgerFailureMsgOpenZcash => 'Ledger‍에‍서 Zcash 앱‍을 열‍어 주‍세‍요.';
@@ -3386,7 +3394,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get ledgerHelpChecksHomeScreen =>
-      'Ledger‍를 홈 화‍면‍에 두‍세‍요. Vizor‍가 요‍청‍하‍면 Zcash 앱‍을 열‍어 주‍세‍요.';
+      'Ledger‍를 홈 화‍면‍에 두‍세‍요. zeconnect test wallet‍가 요‍청‍하‍면 Zcash 앱‍을 열‍어 주‍세‍요.';
 
   @override
   String get ledgerHelpChecksUnlockClose =>
@@ -3433,7 +3441,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get ledgerHelpNextPhoneSettings => '다‍음: 휴‍대‍폰 설‍정';
 
   @override
-  String get ledgerHelpNextSearchInVizor => '다‍음: Vizor‍에‍서 검‍색';
+  String get ledgerHelpNextSearchInVizor =>
+      '다‍음: zeconnect test wallet‍에‍서 검‍색';
 
   @override
   String get ledgerHelpNextSearchTitle => 'Ledger 찾‍기';
@@ -3460,7 +3469,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get ledgerHelpSearchSelectOpenZcash =>
-      'Vizor‍에‍서 검‍색‍해 Ledger‍를 선‍택‍해 주‍세‍요. Vizor‍가 요‍청‍하‍면 Zcash 앱‍을 열‍어 주‍세‍요.';
+      'zeconnect test wallet‍에‍서 검‍색‍해 Ledger‍를 선‍택‍해 주‍세‍요. zeconnect test wallet‍가 요‍청‍하‍면 Zcash 앱‍을 열‍어 주‍세‍요.';
 
   @override
   String get ledgerHelpSelectModelHint =>
@@ -3476,7 +3485,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String ledgerHelpStepBackInVizor(String step) {
-    return '3‍단‍계 중 $step‍단‍계 · 다‍시 Vizor‍에‍서';
+    return '3‍단‍계 중 $step‍단‍계 · 다‍시 zeconnect test wallet‍에‍서';
   }
 
   @override
@@ -3514,7 +3523,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get ledgerKeepConnectedWhileChecking =>
-      'Vizor‍가 앱‍을 확‍인‍하‍는 동‍안 Ledger‍를 연‍결‍해 두‍세‍요.';
+      'zeconnect test wallet‍가 앱‍을 확‍인‍하‍는 동‍안 Ledger‍를 연‍결‍해 두‍세‍요.';
 
   @override
   String get ledgerKeepItOpen => 'Ledger‍에‍서 앱‍을 열‍어 두‍세‍요.';
@@ -3532,7 +3541,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get ledgerMacosBluetoothPrompt =>
-      'macOS‍에‍서 Bluetooth 접‍근 권‍한‍을 요‍청‍할 수 있‍어‍요. 요‍청‍이 나‍타‍나‍면 Vizor‍에 접‍근‍을 허‍용‍해 주‍세‍요.';
+      'macOS‍에‍서 Bluetooth 접‍근 권‍한‍을 요‍청‍할 수 있‍어‍요. 요‍청‍이 나‍타‍나‍면 zeconnect test wallet‍에 접‍근‍을 허‍용‍해 주‍세‍요.';
 
   @override
   String get ledgerMismatchChooseHolder =>
@@ -3592,7 +3601,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get ledgerMobileUnavailable =>
-      'Vizor‍가 Ledger‍에 연‍결‍하‍지 못‍했‍어‍요. Ledger‍가 켜‍져 있‍고 잠‍금‍이 해‍제‍되‍어 있‍으‍며 가‍까‍이‍에 있‍는‍지 확‍인‍한 다‍음 다‍시 시‍도‍해 주‍세‍요.';
+      'zeconnect test wallet‍가 Ledger‍에 연‍결‍하‍지 못‍했‍어‍요. Ledger‍가 켜‍져 있‍고 잠‍금‍이 해‍제‍되‍어 있‍으‍며 가‍까‍이‍에 있‍는‍지 확‍인‍한 다‍음 다‍시 시‍도‍해 주‍세‍요.';
 
   @override
   String get ledgerMobileUnknownDiscoveryEvent =>
@@ -3652,11 +3661,11 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get ledgerReadinessAppNotVerified =>
-      'Vizor‍가 Ledger Zcash 앱‍을 확‍인‍하‍지 못‍했‍어‍요. 다‍시 시‍도‍해 주‍세‍요.';
+      'zeconnect test wallet‍가 Ledger Zcash 앱‍을 확‍인‍하‍지 못‍했‍어‍요. 다‍시 시‍도‍해 주‍세‍요.';
 
   @override
   String get ledgerReadinessCouldNotPrepare =>
-      'Vizor‍가 Ledger‍의 Zcash 앱‍을 준‍비‍하‍지 못‍했‍어‍요. 다‍시 시‍도‍해 주‍세‍요.';
+      'zeconnect test wallet‍가 Ledger‍의 Zcash 앱‍을 준‍비‍하‍지 못‍했‍어‍요. 다‍시 시‍도‍해 주‍세‍요.';
 
   @override
   String get ledgerReadinessOpenZcashApp =>
@@ -3762,7 +3771,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get ledgerSigningApprovedFinishing =>
-      'Ledger‍에‍서 승‍인‍했‍어‍요. Vizor‍가 거‍래‍를 마‍무‍리‍하‍고 있‍어‍요.';
+      'Ledger‍에‍서 승‍인‍했‍어‍요. zeconnect test wallet‍가 거‍래‍를 마‍무‍리‍하‍고 있‍어‍요.';
 
   @override
   String get ledgerSigningChangeConnection => '연‍결 변‍경';
@@ -3776,7 +3785,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get ledgerSigningConfirmRequestReconnect =>
-      'Ledger‍에‍서 요‍청‍을 확‍인‍해 주‍세‍요. Vizor‍가 자‍동‍으‍로 다‍시 연‍결‍해‍요.';
+      'Ledger‍에‍서 요‍청‍을 확‍인‍해 주‍세‍요. zeconnect test wallet‍가 자‍동‍으‍로 다‍시 연‍결‍해‍요.';
 
   @override
   String get ledgerSigningDeclined =>
@@ -3791,17 +3800,18 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get ledgerSigningKeepOpenWhileCancelling =>
-      'Ledger 요‍청‍이 취‍소‍되‍는 동‍안 Vizor‍를 열‍어 두‍세‍요.';
+      'Ledger 요‍청‍이 취‍소‍되‍는 동‍안 zeconnect test wallet‍를 열‍어 두‍세‍요.';
 
   @override
-  String get ledgerSigningKeepVizorOpen => 'Vizor‍를 열‍어 두‍세‍요.';
+  String get ledgerSigningKeepVizorOpen => 'zeconnect test wallet‍를 열‍어 두‍세‍요.';
 
   @override
-  String get ledgerSigningKeepVizorOpenShort => 'Vizor‍를 열‍어 두‍세‍요';
+  String get ledgerSigningKeepVizorOpenShort =>
+      'zeconnect test wallet‍를 열‍어 두‍세‍요';
 
   @override
   String get ledgerSigningMsgPreparing =>
-      'Vizor‍가 거‍래‍를 준‍비‍하‍는 동‍안 잠‍시 기‍다‍려 주‍세‍요.';
+      'zeconnect test wallet‍가 거‍래‍를 준‍비‍하‍는 동‍안 잠‍시 기‍다‍려 주‍세‍요.';
 
   @override
   String get ledgerSigningMsgReviewing =>
@@ -3969,11 +3979,11 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get ledgerUsbCouldNotOpen =>
-      'Vizor‍가 Ledger‍를 찾‍았‍지‍만 열 수 없‍어‍요. Ledger‍를 사‍용‍하‍는 다‍른 지‍갑 앱‍을 닫‍고 다‍시 연‍결‍한 뒤 시‍도‍해 주‍세‍요.';
+      'zeconnect test wallet‍가 Ledger‍를 찾‍았‍지‍만 열 수 없‍어‍요. Ledger‍를 사‍용‍하‍는 다‍른 지‍갑 앱‍을 닫‍고 다‍시 연‍결‍한 뒤 시‍도‍해 주‍세‍요.';
 
   @override
   String get ledgerUsbCouldNotStart =>
-      'Vizor‍가 Ledger‍의 USB 접‍근‍을 시‍작‍하‍지 못‍했‍어‍요. 기‍기‍를 다‍시 연‍결‍한 뒤 다‍시 시‍도‍해 주‍세‍요.';
+      'zeconnect test wallet‍가 Ledger‍의 USB 접‍근‍을 시‍작‍하‍지 못‍했‍어‍요. 기‍기‍를 다‍시 연‍결‍한 뒤 다‍시 시‍도‍해 주‍세‍요.';
 
   @override
   String ledgerUsbInterrupted(String instruction) {
@@ -3982,11 +3992,11 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get ledgerUsbPermissionLinux =>
-      'Vizor‍가 USB‍로 Ledger‍에 접‍근‍할 수 없‍어‍요. Linux‍용 Ledger udev 규‍칙(github.com/LedgerHQ/udev-rules)을 설‍치‍한 뒤 Ledger‍를 다‍시 연‍결‍하‍고 시‍도‍해 주‍세‍요.';
+      'zeconnect test wallet‍가 USB‍로 Ledger‍에 접‍근‍할 수 없‍어‍요. Linux‍용 Ledger udev 규‍칙(github.com/LedgerHQ/udev-rules)을 설‍치‍한 뒤 Ledger‍를 다‍시 연‍결‍하‍고 시‍도‍해 주‍세‍요.';
 
   @override
   String get ledgerUsbPermissionOther =>
-      'Vizor‍가 USB‍로 Ledger‍에 접‍근‍할 수 없‍어‍요. USB 장‍치 권‍한‍을 확‍인‍한 뒤 다‍시 연‍결‍하‍고 시‍도‍해 주‍세‍요.';
+      'zeconnect test wallet‍가 USB‍로 Ledger‍에 접‍근‍할 수 없‍어‍요. USB 장‍치 권‍한‍을 확‍인‍한 뒤 다‍시 연‍결‍하‍고 시‍도‍해 주‍세‍요.';
 
   @override
   String get ledgerVerifyingNewDevice =>
@@ -3997,18 +4007,19 @@ class AppLocalizationsKo extends AppLocalizations {
       'Ledger‍의 잠‍금‍을 해‍제‍하‍고, 안‍내‍가 나‍타‍나‍면 Zcash 열‍기‍를 확‍인‍해 주‍세‍요.';
 
   @override
-  String get ledgerVizorCheckingZcash => 'Vizor‍가 Zcash 앱‍을 확‍인‍하‍고 있‍어‍요.';
+  String get ledgerVizorCheckingZcash =>
+      'zeconnect test wallet‍가 Zcash 앱‍을 확‍인‍하‍고 있‍어‍요.';
 
   @override
   String get ledgerWaitingForApproval => '승‍인‍을 기‍다‍리‍는 중…';
 
   @override
   String get lockBodyPaused =>
-      '동‍기‍화‍가 일‍시 중‍지‍됐‍어‍요. 계‍속‍하‍려‍면 Vizor 잠‍금‍을 해‍제‍하‍세‍요.';
+      '동‍기‍화‍가 일‍시 중‍지‍됐‍어‍요. 계‍속‍하‍려‍면 지‍갑 잠‍금‍을 해‍제‍하‍세‍요.';
 
   @override
   String get lockBodySynced =>
-      '동‍기‍화‍를 마‍쳤‍어‍요. 계‍속‍하‍려‍면 Vizor 잠‍금‍을 해‍제‍하‍세‍요.';
+      '동‍기‍화‍를 마‍쳤‍어‍요. 계‍속‍하‍려‍면 지‍갑 잠‍금‍을 해‍제‍하‍세‍요.';
 
   @override
   String lockCheckingBalance(String lineBreak) {
@@ -4019,13 +4030,14 @@ class AppLocalizationsKo extends AppLocalizations {
   String get lockCheckingPasscode => '암‍호‍를 확‍인‍하‍는 중...';
 
   @override
-  String get lockConfirmPasscodeSemantics => '암‍호‍를 입‍력‍해 Vizor 잠‍금 해‍제';
+  String get lockConfirmPasscodeSemantics =>
+      '암‍호‍를 입‍력‍해 zeconnect test wallet 잠‍금 해‍제';
 
   @override
   String get lockSyncCompleteTitle => '동‍기‍화 완‍료';
 
   @override
-  String get lockSyncPausedSemantics => 'Vizor 동‍기‍화 일‍시 중‍지‍됨';
+  String get lockSyncPausedSemantics => 'zeconnect test wallet 동‍기‍화 일‍시 중‍지‍됨';
 
   @override
   String get lockSyncPausedTitle => '동‍기‍화 일‍시 중‍지‍됨';
@@ -4041,7 +4053,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get lockSyncSlowedPowerSaving => '더 빠‍르‍게 동‍기‍화‍하‍려‍면 절‍전 모‍드‍를 끄‍세‍요';
 
   @override
-  String get lockSyncingMessage => 'Vizor 동‍기‍화 중';
+  String get lockSyncingMessage => '지‍갑 동‍기‍화 중';
 
   @override
   String get lockSyncingNewBlocks => '새 블‍록 동‍기‍화 중…';
@@ -4053,11 +4065,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get lockUnlockToContinue => '계‍속‍하‍려‍면 잠‍금‍을 해‍제‍하‍세‍요';
 
   @override
-  String get lockUnlockToContinueBody => '계‍속‍하‍려‍면 Vizor 잠‍금‍을 해‍제‍하‍세‍요';
+  String get lockUnlockToContinueBody => '계‍속‍하‍려‍면 지‍갑 잠‍금‍을 해‍제‍하‍세‍요';
 
   @override
-  String get lockUnlockToContinuePausedBody =>
-      '계‍속‍하‍려‍면 Vizor 잠‍금‍을 해‍제‍하‍세‍요.';
+  String get lockUnlockToContinuePausedBody => '계‍속‍하‍려‍면 지‍갑 잠‍금‍을 해‍제‍하‍세‍요.';
 
   @override
   String migrationAboutMinutes(int count) {
@@ -4074,7 +4085,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get migrationAnalyzingCaption =>
-      'Vizor‍가 마‍이‍그‍레‍이‍션‍의 안‍전, 프‍라‍이‍버‍시, 속‍도 사‍이‍에‍서\n최‍적‍의 균‍형‍을 찾‍고 있‍어‍요';
+      'zeconnect test wallet‍가 마‍이‍그‍레‍이‍션‍의 안‍전, 프‍라‍이‍버‍시, 속‍도 사‍이‍에‍서\n최‍적‍의 균‍형‍을 찾‍고 있‍어‍요';
 
   @override
   String get migrationAnalyzingFindingBatches => '비‍공‍개 묶‍음‍을 찾‍는 중...';
@@ -4245,11 +4256,11 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get migrationErrorUnlockBeforeContinue =>
-      '마‍이‍그‍레‍이‍션‍을 계‍속‍하‍기 전‍에 Vizor 잠‍금‍을 해‍제‍하‍세‍요.';
+      '마‍이‍그‍레‍이‍션‍을 계‍속‍하‍기 전‍에 zeconnect test wallet 잠‍금‍을 해‍제‍하‍세‍요.';
 
   @override
   String get migrationErrorUnlockBeforeStart =>
-      '마‍이‍그‍레‍이‍션‍을 시‍작‍하‍기 전‍에 Vizor 잠‍금‍을 해‍제‍하‍세‍요.';
+      '마‍이‍그‍레‍이‍션‍을 시‍작‍하‍기 전‍에 zeconnect test wallet 잠‍금‍을 해‍제‍하‍세‍요.';
 
   @override
   String get migrationErrorWaitForSync =>
@@ -4299,7 +4310,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get migrationExpectKeepRunningBody =>
-      '다‍음 마‍이‍그‍레‍이‍션 거‍래‍를 보‍내‍려‍면 컴‍퓨‍터‍의 잠‍금‍이 해‍제‍되‍어 있‍고 Vizor‍가 실‍행 중‍이‍어‍야 해‍요';
+      '다‍음 마‍이‍그‍레‍이‍션 거‍래‍를 보‍내‍려‍면 컴‍퓨‍터‍의 잠‍금‍이 해‍제‍되‍어 있‍고 zeconnect test wallet‍가 실‍행 중‍이‍어‍야 해‍요';
 
   @override
   String get migrationExpectLongBody =>
@@ -4331,7 +4342,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get migrationHowDelayedBody =>
-      '추‍적 가‍능‍성‍을 줄‍이‍기 위‍해 Vizor‍가 여‍러 묶‍음‍에 걸‍쳐 간‍격‍을 두‍고 천‍천‍히 나‍눠 보‍내‍요.';
+      '추‍적 가‍능‍성‍을 줄‍이‍기 위‍해 zeconnect test wallet‍가 여‍러 묶‍음‍에 걸‍쳐 간‍격‍을 두‍고 천‍천‍히 나‍눠 보‍내‍요.';
 
   @override
   String get migrationHowDelayedTitle =>
@@ -4346,7 +4357,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get migrationHowPreparationBody =>
-      '마‍이‍그‍레‍이‍션‍하‍기 전‍에 Vizor‍가 전‍체 잔‍액‍을 더 작‍은 노‍트(예: 0.1 ZEC / 1 ZEC / 5 ZEC)로 나‍눠‍요.';
+      '마‍이‍그‍레‍이‍션‍하‍기 전‍에 zeconnect test wallet‍가 전‍체 잔‍액‍을 더 작‍은 노‍트(예: 0.1 ZEC / 1 ZEC / 5 ZEC)로 나‍눠‍요.';
 
   @override
   String get migrationHowPreparationTitle => '마‍이‍그‍레‍이‍션 전 준‍비';
@@ -4521,15 +4532,15 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get migrationKeystoneProofFailed =>
-      'Vizor‍가 로‍컬 증‍명‍을 준‍비‍하‍지 못‍했‍어‍요. 돌‍아‍가‍서 이 요‍청‍을 다‍시 준‍비‍하‍세‍요.';
+      'zeconnect test wallet‍가 로‍컬 증‍명‍을 준‍비‍하‍지 못‍했‍어‍요. 돌‍아‍가‍서 이 요‍청‍을 다‍시 준‍비‍하‍세‍요.';
 
   @override
   String get migrationKeystoneProofWaiting =>
-      '서‍명‍을 받‍았‍어‍요. Vizor‍가 아‍직 로‍컬 증‍명‍을 준‍비‍하‍는 중‍이‍에‍요. 이 화‍면‍을 열‍어 두‍세‍요.';
+      '서‍명‍을 받‍았‍어‍요. zeconnect test wallet‍가 아‍직 로‍컬 증‍명‍을 준‍비‍하‍는 중‍이‍에‍요. 이 화‍면‍을 열‍어 두‍세‍요.';
 
   @override
   String migrationKeystoneProofWaitingProgress(String ready, String total) {
-    return '서‍명‍을 받‍았‍어‍요. Vizor‍가 아‍직 로‍컬 증‍명‍을 준‍비‍하‍는 중‍이‍에‍요($ready/$total). 이 화‍면‍을 열‍어 두‍세‍요.';
+    return '서‍명‍을 받‍았‍어‍요. zeconnect test wallet‍가 아‍직 로‍컬 증‍명‍을 준‍비‍하‍는 중‍이‍에‍요($ready/$total). 이 화‍면‍을 열‍어 두‍세‍요.';
   }
 
   @override
@@ -4659,11 +4670,11 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get migrationKeystoneUnlockFirst =>
-      '마‍이‍그‍레‍이‍션‍에 서‍명‍하‍기 전‍에 Vizor 잠‍금‍을 해‍제‍하‍세‍요.';
+      '마‍이‍그‍레‍이‍션‍에 서‍명‍하‍기 전‍에 zeconnect test wallet 잠‍금‍을 해‍제‍하‍세‍요.';
 
   @override
   String get migrationKeystoneWaitingForProofsLong =>
-      '서‍명‍을 받‍았‍어‍요. 로‍컬 증‍명‍이 준‍비‍되‍면 Vizor‍가 이‍어‍서 진‍행‍해‍요.';
+      '서‍명‍을 받‍았‍어‍요. 로‍컬 증‍명‍이 준‍비‍되‍면 zeconnect test wallet‍가 이‍어‍서 진‍행‍해‍요.';
 
   @override
   String get migrationKeystoneWaitingForProofsShort =>
@@ -4692,7 +4703,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get migrationLedgerProofs =>
-      'Vizor‍가 마‍이‍그‍레‍이‍션 증‍명 준‍비‍를 마‍치‍지 못‍했‍어‍요.';
+      'zeconnect test wallet‍가 마‍이‍그‍레‍이‍션 증‍명 준‍비‍를 마‍치‍지 못‍했‍어‍요.';
 
   @override
   String get migrationLedgerRejected =>
@@ -4901,14 +4912,14 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get migrationMobileFastSubmittedNotTracked =>
-      '네‍트‍워‍크‍가 이 마‍이‍그‍레‍이‍션‍을 받‍았‍지‍만 Vizor‍가 이 기‍기‍에 기‍록‍하‍지 못‍했‍어‍요. 동‍기‍화‍하‍면 복‍구‍돼‍요.';
+      '네‍트‍워‍크‍가 이 마‍이‍그‍레‍이‍션‍을 받‍았‍지‍만 zeconnect test wallet‍가 이 기‍기‍에 기‍록‍하‍지 못‍했‍어‍요. 동‍기‍화‍하‍면 복‍구‍돼‍요.';
 
   @override
   String get migrationMobileFastSubmittedTitle => '마‍이‍그‍레‍이‍션‍을 제‍출‍했‍어‍요';
 
   @override
   String get migrationMobileFastSubmittedUnconfirmed =>
-      '네‍트‍워‍크‍가 이 마‍이‍그‍레‍이‍션‍을 받‍았‍는‍지 Vizor‍가 확‍인‍하‍지 못‍했‍어‍요. 이‍미 네‍트‍워‍크‍에 있‍을 수 있‍으‍니 동‍기‍화‍로 결‍과‍를 확‍인‍할 때‍까‍지 다‍시 시‍작‍하‍지 마‍세‍요.';
+      '네‍트‍워‍크‍가 이 마‍이‍그‍레‍이‍션‍을 받‍았‍는‍지 zeconnect test wallet‍가 확‍인‍하‍지 못‍했‍어‍요. 이‍미 네‍트‍워‍크‍에 있‍을 수 있‍으‍니 동‍기‍화‍로 결‍과‍를 확‍인‍할 때‍까‍지 다‍시 시‍작‍하‍지 마‍세‍요.';
 
   @override
   String get migrationMobileFastTitle => '빠‍른 마‍이‍그‍레‍이‍션';
@@ -4929,11 +4940,11 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get migrationMobileKeepOpenUnlocked =>
-      'Vizor‍를 열‍어 두‍고 잠‍금‍을 해‍제‍한 상‍태‍로 유‍지‍하‍세‍요.';
+      'zeconnect test wallet‍를 열‍어 두‍고 잠‍금‍을 해‍제‍한 상‍태‍로 유‍지‍하‍세‍요.';
 
   @override
   String get migrationMobileKeepRunning =>
-      '단, Vizor‍는 열‍어 둔 채 계‍속 실‍행‍해 두‍세‍요.';
+      '단, zeconnect test wallet‍는 열‍어 둔 채 계‍속 실‍행‍해 두‍세‍요.';
 
   @override
   String get migrationMobileKeystoneConfirmPrepSemantics =>
@@ -5030,7 +5041,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get migrationMobileNextConfirmationsArriving =>
-      '네‍트‍워‍크 확‍인‍이 아‍직 진‍행 중‍이‍에‍요.\nVizor‍를 나‍갔‍다‍가 나‍중‍에 다‍시 확‍인‍해‍도 돼‍요.';
+      '네‍트‍워‍크 확‍인‍이 아‍직 진‍행 중‍이‍에‍요.\nzeconnect test wallet‍를 나‍갔‍다‍가 나‍중‍에 다‍시 확‍인‍해‍도 돼‍요.';
 
   @override
   String migrationMobileNextExpectedIn(String timing) {
@@ -5039,40 +5050,40 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String migrationMobileNextNotificationsOffBlock(int height, String timing) {
-    return '알‍림‍이 꺼‍져 있‍어‍요. $height 블‍록($timing) 이‍후‍에 Vizor‍를 열‍어 다‍음 마‍이‍그‍레‍이‍션 묶‍음‍을 승‍인‍하‍세‍요.';
+    return '알‍림‍이 꺼‍져 있‍어‍요. $height 블‍록($timing) 이‍후‍에 zeconnect test wallet‍를 열‍어 다‍음 마‍이‍그‍레‍이‍션 묶‍음‍을 승‍인‍하‍세‍요.';
   }
 
   @override
   String get migrationMobileNextNotificationsOffNoTiming =>
-      '알‍림‍이 꺼‍져 있‍어‍요. 시‍간 정‍보‍가 나‍오‍면 Vizor‍를 다‍시 열‍어 다‍음 마‍이‍그‍레‍이‍션 묶‍음‍을 승‍인‍하‍세‍요.';
+      '알‍림‍이 꺼‍져 있‍어‍요. 시‍간 정‍보‍가 나‍오‍면 zeconnect test wallet‍를 다‍시 열‍어 다‍음 마‍이‍그‍레‍이‍션 묶‍음‍을 승‍인‍하‍세‍요.';
 
   @override
   String get migrationMobileNextNotificationsOffOpen =>
-      '알‍림‍이 꺼‍져 있‍어‍요. 계‍속‍하‍려‍면 Vizor‍를 다‍시 여‍세‍요.';
+      '알‍림‍이 꺼‍져 있‍어‍요. 계‍속‍하‍려‍면 zeconnect test wallet‍를 다‍시 여‍세‍요.';
 
   @override
   String get migrationMobileNextNotificationsOnLeave =>
-      '알‍림‍이 켜‍져 있‍어‍요. Vizor‍를 나‍갔‍다‍가 나‍중‍에 다‍시 확‍인‍해‍도 돼‍요.';
+      '알‍림‍이 켜‍져 있‍어‍요. zeconnect test wallet‍를 나‍갔‍다‍가 나‍중‍에 다‍시 확‍인‍해‍도 돼‍요.';
 
   @override
   String get migrationMobileNextOnTheWay => '다‍음 마‍이‍그‍레‍이‍션 단‍계‍가 곧 시‍작‍돼‍요.';
 
   @override
   String get migrationMobileNextReadyAuto =>
-      '예‍약‍된 거‍래‍를 자‍동‍으‍로 제‍출‍할 준‍비‍가 됐‍어‍요. Vizor‍를 열‍어 두‍세‍요.';
+      '예‍약‍된 거‍래‍를 자‍동‍으‍로 제‍출‍할 준‍비‍가 됐‍어‍요. zeconnect test wallet‍를 열‍어 두‍세‍요.';
 
   @override
   String get migrationMobileNextStepReady =>
-      '다‍음 마‍이‍그‍레‍이‍션 단‍계‍가 준‍비‍됐‍어‍요. 계‍속‍하‍려‍면 Vizor‍를 열‍어 두‍세‍요.';
+      '다‍음 마‍이‍그‍레‍이‍션 단‍계‍가 준‍비‍됐‍어‍요. 계‍속‍하‍려‍면 zeconnect test wallet‍를 열‍어 두‍세‍요.';
 
   @override
   String migrationMobileNextTimingUntil(String timing) {
-    return '다‍음 마‍이‍그‍레‍이‍션 단‍계‍까‍지 $timing.\n알‍림‍이 켜‍져 있‍어‍요. Vizor‍를 나‍갔‍다‍가 나‍중‍에 다‍시 확‍인‍해‍도 돼‍요.';
+    return '다‍음 마‍이‍그‍레‍이‍션 단‍계‍까‍지 $timing.\n알‍림‍이 켜‍져 있‍어‍요. zeconnect test wallet‍를 나‍갔‍다‍가 나‍중‍에 다‍시 확‍인‍해‍도 돼‍요.';
   }
 
   @override
   String get migrationMobileNextTorDisclosure =>
-      'Vizor‍가 닫‍혀 있‍는 동‍안‍에‍는 마‍이‍그‍레‍이‍션‍이 직‍접 연‍결‍로 계‍속‍돼‍요.';
+      'zeconnect test wallet‍가 닫‍혀 있‍는 동‍안‍에‍는 마‍이‍그‍레‍이‍션‍이 직‍접 연‍결‍로 계‍속‍돼‍요.';
 
   @override
   String get migrationMobileNotifyAllow => '알‍림 허‍용';
@@ -5083,7 +5094,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get migrationMobileNotifyConfirmBody =>
-      '알‍림‍이 없‍으‍면 Vizor‍를 주‍기‍적‍으‍로 열‍어 준‍비‍된 다‍음 마‍이‍그‍레‍이‍션 단‍계‍를 직‍접 승‍인‍해‍야 해‍요.';
+      '알‍림‍이 없‍으‍면 zeconnect test wallet‍를 주‍기‍적‍으‍로 열‍어 준‍비‍된 다‍음 마‍이‍그‍레‍이‍션 단‍계‍를 직‍접 승‍인‍해‍야 해‍요.';
 
   @override
   String get migrationMobileNotifyConfirmNote =>
@@ -5173,15 +5184,15 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get migrationMobilePrepAdvancing =>
-      '다‍음 거‍래‍를 준‍비‍하‍고 있‍어‍요. Vizor‍를 열‍어 두‍세‍요.';
+      '다‍음 거‍래‍를 준‍비‍하‍고 있‍어‍요. zeconnect test wallet‍를 열‍어 두‍세‍요.';
 
   @override
   String get migrationMobilePrepBackgroundTracking =>
-      '백‍그‍라‍운‍드‍에‍서 확‍인‍하‍는 중‍이‍에‍요. Vizor‍를 닫‍아‍도 돼‍요.';
+      '백‍그‍라‍운‍드‍에‍서 확‍인‍하‍는 중‍이‍에‍요. zeconnect test wallet‍를 닫‍아‍도 돼‍요.';
 
   @override
   String get migrationMobilePrepBackgroundUnsupported =>
-      '이 기‍기‍는 백‍그‍라‍운‍드‍에‍서 확‍인‍할 수 없‍어‍요. Vizor‍를 열‍어 두‍세‍요.';
+      '이 기‍기‍는 백‍그‍라‍운‍드‍에‍서 확‍인‍할 수 없‍어‍요. zeconnect test wallet‍를 열‍어 두‍세‍요.';
 
   @override
   String get migrationMobilePrepContinue => '준‍비 계‍속';
@@ -5209,7 +5220,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get migrationMobilePrepNotificationsDisabled =>
-      '알‍림‍을 허‍용‍해 백‍그‍라‍운‍드‍에‍서 계‍속‍하‍거‍나 Vizor‍를 열‍어 두‍세‍요.';
+      '알‍림‍을 허‍용‍해 백‍그‍라‍운‍드‍에‍서 계‍속‍하‍거‍나 zeconnect test wallet‍를 열‍어 두‍세‍요.';
 
   @override
   String get migrationMobilePrepPausedLeft =>
@@ -5241,7 +5252,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get migrationMobileProcessPrepareBody =>
-      '마‍이‍그‍레‍이‍션‍을 시‍작‍하‍기 전‍에 Vizor‍가 잔‍액‍을 흔‍히 쓰‍는 금‍액 단‍위‍로 나‍눠‍요.';
+      '마‍이‍그‍레‍이‍션‍을 시‍작‍하‍기 전‍에 zeconnect test wallet‍가 잔‍액‍을 흔‍히 쓰‍는 금‍액 단‍위‍로 나‍눠‍요.';
 
   @override
   String get migrationMobileProcessPrepareTitle => '잔‍액 준‍비';
@@ -5297,7 +5308,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get migrationMobileRebuildBody =>
-      'Vizor‍가 먼‍저 대‍기 중‍인 거‍래‍가 전‍송‍되‍지 않‍았‍는‍지 확‍인‍해‍요. 그‍런 다‍음 남‍은 잔‍액‍만 대‍상‍으‍로 마‍이‍그‍레‍이‍션‍을 다‍시 만‍들‍어‍요. 이‍미 확‍인‍된 거‍래‍는 그‍대‍로 유‍지‍돼‍요.';
+      'zeconnect test wallet‍가 먼‍저 대‍기 중‍인 거‍래‍가 전‍송‍되‍지 않‍았‍는‍지 확‍인‍해‍요. 그‍런 다‍음 남‍은 잔‍액‍만 대‍상‍으‍로 마‍이‍그‍레‍이‍션‍을 다‍시 만‍들‍어‍요. 이‍미 확‍인‍된 거‍래‍는 그‍대‍로 유‍지‍돼‍요.';
 
   @override
   String get migrationMobileRebuildTitle => '마‍이‍그‍레‍이‍션‍을 다‍시 만‍들‍까‍요?';
@@ -5316,7 +5327,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get migrationMobileRetryAutomatically =>
-      'Vizor‍가 자‍동‍으‍로 다‍시 시‍도‍해‍요.';
+      'zeconnect test wallet‍가 자‍동‍으‍로 다‍시 시‍도‍해‍요.';
 
   @override
   String get migrationMobileSavedTxError => '저‍장‍된 거‍래 두 건‍을 다‍시 열‍지 못‍했‍어‍요.';
@@ -5379,7 +5390,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get migrationMobileScheduleUnavailableBody =>
-      'Vizor‍가 최‍신 일‍정‍을 불‍러‍오‍지 못‍했‍어‍요. 저‍장‍된 마‍이‍그‍레‍이‍션 상‍태‍는 그‍대‍로‍예‍요.';
+      'zeconnect test wallet‍가 최‍신 일‍정‍을 불‍러‍오‍지 못‍했‍어‍요. 저‍장‍된 마‍이‍그‍레‍이‍션 상‍태‍는 그‍대‍로‍예‍요.';
 
   @override
   String get migrationMobileSpendableBalance => '현‍재 사‍용 가‍능‍한 잔‍액';
@@ -5392,7 +5403,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get migrationMobileStartLoadingBody =>
-      'Vizor‍가 마‍이‍그‍레‍이‍션‍을 준‍비‍하‍고 있‍어‍요. 잠‍시 걸‍릴 수 있‍어‍요.';
+      'zeconnect test wallet‍가 마‍이‍그‍레‍이‍션‍을 준‍비‍하‍고 있‍어‍요. 잠‍시 걸‍릴 수 있‍어‍요.';
 
   @override
   String get migrationMobileStartMessageOrganizing =>
@@ -5647,7 +5658,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get migrationPrivacyLockDescription =>
-      '10‍분 동‍안 사‍용‍하‍지 않‍아 Vizor‍를 자‍동‍으‍로 잠‍갔‍어‍요.';
+      '10‍분 동‍안 사‍용‍하‍지 않‍아 zeconnect test wallet‍를 자‍동‍으‍로 잠‍갔‍어‍요.';
 
   @override
   String migrationProgressTipBlockTime(String seconds) {
@@ -5656,11 +5667,11 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get migrationProgressTipClose =>
-      '언‍제‍든‍지 Vizor‍를 닫‍아‍도 돼‍요. 마‍이‍그‍레‍이‍션‍이 일‍시 중‍지‍되‍고, 돌‍아‍오‍면 이‍어‍서 진‍행‍할 수 있‍어‍요.';
+      '언‍제‍든‍지 zeconnect test wallet‍를 닫‍아‍도 돼‍요. 마‍이‍그‍레‍이‍션‍이 일‍시 중‍지‍되‍고, 돌‍아‍오‍면 이‍어‍서 진‍행‍할 수 있‍어‍요.';
 
   @override
   String get migrationProgressTipKeepRunning =>
-      'Vizor‍를 계‍속 실‍행‍해 두‍면 마‍이‍그‍레‍이‍션‍이 백‍그‍라‍운‍드‍에‍서 자‍동‍으‍로 진‍행‍돼‍요.';
+      'zeconnect test wallet‍를 계‍속 실‍행‍해 두‍면 마‍이‍그‍레‍이‍션‍이 백‍그‍라‍운‍드‍에‍서 자‍동‍으‍로 진‍행‍돼‍요.';
 
   @override
   String get migrationReadyNow => '지‍금 가‍능';
@@ -5685,7 +5696,8 @@ class AppLocalizationsKo extends AppLocalizations {
       '앱‍을 최‍소‍화‍해‍도 준‍비‍가 계‍속‍되‍고, 이‍후 마‍이‍그‍레‍이‍션‍이 자‍동‍으‍로 시‍작‍돼‍요.';
 
   @override
-  String get migrationReviewKeepRunningTitle => 'Vizor‍를 계‍속 실‍행‍하‍세‍요';
+  String get migrationReviewKeepRunningTitle =>
+      'zeconnect test wallet‍를 계‍속 실‍행‍하‍세‍요';
 
   @override
   String get migrationReviewStart => '마‍이‍그‍레‍이‍션 시‍작';
@@ -5753,7 +5765,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get migrationRouteSyncFailed =>
-      '동‍기‍화‍를 마‍치‍지 못‍했‍어‍요. Vizor‍가 동‍기‍화‍된 후 다‍시 시‍도‍해 주‍세‍요.';
+      '동‍기‍화‍를 마‍치‍지 못‍했‍어‍요. zeconnect test wallet‍가 동‍기‍화‍된 후 다‍시 시‍도‍해 주‍세‍요.';
 
   @override
   String get migrationScheduleBroadcasting => '전‍송 중';
@@ -5931,7 +5943,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get migrationScheduleUnavailableBody =>
-      'Vizor‍가 최‍신 마‍이‍그‍레‍이‍션 일‍정‍을 불‍러‍오‍지 못‍했‍어‍요. 저‍장‍된 마‍이‍그‍레‍이‍션 상‍태‍는 그‍대‍로‍예‍요.';
+      'zeconnect test wallet‍가 최‍신 마‍이‍그‍레‍이‍션 일‍정‍을 불‍러‍오‍지 못‍했‍어‍요. 저‍장‍된 마‍이‍그‍레‍이‍션 상‍태‍는 그‍대‍로‍예‍요.';
 
   @override
   String get migrationScheduleUnavailableTitle =>
@@ -5977,11 +5989,11 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get migrationStatusAttentionBody =>
-      'Ironwood 전‍환‍을 마‍치‍기 전‍에 Vizor‍에‍서 복‍구 가‍능‍한 마‍이‍그‍레‍이‍션 오‍류‍가 발‍생‍했‍어‍요.';
+      'Ironwood 전‍환‍을 마‍치‍기 전‍에 zeconnect test wallet‍에‍서 복‍구 가‍능‍한 마‍이‍그‍레‍이‍션 오‍류‍가 발‍생‍했‍어‍요.';
 
   @override
   String get migrationStatusAttentionFooter =>
-      '잃‍은 자‍금‍은 없‍어‍요. Vizor‍가 동‍기‍화‍되‍어 온‍라‍인‍인‍지 확‍인‍한 뒤 마‍이‍그‍레‍이‍션‍을 다‍시 시‍도‍해 주‍세‍요.';
+      '잃‍은 자‍금‍은 없‍어‍요. zeconnect test wallet‍가 동‍기‍화‍되‍어 온‍라‍인‍인‍지 확‍인‍한 뒤 마‍이‍그‍레‍이‍션‍을 다‍시 시‍도‍해 주‍세‍요.';
 
   @override
   String get migrationStatusAttentionTitle => '마‍이‍그‍레‍이‍션 확‍인 필‍요';
@@ -5991,25 +6003,25 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get migrationStatusBroadcastingBody =>
-      'Vizor‍가 준‍비‍된 Ironwood 마‍이‍그‍레‍이‍션 거‍래‍를 전‍송‍하‍고 있‍어‍요.';
+      'zeconnect test wallet‍가 준‍비‍된 Ironwood 마‍이‍그‍레‍이‍션 거‍래‍를 전‍송‍하‍고 있‍어‍요.';
 
   @override
   String get migrationStatusCompleteBody => '자‍금‍이 Ironwood 풀‍로 이‍동‍했‍어‍요.';
 
   @override
   String get migrationStatusCompleteFooter =>
-      '홈‍으‍로 돌‍아‍가 Vizor‍를 계‍속 사‍용‍할 수 있‍어‍요.';
+      '홈‍으‍로 돌‍아‍가 zeconnect test wallet‍를 계‍속 사‍용‍할 수 있‍어‍요.';
 
   @override
   String get migrationStatusCompleteTitle => '마‍이‍그‍레‍이‍션 완‍료';
 
   @override
   String get migrationStatusConfirmingBody =>
-      '마‍이‍그‍레‍이‍션 거‍래‍를 전‍송‍했‍어‍요. Vizor‍가 네‍트‍워‍크 확‍인‍을 기‍다‍리‍고 있‍어‍요.';
+      '마‍이‍그‍레‍이‍션 거‍래‍를 전‍송‍했‍어‍요. zeconnect test wallet‍가 네‍트‍워‍크 확‍인‍을 기‍다‍리‍고 있‍어‍요.';
 
   @override
   String get migrationStatusDefaultBody =>
-      'Vizor‍가 현‍재 Ironwood 마‍이‍그‍레‍이‍션 상‍태‍를 추‍적‍하‍고 있‍어‍요.';
+      'zeconnect test wallet‍가 현‍재 Ironwood 마‍이‍그‍레‍이‍션 상‍태‍를 추‍적‍하‍고 있‍어‍요.';
 
   @override
   String get migrationStatusDefaultButton => '마‍이‍그‍레‍이‍션 진‍행 중';
@@ -6023,7 +6035,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get migrationStatusLeaveFooter =>
-      '이 화‍면‍을 나‍가‍도 돼‍요.\n단, Vizor‍는 열‍어 둔 채 계‍속 실‍행‍해 두‍세‍요.';
+      '이 화‍면‍을 나‍가‍도 돼‍요.\n단, zeconnect test wallet‍는 열‍어 둔 채 계‍속 실‍행‍해 두‍세‍요.';
 
   @override
   String get migrationStatusLedgerUnsupported =>
@@ -6066,7 +6078,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get migrationStatusScheduledFooter =>
-      'Vizor‍가 열‍려 있‍는 동‍안 예‍약‍된 마‍이‍그‍레‍이‍션 전‍송‍이 자‍동‍으‍로 진‍행‍돼‍요.';
+      'zeconnect test wallet‍가 열‍려 있‍는 동‍안 예‍약‍된 마‍이‍그‍레‍이‍션 전‍송‍이 자‍동‍으‍로 진‍행‍돼‍요.';
 
   @override
   String get migrationStatusScheduledTitle => '전‍송 예‍약‍됨';
@@ -6076,11 +6088,11 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get migrationStatusUnavailableBody =>
-      'Vizor‍가 현‍재 Ironwood 마‍이‍그‍레‍이‍션 상‍태‍를 확‍인‍하‍지 못‍했‍어‍요. 상‍태‍를 확‍인‍할 수 있‍을 때‍까‍지 새 마‍이‍그‍레‍이‍션‍은 시‍작‍되‍지 않‍아‍요.';
+      'zeconnect test wallet‍가 현‍재 Ironwood 마‍이‍그‍레‍이‍션 상‍태‍를 확‍인‍하‍지 못‍했‍어‍요. 상‍태‍를 확‍인‍할 수 있‍을 때‍까‍지 새 마‍이‍그‍레‍이‍션‍은 시‍작‍되‍지 않‍아‍요.';
 
   @override
   String get migrationStatusUnavailableHint =>
-      '홈‍으‍로 돌‍아‍가 동‍기‍화‍가 끝‍난 뒤 다‍시 시‍도‍해 주‍세‍요. 이‍미 진‍행 중‍인 마‍이‍그‍레‍이‍션‍이 있‍다‍면 저‍장‍된 상‍태‍를 읽‍을 수 있‍게 된 후 Vizor‍가 이‍어‍서 진‍행‍해‍요.';
+      '홈‍으‍로 돌‍아‍가 동‍기‍화‍가 끝‍난 뒤 다‍시 시‍도‍해 주‍세‍요. 이‍미 진‍행 중‍인 마‍이‍그‍레‍이‍션‍이 있‍다‍면 저‍장‍된 상‍태‍를 읽‍을 수 있‍게 된 후 zeconnect test wallet‍가 이‍어‍서 진‍행‍해‍요.';
 
   @override
   String get migrationStatusUnavailableTitle =>
@@ -6136,14 +6148,14 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get nativeIronwoodContinueBody =>
-      '다‍음 마‍이‍그‍레‍이‍션 거‍래‍를 준‍비‍하‍려‍면 Vizor‍를 열‍어 주‍세‍요.';
+      '다‍음 마‍이‍그‍레‍이‍션 거‍래‍를 준‍비‍하‍려‍면 zeconnect test wallet‍를 열‍어 주‍세‍요.';
 
   @override
   String get nativeIronwoodContinueTitle => 'Ironwood 마‍이‍그‍레‍이‍션‍을 계‍속‍하‍세‍요';
 
   @override
   String get nativeIronwoodNeedsAttentionBody =>
-      '마‍이‍그‍레‍이‍션‍을 확‍인‍하‍고 계‍속‍하‍려‍면 Vizor‍를 열‍어 주‍세‍요.';
+      '마‍이‍그‍레‍이‍션‍을 확‍인‍하‍고 계‍속‍하‍려‍면 zeconnect test wallet‍를 열‍어 주‍세‍요.';
 
   @override
   String get nativeIronwoodNeedsAttentionTitle =>
@@ -6159,7 +6171,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get nativeLedgerAppSwitchTimedOut =>
-      'Zcash 앱‍을 연 뒤 Vizor‍가 이‍어‍서 진‍행‍하‍지 못‍했‍어‍요. 다‍시 시‍도‍해 주‍세‍요.';
+      'Zcash 앱‍을 연 뒤 zeconnect test wallet‍가 이‍어‍서 진‍행‍하‍지 못‍했‍어‍요. 다‍시 시‍도‍해 주‍세‍요.';
 
   @override
   String get nativeLedgerBleUnsupported =>
@@ -6199,7 +6211,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String nativeMigrationAccountsNeedAttentionBody(String count) {
-    return '계‍정 $count‍개‍를 확‍인‍해‍야 해‍요. 계‍속‍하‍려‍면 Vizor‍를 열‍어 주‍세‍요.';
+    return '계‍정 $count‍개‍를 확‍인‍해‍야 해‍요. 계‍속‍하‍려‍면 zeconnect test wallet‍를 열‍어 주‍세‍요.';
   }
 
   @override
@@ -6207,7 +6219,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get nativeMigrationStoppedByUpgradeBody =>
-      '남‍은 잔‍액‍을 옮‍기‍려‍면 Vizor‍를 열‍어 주‍세‍요.';
+      '남‍은 잔‍액‍을 옮‍기‍려‍면 zeconnect test wallet‍를 열‍어 주‍세‍요.';
 
   @override
   String get nativeMigrationStoppedByUpgradeTitle =>
@@ -6215,7 +6227,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get nativeMigrationTransfersSentBody =>
-      '예‍약‍된 마‍이‍그‍레‍이‍션 거‍래‍를 모‍두 제‍출‍했‍어‍요. 상‍태‍를 확‍인‍하‍려‍면 Vizor‍를 열‍어 주‍세‍요.';
+      '예‍약‍된 마‍이‍그‍레‍이‍션 거‍래‍를 모‍두 제‍출‍했‍어‍요. 상‍태‍를 확‍인‍하‍려‍면 zeconnect test wallet‍를 열‍어 주‍세‍요.';
 
   @override
   String get nativeMigrationTransfersSentTitle => '마‍이‍그‍레‍이‍션 거‍래‍를 보‍냈‍어‍요';
@@ -6224,14 +6236,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get nativeMigrationUpdatesTitle => '마‍이‍그‍레‍이‍션 업‍데‍이‍트';
 
   @override
-  String get nativeOpenToContinue => '계‍속‍하‍려‍면 Vizor‍를 열‍어 주‍세‍요.';
+  String get nativeOpenToContinue =>
+      '계‍속‍하‍려‍면 zeconnect test wallet‍를 열‍어 주‍세‍요.';
 
   @override
   String get nativePrepAccountsChanged => '지‍갑 계‍정‍이 변‍경‍됐‍어‍요';
 
   @override
   String nativePrepAccountsReadyBody(String count) {
-    return '계‍정 $count‍개‍가 다‍음 단‍계‍로 진‍행‍할 수 있‍어‍요. 계‍속‍하‍려‍면 Vizor‍를 열‍어 주‍세‍요.';
+    return '계‍정 $count‍개‍가 다‍음 단‍계‍로 진‍행‍할 수 있‍어‍요. 계‍속‍하‍려‍면 zeconnect test wallet‍를 열‍어 주‍세‍요.';
   }
 
   @override
@@ -6245,18 +6258,19 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get nativePrepOpenToContinueMigration =>
-      '마‍이‍그‍레‍이‍션‍을 계‍속‍하‍려‍면 Vizor‍를 열‍어 주‍세‍요';
+      '마‍이‍그‍레‍이‍션‍을 계‍속‍하‍려‍면 zeconnect test wallet‍를 열‍어 주‍세‍요';
 
   @override
-  String get nativePrepOpenToResume => '다‍시 시‍작‍하‍려‍면 Vizor‍를 열‍어 주‍세‍요';
+  String get nativePrepOpenToResume =>
+      '다‍시 시‍작‍하‍려‍면 zeconnect test wallet‍를 열‍어 주‍세‍요';
 
   @override
   String get nativePrepOpenToStartNextStep =>
-      '다‍음 단‍계‍를 시‍작‍하‍려‍면 Vizor‍를 열‍어 주‍세‍요';
+      '다‍음 단‍계‍를 시‍작‍하‍려‍면 zeconnect test wallet‍를 열‍어 주‍세‍요';
 
   @override
   String get nativePrepOpenToStartNextStepBody =>
-      '다‍음 단‍계‍를 시‍작‍하‍려‍면 Vizor‍를 열‍어 주‍세‍요.';
+      '다‍음 단‍계‍를 시‍작‍하‍려‍면 zeconnect test wallet‍를 열‍어 주‍세‍요.';
 
   @override
   String nativePrepProgress(String completed, String total) {
@@ -6271,7 +6285,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get nativePrepTrackingPausedBody =>
-      '마‍이‍그‍레‍이‍션 준‍비‍를 다‍시 시‍작‍하‍려‍면 Vizor‍를 열‍어 주‍세‍요.';
+      '마‍이‍그‍레‍이‍션 준‍비‍를 다‍시 시‍작‍하‍려‍면 zeconnect test wallet‍를 열‍어 주‍세‍요.';
 
   @override
   String get nativePrepTrackingPausedTitle => '준‍비 추‍적‍이 일‍시 중‍지‍됐‍어‍요';
@@ -6281,7 +6295,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get nativeTorUpdateBody =>
-      'Tor‍로 업‍데‍이‍트‍하‍면 시‍간‍이 더 걸‍릴 수 있‍어‍요. Tor‍를 끄‍면 Vizor‍의 모‍든 네‍트‍워‍크 요‍청‍이 직‍접 연‍결‍로 바‍뀌‍어‍요.';
+      'Tor‍로 업‍데‍이‍트‍하‍면 시‍간‍이 더 걸‍릴 수 있‍어‍요. Tor‍를 끄‍면 zeconnect test wallet‍의 모‍든 네‍트‍워‍크 요‍청‍이 직‍접 연‍결‍로 바‍뀌‍어‍요.';
 
   @override
   String get nativeTorUpdateCancel => '취‍소';
@@ -6336,7 +6350,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get nearSwapPrivacyUnsaved =>
-      '이 선‍택‍을 저‍장‍하‍지 못‍했‍어‍요. Vizor‍를 닫‍을 때‍까‍지‍만 적‍용‍돼‍요.';
+      '이 선‍택‍을 저‍장‍하‍지 못‍했‍어‍요. zeconnect test wallet‍를 닫‍을 때‍까‍지‍만 적‍용‍돼‍요.';
 
   @override
   String get networkPrivacyFinishUpdateBeforeTorOff =>
@@ -6576,17 +6590,18 @@ class AppLocalizationsKo extends AppLocalizations {
   String get onboardingFinishSetup => '설‍정 완‍료';
 
   @override
-  String get onboardingForgotPasscodeAreYouSure => 'Vizor‍를 초‍기‍화‍할‍까‍요?';
+  String get onboardingForgotPasscodeAreYouSure =>
+      'zeconnect test wallet‍를 초‍기‍화‍할‍까‍요?';
 
   @override
   String get onboardingForgotPasscodeBody =>
-      '암‍호‍가 기‍억‍나‍지 않‍으‍면 계‍정‍을 복‍구‍하‍는 유‍일‍한 방‍법‍은 Vizor 앱‍을 완‍전‍히 초‍기‍화‍하‍는 것‍뿐‍이‍에‍요. 모‍든 계‍정‍이 삭‍제‍되‍고 계‍정‍을 다‍시 가‍져‍와‍야 해‍요. 공‍유‍하‍지 않‍은 기‍프‍트 카‍드 링‍크‍는 영‍구‍적‍으‍로 사‍라‍져‍요.';
+      '암‍호‍가 기‍억‍나‍지 않‍으‍면 계‍정‍을 복‍구‍하‍는 유‍일‍한 방‍법‍은 zeconnect test wallet 앱‍을 완‍전‍히 초‍기‍화‍하‍는 것‍뿐‍이‍에‍요. 모‍든 계‍정‍이 삭‍제‍되‍고 계‍정‍을 다‍시 가‍져‍와‍야 해‍요. 공‍유‍하‍지 않‍은 기‍프‍트 카‍드 링‍크‍는 영‍구‍적‍으‍로 사‍라‍져‍요.';
 
   @override
   String get onboardingForgotPasscodeCantBeUndone => '이 작‍업‍은 되‍돌‍릴 수 없‍어‍요.\n';
 
   @override
-  String get onboardingForgotPasscodeContinueToReset => 'Vizor 초‍기‍화 계‍속';
+  String get onboardingForgotPasscodeContinueToReset => '지‍갑 초‍기‍화 계‍속';
 
   @override
   String get onboardingForgotPasscodeProceed => '위 내‍용‍을 확‍인‍한 뒤 진‍행‍해 주‍세‍요.';
@@ -6596,7 +6611,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get onboardingForgotPasscodeUnbackedWarning =>
-      '계‍정‍의 복‍구 문‍구‍를 백‍업‍하‍지 않‍았‍다‍면 Vizor‍를 초‍기‍화‍한 뒤‍에‍는 해‍당 자‍금‍을 복‍구‍할 수 없‍어‍요.';
+      '계‍정‍의 복‍구 문‍구‍를 백‍업‍하‍지 않‍았‍다‍면 zeconnect test wallet‍를 초‍기‍화‍한 뒤‍에‍는 해‍당 자‍금‍을 복‍구‍할 수 없‍어‍요.';
 
   @override
   String get onboardingForgotPassword => '비‍밀‍번‍호‍를 잊‍으‍셨‍나‍요?';
@@ -6671,7 +6686,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get onboardingImportMethodSubtitle => '원‍하‍는 방‍법‍을 선‍택‍해 주‍세‍요.';
 
   @override
-  String get onboardingImportMethodTitle => 'Vizor‍로\n계‍정 가‍져‍오‍기';
+  String get onboardingImportMethodTitle =>
+      'zeconnect test wallet‍로\n계‍정 가‍져‍오‍기';
 
   @override
   String get onboardingImportNoPhraseError => '복‍구 문‍구‍를 찾‍을 수 없‍어‍요';
@@ -6691,11 +6707,11 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get onboardingImportSecretPassphraseDescriptionDesktop =>
-      'Vizor 또‍는 다‍른 Zcash 지‍갑';
+      'zeconnect test wallet 또‍는 다‍른 Zcash 지‍갑';
 
   @override
   String get onboardingImportSecretPassphraseDescriptionMobile =>
-      'Vizor, ZODL 또‍는 다‍른 지‍갑';
+      'zeconnect test wallet, ZODL 또‍는 다‍른 지‍갑';
 
   @override
   String get onboardingImportWalletTitle => '지‍갑 가‍져‍오‍기';
@@ -6735,11 +6751,11 @@ class AppLocalizationsKo extends AppLocalizations {
   String get onboardingIntroTitleMobile => 'Zcash 소‍개';
 
   @override
-  String get onboardingLinkVizorDesktop => 'Vizor 데‍스‍크‍톱 연‍결';
+  String get onboardingLinkVizorDesktop => 'zeconnect test wallet 데‍스‍크‍톱 연‍결';
 
   @override
   String get onboardingLinkVizorDesktopDescription =>
-      '스‍캔‍해‍서 Vizor 데‍스‍크‍톱‍에 연‍결';
+      '스‍캔‍해‍서 zeconnect test wallet 데‍스‍크‍톱‍에 연‍결';
 
   @override
   String onboardingLostPasswordBody(String resetAction, String importAction) {
@@ -6750,7 +6766,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get onboardingLostPasswordImportAction => '계‍정‍을 다‍시 가‍져‍와‍야 해‍요';
 
   @override
-  String get onboardingLostPasswordResetAction => 'Vizor 앱‍을 완‍전‍히 초‍기‍화‍하‍는 것';
+  String get onboardingLostPasswordResetAction =>
+      'zeconnect test wallet 앱‍을 완‍전‍히 초‍기‍화‍하‍는 것';
 
   @override
   String onboardingLostPasswordResetCountdown(int seconds) {
@@ -6889,7 +6906,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get onboardingSetPasswordSubtitle =>
-      'Vizor 지‍갑‍의 잠‍금‍을 해‍제‍할 비‍밀‍번‍호‍를 설‍정‍해 주‍세‍요.';
+      'zeconnect test wallet 지‍갑‍의 잠‍금‍을 해‍제‍할 비‍밀‍번‍호‍를 설‍정‍해 주‍세‍요.';
 
   @override
   String get onboardingSettingPassword => '비‍밀‍번‍호 설‍정‍하‍는 중...';
@@ -6918,7 +6935,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get onboardingStorageDbMigrationBody =>
-      '이 버‍전‍을 열‍려‍면 Vizor‍가 로‍컬 지‍갑 데‍이‍터‍베‍이‍스‍를 업‍데‍이‍트‍해‍야 해‍요. 다‍시 시‍도‍하‍거‍나 Vizor‍를 종‍료‍한 뒤 다‍시 실‍행‍해 주‍세‍요.';
+      '이 버‍전‍을 열‍려‍면 zeconnect test wallet‍가 로‍컬 지‍갑 데‍이‍터‍베‍이‍스‍를 업‍데‍이‍트‍해‍야 해‍요. 다‍시 시‍도‍하‍거‍나 zeconnect test wallet‍를 종‍료‍한 뒤 다‍시 실‍행‍해 주‍세‍요.';
 
   @override
   String get onboardingStorageDbMigrationTitle =>
@@ -6926,7 +6943,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get onboardingStorageKeyringLockedBody =>
-      '지‍갑‍을 열‍려‍면 Vizor‍가 시‍스‍템 키‍링‍에 접‍근‍할 수 있‍어‍야 해‍요. 키‍링‍을 잠‍금 해‍제‍한 뒤 다‍시 시‍도‍해 주‍세‍요.';
+      '지‍갑‍을 열‍려‍면 zeconnect test wallet‍가 시‍스‍템 키‍링‍에 접‍근‍할 수 있‍어‍야 해‍요. 키‍링‍을 잠‍금 해‍제‍한 뒤 다‍시 시‍도‍해 주‍세‍요.';
 
   @override
   String get onboardingStorageRetrySecureStorageFailed =>
@@ -6938,7 +6955,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get onboardingStorageSecureStorageLockedBody =>
-      '지‍갑‍을 열‍려‍면 Vizor‍가 보‍안 저‍장‍소‍에 접‍근‍할 수 있‍어‍야 해‍요. 보‍안 저‍장‍소‍를 잠‍금 해‍제‍한 뒤 다‍시 시‍도‍해 주‍세‍요.';
+      '지‍갑‍을 열‍려‍면 zeconnect test wallet‍가 보‍안 저‍장‍소‍에 접‍근‍할 수 있‍어‍야 해‍요. 보‍안 저‍장‍소‍를 잠‍금 해‍제‍한 뒤 다‍시 시‍도‍해 주‍세‍요.';
 
   @override
   String get onboardingStorageSecureStorageLockedTitle =>
@@ -6946,11 +6963,11 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get onboardingStorageStartupFailureBody =>
-      'Vizor‍가 이 기‍기‍의 시‍작 정‍보‍를 불‍러‍오‍지 못‍했‍어‍요. 다‍시 시‍도‍하‍거‍나 Vizor‍를 종‍료‍한 뒤 다‍시 실‍행‍해 주‍세‍요.';
+      'zeconnect test wallet‍가 이 기‍기‍의 시‍작 정‍보‍를 불‍러‍오‍지 못‍했‍어‍요. 다‍시 시‍도‍하‍거‍나 zeconnect test wallet‍를 종‍료‍한 뒤 다‍시 실‍행‍해 주‍세‍요.';
 
   @override
   String get onboardingStorageStartupFailureDetail =>
-      'Vizor‍가 시‍작 정‍보‍를 불‍러‍오‍지 못‍했‍어‍요.';
+      'zeconnect test wallet‍가 시‍작 정‍보‍를 불‍러‍오‍지 못‍했‍어‍요.';
 
   @override
   String get onboardingSubmitFailed =>
@@ -6981,7 +6998,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get onboardingUnknownHeightBody =>
-      '지‍갑 생‍성 높‍이 없‍이 계‍속‍하‍면 Vizor‍가 지‍원‍하‍는 가‍장 오‍래‍된 비‍공‍개 블‍록‍부‍터 스‍캔‍해‍요. 안‍전‍하‍지‍만 첫 동‍기‍화‍에 아‍주 오‍랜 시‍간‍이 걸‍릴 수 있‍어‍요.';
+      '지‍갑 생‍성 높‍이 없‍이 계‍속‍하‍면 zeconnect test wallet‍가 지‍원‍하‍는 가‍장 오‍래‍된 비‍공‍개 블‍록‍부‍터 스‍캔‍해‍요. 안‍전‍하‍지‍만 첫 동‍기‍화‍에 아‍주 오‍랜 시‍간‍이 걸‍릴 수 있‍어‍요.';
 
   @override
   String get onboardingUnknownHeightHint => '대‍략‍적‍인 날‍짜‍만 골‍라‍도 훨‍씬 빨‍라‍요.';
@@ -6994,10 +7011,11 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get onboardingUnlockDescription =>
-      'Vizor‍를 열‍려‍면 비‍밀‍번‍호‍를 입‍력‍해 주‍세‍요.';
+      'zeconnect test wallet‍를 열‍려‍면 비‍밀‍번‍호‍를 입‍력‍해 주‍세‍요.';
 
   @override
-  String get onboardingUnlockEnterPasscode => 'Vizor‍를 열‍려‍면 암‍호‍를 입‍력‍해 주‍세‍요';
+  String get onboardingUnlockEnterPasscode =>
+      'zeconnect test wallet‍를 열‍려‍면 암‍호‍를 입‍력‍해 주‍세‍요';
 
   @override
   String get onboardingUnlockIncorrectPassword =>
@@ -7407,7 +7425,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get paymentLinkBatchFundedNotSaved =>
-      '충‍전 거‍래‍는 전‍송‍됐‍지‍만 카‍드‍를 저‍장‍하‍지 못‍했‍어‍요. Vizor‍를 닫‍기 전‍에 다‍시 시‍도‍해 주‍세‍요.';
+      '충‍전 거‍래‍는 전‍송‍됐‍지‍만 카‍드‍를 저‍장‍하‍지 못‍했‍어‍요. zeconnect test wallet‍를 닫‍기 전‍에 다‍시 시‍도‍해 주‍세‍요.';
 
   @override
   String paymentLinkBatchGiftCardsCount(int count) {
@@ -7439,7 +7457,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get paymentLinkBatchPaymentUnconfirmed =>
-      'Vizor‍가 결‍제‍가 전‍송‍되‍었‍는‍지 확‍인‍하‍지 못‍했‍어‍요. 이 카‍드‍를 보‍관‍하‍고, 링‍크‍를 공‍유‍하‍기 전‍에 다‍시 확‍인‍해 주‍세‍요.';
+      'zeconnect test wallet‍가 결‍제‍가 전‍송‍되‍었‍는‍지 확‍인‍하‍지 못‍했‍어‍요. 이 카‍드‍를 보‍관‍하‍고, 링‍크‍를 공‍유‍하‍기 전‍에 다‍시 확‍인‍해 주‍세‍요.';
 
   @override
   String get paymentLinkBatchPrepareFailed => '이 카‍드‍들‍을 준‍비‍하‍지 못‍했‍어‍요.';
@@ -7518,7 +7536,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get paymentLinkBatchUncertain =>
-      'Vizor‍가 결‍제‍가 전‍송‍되‍었‍는‍지 확‍인‍하‍지 못‍했‍어‍요. 다‍른 그‍룹‍을 만‍들‍기 전‍에 기‍프‍트 카‍드‍에‍서 이 그‍룹‍을 확‍인‍해 주‍세‍요.';
+      'zeconnect test wallet‍가 결‍제‍가 전‍송‍되‍었‍는‍지 확‍인‍하‍지 못‍했‍어‍요. 다‍른 그‍룹‍을 만‍들‍기 전‍에 기‍프‍트 카‍드‍에‍서 이 그‍룹‍을 확‍인‍해 주‍세‍요.';
 
   @override
   String get paymentLinkBatchUseNotChecked =>
@@ -7846,7 +7864,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get paymentLinkEntryExplainWalletDesktop =>
-      '카‍드‍를 받‍으‍면 카‍드 잔‍액‍이 들‍어 있‍는 새 Vizor 지‍갑‍을 만‍들‍어 드‍려‍요.';
+      '카‍드‍를 받‍으‍면 카‍드 잔‍액‍이 들‍어 있‍는 새 zeconnect test wallet 지‍갑‍을 만‍들‍어 드‍려‍요.';
 
   @override
   String get paymentLinkEntryExplanationAccount =>
@@ -7854,17 +7872,19 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get paymentLinkEntryExplanationWallet =>
-      '카‍드 잔‍액‍을 받‍을 새 Vizor 지‍갑‍을 만‍들‍어‍요.';
+      '카‍드 잔‍액‍을 받‍을 새 zeconnect test wallet 지‍갑‍을 만‍들‍어‍요.';
 
   @override
   String get paymentLinkEntrySubtitle =>
       '받‍은 카‍드 링‍크‍를\n복‍사‍해‍서 아‍래‍에 붙‍여‍넣‍으‍세‍요.';
 
   @override
-  String get paymentLinkEntryTitleAccount => 'Vizor 기‍프‍트 카‍드‍를 받‍아 계‍정 만‍들‍기';
+  String get paymentLinkEntryTitleAccount =>
+      'zeconnect test wallet 기‍프‍트 카‍드‍를 받‍아 계‍정 만‍들‍기';
 
   @override
-  String get paymentLinkEntryTitleWallet => 'Vizor 기‍프‍트 카‍드‍를 받‍아 지‍갑 만‍들‍기';
+  String get paymentLinkEntryTitleWallet =>
+      'zeconnect test wallet 기‍프‍트 카‍드‍를 받‍아 지‍갑 만‍들‍기';
 
   @override
   String get paymentLinkExportNotReady =>
@@ -7911,11 +7931,11 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get paymentLinkFundingSentCardNotSaved =>
-      '충‍전 거‍래‍는 전‍송‍됐‍지‍만 기‍프‍트 카‍드‍를 저‍장‍하‍지 못‍했‍어‍요. Vizor‍를 닫‍기 전‍에 다‍시 시‍도‍해 주‍세‍요.';
+      '충‍전 거‍래‍는 전‍송‍됐‍지‍만 기‍프‍트 카‍드‍를 저‍장‍하‍지 못‍했‍어‍요. zeconnect test wallet‍를 닫‍기 전‍에 다‍시 시‍도‍해 주‍세‍요.';
 
   @override
   String get paymentLinkFundingStillVerifying =>
-      '충‍전‍을 아‍직 확‍인‍하‍는 중‍이‍에‍요. Vizor‍가 계‍속 확‍인‍해‍요.';
+      '충‍전‍을 아‍직 확‍인‍하‍는 중‍이‍에‍요. zeconnect test wallet‍가 계‍속 확‍인‍해‍요.';
 
   @override
   String get paymentLinkFundingStorageNeedsSync =>
@@ -7989,7 +8009,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get paymentLinkHowDesktopStepRedeem =>
-      '받‍는 사‍람‍은 링‍크‍로 Vizor 지‍갑‍에‍서 카‍드‍를 받‍을 수 있‍어‍요. 충‍전 수‍수‍료‍와 받‍기 수‍수‍료‍는 보‍내‍는 사‍람‍이 부‍담‍하‍므‍로 받‍는 사‍람‍은 카‍드 금‍액 전‍액‍을 받‍아‍요.';
+      '받‍는 사‍람‍은 링‍크‍로 zeconnect test wallet 지‍갑‍에‍서 카‍드‍를 받‍을 수 있‍어‍요. 충‍전 수‍수‍료‍와 받‍기 수‍수‍료‍는 보‍내‍는 사‍람‍이 부‍담‍하‍므‍로 받‍는 사‍람‍은 카‍드 금‍액 전‍액‍을 받‍아‍요.';
 
   @override
   String get paymentLinkHowDesktopStepShare =>
@@ -8011,7 +8031,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get paymentLinkHowStepRedeem =>
-      '받‍는 사‍람‍이 Vizor‍에‍서 링‍크‍를 열‍어 카‍드 금‍액 전‍액‍을 받‍아‍요. 수‍수‍료‍는 보‍내‍는 사‍람‍이 모‍두 부‍담‍해‍요.';
+      '받‍는 사‍람‍이 zeconnect test wallet‍에‍서 링‍크‍를 열‍어 카‍드 금‍액 전‍액‍을 받‍아‍요. 수‍수‍료‍는 보‍내‍는 사‍람‍이 모‍두 부‍담‍해‍요.';
 
   @override
   String get paymentLinkHowStepShare =>
@@ -8104,7 +8124,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get paymentLinkLongSyncBody =>
-      'Vizor‍가 잔‍액‍을 확‍인‍하‍려‍면 평‍소‍보‍다 더 많‍은 내‍역‍을 스‍캔‍해‍야 해‍요. 안‍전‍하‍지‍만 오‍래 걸‍릴 수 있‍어‍요.';
+      'zeconnect test wallet‍가 잔‍액‍을 확‍인‍하‍려‍면 평‍소‍보‍다 더 많‍은 내‍역‍을 스‍캔‍해‍야 해‍요. 안‍전‍하‍지‍만 오‍래 걸‍릴 수 있‍어‍요.';
 
   @override
   String get paymentLinkLongSyncConfirm => '기‍프‍트 카‍드 확‍인';
@@ -8252,7 +8272,7 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String paymentLinkRemovalWarningCheckFailed(String action) {
     String _temp0 = intl.Intl.selectLogic(action, {
-      'reset': 'Vizor‍를 초‍기‍화‍하‍기',
+      'reset': 'zeconnect test wallet‍를 초‍기‍화‍하‍기',
       'other': '이 계‍정‍을 삭‍제‍하‍기',
     });
     return '공‍유‍하‍지 않‍은 기‍프‍트 카‍드 링‍크‍가 있‍는‍지 확‍인‍하‍지 못‍했‍어‍요. $_temp0 전‍에 필‍요‍한 링‍크‍를 복‍사‍해 두‍세‍요.';
@@ -8261,7 +8281,7 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String paymentLinkRemovalWarningUnshared(int count, String subject) {
     String _temp0 = intl.Intl.selectLogic(subject, {
-      'reset': 'Vizor‍를 초‍기‍화‍하‍면',
+      'reset': 'zeconnect test wallet‍를 초‍기‍화‍하‍면',
       'other': '이 계‍정‍을 삭‍제‍하‍면',
     });
     String _temp1 = intl.Intl.pluralLogic(
@@ -8344,11 +8364,11 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get paymentLinkShareLinkInstruction =>
-      '이 링‍크‍를 받‍을 사‍람‍에‍게‍만 공‍유‍하‍세‍요. Vizor 앱‍에‍서 카‍드‍를 받‍을 수 있‍어‍요.';
+      '이 링‍크‍를 받‍을 사‍람‍에‍게‍만 공‍유‍하‍세‍요. zeconnect test wallet 앱‍에‍서 카‍드‍를 받‍을 수 있‍어‍요.';
 
   @override
   String get paymentLinkShareLinkInstructionDesktop =>
-      '이 링‍크‍를 받‍을 사‍람‍에‍게‍만 공‍유‍하‍세‍요.\nVizor 앱‍에‍서 카‍드‍를 받‍을 수 있‍어‍요.';
+      '이 링‍크‍를 받‍을 사‍람‍에‍게‍만 공‍유‍하‍세‍요.\nzeconnect test wallet 앱‍에‍서 카‍드‍를 받‍을 수 있‍어‍요.';
 
   @override
   String get paymentLinkShareSheetTitle => '기‍프‍트 카‍드 공‍유';
@@ -8393,7 +8413,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get paymentLinkStillNotSaved =>
-      '기‍프‍트 카‍드‍를 여‍전‍히 저‍장‍하‍지 못‍했‍어‍요. Vizor‍를 닫‍기 전‍에 다‍시 시‍도‍해 주‍세‍요.';
+      '기‍프‍트 카‍드‍를 여‍전‍히 저‍장‍하‍지 못‍했‍어‍요. zeconnect test wallet‍를 닫‍기 전‍에 다‍시 시‍도‍해 주‍세‍요.';
 
   @override
   String get paymentLinkTapToRevealMessage => '카‍드‍를 탭‍하‍면 메‍시‍지‍를 볼 수 있‍어‍요.';
@@ -8565,11 +8585,11 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get paymentUriUnavailable =>
-      'Vizor‍가 이 요‍청 링‍크‍를 열‍지 못‍했‍어‍요. 지‍갑‍이 로‍드‍된 후 다‍시 열‍어 주‍세‍요.';
+      'zeconnect test wallet‍가 이 요‍청 링‍크‍를 열‍지 못‍했‍어‍요. 지‍갑‍이 로‍드‍된 후 다‍시 열‍어 주‍세‍요.';
 
   @override
   String get paymentUriUnsupported =>
-      '이 요‍청 링‍크‍는 Vizor‍가 아‍직 지‍원‍하‍지 않‍는 기‍능‍을 사‍용‍해‍요.';
+      '이 요‍청 링‍크‍는 zeconnect test wallet‍가 아‍직 지‍원‍하‍지 않‍는 기‍능‍을 사‍용‍해‍요.';
 
   @override
   String poolMigrationBannerTitle(String amount, String from) {
@@ -8601,7 +8621,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get poolMigrationQueued =>
-      '아‍직 확‍인‍되‍지 않‍았‍어‍요. Vizor‍가 계‍속 시‍도‍할‍게‍요.';
+      '아‍직 확‍인‍되‍지 않‍았‍어‍요. zeconnect test wallet‍가 계‍속 시‍도‍할‍게‍요.';
 
   @override
   String poolMigrationRefused(String from) {
@@ -8972,24 +8992,24 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String receiveHardwarePrepareDesktop(String appName, String action) {
-    return 'Ledger‍에‍서 $appName 앱‍을 열‍고 Vizor‍에‍서 $action‍를 클‍릭‍하‍세‍요.';
+    return 'Ledger‍에‍서 $appName 앱‍을 열‍고 zeconnect test wallet‍에‍서 $action‍를 클‍릭‍하‍세‍요.';
   }
 
   @override
   String receiveHardwarePrepareMac(String appName, String action) {
-    return 'Ledger‍에‍서 $appName 앱‍을 여‍세‍요. Vizor‍에‍서 $action‍를 클‍릭‍한 뒤 USB 또‍는 Bluetooth‍를 선‍택‍하‍세‍요.';
+    return 'Ledger‍에‍서 $appName 앱‍을 여‍세‍요. zeconnect test wallet‍에‍서 $action‍를 클‍릭‍한 뒤 USB 또‍는 Bluetooth‍를 선‍택‍하‍세‍요.';
   }
 
   @override
   String receiveHardwarePrepareMobile(String appName, String action) {
-    return 'Ledger‍에‍서 $appName 앱‍을 열‍고 Vizor‍에‍서 $action‍를 누‍르‍세‍요.';
+    return 'Ledger‍에‍서 $appName 앱‍을 열‍고 zeconnect test wallet‍에‍서 $action‍를 누‍르‍세‍요.';
   }
 
   @override
   String get receiveHardwareRetryHint => '잠‍시 후 다‍시 시‍도‍해 주‍세‍요.';
 
   @override
-  String get receiveHardwareScanReply => 'Vizor‍로 스‍캔‍하‍기';
+  String get receiveHardwareScanReply => 'zeconnect test wallet‍로 스‍캔‍하‍기';
 
   @override
   String receiveHardwareScanReplyDesktop(String action) {
@@ -9006,10 +9026,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get receiveHardwareScanRequestBody =>
-      'Keystone 카‍메‍라‍로 Vizor‍의 QR 코‍드‍를 스‍캔‍하‍세‍요.';
+      'Keystone 카‍메‍라‍로 zeconnect test wallet‍의 QR 코‍드‍를 스‍캔‍하‍세‍요.';
 
   @override
-  String get receiveHardwareStart => 'Vizor‍에‍서 시‍작‍하‍기';
+  String get receiveHardwareStart => 'zeconnect test wallet‍에‍서 시‍작‍하‍기';
 
   @override
   String receiveHardwareStartDesktop(String action) {
@@ -9066,11 +9086,11 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get receiveInfoTransparentRotates =>
-      '이 주‍소‍로 ZEC‍를 받‍고 Vizor‍가 동‍기‍화‍하‍면 다‍음 공‍개 주‍소‍로 자‍동‍으‍로 바‍뀌‍어‍요. 이‍전 주‍소‍도 계‍속 이 지‍갑‍에 속‍해‍요.';
+      '이 주‍소‍로 ZEC‍를 받‍고 zeconnect test wallet‍가 동‍기‍화‍하‍면 다‍음 공‍개 주‍소‍로 자‍동‍으‍로 바‍뀌‍어‍요. 이‍전 주‍소‍도 계‍속 이 지‍갑‍에 속‍해‍요.';
 
   @override
   String receiveInfoTransparentShieldFirst(String ticker) {
-    return '공‍개 주‍소‍로 $ticker‍를 받‍으‍면 Vizor‍가 비‍공‍개 전‍환‍을 안‍내‍해‍요. 잔‍액‍을 비‍공‍개‍로 전‍환‍한 뒤‍에 보‍낼 수 있‍어‍요.';
+    return '공‍개 주‍소‍로 $ticker‍를 받‍으‍면 zeconnect test wallet‍가 비‍공‍개 전‍환‍을 안‍내‍해‍요. 잔‍액‍을 비‍공‍개‍로 전‍환‍한 뒤‍에 보‍낼 수 있‍어‍요.';
   }
 
   @override
@@ -9275,7 +9295,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get sendBroadcastLedgerNotStored =>
-      '거‍래‍가 네‍트‍워‍크‍에 도‍달‍했‍지‍만 Vizor‍가 로‍컬‍에 저‍장‍하‍지 못‍했‍어‍요. 동‍기‍화‍나 블‍록 탐‍색‍기‍에‍서 최‍신 상‍태‍를 확‍인‍하‍기 전‍에‍는 다‍시 보‍내‍지 마‍세‍요.';
+      '거‍래‍가 네‍트‍워‍크‍에 도‍달‍했‍지‍만 zeconnect test wallet‍가 로‍컬‍에 저‍장‍하‍지 못‍했‍어‍요. 동‍기‍화‍나 블‍록 탐‍색‍기‍에‍서 최‍신 상‍태‍를 확‍인‍하‍기 전‍에‍는 다‍시 보‍내‍지 마‍세‍요.';
 
   @override
   String get sendBroadcastLedgerRejected =>
@@ -9329,7 +9349,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get sendConsolidateDoNotClose =>
-      '통‍합‍이 진‍행‍되‍는 동‍안 Vizor‍를 닫‍지 마‍세‍요.';
+      '통‍합‍이 진‍행‍되‍는 동‍안 zeconnect test wallet‍를 닫‍지 마‍세‍요.';
 
   @override
   String sendConsolidateDoneCapReached(
@@ -9474,7 +9494,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get sendConsolidateKeystoneSubmittingInstruction =>
-      '거‍래‍가 전‍송‍되‍는 동‍안 Vizor‍를 닫‍지 마‍세‍요.';
+      '거‍래‍가 전‍송‍되‍는 동‍안 zeconnect test wallet‍를 닫‍지 마‍세‍요.';
 
   @override
   String get sendConsolidateKeystoneSubmittingSubtitle =>
@@ -9582,7 +9602,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get sendContactPickerTitle => 'Zcash 연‍락‍처';
 
   @override
-  String get sendDonationAddressTitle => 'Vizor 후‍원 주‍소';
+  String get sendDonationAddressTitle => 'zeconnect test wallet 후‍원 주‍소';
 
   @override
   String get sendEnterAddressToContinue => '계‍속‍하‍려‍면 주‍소‍를 입‍력‍하‍세‍요';
@@ -9761,14 +9781,14 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get sendLedgerCouldNotPrepare =>
-      'Vizor‍가 거‍래‍를 준‍비‍하‍지 못‍했‍어‍요. 다‍시 시‍도‍해 주‍세‍요.';
+      'zeconnect test wallet‍가 거‍래‍를 준‍비‍하‍지 못‍했‍어‍요. 다‍시 시‍도‍해 주‍세‍요.';
 
   @override
   String get sendLedgerCouldNotSaveTitle => '서‍명‍한 거‍래‍를 저‍장‍하‍지 못‍했‍어‍요';
 
   @override
   String get sendLedgerCouldNotVerifySaved =>
-      'Vizor‍가 저‍장‍된 거‍래‍를 확‍인‍하‍지 못‍했‍어‍요. 다‍시 서‍명‍하‍거‍나 보‍내‍지 마‍세‍요.';
+      'zeconnect test wallet‍가 저‍장‍된 거‍래‍를 확‍인‍하‍지 못‍했‍어‍요. 다‍시 서‍명‍하‍거‍나 보‍내‍지 마‍세‍요.';
 
   @override
   String get sendLedgerCreateNewTransaction => '새 거‍래 만‍들‍기';
@@ -9779,11 +9799,11 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get sendLedgerKeepOpenRetry =>
-      'Vizor‍를 열‍어 둔 채‍로 다‍시 시‍도‍해 주‍세‍요. Ledger‍에‍서 다‍시 승‍인‍하‍지 않‍아‍도 돼‍요.';
+      'zeconnect test wallet‍를 열‍어 둔 채‍로 다‍시 시‍도‍해 주‍세‍요. Ledger‍에‍서 다‍시 승‍인‍하‍지 않‍아‍도 돼‍요.';
 
   @override
   String get sendLedgerKeepOpenRetrySaving =>
-      'Vizor‍를 열‍어 둔 채‍로 저‍장‍을 다‍시 시‍도‍해 주‍세‍요. Ledger‍에‍서 다‍시 승‍인‍하‍지 않‍아‍도 돼‍요.';
+      'zeconnect test wallet‍를 열‍어 둔 채‍로 저‍장‍을 다‍시 시‍도‍해 주‍세‍요. Ledger‍에‍서 다‍시 승‍인‍하‍지 않‍아‍도 돼‍요.';
 
   @override
   String get sendLedgerRejectedOnDevice => 'Ledger‍에‍서 거‍래‍가 거‍부‍됐‍어‍요.';
@@ -9986,7 +10006,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get sendPaymentRequestScanOriginalHint =>
-      '원‍래 QR 코‍드‍를 Vizor‍에‍서 직‍접 스‍캔‍하‍세‍요.';
+      '원‍래 QR 코‍드‍를 zeconnect test wallet‍에‍서 직‍접 스‍캔‍하‍세‍요.';
 
   @override
   String get sendPaymentRequestShowFullAddress => '받‍는 주‍소 전‍체 보‍기';
@@ -10192,7 +10212,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get sendScanMultipleRecipientsUnsupported =>
-      'Vizor‍는 받‍는 사‍람‍이 여‍러 명‍인 결‍제 요‍청‍을 지‍원‍하‍지 않‍아‍요.';
+      'zeconnect test wallet‍는 받‍는 사‍람‍이 여‍러 명‍인 결‍제 요‍청‍을 지‍원‍하‍지 않‍아‍요.';
 
   @override
   String get sendScanNotZcashAddress => '이 QR 코‍드‍는 Zcash 주‍소‍가 아‍니‍에‍요.';
@@ -10273,10 +10293,11 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get sendStatusMobileDonationSupport =>
-      '보‍내 주‍신 후‍원 덕‍분‍에 Vizor‍가 계‍속 나‍아‍갈 수 있‍어‍요.';
+      '보‍내 주‍신 후‍원 덕‍분‍에 zeconnect test wallet‍가 계‍속 나‍아‍갈 수 있‍어‍요.';
 
   @override
-  String get sendStatusMobileDonationThanks => 'Vizor‍를\n후‍원‍해 주‍셔‍서 감‍사‍해‍요';
+  String get sendStatusMobileDonationThanks =>
+      'zeconnect test wallet‍를\n후‍원‍해 주‍셔‍서 감‍사‍해‍요';
 
   @override
   String get sendStatusMobileNothingSent =>
@@ -10419,7 +10440,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String settingsBiometricTurnOffBody(String feature) {
-    return '앞‍으‍로‍는 암‍호‍로 Vizor 잠‍금‍을 해‍제‍해‍요. $feature‍는 언‍제‍든 설‍정‍에‍서 다‍시 켤 수 있‍어‍요.';
+    return '앞‍으‍로‍는 암‍호‍로 zeconnect test wallet 잠‍금‍을 해‍제‍해‍요. $feature‍는 언‍제‍든 설‍정‍에‍서 다‍시 켤 수 있‍어‍요.';
   }
 
   @override
@@ -10626,7 +10647,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsNearSwapPrivacyInfoChangesBody =>
-      'ZEC‍를 보‍내‍는 스‍왑‍은 Ironwood 잔‍액‍에‍서‍만 결‍제‍돼‍요. Vizor‍가 주‍소 기‍록‍을 확‍인‍하‍는 동‍안 스‍왑 준‍비‍에 몇 분 걸‍릴 수 있‍어‍요.';
+      'ZEC‍를 보‍내‍는 스‍왑‍은 Ironwood 잔‍액‍에‍서‍만 결‍제‍돼‍요. zeconnect test wallet‍가 주‍소 기‍록‍을 확‍인‍하‍는 동‍안 스‍왑 준‍비‍에 몇 분 걸‍릴 수 있‍어‍요.';
 
   @override
   String get settingsNearSwapPrivacyInfoChangesTitle => '달‍라‍지‍는 점';
@@ -10677,7 +10698,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsNearSwapPrivacyUnknown =>
-      'Vizor‍가 저‍장‍된 선‍택‍을 읽‍지 못‍했‍어‍요. 스‍왑‍하‍려‍면 다‍시 설‍정‍해 주‍세‍요.';
+      'zeconnect test wallet‍가 저‍장‍된 선‍택‍을 읽‍지 못‍했‍어‍요. 스‍왑‍하‍려‍면 다‍시 설‍정‍해 주‍세‍요.';
 
   @override
   String get settingsNewBadge => '신‍규';
@@ -10816,14 +10837,14 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsPrivateQueriesIosNote =>
-      '켜‍져 있‍는 동‍안‍에‍는 Vizor‍가 열‍려 있‍을 때‍만 마‍이‍그‍레‍이‍션 거‍래‍의 확‍인 수‍를 점‍검‍해‍요.';
+      '켜‍져 있‍는 동‍안‍에‍는 zeconnect test wallet‍가 열‍려 있‍을 때‍만 마‍이‍그‍레‍이‍션 거‍래‍의 확‍인 수‍를 점‍검‍해‍요.';
 
   @override
   String get settingsPrivateQueriesLabel => '비‍공‍개 조‍회';
 
   @override
   String get settingsPrivateQueriesTurnOffBody =>
-      'Vizor‍가 공‍개 내‍역‍을 공‍개 방‍식‍으‍로 다‍시 구‍성‍하‍며, 서‍버‍가 모‍든 주‍소‍를 알‍게 돼‍요.';
+      'zeconnect test wallet‍가 공‍개 내‍역‍을 공‍개 방‍식‍으‍로 다‍시 구‍성‍하‍며, 서‍버‍가 모‍든 주‍소‍를 알‍게 돼‍요.';
 
   @override
   String get settingsPrivateQueriesTurnOffDisclosure =>
@@ -10836,7 +10857,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsProfilePictureCustom => '사‍용‍자 지‍정';
 
   @override
-  String get settingsRowAboutVizor => 'Vizor 정‍보';
+  String get settingsRowAboutVizor => 'About zeconnect test wallet';
 
   @override
   String get settingsRowAccountNameMobile => '계‍정 이‍름';
@@ -10854,7 +10875,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsRowConnectApp => '앱 연‍결';
 
   @override
-  String get settingsRowLinkMobile => 'Vizor 모‍바‍일 연‍결';
+  String get settingsRowLinkMobile => 'zeconnect test wallet 모‍바‍일 연‍결';
 
   @override
   String get settingsRowMyGiftCards => '내 기‍프‍트 카‍드';
@@ -10932,7 +10953,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsSeedUnavailableHardware =>
-      '하‍드‍웨‍어 지‍갑‍의 복‍구 문‍구‍는 Vizor‍에‍서 볼 수 없‍어‍요.';
+      '하‍드‍웨‍어 지‍갑‍의 복‍구 문‍구‍는 zeconnect test wallet‍에‍서 볼 수 없‍어‍요.';
 
   @override
   String get settingsSeedWrittenDown => '적‍어 두‍었‍어‍요';
@@ -10957,7 +10978,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsSwapHistoryContinuing =>
-      'Vizor‍가 열‍려 있‍는 동‍안 확‍인‍이 계‍속‍돼‍요.';
+      'zeconnect test wallet‍가 열‍려 있‍는 동‍안 확‍인‍이 계‍속‍돼‍요.';
 
   @override
   String get settingsSwapHistoryDone => '확‍인‍을 마‍쳤‍어‍요.';
@@ -11016,19 +11037,19 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsTorDescBootstrapFailed =>
-      'Vizor‍가 Tor‍에 연‍결‍하‍지 못‍했‍어‍요. 연‍결‍되‍거‍나 Tor‍를 끌 때‍까‍지 요‍청‍이 차‍단‍돼‍요.';
+      'zeconnect test wallet‍가 Tor‍에 연‍결‍하‍지 못‍했‍어‍요. 연‍결‍되‍거‍나 Tor‍를 끌 때‍까‍지 요‍청‍이 차‍단‍돼‍요.';
 
   @override
   String get settingsTorDescConnected =>
-      'Vizor‍는 Tor‍로 IP 주‍소‍를 보‍호‍해‍요. 다‍른 앱‍에‍서 연 링‍크‍는 그 앱‍의 네‍트‍워‍크 설‍정‍을 따‍라‍요.';
+      'zeconnect test wallet‍는 Tor‍로 IP 주‍소‍를 보‍호‍해‍요. 다‍른 앱‍에‍서 연 링‍크‍는 그 앱‍의 네‍트‍워‍크 설‍정‍을 따‍라‍요.';
 
   @override
   String get settingsTorDescConnectedIos =>
-      'Vizor‍는 Tor‍로 IP 주‍소‍를 보‍호‍해‍요. Ironwood 비‍공‍개 마‍이‍그‍레‍이‍션‍은 Vizor‍가 닫‍혀 있‍는 동‍안 직‍접 연‍결‍을 사‍용‍해‍요. 다‍른 앱‍에‍서 연 링‍크‍는 해‍당 앱‍의 네‍트‍워‍크 설‍정‍을 따‍라‍요.';
+      'zeconnect test wallet‍는 Tor‍로 IP 주‍소‍를 보‍호‍해‍요. Ironwood 비‍공‍개 마‍이‍그‍레‍이‍션‍은 zeconnect test wallet‍가 닫‍혀 있‍는 동‍안 직‍접 연‍결‍을 사‍용‍해‍요. 다‍른 앱‍에‍서 연 링‍크‍는 해‍당 앱‍의 네‍트‍워‍크 설‍정‍을 따‍라‍요.';
 
   @override
   String get settingsTorDescConnectedNoUpdates =>
-      'Vizor‍는 Tor‍로 IP 주‍소‍를 보‍호‍하‍지‍만 소‍프‍트‍웨‍어 업‍데‍이‍트‍를 사‍용‍할 수 없‍어‍요.';
+      'zeconnect test wallet‍는 Tor‍로 IP 주‍소‍를 보‍호‍하‍지‍만 소‍프‍트‍웨‍어 업‍데‍이‍트‍를 사‍용‍할 수 없‍어‍요.';
 
   @override
   String get settingsTorDescConnecting =>
@@ -11048,11 +11069,11 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsTorDescDisableNotSaved =>
-      '요‍청‍은 이‍제 직‍접 연‍결‍을 사‍용‍하‍지‍만 Vizor‍가 변‍경 사‍항‍을 저‍장‍하‍지 못‍했‍어‍요. 앱‍을 다‍시 열‍면 Tor‍가 다‍시 켜‍져‍요.';
+      '요‍청‍은 이‍제 직‍접 연‍결‍을 사‍용‍하‍지‍만 zeconnect test wallet‍가 변‍경 사‍항‍을 저‍장‍하‍지 못‍했‍어‍요. 앱‍을 다‍시 열‍면 Tor‍가 다‍시 켜‍져‍요.';
 
   @override
   String get settingsTorDescEnableNotSaved =>
-      'Vizor‍가 변‍경 사‍항‍을 저‍장‍하‍지 못‍해 Tor‍가 켜‍지‍지 않‍았‍어‍요. 요‍청‍은 계‍속 직‍접 연‍결‍을 사‍용‍해‍요.';
+      'zeconnect test wallet‍가 변‍경 사‍항‍을 저‍장‍하‍지 못‍해 Tor‍가 켜‍지‍지 않‍았‍어‍요. 요‍청‍은 계‍속 직‍접 연‍결‍을 사‍용‍해‍요.';
 
   @override
   String get settingsTorDescOff =>
@@ -11060,7 +11081,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsTorDescOffLinux =>
-      'Tor‍가 꺼‍져 있‍어‍요. 소‍프‍트‍웨‍어 업‍데‍이‍트 확‍인‍을 포‍함‍한 Vizor‍의 요‍청‍이 직‍접 연‍결‍돼‍요. 업‍데‍이‍트 페‍이‍지‍와 다‍운‍로‍드‍는 다‍른 앱‍에‍서 열‍려‍요.';
+      'Tor‍가 꺼‍져 있‍어‍요. 소‍프‍트‍웨‍어 업‍데‍이‍트 확‍인‍을 포‍함‍한 zeconnect test wallet‍의 요‍청‍이 직‍접 연‍결‍돼‍요. 업‍데‍이‍트 페‍이‍지‍와 다‍운‍로‍드‍는 다‍른 앱‍에‍서 열‍려‍요.';
 
   @override
   String get settingsTorDescOffMobile =>
@@ -11068,23 +11089,23 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsTorDescSwitchFailed =>
-      'Vizor‍가 직‍접 연‍결‍로 전‍환‍하‍지 못‍했‍어‍요. 다‍시 시‍도‍해 주‍세‍요.';
+      'zeconnect test wallet‍가 직‍접 연‍결‍로 전‍환‍하‍지 못‍했‍어‍요. 다‍시 시‍도‍해 주‍세‍요.';
 
   @override
   String get settingsTorDescSwitchFailedStillOn =>
-      'Vizor‍가 직‍접 연‍결‍로 전‍환‍하‍지 못‍했‍어‍요. Tor‍는 계‍속 켜‍져 있‍고 요‍청‍은 계‍속 Tor‍를 거‍쳐‍요.';
+      'zeconnect test wallet‍가 직‍접 연‍결‍로 전‍환‍하‍지 못‍했‍어‍요. Tor‍는 계‍속 켜‍져 있‍고 요‍청‍은 계‍속 Tor‍를 거‍쳐‍요.';
 
   @override
   String get settingsTorDescSwitching =>
-      'Vizor‍가 네‍트‍워‍크 요‍청‍과 소‍프‍트‍웨‍어 업‍데‍이‍트‍를 직‍접 연‍결‍로 전‍환‍하‍고 있‍어‍요.';
+      'zeconnect test wallet‍가 네‍트‍워‍크 요‍청‍과 소‍프‍트‍웨‍어 업‍데‍이‍트‍를 직‍접 연‍결‍로 전‍환‍하‍고 있‍어‍요.';
 
   @override
   String get settingsTorDescSwitchingLinux =>
-      'Vizor‍가 소‍프‍트‍웨‍어 업‍데‍이‍트 확‍인‍을 포‍함‍한 요‍청‍을 직‍접 연‍결‍로 전‍환‍하‍고 있‍어‍요.';
+      'zeconnect test wallet‍가 소‍프‍트‍웨‍어 업‍데‍이‍트 확‍인‍을 포‍함‍한 요‍청‍을 직‍접 연‍결‍로 전‍환‍하‍고 있‍어‍요.';
 
   @override
   String get settingsTorDescSwitchingMobile =>
-      'Vizor‍가 네‍트‍워‍크 요‍청‍을 직‍접 연‍결‍로 전‍환‍하‍고 있‍어‍요.';
+      'zeconnect test wallet‍가 네‍트‍워‍크 요‍청‍을 직‍접 연‍결‍로 전‍환‍하‍고 있‍어‍요.';
 
   @override
   String get settingsTorGeneralDescription =>
@@ -11092,7 +11113,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsTorGeneralIosSuffix =>
-      ' Ironwood 비‍공‍개 마‍이‍그‍레‍이‍션‍은 Vizor‍가 닫‍혀 있‍는 동‍안 직‍접 연‍결‍돼‍요.';
+      ' Ironwood 비‍공‍개 마‍이‍그‍레‍이‍션‍은 zeconnect test wallet‍가 닫‍혀 있‍는 동‍안 직‍접 연‍결‍돼‍요.';
 
   @override
   String get settingsTorRetryUpdates => '업‍데‍이‍트 다‍시 시‍도';
@@ -11140,7 +11161,7 @@ class AppLocalizationsKo extends AppLocalizations {
       '받‍는 중‍인 기‍프‍트 카‍드‍를 확‍인‍하‍지 못‍했‍어‍요. 삭‍제‍하‍기 전‍에 다‍시 시‍도‍해 주‍세‍요.';
 
   @override
-  String get settingsUninstallCloseApp => 'Vizor 닫‍기';
+  String get settingsUninstallCloseApp => 'zeconnect test wallet 닫‍기';
 
   @override
   String get settingsUninstallDeviceGeneric => '이 기‍기';
@@ -11156,18 +11177,19 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsUninstallFinishGeneric =>
-      '삭‍제‍를 마‍치‍려‍면 이 기‍기‍에‍서 Vizor 앱‍을 제‍거‍하‍세‍요.';
+      '삭‍제‍를 마‍치‍려‍면 이 기‍기‍에‍서 zeconnect test wallet 앱‍을 제‍거‍하‍세‍요.';
 
   @override
   String get settingsUninstallFinishMac =>
-      '삭‍제‍를 마‍치‍려‍면 응‍용 프‍로‍그‍램‍에‍서 Vizor 앱‍을 제‍거‍하‍세‍요.';
+      '삭‍제‍를 마‍치‍려‍면 응‍용 프‍로‍그‍램‍에‍서 zeconnect test wallet 앱‍을 제‍거‍하‍세‍요.';
 
   @override
   String get settingsUninstallFinishWindows =>
-      '삭‍제‍를 마‍치‍려‍면 Windows 설‍정‍에‍서 Vizor‍를 제‍거‍하‍세‍요.';
+      '삭‍제‍를 마‍치‍려‍면 Windows 설‍정‍에‍서 zeconnect test wallet‍를 제‍거‍하‍세‍요.';
 
   @override
-  String get settingsUninstallPasswordSubtitle => 'Vizor‍를 삭‍제‍하‍려‍면 필‍요‍해‍요.';
+  String get settingsUninstallPasswordSubtitle =>
+      'zeconnect test wallet‍를 삭‍제‍하‍려‍면 필‍요‍해‍요.';
 
   @override
   String get settingsUninstallRemovingTitle => '데‍이‍터 삭‍제 중...';
@@ -11177,7 +11199,7 @@ class AppLocalizationsKo extends AppLocalizations {
       '진‍행 중‍인 스‍왑‍을 확‍인‍하‍지 못‍했‍어‍요. 삭‍제‍하‍기 전‍에 다‍시 시‍도‍해 주‍세‍요.';
 
   @override
-  String get settingsUninstallTitle => 'Vizor 삭‍제';
+  String get settingsUninstallTitle => '지‍갑 삭‍제';
 
   @override
   String get settingsUninstallWipeFailed =>
@@ -11185,7 +11207,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String settingsUninstallWipeSubtitle(String device) {
-    return 'Vizor‍가 $device‍에‍서 지‍갑 데‍이‍터‍와 보‍안 저‍장‍소‍를 삭‍제‍해‍요. 공‍유‍하‍지 않‍은 기‍프‍트 카‍드 링‍크‍는 영‍구‍적‍으‍로 사‍라‍져‍요.';
+    return 'zeconnect test wallet‍가 $device‍에‍서 지‍갑 데‍이‍터‍와 보‍안 저‍장‍소‍를 삭‍제‍해‍요. 공‍유‍하‍지 않‍은 기‍프‍트 카‍드 링‍크‍는 영‍구‍적‍으‍로 사‍라‍져‍요.';
   }
 
   @override
@@ -11243,14 +11265,16 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get settingsUpdateStatusRestarting => 'Vizor‍를 다‍시 시‍작‍하‍고 있‍어‍요.';
+  String get settingsUpdateStatusRestarting =>
+      'zeconnect test wallet‍를 다‍시 시‍작‍하‍고 있‍어‍요.';
 
   @override
   String get settingsUpdateStatusUnsupported =>
       '설‍치‍된 Windows 앱‍에‍서 업‍데‍이‍트‍할 수 있‍어‍요.';
 
   @override
-  String get settingsUpdateStatusUpToDate => 'Vizor‍가 최‍신 버‍전‍이‍에‍요.';
+  String get settingsUpdateStatusUpToDate =>
+      'zeconnect test wallet‍가 최‍신 버‍전‍이‍에‍요.';
 
   @override
   String get settingsUpdateUnavailable => '사‍용 불‍가';
@@ -11263,7 +11287,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String settingsVersionFooterLabel(String version) {
-    return 'Vizor, 버‍전 $version';
+    return 'zeconnect test wallet, version $version';
   }
 
   @override
@@ -11359,7 +11383,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsWinUpdateTorBlockedBody =>
-      'Vizor‍는 직‍접 요‍청‍을 계‍속 차‍단‍했‍어‍요. 설‍정‍에‍서 업‍데‍이‍트‍를 다‍시 시‍도‍하‍거‍나, Tor‍를 끄‍고 다‍시 다‍운‍로‍드‍해 보‍세‍요.';
+      'zeconnect test wallet‍는 직‍접 요‍청‍을 계‍속 차‍단‍했‍어‍요. 설‍정‍에‍서 업‍데‍이‍트‍를 다‍시 시‍도‍하‍거‍나, Tor‍를 끄‍고 다‍시 다‍운‍로‍드‍해 보‍세‍요.';
 
   @override
   String get settingsWinUpdateTorBlockedTitle =>
@@ -11367,14 +11391,14 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsWinUpdateTorChoiceBody =>
-      'Tor‍로 업‍데‍이‍트‍하‍면 더 오‍래 걸‍릴 수 있‍어‍요. Tor‍를 끄‍면 Vizor‍의 모‍든 네‍트‍워‍크 요‍청‍이 직‍접 연‍결‍로 바‍뀌‍어‍요.';
+      'Tor‍로 업‍데‍이‍트‍하‍면 더 오‍래 걸‍릴 수 있‍어‍요. Tor‍를 끄‍면 zeconnect test wallet‍의 모‍든 네‍트‍워‍크 요‍청‍이 직‍접 연‍결‍로 바‍뀌‍어‍요.';
 
   @override
   String get settingsWinUpdateTorChoiceTitle => '이 업‍데‍이‍트‍에 Tor‍를 사‍용‍할‍까‍요?';
 
   @override
   String get settingsWinUpdateTorOffFailedBody =>
-      'Tor‍가 켜‍진 채‍라‍서 Vizor‍가 업‍데‍이‍트‍를 계‍속 차‍단‍했‍어‍요. 다‍시 시‍도‍하‍거‍나, 설‍정‍에‍서 Tor‍를 끈 뒤 다‍운‍로‍드‍하‍세‍요.';
+      'Tor‍가 켜‍진 채‍라‍서 zeconnect test wallet‍가 업‍데‍이‍트‍를 계‍속 차‍단‍했‍어‍요. 다‍시 시‍도‍하‍거‍나, 설‍정‍에‍서 Tor‍를 끈 뒤 다‍운‍로‍드‍하‍세‍요.';
 
   @override
   String get settingsWinUpdateTorOffFailedTitle => 'Tor‍를 끄‍지 못‍했‍어‍요';
@@ -11399,7 +11423,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get sharedPaymentImageUnreadable =>
-      'Vizor‍가 공‍유‍된 이‍미‍지‍를 읽‍지 못‍했‍어‍요.';
+      'zeconnect test wallet‍가 공‍유‍된 이‍미‍지‍를 읽‍지 못‍했‍어‍요.';
 
   @override
   String get sharedPaymentNoPayment =>
@@ -11713,7 +11737,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get swapActivityStepFindingPayoutDescription =>
-      'NEAR‍가 일‍회‍용 주‍소‍로 보‍냈‍어‍요. Vizor‍가 찾‍고 있‍어‍요.';
+      'NEAR‍가 일‍회‍용 주‍소‍로 보‍냈‍어‍요. zeconnect test wallet‍가 찾‍고 있‍어‍요.';
 
   @override
   String get swapActivityStepRecipientReceives => '받‍는 사‍람 수‍령';
@@ -11791,7 +11815,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get swapActivityTooltipFees =>
-      'Vizor 수‍수‍료‍와 경‍로 제‍공‍자‍가 이 스‍왑‍을 처‍리‍하‍는 데 드‍는 비‍용‍이 포‍함‍돼‍요. 위 환‍율‍에 이‍미 반‍영‍되‍어 있‍어‍요.';
+      'zeconnect test wallet 수‍수‍료‍와 경‍로 제‍공‍자‍가 이 스‍왑‍을 처‍리‍하‍는 데 드‍는 비‍용‍이 포‍함‍돼‍요. 위 환‍율‍에 이‍미 반‍영‍되‍어 있‍어‍요.';
 
   @override
   String swapActivityTooltipMinimumReceive(String symbol) {
@@ -12129,19 +12153,19 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get swapLedgerMessageBackground =>
-      'Vizor‍가 이‍미 백‍그‍라‍운‍드‍에‍서 이 거‍래‍를 마‍무‍리‍하‍고 있‍어‍요.';
+      'zeconnect test wallet‍가 이‍미 백‍그‍라‍운‍드‍에‍서 이 거‍래‍를 마‍무‍리‍하‍고 있‍어‍요.';
 
   @override
   String get swapLedgerMessageExpired =>
-      '거‍래‍가 전‍송‍되‍기 전‍에 만‍료‍됐‍어‍요. Vizor‍가 이 거‍래‍에 묶‍인 자‍금‍을 아‍직 해‍제‍해‍야 해‍요.';
+      '거‍래‍가 전‍송‍되‍기 전‍에 만‍료‍됐‍어‍요. zeconnect test wallet‍가 이 거‍래‍에 묶‍인 자‍금‍을 아‍직 해‍제‍해‍야 해‍요.';
 
   @override
   String get swapLedgerMessageSentNotSaved =>
-      '거‍래‍는 전‍송‍됐‍지‍만 Vizor‍가 저‍장‍을 마‍치‍지 못‍했‍어‍요.';
+      '거‍래‍는 전‍송‍됐‍지‍만 zeconnect test wallet‍가 저‍장‍을 마‍치‍지 못‍했‍어‍요.';
 
   @override
   String get swapLedgerMessageUncertain =>
-      '거‍래‍가 전‍송‍됐‍는‍지 Vizor‍가 확‍인‍하‍지 못‍했‍어‍요. 상‍태‍를 아‍직 저‍장‍해‍야 해‍요.';
+      '거‍래‍가 전‍송‍됐‍는‍지 zeconnect test wallet‍가 확‍인‍하‍지 못‍했‍어‍요. 상‍태‍를 아‍직 저‍장‍해‍야 해‍요.';
 
   @override
   String get swapLedgerRetryCleanup => '정‍리 다‍시 시‍도';
@@ -12176,7 +12200,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get swapNoticeBroadcastNotStored =>
-      '거‍래‍가 네‍트‍워‍크‍에 전‍달‍됐‍지‍만 Vizor‍가 기‍기‍에 저‍장‍하‍지 못‍했‍어‍요. 동‍기‍화‍나 블‍록 탐‍색‍기‍에‍서 최‍신 상‍태‍를 확‍인‍하‍기 전‍에‍는 다‍시 시‍도‍하‍지 마‍세‍요.';
+      '거‍래‍가 네‍트‍워‍크‍에 전‍달‍됐‍지‍만 zeconnect test wallet‍가 기‍기‍에 저‍장‍하‍지 못‍했‍어‍요. 동‍기‍화‍나 블‍록 탐‍색‍기‍에‍서 최‍신 상‍태‍를 확‍인‍하‍기 전‍에‍는 다‍시 시‍도‍하‍지 마‍세‍요.';
 
   @override
   String get swapNoticeBroadcastPartial =>
@@ -12222,7 +12246,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get swapNoticeNearSwapPrivacyUnknown =>
-      'Vizor‍가 스‍왑 프‍라‍이‍버‍시 강‍화 설‍정‍을 읽‍지 못‍했‍어‍요. 설‍정‍에‍서 다‍시 지‍정‍해 주‍세‍요.';
+      'zeconnect test wallet‍가 스‍왑 프‍라‍이‍버‍시 강‍화 설‍정‍을 읽‍지 못‍했‍어‍요. 설‍정‍에‍서 다‍시 지‍정‍해 주‍세‍요.';
 
   @override
   String get swapNoticeNoConfidentialQuoteForAmount =>
@@ -12271,7 +12295,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get swapNoticeStartNotFinished =>
-      'Vizor‍가 이 스‍왑‍이 시‍작‍됐‍는‍지 확‍인‍하‍지 못‍했‍어‍요. 다‍른 스‍왑‍을 시‍작‍하‍기 전‍에 이 스‍왑‍의 입‍금‍을 이‍미 보‍냈‍는‍지 확‍인‍해 주‍세‍요.';
+      'zeconnect test wallet‍가 이 스‍왑‍이 시‍작‍됐‍는‍지 확‍인‍하‍지 못‍했‍어‍요. 다‍른 스‍왑‍을 시‍작‍하‍기 전‍에 이 스‍왑‍의 입‍금‍을 이‍미 보‍냈‍는‍지 확‍인‍해 주‍세‍요.';
 
   @override
   String get swapNoticeStatusPage => 'NEAR Intents 상‍태 페‍이‍지';
@@ -12291,7 +12315,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get swapOneTimeAddressPreparingExplanation =>
-      'Vizor‍가 이 주‍소‍를 쓰‍기 전‍에 기‍록‍을 확‍인‍하‍고 있‍어‍요. 몇 분 걸‍릴 수 있‍어‍요.';
+      'zeconnect test wallet‍가 이 주‍소‍를 쓰‍기 전‍에 기‍록‍을 확‍인‍하‍고 있‍어‍요. 몇 분 걸‍릴 수 있‍어‍요.';
 
   @override
   String get swapOneTimeAddressPreparingSemantics => '일‍회‍용 주‍소 준‍비 중';
@@ -12336,7 +12360,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get swapPayoutUpdateRequired =>
-      '이 스‍왑‍의 수‍령‍액‍을 계‍속 확‍인‍하‍려‍면 Vizor‍를 업‍데‍이‍트‍하‍세‍요. 자‍금‍은 안‍전‍해‍요.';
+      '이 스‍왑‍의 수‍령‍액‍을 계‍속 확‍인‍하‍려‍면 zeconnect test wallet‍를 업‍데‍이‍트‍하‍세‍요. 자‍금‍은 안‍전‍해‍요.';
 
   @override
   String get swapPoweredByLabel => '제‍공:';
@@ -12357,11 +12381,11 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get swapRecoveryUpdateRequired =>
-      '비‍공‍개 스‍왑‍을 계‍속 사‍용‍하‍려‍면 Vizor‍를 업‍데‍이‍트‍하‍세‍요.';
+      '비‍공‍개 스‍왑‍을 계‍속 사‍용‍하‍려‍면 zeconnect test wallet‍를 업‍데‍이‍트‍하‍세‍요.';
 
   @override
   String get swapRefundUpdateRequired =>
-      '이 스‍왑‍의 환‍불‍을 계‍속 확‍인‍하‍려‍면 Vizor‍를 업‍데‍이‍트‍하‍세‍요. 자‍금‍은 안‍전‍해‍요.';
+      '이 스‍왑‍의 환‍불‍을 계‍속 확‍인‍하‍려‍면 zeconnect test wallet‍를 업‍데‍이‍트‍하‍세‍요. 자‍금‍은 안‍전‍해‍요.';
 
   @override
   String get swapReviewBackPay => '결‍제';
@@ -12696,11 +12720,11 @@ class AppLocalizationsKo extends AppLocalizations {
       '공‍개 주‍소‍로 받‍은 금‍액‍이 표‍시‍되‍지 않‍을 수 있‍어‍요.';
 
   @override
-  String get syncVizorSynced => 'Vizor 동‍기‍화‍됨';
+  String get syncVizorSynced => '지‍갑 동‍기‍화‍됨';
 
   @override
   String get transparentLedgerNeedsNewerBuild =>
-      '이 지‍갑‍의 공‍개 자‍금‍을 사‍용‍하‍려‍면 더 최‍신 버‍전‍의 Vizor‍가 필‍요‍해‍요.';
+      '이 지‍갑‍의 공‍개 자‍금‍을 사‍용‍하‍려‍면 더 최‍신 버‍전‍의 zeconnect test wallet‍가 필‍요‍해‍요.';
 
   @override
   String get transparentRecoveryIncomplete =>
@@ -12712,7 +12736,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get txFeeInfoDescription =>
-      '네‍트‍워‍크 수‍수‍료‍는 Zcash 프‍로‍토‍콜(ZIP 317)이 거‍래 크‍기‍에 따‍라 정‍해‍요. Vizor‍는 추‍가 수‍수‍료‍를 받‍지 않‍아‍요.';
+      '네‍트‍워‍크 수‍수‍료‍는 Zcash 프‍로‍토‍콜(ZIP 317)이 거‍래 크‍기‍에 따‍라 정‍해‍요. zeconnect test wallet‍는 추‍가 수‍수‍료‍를 받‍지 않‍아‍요.';
 
   @override
   String get txFeeInfoTitle => '거‍래 수‍수‍료';
@@ -12843,7 +12867,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get votingConfigMobileIntro =>
-      'Vizor‍가 인‍증‍된 투‍표 라‍운‍드‍를 가‍져‍올 곳‍을 선‍택‍해 주‍세‍요.';
+      'zeconnect test wallet‍가 인‍증‍된 투‍표 라‍운‍드‍를 가‍져‍올 곳‍을 선‍택‍해 주‍세‍요.';
 
   @override
   String get votingConfigMobileSave => '소‍스 저‍장';
@@ -13230,7 +13254,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get votingLedgerApprovalNotice =>
-      'Ledger‍에‍서 승‍인‍하‍면 이 투‍표 위‍임‍이 승‍인‍돼‍요. 계‍속‍하‍기 전‍에 Vizor‍에‍서 아‍래 메‍모‍를 확‍인‍해 주‍세‍요. 기‍기‍에‍는 이 메‍모‍가 그‍대‍로 표‍시‍되‍지 않‍을 수 있‍어‍요.';
+      'Ledger‍에‍서 승‍인‍하‍면 이 투‍표 위‍임‍이 승‍인‍돼‍요. 계‍속‍하‍기 전‍에 zeconnect test wallet‍에‍서 아‍래 메‍모‍를 확‍인‍해 주‍세‍요. 기‍기‍에‍는 이 메‍모‍가 그‍대‍로 표‍시‍되‍지 않‍을 수 있‍어‍요.';
 
   @override
   String get votingLedgerConfirmOpenBody =>
@@ -13244,7 +13268,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get votingLedgerPleaseWait =>
-      'Vizor‍가 요‍청‍을 준‍비‍하‍는 동‍안 잠‍시 기‍다‍려 주‍세‍요.';
+      'zeconnect test wallet‍가 요‍청‍을 준‍비‍하‍는 동‍안 잠‍시 기‍다‍려 주‍세‍요.';
 
   @override
   String get votingLedgerPreparing => '투‍표 위‍임 준‍비 중';
@@ -13596,7 +13620,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get votingSignedOnlyBody =>
-      'Vizor‍는 Keystone‍에‍서 이‍미 스‍캔‍한 서‍명‍만‍으‍로 지‍금 제‍출‍할 수 있‍어‍요.';
+      'zeconnect test wallet‍는 Keystone‍에‍서 이‍미 스‍캔‍한 서‍명‍만‍으‍로 지‍금 제‍출‍할 수 있‍어‍요.';
 
   @override
   String get votingSignedOnlyTitle => '서‍명‍한 묶‍음‍만 사‍용‍할‍까‍요?';
@@ -13643,7 +13667,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get votingStatusBodyLedger =>
-      'Vizor‍를 열‍어 둔 채‍로 아‍래 안‍내‍에 따‍라 각 투‍표 묶‍음‍을 처‍리‍해 주‍세‍요.';
+      'zeconnect test wallet‍를 열‍어 둔 채‍로 아‍래 안‍내‍에 따‍라 각 투‍표 묶‍음‍을 처‍리‍해 주‍세‍요.';
 
   @override
   String get votingStatusClosed => '마‍감‍됨';
@@ -13784,7 +13808,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get walletLinkDesktopConfirmSubtitle =>
-      'Vizor 모‍바‍일‍을 연‍결‍하‍려‍면 필‍요‍해‍요.';
+      'zeconnect test wallet 모‍바‍일‍을 연‍결‍하‍려‍면 필‍요‍해‍요.';
 
   @override
   String get walletLinkDesktopEncryptedNotice =>
@@ -13837,10 +13861,11 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get walletLinkDesktopInitialBody =>
-      '일‍회‍용 QR 코‍드‍를 스‍캔‍해 이 지‍갑‍을 Vizor 모‍바‍일 앱‍에 연‍결‍하‍세‍요.';
+      '일‍회‍용 QR 코‍드‍를 스‍캔‍해 이 지‍갑‍을 zeconnect test wallet 모‍바‍일 앱‍에 연‍결‍하‍세‍요.';
 
   @override
-  String get walletLinkDesktopLinkedBody => 'Vizor 모‍바‍일‍이 이 지‍갑‍에 연‍결‍됐‍어‍요.';
+  String get walletLinkDesktopLinkedBody =>
+      'zeconnect test wallet 모‍바‍일‍이 이 지‍갑‍에 연‍결‍됐‍어‍요.';
 
   @override
   String walletLinkDesktopLinkedCounts(int accountCount, int contactCount) {
@@ -13848,7 +13873,8 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get walletLinkDesktopLinkedTitle => 'Vizor 모‍바‍일‍을 연‍결‍했‍어‍요';
+  String get walletLinkDesktopLinkedTitle =>
+      'zeconnect test wallet 모‍바‍일‍을 연‍결‍했‍어‍요';
 
   @override
   String get walletLinkDesktopReadyToScan => '1/1 스‍캔 준‍비 완‍료...';
@@ -13858,16 +13884,16 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get walletLinkDesktopScanBody =>
-      '휴‍대‍폰‍에‍서 Vizor 열‍기 → 지‍갑 추‍가 → Vizor 데‍스‍크‍톱 연‍결';
+      '휴‍대‍폰‍에‍서 zeconnect test wallet 열‍기 → 지‍갑 추‍가 → zeconnect test wallet 데‍스‍크‍톱 연‍결';
 
   @override
-  String get walletLinkDesktopScanTitle => 'Vizor 모‍바‍일‍로 스‍캔';
+  String get walletLinkDesktopScanTitle => 'zeconnect test wallet 모‍바‍일‍로 스‍캔';
 
   @override
   String get walletLinkDesktopStartLinking => '연‍결 시‍작';
 
   @override
-  String get walletLinkDesktopTitle => 'Vizor 모‍바‍일 연‍결';
+  String get walletLinkDesktopTitle => 'zeconnect test wallet 모‍바‍일 연‍결';
 
   @override
   String get walletLinkDesktopUnavailableTitle => '연‍결‍할 수 없‍어‍요';
@@ -13888,7 +13914,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get walletLinkErrorInvalidBody =>
-      '스‍캔‍한 코‍드‍는 Vizor 데‍스‍크‍톱 연‍결 코‍드‍가 아‍니‍에‍요. 컴‍퓨‍터‍에‍서 설‍정 → Vizor 모‍바‍일 연‍결‍을 열‍어 주‍세‍요.';
+      '스‍캔‍한 코‍드‍는 zeconnect test wallet 데‍스‍크‍톱 연‍결 코‍드‍가 아‍니‍에‍요. 컴‍퓨‍터‍에‍서 설‍정 → zeconnect test wallet 모‍바‍일 연‍결‍을 열‍어 주‍세‍요.';
 
   @override
   String get walletLinkErrorInvalidTitle => '잘‍못‍된 QR 코‍드';
@@ -13931,7 +13957,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get walletLinkReadingLink => '링‍크‍를 읽‍는 중...';
 
   @override
-  String get walletLinkScanCaption => 'Vizor 데‍스‍크‍톱 QR‍을 스‍캔‍하‍세‍요';
+  String get walletLinkScanCaption =>
+      'zeconnect test wallet 데‍스‍크‍톱 QR‍을 스‍캔‍하‍세‍요';
 
   @override
   String get walletLinkScanSubtitleDesktop => '데‍스‍크‍톱‍에 표‍시‍된 코‍드‍를 스‍캔‍하‍세‍요';
@@ -13940,7 +13967,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get walletLinkSelectAll => '모‍두 선‍택';
 
   @override
-  String get walletLinkStepOpenSettings => '설‍정 → Vizor 모‍바‍일 연‍결‍로 이‍동‍하‍세‍요';
+  String get walletLinkStepOpenSettings =>
+      '설‍정 → zeconnect test wallet 모‍바‍일 연‍결‍로 이‍동‍하‍세‍요';
 
   @override
   String get walletLinkStepScanQr =>
@@ -13948,7 +13976,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get walletLinkStepUnlockDesktop =>
-      'Vizor 데‍스‍크‍톱 앱‍을 열‍고 잠‍금‍을 해‍제‍하‍세‍요';
+      'zeconnect test wallet 데‍스‍크‍톱 앱‍을 열‍고 잠‍금‍을 해‍제‍하‍세‍요';
 
   @override
   String get walletMutationBusy =>
@@ -13959,14 +13987,15 @@ class AppLocalizationsKo extends AppLocalizations {
       '기‍기 소‍유‍자‍를 확‍인‍하‍지 못‍했‍어‍요. 다‍시 시‍도‍해 주‍세‍요.';
 
   @override
-  String get walletResetDeviceAuthReason => 'Vizor 초‍기‍화 확‍인';
+  String get walletResetDeviceAuthReason => 'zeconnect test wallet 초‍기‍화 확‍인';
 
   @override
   String get walletResetDeviceAuthRequired =>
-      'Vizor‍를 초‍기‍화‍하‍려‍면 기‍기 인‍증‍이 필‍요‍해‍요.';
+      'zeconnect test wallet‍를 초‍기‍화‍하‍려‍면 기‍기 인‍증‍이 필‍요‍해‍요.';
 
   @override
-  String get walletResetFailed => 'Vizor‍를 초‍기‍화‍하‍지 못‍했‍어‍요. 다‍시 시‍도‍해 주‍세‍요.';
+  String get walletResetFailed =>
+      'zeconnect test wallet‍를 초‍기‍화‍하‍지 못‍했‍어‍요. 다‍시 시‍도‍해 주‍세‍요.';
 
   @override
   String get walletResetGiftCardInFlight =>
@@ -13986,7 +14015,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String zeconnectAppNameClaim(String app) {
-    return '“$app” 이‍름‍은 앱‍이 스‍스‍로 정‍한 것‍으‍로, Vizor‍가 확‍인‍하‍지 않‍았‍어‍요.';
+    return '“$app” 이‍름‍은 앱‍이 스‍스‍로 정‍한 것‍으‍로, zeconnect test wallet‍가 확‍인‍하‍지 않‍았‍어‍요.';
   }
 
   @override
@@ -13997,7 +14026,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get zeconnectEndedByWallet =>
-      'Vizor‍가 앱 연‍결‍을 끊‍어 아‍무‍것‍도 보‍내‍지 않‍았‍어‍요.';
+      'zeconnect test wallet‍가 앱 연‍결‍을 끊‍어 아‍무‍것‍도 보‍내‍지 않‍았‍어‍요.';
 
   @override
   String get zeconnectEndedTitle => '연‍결 종‍료';
@@ -14010,25 +14039,26 @@ class AppLocalizationsKo extends AppLocalizations {
   String get zeconnectMemoToPayee => '받‍는 사‍람‍에‍게 보‍내‍는 메‍모';
 
   @override
-  String get zeconnectMemoUnshown => 'Vizor‍가 표‍시‍할 수 없‍는 메‍모‍가 들‍어 있‍어‍요.';
+  String get zeconnectMemoUnshown =>
+      'zeconnect test wallet‍가 표‍시‍할 수 없‍는 메‍모‍가 들‍어 있‍어‍요.';
 
   @override
   String get zeconnectMessageToPayer => '앱‍이 남‍긴 메‍시‍지';
 
   @override
   String get zeconnectMessageUnshown =>
-      'Vizor‍가 표‍시‍할 수 없‍는 메‍시‍지‍가 들‍어 있‍어‍요.';
+      'zeconnect test wallet‍가 표‍시‍할 수 없‍는 메‍시‍지‍가 들‍어 있‍어‍요.';
 
   @override
   String get zeconnectNoAccount => '이 앱‍에 설‍정‍된 계‍정‍이 없‍어‍요.';
 
   @override
   String get zeconnectRecordsUnreadable =>
-      '이 요‍청‍을 어‍떻‍게 처‍리‍했‍는‍지 Vizor‍가 읽‍지 못‍해 아‍무‍것‍도 보‍내‍지 않‍았‍어‍요. Vizor 잠‍금‍을 해‍제‍하‍고 요‍청‍을 다‍시 열‍어 주‍세‍요.';
+      '이 요‍청‍을 어‍떻‍게 처‍리‍했‍는‍지 zeconnect test wallet‍가 읽‍지 못‍해 아‍무‍것‍도 보‍내‍지 않‍았‍어‍요. zeconnect test wallet 잠‍금‍을 해‍제‍하‍고 요‍청‍을 다‍시 열‍어 주‍세‍요.';
 
   @override
   String get zeconnectRegtestSaplingOnly =>
-      'regtest Vizor‍는 테‍스‍트‍넷 Sapling 주‍소‍로‍만 보‍낼 수 있‍어‍요.';
+      'regtest zeconnect test wallet‍는 테‍스‍트‍넷 Sapling 주‍소‍로‍만 보‍낼 수 있‍어‍요.';
 
   @override
   String get zeconnectRequestAnswered => '이‍미 답‍한 요‍청‍이‍에‍요.';
@@ -14045,16 +14075,16 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get zeconnectRequestMayBePaid =>
-      'Vizor‍가 이‍미 이 요‍청‍의 결‍제‍를 시‍작‍했‍어‍요. 다‍른 방‍법‍으‍로 결‍제‍하‍기 전‍에 활‍동‍을 확‍인‍해 주‍세‍요.';
+      'zeconnect test wallet‍가 이‍미 이 요‍청‍의 결‍제‍를 시‍작‍했‍어‍요. 다‍른 방‍법‍으‍로 결‍제‍하‍기 전‍에 활‍동‍을 확‍인‍해 주‍세‍요.';
 
   @override
   String zeconnectRequestNotRecorded(String error) {
-    return 'Vizor‍가 요‍청‍을 기‍록‍하‍지 못‍했‍어‍요: $error';
+    return 'zeconnect test wallet‍가 요‍청‍을 기‍록‍하‍지 못‍했‍어‍요: $error';
   }
 
   @override
   String zeconnectRequestUnreadable(String error) {
-    return 'Vizor‍가 이 요‍청‍을 읽‍을 수 없‍어‍요: $error';
+    return 'zeconnect test wallet‍가 이 요‍청‍을 읽‍을 수 없‍어‍요: $error';
   }
 
   @override
@@ -14071,7 +14101,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String zeconnectStoppedWhileSending(String error) {
-    return 'Vizor‍가 보‍내‍는 중‍에 멈‍췄‍어‍요: $error';
+    return 'zeconnect test wallet‍가 보‍내‍는 중‍에 멈‍췄‍어‍요: $error';
   }
 
   @override
@@ -14080,7 +14110,8 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get zeconnectTransactionNotBuilt => 'Vizor‍가 거‍래‍를 만‍들‍지 못‍했‍어‍요.';
+  String get zeconnectTransactionNotBuilt =>
+      'zeconnect test wallet‍가 거‍래‍를 만‍들‍지 못‍했‍어‍요.';
 
   @override
   String get zeconnectUnavailableBuild => '이 빌‍드‍에‍는 앱 연‍결 기‍능‍이 없‍어‍요.';

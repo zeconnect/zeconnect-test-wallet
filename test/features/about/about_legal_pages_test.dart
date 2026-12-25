@@ -59,10 +59,10 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('About Vizor'), findsNothing);
-    expect(find.text('About Vizor Wallet'), findsOneWidget);
+    expect(find.text('About zeconnect test wallet'), findsOneWidget);
     expect(find.text('Version: 0.0.0 Public Beta'), findsOneWidget);
-    expect(find.text('Built by the Keplr team'), findsOneWidget);
-    expect(find.text('Designed for shielded Zcash'), findsOneWidget);
+    expect(find.text('Unofficial test build'), findsOneWidget);
+    expect(find.text('Test coins only'), findsOneWidget);
     expect(find.text('Open source, self-custodied'), findsOneWidget);
     expect(find.text('Github'), findsOneWidget);
     expect(find.text('Website'), findsOneWidget);
@@ -106,7 +106,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('About Vizor'), findsNothing);
-    expect(find.text('About Vizor Wallet'), findsOneWidget);
+    expect(find.text('About zeconnect test wallet'), findsOneWidget);
     final backLink = find.byType(AppRouteBackLink);
     expect(
       find.descendant(of: backLink, matching: find.text('Home')),
@@ -147,7 +147,7 @@ void main() {
     _expectUtilityContentCentered(
       tester,
       titleText: 'Terms of Usage',
-      headingText: 'From the team that brought you Keplr Wallet.',
+      headingText: 'Unofficial test build, for Zcash testnet only.',
     );
 
     await tester.pumpWidget(
@@ -166,8 +166,8 @@ void main() {
     _expectScrollbarFillsPaneEdge(tester, const Size(1280, 900));
     _expectUtilityContentCentered(
       tester,
-      titleText: 'About Vizor Wallet',
-      headingText: 'Built by the Keplr team',
+      titleText: 'About zeconnect test wallet',
+      headingText: 'Unofficial test build',
     );
   });
 
@@ -195,7 +195,7 @@ void main() {
     final backTopBeforeScroll = tester.getTopLeft(find.text('Welcome')).dy;
     final headingTopBeforeScroll = tester
         .getTopLeft(
-          find.text('From the team that brought you Keplr Wallet.').first,
+          find.text('Unofficial test build, for Zcash testnet only.').first,
         )
         .dy;
     await tester.drag(
@@ -206,7 +206,7 @@ void main() {
     final backTopAfterScroll = tester.getTopLeft(find.text('Welcome')).dy;
     final headingTopAfterScroll = tester
         .getTopLeft(
-          find.text('From the team that brought you Keplr Wallet.').first,
+          find.text('Unofficial test build, for Zcash testnet only.').first,
         )
         .dy;
 

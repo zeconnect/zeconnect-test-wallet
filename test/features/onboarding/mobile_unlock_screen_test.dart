@@ -396,12 +396,12 @@ void main() {
     expect(
       find.text(
         'If you haven’t backed up an account’s secret passphrase, '
-        'you can’t recover its funds after resetting Vizor.',
+        'you can’t recover its funds after resetting the test wallet.',
       ),
       findsOneWidget,
     );
     expect(tester.takeException(), isNull);
-    expect(find.text('Continue to reset Vizor'), findsOneWidget);
+    expect(find.text('Continue to reset wallet'), findsOneWidget);
 
     await tester.tap(find.text('Cancel'));
     await tester.pumpAndSettle();
@@ -426,7 +426,7 @@ void main() {
     // Warned, never blocked: the claim cannot finish while the wallet stays
     // locked, and this reset is the only way back in.
     expect(find.text(testL10n.walletResetGiftCardWarning), findsOneWidget);
-    expect(find.text('Continue to reset Vizor'), findsOneWidget);
+    expect(find.text('Continue to reset wallet'), findsOneWidget);
   });
 
   testWidgets('a refused reset reads as a Gift Card wait, not a failure', (
@@ -483,13 +483,13 @@ void main() {
 
     await tester.tap(find.bySemanticsLabel('Passcode help'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Continue to reset Vizor'));
+    await tester.tap(find.text('Continue to reset wallet'));
     await tester.pumpAndSettle();
 
     // The second sheet arms after a deliberate countdown.
     await tester.pump(kForgotPasscodeLastWarningArmDelay);
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Reset Vizor'));
+    await tester.tap(find.text('Reset wallet'));
     await tester.pumpAndSettle();
 
     expect(accountNotifier.resets, 1);

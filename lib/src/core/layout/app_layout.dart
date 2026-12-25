@@ -81,12 +81,14 @@ Future<void> initializeDesktopWindow({
   await windowManager.ensureInitialized();
 
   final options = Platform.isWindows
-      ? WindowOptions(title: 'Vizor') // l10n-ignore: product name
+      ? const WindowOptions(
+          title: 'zeconnect test wallet', // l10n-ignore: product name
+        )
       : WindowOptions(
           size: initialMode.defaultSize,
           minimumSize: initialMode.minimumSize,
           center: true,
-          title: 'Vizor', // l10n-ignore: product name
+          title: 'zeconnect test wallet', // l10n-ignore: product name
         );
 
   await windowManager.waitUntilReadyToShow(options);

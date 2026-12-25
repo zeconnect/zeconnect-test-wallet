@@ -100,13 +100,13 @@ object NativeStrings {
     private fun en(key: NativeString): String = when (key) {
         NativeString.nativeBiometricEnableTitle -> "Enable fingerprint unlock"
         NativeString.nativeBiometricUsePasscode -> "Use passcode"
-        NativeString.nativeIronwoodContinueBody -> "Open Vizor to prepare the next migration transfer."
+        NativeString.nativeIronwoodContinueBody -> "Open the test wallet to prepare the next migration transfer."
         NativeString.nativeIronwoodContinueTitle -> "Continue your Ironwood migration"
-        NativeString.nativeIronwoodNeedsAttentionBody -> "Open Vizor to review and continue your migration."
+        NativeString.nativeIronwoodNeedsAttentionBody -> "Open the test wallet to review and continue your migration."
         NativeString.nativeIronwoodNeedsAttentionTitle -> "Ironwood migration needs attention"
         NativeString.nativeLedgerApduArgumentsInvalid -> "Ledger APDU arguments are invalid."
         NativeString.nativeLedgerApduListInvalid -> "Ledger signing APDU list is empty or invalid."
-        NativeString.nativeLedgerAppSwitchTimedOut -> "Vizor could not resume after opening the Zcash app. Try again."
+        NativeString.nativeLedgerAppSwitchTimedOut -> "The test wallet could not resume after opening the Zcash app. Try again."
         NativeString.nativeLedgerBleUnsupported -> "This device does not support Bluetooth LE."
         NativeString.nativeLedgerBleUnsupportedAndroid -> "This Android device does not support Bluetooth LE."
         NativeString.nativeLedgerBluetoothUnavailable -> "Bluetooth is unavailable."
@@ -116,30 +116,30 @@ object NativeStrings {
         NativeString.nativeLedgerOperationFailed -> "Ledger operation failed: {reason}"
         NativeString.nativeLedgerPermissionRequestActive -> "A Ledger permission request is already active."
         NativeString.nativeLedgerZcashAppNotInstalled -> "The Zcash app is not installed on this Ledger."
-        NativeString.nativeMigrationAccountsNeedAttentionBody -> "{count} accounts need attention. Open Vizor to continue."
+        NativeString.nativeMigrationAccountsNeedAttentionBody -> "{count} accounts need attention. Open the test wallet to continue."
         NativeString.nativeMigrationNeedsAttentionTitle -> "Migration needs attention"
-        NativeString.nativeMigrationStoppedByUpgradeBody -> "Open Vizor to move the rest of your balance."
+        NativeString.nativeMigrationStoppedByUpgradeBody -> "Open the test wallet to move the rest of your balance."
         NativeString.nativeMigrationStoppedByUpgradeTitle -> "Migration stopped by network upgrade"
-        NativeString.nativeMigrationTransfersSentBody -> "All scheduled transfers were submitted. Open Vizor to check the status."
+        NativeString.nativeMigrationTransfersSentBody -> "All scheduled transfers were submitted. Open the test wallet to check the status."
         NativeString.nativeMigrationTransfersSentTitle -> "Migration transfers sent"
         NativeString.nativeMigrationUpdatesTitle -> "Migration updates"
-        NativeString.nativeOpenToContinue -> "Open Vizor to continue."
+        NativeString.nativeOpenToContinue -> "Open the test wallet to continue."
         NativeString.nativePrepAccountsChanged -> "Your wallet accounts changed"
-        NativeString.nativePrepAccountsReadyBody -> "{count} accounts are ready for the next step. Open Vizor to continue."
+        NativeString.nativePrepAccountsReadyBody -> "{count} accounts are ready for the next step. Open the test wallet to continue."
         NativeString.nativePrepCheckingConfirmations -> "Checking transaction confirmations"
         NativeString.nativePrepCompleteTitle -> "Migration preparation complete"
         NativeString.nativePrepConfirmedTitle -> "Preparation transactions confirmed"
-        NativeString.nativePrepOpenToContinueMigration -> "Open Vizor to continue your migration"
-        NativeString.nativePrepOpenToResume -> "Open Vizor to resume"
-        NativeString.nativePrepOpenToStartNextStep -> "Open Vizor to start the next step"
-        NativeString.nativePrepOpenToStartNextStepBody -> "Open Vizor to start the next step."
+        NativeString.nativePrepOpenToContinueMigration -> "Open the test wallet to continue your migration"
+        NativeString.nativePrepOpenToResume -> "Open the test wallet to resume"
+        NativeString.nativePrepOpenToStartNextStep -> "Open the test wallet to start the next step"
+        NativeString.nativePrepOpenToStartNextStepBody -> "Open the test wallet to start the next step."
         NativeString.nativePrepProgress -> "{completed} of {total} preparation transactions confirmed"
         NativeString.nativePrepStoppedTitle -> "Preparation stopped"
         NativeString.nativePrepTaskTitle -> "Preparing your migration"
-        NativeString.nativePrepTrackingPausedBody -> "Open Vizor to resume migration preparation."
+        NativeString.nativePrepTrackingPausedBody -> "Open the test wallet to resume migration preparation."
         NativeString.nativePrepTrackingPausedTitle -> "Preparation tracking paused"
         NativeString.nativePrepUpdatesTitle -> "Migration preparation updates"
-        NativeString.nativeTorUpdateBody -> "Updating over Tor may take longer. Turning Tor off switches all Vizor network requests to a direct connection."
+        NativeString.nativeTorUpdateBody -> "Updating over Tor may take longer. Turning Tor off switches all test wallet network requests to a direct connection."
         NativeString.nativeTorUpdateCancel -> "Cancel"
         NativeString.nativeTorUpdateClose -> "Close"
         NativeString.nativeTorUpdateContinue -> "Continue with Tor"
@@ -154,13 +154,13 @@ object NativeStrings {
     private val ko: Map<NativeString, String> = mapOf(
         NativeString.nativeBiometricEnableTitle to "지문 잠금 해제 켜기",
         NativeString.nativeBiometricUsePasscode to "암호 사용",
-        NativeString.nativeIronwoodContinueBody to "다음 마이그레이션 거래를 준비하려면 Vizor를 열어 주세요.",
+        NativeString.nativeIronwoodContinueBody to "다음 마이그레이션 거래를 준비하려면 zeconnect test wallet를 열어 주세요.",
         NativeString.nativeIronwoodContinueTitle to "Ironwood 마이그레이션을 계속하세요",
-        NativeString.nativeIronwoodNeedsAttentionBody to "마이그레이션을 확인하고 계속하려면 Vizor를 열어 주세요.",
+        NativeString.nativeIronwoodNeedsAttentionBody to "마이그레이션을 확인하고 계속하려면 zeconnect test wallet를 열어 주세요.",
         NativeString.nativeIronwoodNeedsAttentionTitle to "Ironwood 마이그레이션 확인이 필요해요",
         NativeString.nativeLedgerApduArgumentsInvalid to "Ledger APDU 인수가 올바르지 않아요.",
         NativeString.nativeLedgerApduListInvalid to "Ledger 서명 APDU 목록이 비어 있거나 올바르지 않아요.",
-        NativeString.nativeLedgerAppSwitchTimedOut to "Zcash 앱을 연 뒤 Vizor가 이어서 진행하지 못했어요. 다시 시도해 주세요.",
+        NativeString.nativeLedgerAppSwitchTimedOut to "Zcash 앱을 연 뒤 zeconnect test wallet가 이어서 진행하지 못했어요. 다시 시도해 주세요.",
         NativeString.nativeLedgerBleUnsupported to "이 기기는 Bluetooth LE를 지원하지 않아요.",
         NativeString.nativeLedgerBleUnsupportedAndroid to "이 Android 기기는 Bluetooth LE를 지원하지 않아요.",
         NativeString.nativeLedgerBluetoothUnavailable to "Bluetooth를 사용할 수 없어요.",
@@ -170,30 +170,30 @@ object NativeStrings {
         NativeString.nativeLedgerOperationFailed to "Ledger 작업에 실패했어요: {reason}",
         NativeString.nativeLedgerPermissionRequestActive to "Ledger 권한 요청이 이미 진행 중이에요.",
         NativeString.nativeLedgerZcashAppNotInstalled to "이 Ledger에 Zcash 앱이 설치되어 있지 않아요.",
-        NativeString.nativeMigrationAccountsNeedAttentionBody to "계정 {count}개를 확인해야 해요. 계속하려면 Vizor를 열어 주세요.",
+        NativeString.nativeMigrationAccountsNeedAttentionBody to "계정 {count}개를 확인해야 해요. 계속하려면 zeconnect test wallet를 열어 주세요.",
         NativeString.nativeMigrationNeedsAttentionTitle to "마이그레이션 확인이 필요해요",
-        NativeString.nativeMigrationStoppedByUpgradeBody to "남은 잔액을 옮기려면 Vizor를 열어 주세요.",
+        NativeString.nativeMigrationStoppedByUpgradeBody to "남은 잔액을 옮기려면 zeconnect test wallet를 열어 주세요.",
         NativeString.nativeMigrationStoppedByUpgradeTitle to "네트워크 업그레이드로 마이그레이션이 중단됐어요",
-        NativeString.nativeMigrationTransfersSentBody to "예약된 마이그레이션 거래를 모두 제출했어요. 상태를 확인하려면 Vizor를 열어 주세요.",
+        NativeString.nativeMigrationTransfersSentBody to "예약된 마이그레이션 거래를 모두 제출했어요. 상태를 확인하려면 zeconnect test wallet를 열어 주세요.",
         NativeString.nativeMigrationTransfersSentTitle to "마이그레이션 거래를 보냈어요",
         NativeString.nativeMigrationUpdatesTitle to "마이그레이션 업데이트",
-        NativeString.nativeOpenToContinue to "계속하려면 Vizor를 열어 주세요.",
+        NativeString.nativeOpenToContinue to "계속하려면 zeconnect test wallet를 열어 주세요.",
         NativeString.nativePrepAccountsChanged to "지갑 계정이 변경됐어요",
-        NativeString.nativePrepAccountsReadyBody to "계정 {count}개가 다음 단계로 진행할 수 있어요. 계속하려면 Vizor를 열어 주세요.",
+        NativeString.nativePrepAccountsReadyBody to "계정 {count}개가 다음 단계로 진행할 수 있어요. 계속하려면 zeconnect test wallet를 열어 주세요.",
         NativeString.nativePrepCheckingConfirmations to "거래 확인 수를 불러오고 있어요",
         NativeString.nativePrepCompleteTitle to "마이그레이션 준비가 완료됐어요",
         NativeString.nativePrepConfirmedTitle to "준비 거래가 확인됐어요",
-        NativeString.nativePrepOpenToContinueMigration to "마이그레이션을 계속하려면 Vizor를 열어 주세요",
-        NativeString.nativePrepOpenToResume to "다시 시작하려면 Vizor를 열어 주세요",
-        NativeString.nativePrepOpenToStartNextStep to "다음 단계를 시작하려면 Vizor를 열어 주세요",
-        NativeString.nativePrepOpenToStartNextStepBody to "다음 단계를 시작하려면 Vizor를 열어 주세요.",
+        NativeString.nativePrepOpenToContinueMigration to "마이그레이션을 계속하려면 zeconnect test wallet를 열어 주세요",
+        NativeString.nativePrepOpenToResume to "다시 시작하려면 zeconnect test wallet를 열어 주세요",
+        NativeString.nativePrepOpenToStartNextStep to "다음 단계를 시작하려면 zeconnect test wallet를 열어 주세요",
+        NativeString.nativePrepOpenToStartNextStepBody to "다음 단계를 시작하려면 zeconnect test wallet를 열어 주세요.",
         NativeString.nativePrepProgress to "준비 거래 {total}건 중 {completed}건 확인됨",
         NativeString.nativePrepStoppedTitle to "준비가 중단됐어요",
         NativeString.nativePrepTaskTitle to "마이그레이션을 준비하고 있어요",
-        NativeString.nativePrepTrackingPausedBody to "마이그레이션 준비를 다시 시작하려면 Vizor를 열어 주세요.",
+        NativeString.nativePrepTrackingPausedBody to "마이그레이션 준비를 다시 시작하려면 zeconnect test wallet를 열어 주세요.",
         NativeString.nativePrepTrackingPausedTitle to "준비 추적이 일시 중지됐어요",
         NativeString.nativePrepUpdatesTitle to "마이그레이션 준비 업데이트",
-        NativeString.nativeTorUpdateBody to "Tor로 업데이트하면 시간이 더 걸릴 수 있어요. Tor를 끄면 Vizor의 모든 네트워크 요청이 직접 연결로 바뀌어요.",
+        NativeString.nativeTorUpdateBody to "Tor로 업데이트하면 시간이 더 걸릴 수 있어요. Tor를 끄면 zeconnect test wallet의 모든 네트워크 요청이 직접 연결로 바뀌어요.",
         NativeString.nativeTorUpdateCancel to "취소",
         NativeString.nativeTorUpdateClose to "닫기",
         NativeString.nativeTorUpdateContinue to "Tor로 계속",
@@ -208,13 +208,13 @@ object NativeStrings {
     private val zh: Map<NativeString, String> = mapOf(
         NativeString.nativeBiometricEnableTitle to "启用指纹解锁",
         NativeString.nativeBiometricUsePasscode to "使用数字密码",
-        NativeString.nativeIronwoodContinueBody to "打开 Vizor 准备下一笔迁移转账。",
+        NativeString.nativeIronwoodContinueBody to "打开 zeconnect test wallet 准备下一笔迁移转账。",
         NativeString.nativeIronwoodContinueTitle to "继续你的 Ironwood 迁移",
-        NativeString.nativeIronwoodNeedsAttentionBody to "打开 Vizor 查看并继续你的迁移。",
+        NativeString.nativeIronwoodNeedsAttentionBody to "打开 zeconnect test wallet 查看并继续你的迁移。",
         NativeString.nativeIronwoodNeedsAttentionTitle to "Ironwood 迁移需要处理",
         NativeString.nativeLedgerApduArgumentsInvalid to "Ledger APDU 参数无效。",
         NativeString.nativeLedgerApduListInvalid to "Ledger 签名 APDU 列表为空或无效。",
-        NativeString.nativeLedgerAppSwitchTimedOut to "打开 Zcash 应用后，Vizor 无法继续。请重试。",
+        NativeString.nativeLedgerAppSwitchTimedOut to "打开 Zcash 应用后，zeconnect test wallet 无法继续。请重试。",
         NativeString.nativeLedgerBleUnsupported to "此设备不支持低功耗蓝牙。",
         NativeString.nativeLedgerBleUnsupportedAndroid to "此 Android 设备不支持低功耗蓝牙。",
         NativeString.nativeLedgerBluetoothUnavailable to "蓝牙不可用。",
@@ -224,30 +224,30 @@ object NativeStrings {
         NativeString.nativeLedgerOperationFailed to "Ledger 操作失败：{reason}",
         NativeString.nativeLedgerPermissionRequestActive to "已有一个 Ledger 权限请求正在进行。",
         NativeString.nativeLedgerZcashAppNotInstalled to "此 Ledger 上未安装 Zcash 应用。",
-        NativeString.nativeMigrationAccountsNeedAttentionBody to "{count} 个账户需要处理。打开 Vizor 以继续。",
+        NativeString.nativeMigrationAccountsNeedAttentionBody to "{count} 个账户需要处理。打开 zeconnect test wallet 以继续。",
         NativeString.nativeMigrationNeedsAttentionTitle to "迁移需要处理",
-        NativeString.nativeMigrationStoppedByUpgradeBody to "打开 Vizor 转移剩余余额。",
+        NativeString.nativeMigrationStoppedByUpgradeBody to "打开 zeconnect test wallet 转移剩余余额。",
         NativeString.nativeMigrationStoppedByUpgradeTitle to "迁移因网络升级而停止",
-        NativeString.nativeMigrationTransfersSentBody to "所有已安排的转账都已提交。打开 Vizor 查看状态。",
+        NativeString.nativeMigrationTransfersSentBody to "所有已安排的转账都已提交。打开 zeconnect test wallet 查看状态。",
         NativeString.nativeMigrationTransfersSentTitle to "迁移转账已发送",
         NativeString.nativeMigrationUpdatesTitle to "迁移动态",
-        NativeString.nativeOpenToContinue to "打开 Vizor 以继续。",
+        NativeString.nativeOpenToContinue to "打开 zeconnect test wallet 以继续。",
         NativeString.nativePrepAccountsChanged to "钱包账户已变更",
-        NativeString.nativePrepAccountsReadyBody to "{count} 个账户已可进行下一步。打开 Vizor 以继续。",
+        NativeString.nativePrepAccountsReadyBody to "{count} 个账户已可进行下一步。打开 zeconnect test wallet 以继续。",
         NativeString.nativePrepCheckingConfirmations to "正在检查交易确认数",
         NativeString.nativePrepCompleteTitle to "迁移准备已完成",
         NativeString.nativePrepConfirmedTitle to "准备交易已确认",
-        NativeString.nativePrepOpenToContinueMigration to "打开 Vizor 继续迁移",
-        NativeString.nativePrepOpenToResume to "打开 Vizor 以恢复",
-        NativeString.nativePrepOpenToStartNextStep to "打开 Vizor 开始下一步",
-        NativeString.nativePrepOpenToStartNextStepBody to "打开 Vizor 开始下一步。",
+        NativeString.nativePrepOpenToContinueMigration to "打开 zeconnect test wallet 继续迁移",
+        NativeString.nativePrepOpenToResume to "打开 zeconnect test wallet 以恢复",
+        NativeString.nativePrepOpenToStartNextStep to "打开 zeconnect test wallet 开始下一步",
+        NativeString.nativePrepOpenToStartNextStepBody to "打开 zeconnect test wallet 开始下一步。",
         NativeString.nativePrepProgress to "已确认 {completed}/{total} 笔准备交易",
         NativeString.nativePrepStoppedTitle to "准备已停止",
         NativeString.nativePrepTaskTitle to "正在准备迁移",
-        NativeString.nativePrepTrackingPausedBody to "打开 Vizor 以恢复迁移准备。",
+        NativeString.nativePrepTrackingPausedBody to "打开 zeconnect test wallet 以恢复迁移准备。",
         NativeString.nativePrepTrackingPausedTitle to "准备进度跟踪已暂停",
         NativeString.nativePrepUpdatesTitle to "迁移准备动态",
-        NativeString.nativeTorUpdateBody to "通过 Tor 更新可能需要更长时间。关闭 Tor 后，Vizor 的所有网络请求都会改为直接连接。",
+        NativeString.nativeTorUpdateBody to "通过 Tor 更新可能需要更长时间。关闭 Tor 后，zeconnect test wallet 的所有网络请求都会改为直接连接。",
         NativeString.nativeTorUpdateCancel to "取消",
         NativeString.nativeTorUpdateClose to "关闭",
         NativeString.nativeTorUpdateContinue to "继续使用 Tor",

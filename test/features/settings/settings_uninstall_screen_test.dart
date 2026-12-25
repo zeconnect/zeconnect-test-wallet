@@ -72,7 +72,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      await tester.tap(find.widgetWithText(AppButton, 'Uninstall Vizor'));
+      await tester.tap(find.widgetWithText(AppButton, 'Uninstall app'));
       await tester.pumpAndSettle();
 
       // The password gate never opens and nothing is wiped: the claim would
@@ -120,7 +120,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      await tester.tap(find.widgetWithText(AppButton, 'Uninstall Vizor'));
+      await tester.tap(find.widgetWithText(AppButton, 'Uninstall app'));
       await tester.pump();
 
       // The wait covers the Gift Card claim check too, so the label must not
@@ -175,7 +175,7 @@ Future<void> _runUninstallFlow(
     await tester.pumpAndSettle();
 
     if (openFromSettings) {
-      final uninstallEntry = find.text('Uninstall Vizor');
+      final uninstallEntry = find.text('Uninstall app');
       await tester.ensureVisible(uninstallEntry);
       await tester.pumpAndSettle();
       await tester.tap(uninstallEntry);
@@ -186,7 +186,7 @@ Future<void> _runUninstallFlow(
       find.textContaining('Unshared gift card links will be permanently lost.'),
       findsOneWidget,
     );
-    await tester.tap(find.widgetWithText(AppButton, 'Uninstall Vizor'));
+    await tester.tap(find.widgetWithText(AppButton, 'Uninstall app'));
     await tester.pumpAndSettle();
     expect(find.text('Confirm access'), findsOneWidget);
 
@@ -213,7 +213,7 @@ Future<void> _runUninstallFlow(
 
     expect(accountNotifier.resetWalletCalled, isTrue);
     expect(find.text('Your data has been removed'), findsOneWidget);
-    expect(find.text('Close Vizor'), findsOneWidget);
+    expect(find.text('Close wallet'), findsOneWidget);
     expect(find.byType(WelcomeScreen), findsNothing);
   } finally {
     debugDefaultTargetPlatformOverride = null;

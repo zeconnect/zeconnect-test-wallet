@@ -104,7 +104,7 @@ class WalletAccountSetupInterruptedException implements Exception {
 
   @override
   String toString() =>
-      'Couldn’t finish saving your wallet. Close and reopen Vizor to finish setup.'; // l10n-ignore: exception text; screens map by type
+      'Couldn’t finish saving your wallet. Close and reopen the test wallet to finish setup.'; // l10n-ignore: exception text; screens map by type
 }
 
 class GiftClaimAccountCreatedException
@@ -124,7 +124,7 @@ class WalletAccountStateUncertainException implements Exception {
 
   @override
   String toString() =>
-      "Vizor couldn't verify the existing wallet. Close and reopen Vizor before trying again."; // l10n-ignore: exception text; screens map by type
+      "The test wallet couldn't verify the existing wallet. Close and reopen the test wallet before trying again."; // l10n-ignore: exception text; screens map by type
 }
 
 /// A full wallet reset was refused because a Gift Card claim is still in

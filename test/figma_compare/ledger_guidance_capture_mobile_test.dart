@@ -37,7 +37,7 @@ void main() {
                   ? 'Check Nearby devices access'
                   : id == 'ledger-recovery-restricted-location'
                   ? 'Check location access'
-                  : 'Check Vizor’s Bluetooth access',
+                  : 'Check the test wallet’s Bluetooth access',
             ),
             findsOneWidget,
           );

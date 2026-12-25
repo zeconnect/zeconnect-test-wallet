@@ -122,7 +122,7 @@ void main() {
       expect(find.text('Receive ZEC'), findsOneWidget);
       expect(
         find.text(
-          "After receiving ZEC to your transparent address, Vizor will guide you to shield the balance. Otherwise, you won't be able to send it.",
+          "After receiving ZEC to your transparent address, the test wallet will guide you to shield the balance. Otherwise, you won't be able to send it.",
         ),
         findsOneWidget,
       );

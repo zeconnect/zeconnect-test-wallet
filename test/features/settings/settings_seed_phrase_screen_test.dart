@@ -101,7 +101,7 @@ void main() {
           );
           await tester.tap(action);
           await tester.pump();
-          incomingUris.emit('https://link.vizor.cash');
+          incomingUris.emit('https://zeconnect-test-wallet.invalid');
           await tester.pumpAndSettle();
           expect(find.byType(SettingsSeedPhraseScreen), findsOneWidget);
           incomingUris.emit('zcash:u1recipient');

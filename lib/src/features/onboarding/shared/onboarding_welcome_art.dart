@@ -1,5 +1,4 @@
 import 'package:flutter/widgets.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../core/theme/app_theme.dart';
 
@@ -25,8 +24,6 @@ class OnboardingWelcomeBackdrop extends StatelessWidget {
 
 const _vizorWordmarkFrameWidth = 140.0;
 const _vizorWordmarkFrameHeight = 52.83;
-const _vizorWordmarkArtworkWidth = 127.748;
-const _vizorWordmarkArtworkHeight = 36.758;
 
 class VizorWordmark extends StatelessWidget {
   /// Figma frame is 140×52.83; the centered SVG artwork is 127.748×36.758.
@@ -48,14 +45,16 @@ class VizorWordmark extends StatelessWidget {
       width: width,
       height: height,
       child: Center(
-        child: SvgPicture.asset(
-          'assets/icons/vizor_logo.svg',
-          width: width * _vizorWordmarkArtworkWidth / _vizorWordmarkFrameWidth,
-          height:
-              height * _vizorWordmarkArtworkHeight / _vizorWordmarkFrameHeight,
-          colorFilter: ColorFilter.mode(
-            color ?? colors.text.accent,
-            BlendMode.srcIn,
+        child: FittedBox(
+          child: Text(
+            'zeconnect\ntest wallet', // l10n-ignore: product name
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: color ?? colors.text.accent,
+              fontSize: 24,
+              fontWeight: FontWeight.w600,
+              height: 1.1,
+            ),
           ),
         ),
       ),

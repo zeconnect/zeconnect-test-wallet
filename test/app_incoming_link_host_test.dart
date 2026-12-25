@@ -328,7 +328,9 @@ void main() {
   ) async {
     final (container, router, incomingUris) = await pumpHost(tester);
 
-    incomingUris.emit('https://link.vizor.cash/not-a-route#v1=secret');
+    incomingUris.emit(
+      'https://zeconnect-test-wallet.invalid/not-a-route#v1=secret',
+    );
     await tester.pumpAndSettle();
 
     expect(container.read(paymentRequestFlowProvider), isNull);

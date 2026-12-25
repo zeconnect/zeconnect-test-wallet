@@ -137,7 +137,10 @@ void main() {
           expect(_scroll(tester).position.pixels, sameStepOffset);
 
           await next('Next: phone settings', 'Step 2 of 3 · On your phone');
-          await next('Next: search in Vizor', 'Step 3 of 3 · Back in Vizor');
+          await next(
+            'Next: search in the test wallet',
+            'Step 3 of 3 · Back in the test wallet',
+          );
           for (final firstInstruction in [
             'Step 2 of 3 · On your phone',
             'Step 1 of 3 · On your Ledger',

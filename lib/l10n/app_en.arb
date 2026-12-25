@@ -1,10 +1,10 @@
 {
   "@@locale": "en",
-  "aboutBuiltByBody": "We built Keplr, the wallet used by millions across Cosmos, Ethereum, and Bitcoin. Vizor is our take on what a Zcash wallet should feel like.",
+  "aboutBuiltByBody": "zeconnect test wallet is based on Vizor's open-source code, with zeconnect added. It is not made or endorsed by Vizor.",
   "@aboutBuiltByBody": {
     "description": "Body of the first paragraph of the About screen."
   },
-  "aboutBuiltByHeading": "Built by the Keplr team",
+  "aboutBuiltByHeading": "Unofficial test build",
   "@aboutBuiltByHeading": {
     "description": "Heading of the first paragraph of the About screen."
   },
@@ -12,7 +12,7 @@
   "@aboutLegalPlaceholderBody": {
     "description": "Body of the placeholder paragraphs on the Terms and Privacy Policy screens."
   },
-  "aboutLegalPlaceholderHeading": "From the team that brought you Keplr Wallet.",
+  "aboutLegalPlaceholderHeading": "Unofficial test build, for Zcash testnet only.",
   "@aboutLegalPlaceholderHeading": {
     "description": "Heading of the placeholder paragraphs on the Terms and Privacy Policy screens."
   },
@@ -29,7 +29,7 @@
   "@aboutOpenGithub": {
     "description": "Accessibility label of the button that opens the Vizor GitHub page."
   },
-  "aboutOpenSourceBody": "Vizor is Apache licensed. Your keys stay on your device.\nWe don't see your balances or your transactions.",
+  "aboutOpenSourceBody": "The code is Apache licensed. Your keys stay on your device.\nWe don't see your balances or your transactions.",
   "@aboutOpenSourceBody": {
     "description": "Body of the third paragraph of the About screen; the line break is intentional."
   },
@@ -37,15 +37,15 @@
   "@aboutOpenSourceHeading": {
     "description": "Heading of the third paragraph of the About screen."
   },
-  "aboutOpenWebsite": "Open Vizor website",
+  "aboutOpenWebsite": "Open zeconnect GitHub",
   "@aboutOpenWebsite": {
     "description": "Accessibility label of the button that opens the Vizor website."
   },
-  "aboutShieldedBody": "Vizor is built around shielded transactions, where the sender, recipient, and amount stay private. Transparent Zcash works too, but private is the default.",
+  "aboutShieldedBody": "It runs on Zcash testnet, whose coins are worth nothing. Never enter the recovery phrase of a real wallet here.",
   "@aboutShieldedBody": {
     "description": "Body of the second paragraph of the About screen."
   },
-  "aboutShieldedHeading": "Designed for shielded Zcash",
+  "aboutShieldedHeading": "Test coins only",
   "@aboutShieldedHeading": {
     "description": "Heading of the second paragraph of the About screen."
   },
@@ -53,7 +53,7 @@
   "@aboutTermsTitle": {
     "description": "Title of the Terms of Usage legal screen on desktop."
   },
-  "aboutTitle": "About Vizor Wallet",
+  "aboutTitle": "About zeconnect test wallet",
   "@aboutTitle": {
     "description": "Title of the About screen, also its top-bar title on mobile."
   },
@@ -136,7 +136,7 @@
   "@accountsRemovalPasscodeRemoveSubtitle": {
     "description": "[security] Subtitle of the mobile passcode screen shown before removing an account."
   },
-  "accountsRemovalPasscodeResetSubtitle": "Enter your passcode to reset Vizor.",
+  "accountsRemovalPasscodeResetSubtitle": "Enter your passcode to reset the test wallet.",
   "@accountsRemovalPasscodeResetSubtitle": {
     "description": "[security] Subtitle of the mobile passcode screen shown before removing the last account, which resets the wallet."
   },
@@ -176,7 +176,7 @@
       }
     }
   },
-  "accountsRemoveBody": "Removing this account deletes its local data from Vizor. Make sure you can re-import it before continuing.",
+  "accountsRemoveBody": "Removing this account deletes its local data from the test wallet. Make sure you can re-import it before continuing.",
   "@accountsRemoveBody": {
     "description": "[security] Body of the mobile remove-account sheet. Removal deletes the account's local data irreversibly."
   },
@@ -212,7 +212,7 @@
   "@accountsRemoveGiftCardsRecheckFailed": {
     "description": "Error in the remove-account dialog when the gift card links could not be rechecked before removal."
   },
-  "accountsRemoveMigrationBody": "This account's migration will no longer continue in Vizor. Transactions already submitted to the Zcash network may still complete. After re-importing, let the account fully sync before starting migration again.",
+  "accountsRemoveMigrationBody": "This account's migration will no longer continue in the test wallet. Transactions already submitted to the Zcash network may still complete. After re-importing, let the account fully sync before starting migration again.",
   "@accountsRemoveMigrationBody": {
     "description": "[security] Body of the mobile remove-account sheet when that account has an active Ironwood migration. Removal deletes the account's local data."
   },
@@ -240,23 +240,23 @@
   "@accountsRemoving": {
     "description": "[security] Label of the confirm button in the desktop remove-account dialog while the account is removed."
   },
-  "accountsResetBody": "Resetting Vizor deletes every account and all local wallet data. Make sure you can re-import your accounts before continuing.",
+  "accountsResetBody": "Resetting the test wallet deletes every account and all local wallet data. Make sure you can re-import your accounts before continuing.",
   "@accountsResetBody": {
     "description": "[security] Body of the mobile reset confirmation sheet shown when the last account is removed. Resetting deletes all local wallet data irreversibly."
   },
-  "accountsResetFailed": "Couldn't reset Vizor.",
+  "accountsResetFailed": "Couldn't reset the test wallet.",
   "@accountsResetFailed": {
     "description": "[security] Error in the desktop remove-account dialog when resetting the whole wallet failed."
   },
-  "accountsResetFailedToast": "Couldn't reset Vizor",
+  "accountsResetFailedToast": "Couldn't reset the test wallet",
   "@accountsResetFailedToast": {
     "description": "[security] Toast on the mobile Accounts screen when resetting the whole wallet failed."
   },
-  "accountsResetMigrationBody": "Resetting Vizor stops migrations on this device and deletes every account and all local wallet data. Transactions already submitted to the Zcash network may still complete. After re-importing, let each account fully sync before starting migration again.",
+  "accountsResetMigrationBody": "Resetting the test wallet stops migrations on this device and deletes every account and all local wallet data. Transactions already submitted to the Zcash network may still complete. After re-importing, let each account fully sync before starting migration again.",
   "@accountsResetMigrationBody": {
     "description": "[security] Body of the mobile reset confirmation sheet when an Ironwood migration is active. Resetting deletes all local wallet data irreversibly."
   },
-  "accountsResetModalBody": "Removing this account will completely reset the Vizor app. This means deleting all accounts and requiring you to import accounts again.\nUnshared gift card links will also be permanently lost.\nThis cannot be undone.",
+  "accountsResetModalBody": "Removing this account will completely reset the test wallet app. This means deleting all accounts and requiring you to import accounts again.\nUnshared gift card links will also be permanently lost.\nThis cannot be undone.",
   "@accountsResetModalBody": {
     "description": "[security] Body of the desktop dialog for removing the last account, which resets the whole app. Three lines; the last says the deletion is irreversible."
   },
@@ -566,7 +566,7 @@
   "@activityPrivateCheckStopQuarantined": {
     "description": "Short notice above Activity lists when private recovery stopped on conflicting records; a button to the Private queries setting follows. Home's homeTransparentStopQuarantined says the same at length."
   },
-  "activityPublicLookupBody": "Vizor will ask the server for this one transaction to show what private lookups leave out.",
+  "activityPublicLookupBody": "The test wallet will ask the server for this one transaction to show what private lookups leave out.",
   "@activityPublicLookupBody": {
     "description": "Body of the dialog that confirms loading one transaction's details from the server."
   },
@@ -586,7 +586,7 @@
   "@activityReceiptCardFee": {
     "description": "Label of a row on a transaction receipt: the fee for creating a gift card."
   },
-  "activityReceiptCheckStoppedHelp": "Vizor stopped checking this transaction privately before it finished. The amount shown may change.",
+  "activityReceiptCheckStoppedHelp": "The test wallet stopped checking this transaction privately before it finished. The amount shown may change.",
   "@activityReceiptCheckStoppedHelp": {
     "description": "Help for a receipt whose private check stopped before it finished; the reason follows as its own paragraph."
   },
@@ -594,7 +594,7 @@
   "@activityReceiptCheckingPrivately": {
     "description": "Value of the Details row on a receipt, and the title of its help sheet, while Private queries is still checking the transaction. Short."
   },
-  "activityReceiptCheckingPrivatelyHelp": "A transaction can also involve your transparent funds. Vizor is still checking this one privately, and the check finishes on its own. The amount shown may change.",
+  "activityReceiptCheckingPrivatelyHelp": "A transaction can also involve your transparent funds. The test wallet is still checking this one privately, and the check finishes on its own. The amount shown may change.",
   "@activityReceiptCheckingPrivatelyHelp": {
     "description": "Explains a receipt whose Details row says Private queries is still checking it."
   },
@@ -1254,7 +1254,7 @@
   "@appExitBackHint": {
     "description": "Hint shown on Android after the first Back press at the root, telling the user to press Back again to exit the app."
   },
-  "appLinuxUpdateAvailable": "Vizor {version} is available.",
+  "appLinuxUpdateAvailable": "The test wallet {version} is available.",
   "@appLinuxUpdateAvailable": {
     "description": "Snackbar on Linux announcing a new version is available.",
     "placeholders": {
@@ -1263,7 +1263,7 @@
       }
     }
   },
-  "appLinuxUpdateAvailableTor": "Vizor {version} is available. The release page opens in your browser, outside Vizor’s Tor connection.",
+  "appLinuxUpdateAvailableTor": "The test wallet {version} is available. The release page opens in your browser, outside the test wallet’s Tor connection.",
   "@appLinuxUpdateAvailableTor": {
     "description": "Snackbar on Linux announcing a new version when Tor is on; warns that the release page opens in the browser outside Tor.",
     "placeholders": {
@@ -1280,7 +1280,7 @@
   "@appLinuxUpdateViewRelease": {
     "description": "Snackbar action on Linux that opens the release page."
   },
-  "appOpenFailedTitle": "Unable to open Vizor",
+  "appOpenFailedTitle": "Unable to open the test wallet",
   "@appOpenFailedTitle": {
     "description": "Title when Vizor cannot start because storage is unavailable."
   },
@@ -1292,7 +1292,7 @@
   "@appTermsOfUseTitle": {
     "description": "Title of the Terms of Use legal screen on mobile."
   },
-  "appUpdateApplyingMessage": "Applying after Vizor closes.",
+  "appUpdateApplyingMessage": "Applying after the test wallet closes.",
   "@appUpdateApplyingMessage": {
     "description": "Message of the in-app update prompt while the update is applied after the app closes."
   },
@@ -1350,7 +1350,7 @@
   "@appUpdateRestarting": {
     "description": "Disabled button label on the in-app update prompt while the app restarts."
   },
-  "appUpdateRestartingTitle": "Restarting Vizor",
+  "appUpdateRestartingTitle": "Restarting the test wallet",
   "@appUpdateRestartingTitle": {
     "description": "Title of the in-app update prompt while the app restarts to apply the update."
   },
@@ -1487,7 +1487,7 @@
       }
     }
   },
-  "broadcastNoticeExpired": "Hardware signing request expired before broadcast: txid={txid}, expiry height {expiryHeight}, current chain height {chainHeight}. Start the signing flow again so Vizor can build a fresh transaction.",
+  "broadcastNoticeExpired": "Hardware signing request expired before broadcast: txid={txid}, expiry height {expiryHeight}, current chain height {chainHeight}. Start the signing flow again so the test wallet can build a fresh transaction.",
   "@broadcastNoticeExpired": {
     "description": "[security] Part of a hardware-wallet broadcast result shown on the send, shield, swap and Gift Card screens; it tells the user whether the transaction may already be on the network. The device approval took so long that the transaction would expire; nothing was sent. {expiryHeight} and {chainHeight} are block heights.",
     "placeholders": {
@@ -2049,7 +2049,7 @@
   "@commonKeepScreenAwake": {
     "description": "Setting and button that keep the screen on while Vizor syncs."
   },
-  "commonKeepVizorOpenWhileTheTransaction": "Keep Vizor open while the transaction is sent.",
+  "commonKeepVizorOpenWhileTheTransaction": "Keep the test wallet open while the transaction is sent.",
   "@commonKeepVizorOpenWhileTheTransaction": {
     "description": "Instruction in the desktop Keystone shield dialog while the transaction is being sent. Shared by: home, payment."
   },
@@ -2335,7 +2335,7 @@
   "@commonRequestAgain": {
     "description": "Button that asks for the camera permission again. Shared by: address, keystone."
   },
-  "commonResetVizor": "Reset Vizor",
+  "commonResetVizor": "Reset wallet",
   "@commonResetVizor": {
     "description": "[security] Button that erases every account and wallet data on this device."
   },
@@ -2503,7 +2503,7 @@
   "@commonSubmittingTransaction": {
     "description": "Subtitle of the desktop Keystone shield dialog while the transaction is being sent. Shared by: home, payment."
   },
-  "commonSupportVizor": "Support Vizor",
+  "commonSupportVizor": "Support the test wallet",
   "@commonSupportVizor": {
     "description": "Back link label on the donation review screen. Shared by: send, settings."
   },
@@ -2613,7 +2613,7 @@
   "@commonUnknown": {
     "description": "Shown as the fee of a transaction whose fee the wallet has not recorded. An unknown fee is never zero. Shared by: activity, voting."
   },
-  "commonUnlockVizor": "Unlock Vizor",
+  "commonUnlockVizor": "Unlock wallet",
   "@commonUnlockVizor": {
     "description": "[security] Button and system biometric prompt reason for unlocking the wallet."
   },
@@ -2633,7 +2633,7 @@
   "@commonView": {
     "description": "Link on the legacy migration card that opens the batch schedule. Shared by: migration, voting."
   },
-  "commonVizorIsCheckingWhetherTheZcash": "Vizor is checking whether the Zcash app is ready.",
+  "commonVizorIsCheckingWhetherTheZcash": "The test wallet is checking whether the Zcash app is ready.",
   "@commonVizorIsCheckingWhetherTheZcash": {
     "description": "Message while Vizor checks that the Zcash app on the Ledger is ready. Shared by: ledger, voting."
   },
@@ -2705,7 +2705,7 @@
   "@donationSwitchCurrency": {
     "description": "Accessibility label of the button that toggles the donation amount between ZEC and USD."
   },
-  "donationThanksTitle": "Thank you for supporting Vizor",
+  "donationThanksTitle": "Thank you for supporting the test wallet",
   "@donationThanksTitle": {
     "description": "Headline of the desktop screen shown after a donation succeeded."
   },
@@ -2878,15 +2878,15 @@
   "@homeEducationTitle": {
     "description": "Title of the mobile Home card that opens the Zcash introduction."
   },
-  "homeImportingBodyMobile": "Hang tight ... It might take some time. Keep Vizor open & running.",
+  "homeImportingBodyMobile": "Hang tight ... It might take some time. Keep the test wallet open & running.",
   "@homeImportingBodyMobile": {
     "description": "Body of the mobile Home import-progress screen asking the user to keep the app open."
   },
-  "homeImportingDetail": "It might take some time.\nKeep Vizor open & running.",
+  "homeImportingDetail": "It might take some time.\nKeep the test wallet open & running.",
   "@homeImportingDetail": {
     "description": "Two-line detail on desktop Home while an imported wallet scans and the account has no name."
   },
-  "homeImportingDetailNamed": "Importing {name}\nKeep Vizor open & running.",
+  "homeImportingDetailNamed": "Importing {name}\nKeep the test wallet open & running.",
   "@homeImportingDetailNamed": {
     "description": "Two-line detail on desktop Home while an imported account scans. {name} is the account name entered by the user.",
     "placeholders": {
@@ -3046,7 +3046,7 @@
       }
     }
   },
-  "homePasswordChangeUnverified": "We couldn't verify the previous password change. Try again or restart Vizor.",
+  "homePasswordChangeUnverified": "We couldn't verify the previous password change. Try again or restart the test wallet.",
   "@homePasswordChangeUnverified": {
     "description": "[security] Notice on desktop Home when the outcome of an earlier wallet password change could not be confirmed."
   },
@@ -3142,7 +3142,7 @@
   "@homeShieldBalanceTitle": {
     "description": "Title of the mobile shield screens that move the transparent balance into a shielded pool."
   },
-  "homeShieldBroadcastNotStored": "The shield transaction reached the network, but Vizor could not store it locally. Do not try again until sync or an explorer confirms the latest status.",
+  "homeShieldBroadcastNotStored": "The shield transaction reached the network, but the test wallet could not store it locally. Do not try again until sync or an explorer confirms the latest status.",
   "@homeShieldBroadcastNotStored": {
     "description": "Warning on the Keystone shield dialog when the transaction was broadcast but not saved in the wallet; retrying could send it twice."
   },
@@ -3272,7 +3272,7 @@
   "@homeShieldStatusUncertain": {
     "description": "Warning on the Keystone and Ledger shield dialogs when the outcome of the broadcast is unclear."
   },
-  "homeShieldWaitingForPrivateRecovery": "Vizor is catching up with the latest block. Try again in a moment; your Keystone signature is kept.",
+  "homeShieldWaitingForPrivateRecovery": "The test wallet is catching up with the latest block. Try again in a moment; your Keystone signature is kept.",
   "@homeShieldWaitingForPrivateRecovery": {
     "description": "Message when a Keystone shield must wait for the wallet to catch up with the latest block; the signature is kept for the retry."
   },
@@ -3290,7 +3290,7 @@
       }
     }
   },
-  "homeTransparentCatchingUp": "Shield is unavailable while Vizor checks that these funds are still unspent.",
+  "homeTransparentCatchingUp": "Shield is unavailable while the test wallet checks that these funds are still unspent.",
   "@homeTransparentCatchingUp": {
     "description": "Tooltip on Home's transparent balance while Vizor confirms the funds were not spent elsewhere since it last looked; the Shield button is hidden meanwhile."
   },
@@ -3318,7 +3318,7 @@
   "@homeTransparentRecoveryStopped": {
     "description": "Transparent balance row when private recovery stopped and no amount is known."
   },
-  "homeTransparentStopIncompatibleServer": "This private query server couldn't be used. Choose another in Settings or update Vizor.",
+  "homeTransparentStopIncompatibleServer": "This private query server couldn't be used. Choose another in Settings or update the test wallet.",
   "@homeTransparentStopIncompatibleServer": {
     "description": "Home balance hint, Activity notice and receipt help when private recovery cannot use the selected server. The server or the app may need an update."
   },
@@ -3334,11 +3334,11 @@
   "@homeTransparentStopQuarantined": {
     "description": "[security] Why private transparent recovery stopped: conflicting records. Turning off Private queries reveals lookups publicly."
   },
-  "homeTransparentStopStalled": "Private recovery can't make progress for this account. Vizor will try again later.",
+  "homeTransparentStopStalled": "Private recovery can't make progress for this account. The test wallet will try again later.",
   "@homeTransparentStopStalled": {
     "description": "Why private transparent recovery stopped: no progress."
   },
-  "homeTransparentStopWithdrawn": "The private recovery service withdrew data for this account. Vizor will try again later.",
+  "homeTransparentStopWithdrawn": "The private recovery service withdrew data for this account. The test wallet will try again later.",
   "@homeTransparentStopWithdrawn": {
     "description": "Why private transparent recovery stopped: the service withdrew data."
   },
@@ -3374,7 +3374,7 @@
   "@incomingLinkPaymentBusy": {
     "description": "Toast shown when a payment request link is opened while the user is in the middle of a task."
   },
-  "keyringLockedBody": "Vizor cannot access your system keyring. Unlock the keyring, then choose Retry. A system prompt may ask for your keyring password.",
+  "keyringLockedBody": "The test wallet cannot access your system keyring. Unlock the keyring, then choose Retry. A system prompt may ask for your keyring password.",
   "@keyringLockedBody": {
     "description": "[security] Body of the Linux keyring screen when the system keyring is locked; mentions the keyring password prompt."
   },
@@ -3382,19 +3382,19 @@
   "@keyringNoResponse": {
     "description": "Message on the Linux keyring screen when a retry or cancel request failed."
   },
-  "keyringOpeningTitle": "Opening Vizor",
+  "keyringOpeningTitle": "Opening the test wallet",
   "@keyringOpeningTitle": {
     "description": "Title of the startup screen on Linux while the app loads."
   },
-  "keyringPromptBody": "Complete any system keyring prompt to continue in Vizor.",
+  "keyringPromptBody": "Complete any system keyring prompt to continue in the test wallet.",
   "@keyringPromptBody": {
     "description": "Body of the Linux keyring screen while waiting for the user to answer a system keyring prompt."
   },
-  "keyringRestartHint": "Quit and restart Vizor to try again.",
+  "keyringRestartHint": "Quit and restart the test wallet to try again.",
   "@keyringRestartHint": {
     "description": "Body of the startup failure screen on Linux."
   },
-  "keyringSaveUnconfirmedBody": "Vizor could not confirm whether your changes were saved. Quit and restart Vizor before continuing.",
+  "keyringSaveUnconfirmedBody": "The test wallet could not confirm whether your changes were saved. Quit and restart the test wallet before continuing.",
   "@keyringSaveUnconfirmedBody": {
     "description": "Body of the Linux keyring screen when it is unknown whether a save succeeded."
   },
@@ -3406,7 +3406,7 @@
   "@keyringTryingTitle": {
     "description": "Title of the Linux keyring screen while access to secure storage is retried."
   },
-  "keyringUnavailableBody": "Vizor cannot connect to the system keyring. Try again, or quit and restart Vizor.",
+  "keyringUnavailableBody": "The test wallet cannot connect to the system keyring. Try again, or quit and restart the test wallet.",
   "@keyringUnavailableBody": {
     "description": "Body of the Linux keyring screen when the system keyring service is unreachable."
   },
@@ -3418,7 +3418,7 @@
   "@keyringUnlockTitle": {
     "description": "Title asking the user to unlock the system keyring (Linux)."
   },
-  "keyringUnreadableBody": "Vizor could not read the data in your system keyring. Retry after restoring access, or quit Vizor.",
+  "keyringUnreadableBody": "The test wallet could not read the data in your system keyring. Retry after restoring access, or quit the test wallet.",
   "@keyringUnreadableBody": {
     "description": "Body of the Linux keyring screen when the stored keyring data is unreadable."
   },
@@ -3504,7 +3504,7 @@
   "@keystoneBonsaiScanResponse": {
     "description": "Second step of the desktop public key request."
   },
-  "keystoneBonsaiScanWithVizor": "Scan with Vizor",
+  "keystoneBonsaiScanWithVizor": "Scan with the test wallet",
   "@keystoneBonsaiScanWithVizor": {
     "description": "Second step heading in the desktop Keystone public key request."
   },
@@ -3607,7 +3607,7 @@
   "@keystoneImReadyNow": {
     "description": "Primary button on the Keystone how-to-connect screen; continues to the QR scan step once the user has followed the instructions."
   },
-  "keystoneOnVizor": "On Vizor",
+  "keystoneOnVizor": "On the test wallet",
   "@keystoneOnVizor": {
     "description": "Heading of the group of steps the user performs in the Vizor app."
   },
@@ -3693,7 +3693,7 @@
   "@keystoneStepSelectAccount": {
     "description": "Sidebar step label and back-link text for choosing which Keystone account to import. Title Case is intentional."
   },
-  "keystoneStepSelectVizor": "Select Vizor (or ZODL)",
+  "keystoneStepSelectVizor": "Select the test wallet (or ZODL)",
   "@keystoneStepSelectVizor": {
     "description": "Device step: pick Vizor (or ZODL) from the software wallet list shown on the Keystone device. Vizor and ZODL are wallet names and stay in Latin script."
   },
@@ -3737,7 +3737,7 @@
   "@ledgerAccountIndexOutOfRange": {
     "description": "Validation error under the Ledger account index field."
   },
-  "ledgerAddAccountNote": "View your balance and activity in Vizor. Transactions still need approval on Ledger.",
+  "ledgerAddAccountNote": "View your balance and activity in the test wallet. Transactions still need approval on Ledger.",
   "@ledgerAddAccountNote": {
     "description": "[security] Note under the Add account step explaining that the Ledger account can only be viewed in Vizor; spending still requires device approval."
   },
@@ -3763,7 +3763,7 @@
   "@ledgerAppUpdateRequiredTitle": {
     "description": "Title shown when the Zcash app on the Ledger must be updated before signing."
   },
-  "ledgerApproveShareAccountKeys": "Approve sharing your viewing key and Bonsai public key with Vizor.",
+  "ledgerApproveShareAccountKeys": "Approve sharing your viewing key and Bonsai public key with the test wallet.",
   "@ledgerApproveShareAccountKeys": {
     "description": "[security] Ledger account setup. Ask for both keys named in the combined device prompt."
   },
@@ -3777,7 +3777,7 @@
       }
     }
   },
-  "ledgerApproveShareViewingKey": "Approve sharing your viewing key with Vizor.",
+  "ledgerApproveShareViewingKey": "Approve sharing your viewing key with the test wallet.",
   "@ledgerApproveShareViewingKey": {
     "description": "[security] Instruction to approve on the Ledger sharing the viewing key with Vizor."
   },
@@ -3791,7 +3791,7 @@
       }
     }
   },
-  "ledgerBalanceActivityNote": "See your balance and activity in Vizor.\nApprove transactions on Ledger.",
+  "ledgerBalanceActivityNote": "See your balance and activity in the test wallet.\nApprove transactions on Ledger.",
   "@ledgerBalanceActivityNote": {
     "description": "Two-line note under the Connect Ledger form explaining that Vizor shows balance and activity while transactions are approved on the device. Keep the line break."
   },
@@ -3803,11 +3803,11 @@
   "@ledgerBleDeclinedShare": {
     "description": "[security] Error in the desktop Bluetooth dialog when the user declined sharing the viewing key on the Ledger."
   },
-  "ledgerBleReadFailedTryAgain": "Vizor could not read this Ledger account. Try again.",
+  "ledgerBleReadFailedTryAgain": "The test wallet could not read this Ledger account. Try again.",
   "@ledgerBleReadFailedTryAgain": {
     "description": "Error in the desktop Bluetooth dialog when reading the Ledger account failed over Bluetooth."
   },
-  "ledgerBleReadFailedUsb": "Vizor could not read this Ledger account. Reconnect Ledger with a USB cable, unlock it with your PIN, and open the Zcash app. Then try again.",
+  "ledgerBleReadFailedUsb": "The test wallet could not read this Ledger account. Reconnect Ledger with a USB cable, unlock it with your PIN, and open the Zcash app. Then try again.",
   "@ledgerBleReadFailedUsb": {
     "description": "[security] Error in the desktop dialog when reading the Ledger account over USB failed for an unknown reason; lists recovery steps."
   },
@@ -3835,7 +3835,7 @@
   "@ledgerBtAccessBluetoothRequestable": {
     "description": "Shown before the Bluetooth permission is requested. 'Allow access' is a button label."
   },
-  "ledgerBtAccessBluetoothSettings": "Allow Bluetooth access for Vizor in your device settings.",
+  "ledgerBtAccessBluetoothSettings": "Allow Bluetooth access for the test wallet in your device settings.",
   "@ledgerBtAccessBluetoothSettings": {
     "description": "Shown when Bluetooth access is denied on mobile."
   },
@@ -3847,11 +3847,11 @@
   "@ledgerBtAccessLocationRequestable": {
     "description": "Shown on Android before the location permission is requested. 'Allow access' is a button label."
   },
-  "ledgerBtAccessLocationSettings": "This Android version needs location permission to find your Ledger. Allow location access for Vizor in Settings.",
+  "ledgerBtAccessLocationSettings": "This Android version needs location permission to find your Ledger. Allow location access for the test wallet in Settings.",
   "@ledgerBtAccessLocationSettings": {
     "description": "Shown on Android when location permission is denied and must be changed in Settings."
   },
-  "ledgerBtAccessMacosSettings": "Open System Settings > Privacy & Security > Bluetooth and allow access for Vizor.",
+  "ledgerBtAccessMacosSettings": "Open System Settings > Privacy & Security > Bluetooth and allow access for the test wallet.",
   "@ledgerBtAccessMacosSettings": {
     "description": "Shown on macOS when Bluetooth access is denied. 'System Settings', 'Privacy & Security' and 'Bluetooth' are macOS menu names; use the localized macOS names."
   },
@@ -3877,11 +3877,11 @@
   "@ledgerBtCouldNotCheckAccess": {
     "description": "Error when checking Bluetooth access failed."
   },
-  "ledgerBtCouldNotOpenSettingsAllow": "Could not open Settings. Open your device settings manually and allow access for Vizor.",
+  "ledgerBtCouldNotOpenSettingsAllow": "Could not open Settings. Open your device settings manually and allow access for the test wallet.",
   "@ledgerBtCouldNotOpenSettingsAllow": {
     "description": "Error when the system settings could not be opened."
   },
-  "ledgerBtCouldNotOpenSettingsRestricted": "Could not open Settings. Open your device settings manually to review access for Vizor.",
+  "ledgerBtCouldNotOpenSettingsRestricted": "Could not open Settings. Open your device settings manually to review access for the test wallet.",
   "@ledgerBtCouldNotOpenSettingsRestricted": {
     "description": "Error when the system settings could not be opened while Bluetooth access is restricted."
   },
@@ -3897,11 +3897,11 @@
   "@ledgerBtLabelReconnect": {
     "description": "Button label to reconnect to the Ledger once access is granted."
   },
-  "ledgerBtMsgBluetoothNeeded": "Vizor needs Bluetooth access to connect to your Ledger.",
+  "ledgerBtMsgBluetoothNeeded": "The test wallet needs Bluetooth access to connect to your Ledger.",
   "@ledgerBtMsgBluetoothNeeded": {
     "description": "Message explaining why Bluetooth access is needed."
   },
-  "ledgerBtMsgChecking": "Checking whether Vizor can connect to your Ledger.",
+  "ledgerBtMsgChecking": "Checking whether the test wallet can connect to your Ledger.",
   "@ledgerBtMsgChecking": {
     "description": "Message while Vizor checks if it can connect to the Ledger."
   },
@@ -3913,11 +3913,11 @@
   "@ledgerBtMsgReady": {
     "description": "Message when Bluetooth access is fine; the user must turn on and unlock the Ledger."
   },
-  "ledgerBtRestrictedGeneric": "Check Vizor’s Bluetooth access in Settings. Device restrictions or your administrator may prevent changes.",
+  "ledgerBtRestrictedGeneric": "Check the test wallet’s Bluetooth access in Settings. Device restrictions or your administrator may prevent changes.",
   "@ledgerBtRestrictedGeneric": {
     "description": "Help when Bluetooth access is restricted."
   },
-  "ledgerBtRestrictedLocation": "Check location access for Vizor in Settings. Device restrictions or your administrator may prevent changes.",
+  "ledgerBtRestrictedLocation": "Check location access for the test wallet in Settings. Device restrictions or your administrator may prevent changes.",
   "@ledgerBtRestrictedLocation": {
     "description": "Help on Android when location access is restricted."
   },
@@ -3925,19 +3925,19 @@
   "@ledgerBtRestrictedMacos": {
     "description": "Help on macOS when Bluetooth access is restricted. Use the localized macOS menu names."
   },
-  "ledgerBtRestrictedNearby": "Check Nearby devices access for Vizor in Settings. Device restrictions or your administrator may prevent changes.",
+  "ledgerBtRestrictedNearby": "Check Nearby devices access for the test wallet in Settings. Device restrictions or your administrator may prevent changes.",
   "@ledgerBtRestrictedNearby": {
     "description": "Help on Android when Nearby devices access is restricted."
   },
-  "ledgerBtSheetAllowAddAccount": "Allow Bluetooth access for Vizor in your phone settings to add your account.",
+  "ledgerBtSheetAllowAddAccount": "Allow Bluetooth access for the test wallet in your phone settings to add your account.",
   "@ledgerBtSheetAllowAddAccount": {
     "description": "Message in the mobile Bluetooth sheet when permission is denied during account import."
   },
-  "ledgerBtSheetAllowContinue": "Allow Bluetooth access for Vizor in your phone settings to continue.",
+  "ledgerBtSheetAllowContinue": "Allow Bluetooth access for the test wallet in your phone settings to continue.",
   "@ledgerBtSheetAllowContinue": {
     "description": "Generic message in the mobile Bluetooth sheet when permission is denied."
   },
-  "ledgerBtSheetAllowSigning": "Allow Bluetooth access for Vizor in your phone settings to continue signing.",
+  "ledgerBtSheetAllowSigning": "Allow Bluetooth access for the test wallet in your phone settings to continue signing.",
   "@ledgerBtSheetAllowSigning": {
     "description": "Message in the mobile Bluetooth sheet when permission is denied and signing was interrupted."
   },
@@ -4029,7 +4029,7 @@
   "@ledgerCapabilityMainnetOnly": {
     "description": "Shown when Ledger is not available on the selected network."
   },
-  "ledgerCapabilityUnsupportedPlatform": "Ledger is supported on Vizor for macOS, Windows, Linux, iOS, and Android.",
+  "ledgerCapabilityUnsupportedPlatform": "Ledger is supported on the test wallet for macOS, Windows, Linux, iOS, and Android.",
   "@ledgerCapabilityUnsupportedPlatform": {
     "description": "Shown when Ledger is not available on this operating system."
   },
@@ -4143,7 +4143,7 @@
   "@ledgerDiscoveryErrorTitle": {
     "description": "Title of the error block in the mobile device sheet after the Ledger search or connection failed."
   },
-  "ledgerDiscoveryFailed": "Vizor could not find Ledger devices. Try again.",
+  "ledgerDiscoveryFailed": "The test wallet could not find Ledger devices. Try again.",
   "@ledgerDiscoveryFailed": {
     "description": "Fallback error in the mobile device sheet when the Ledger search failed for an unknown reason."
   },
@@ -4151,15 +4151,15 @@
   "@ledgerEnableBluetoothNearby": {
     "description": "Step 2 of the Ledger preparation list for a Bluetooth connection (the number is added by the app)."
   },
-  "ledgerErrorAlreadyAdded": "This Ledger account is already in Vizor.",
+  "ledgerErrorAlreadyAdded": "This Ledger account is already in the test wallet.",
   "@ledgerErrorAlreadyAdded": {
     "description": "Error when the Ledger account the user is adding already exists in the wallet."
   },
-  "ledgerErrorCannotReadCheckConnection": "Vizor could not read this Ledger account. Check the connection and try again.",
+  "ledgerErrorCannotReadCheckConnection": "The test wallet could not read this Ledger account. Check the connection and try again.",
   "@ledgerErrorCannotReadCheckConnection": {
     "description": "Generic error in the mobile Add Ledger account sheet when reading the account failed."
   },
-  "ledgerErrorCannotReadWithInstruction": "Vizor could not read this Ledger account. {instruction} Then try again.",
+  "ledgerErrorCannotReadWithInstruction": "The test wallet could not read this Ledger account. {instruction} Then try again.",
   "@ledgerErrorCannotReadWithInstruction": {
     "description": "Generic error when reading the Ledger account failed. {instruction} is a full English sentence produced elsewhere, such as 'Open the Zcash app on your Ledger.'.",
     "placeholders": {
@@ -4239,7 +4239,7 @@
   "@ledgerFailureMsgMemoHashUnsupported": {
     "description": "Shown when the Zcash app on the Ledger is too old to sign a memo with non-English characters."
   },
-  "ledgerFailureMsgMigrationTooLarge": "This migration step is too large for your Ledger to sign. Vizor can’t split it yet.",
+  "ledgerFailureMsgMigrationTooLarge": "This migration step is too large for your Ledger to sign. The test wallet can’t split it yet.",
   "@ledgerFailureMsgMigrationTooLarge": {
     "description": "Message when a migration step is too large for the Ledger to sign."
   },
@@ -4411,7 +4411,7 @@
   "@ledgerHelpChecksCloseOtherApps": {
     "description": "Third check in the Ledger connection help."
   },
-  "ledgerHelpChecksHomeScreen": "Leave Ledger on its home screen. Open the Zcash app when Vizor asks.",
+  "ledgerHelpChecksHomeScreen": "Leave Ledger on its home screen. Open the Zcash app when the test wallet asks.",
   "@ledgerHelpChecksHomeScreen": {
     "description": "Second check in the Ledger connection help."
   },
@@ -4463,7 +4463,7 @@
   "@ledgerHelpNextPhoneSettings": {
     "description": "Button label that moves to the phone step of the Ledger help."
   },
-  "ledgerHelpNextSearchInVizor": "Next: search in Vizor",
+  "ledgerHelpNextSearchInVizor": "Next: search in the test wallet",
   "@ledgerHelpNextSearchInVizor": {
     "description": "Button label that moves to the last step of the Ledger help."
   },
@@ -4497,7 +4497,7 @@
   "@ledgerHelpRestartBothGuide": {
     "description": "Last-resort advice in the Ledger help."
   },
-  "ledgerHelpSearchSelectOpenZcash": "Search in Vizor and select your Ledger. Open the Zcash app when Vizor asks.",
+  "ledgerHelpSearchSelectOpenZcash": "Search in the test wallet and select your Ledger. Open the Zcash app when the test wallet asks.",
   "@ledgerHelpSearchSelectOpenZcash": {
     "description": "Second instruction of the last step in the Ledger help."
   },
@@ -4513,7 +4513,7 @@
   "@ledgerHelpSkipIfNotListed": {
     "description": "Hint to skip the step when the Ledger is not in the phone's Bluetooth list."
   },
-  "ledgerHelpStepBackInVizor": "Step {step} of 3 · Back in Vizor",
+  "ledgerHelpStepBackInVizor": "Step {step} of 3 · Back in the test wallet",
   "@ledgerHelpStepBackInVizor": {
     "description": "Step indicator in the Ledger connection help; this step is done back in the app.",
     "placeholders": {
@@ -4573,7 +4573,7 @@
   "@ledgerKeepConnectedUntilCancelled": {
     "description": "Status text while a Ledger request is being cancelled; the user must not unplug the device yet."
   },
-  "ledgerKeepConnectedWhileChecking": "Keep Ledger connected while Vizor checks the app.",
+  "ledgerKeepConnectedWhileChecking": "Keep Ledger connected while the test wallet checks the app.",
   "@ledgerKeepConnectedWhileChecking": {
     "description": "Status text in the mobile sheet while Vizor checks whether the Zcash app is open on the Ledger."
   },
@@ -4593,7 +4593,7 @@
   "@ledgerKeepZcashOpen": {
     "description": "Note under the Open Zcash step: do not close the Zcash app on the Ledger."
   },
-  "ledgerMacosBluetoothPrompt": "macOS may ask for Bluetooth access. If prompted, allow access for Vizor.",
+  "ledgerMacosBluetoothPrompt": "macOS may ask for Bluetooth access. If prompted, allow access for the test wallet.",
   "@ledgerMacosBluetoothPrompt": {
     "description": "Hint shown while checking Bluetooth access on macOS."
   },
@@ -4657,7 +4657,7 @@
   "@ledgerMobileTurnOnLocation": {
     "description": "Guidance on Android when location services are off, which this Android version needs to find Bluetooth devices."
   },
-  "ledgerMobileUnavailable": "Vizor could not reach your Ledger. Make sure it is on, unlocked and nearby, then try again.",
+  "ledgerMobileUnavailable": "The test wallet could not reach your Ledger. Make sure it is on, unlocked and nearby, then try again.",
   "@ledgerMobileUnavailable": {
     "description": "Fallback guidance when the Bluetooth connection to the Ledger failed for an unknown reason."
   },
@@ -4749,11 +4749,11 @@
       }
     }
   },
-  "ledgerReadinessAppNotVerified": "Vizor could not verify the Ledger Zcash app. Try again.",
+  "ledgerReadinessAppNotVerified": "The test wallet could not verify the Ledger Zcash app. Try again.",
   "@ledgerReadinessAppNotVerified": {
     "description": "Ledger error when the Zcash app version could not be read. 'Zcash' is the device app name."
   },
-  "ledgerReadinessCouldNotPrepare": "Vizor could not prepare the Ledger Zcash app. Try again.",
+  "ledgerReadinessCouldNotPrepare": "The test wallet could not prepare the Ledger Zcash app. Try again.",
   "@ledgerReadinessCouldNotPrepare": {
     "description": "Fallback message when preparing the Zcash app on the Ledger failed."
   },
@@ -4879,7 +4879,7 @@
   "@ledgerSigningApproveToSignNext": {
     "description": "[security] Note under the review step when several transactions are signed in a row; the two paragraphs are separated by a blank line."
   },
-  "ledgerSigningApprovedFinishing": "Approved on Ledger. Vizor is finishing the transaction.",
+  "ledgerSigningApprovedFinishing": "Approved on Ledger. The test wallet is finishing the transaction.",
   "@ledgerSigningApprovedFinishing": {
     "description": "Step message after the user approved on the Ledger."
   },
@@ -4895,7 +4895,7 @@
   "@ledgerSigningCloseSemantics": {
     "description": "Screen-reader label of the close button on the mobile Ledger signing surface."
   },
-  "ledgerSigningConfirmRequestReconnect": "Confirm the request on your Ledger. Vizor will reconnect automatically.",
+  "ledgerSigningConfirmRequestReconnect": "Confirm the request on your Ledger. The test wallet will reconnect automatically.",
   "@ledgerSigningConfirmRequestReconnect": {
     "description": "[security] Message asking the user to confirm on the Ledger; Vizor reconnects by itself afterwards."
   },
@@ -4911,19 +4911,19 @@
   "@ledgerSigningKeepLedgerConnected": {
     "description": "Reminder in the Ledger signing dialog to leave the device connected."
   },
-  "ledgerSigningKeepOpenWhileCancelling": "Keep Vizor open while the Ledger request is cancelled.",
+  "ledgerSigningKeepOpenWhileCancelling": "Keep the test wallet open while the Ledger request is cancelled.",
   "@ledgerSigningKeepOpenWhileCancelling": {
     "description": "Message while the Ledger request is being cancelled."
   },
-  "ledgerSigningKeepVizorOpen": "Keep Vizor open.",
+  "ledgerSigningKeepVizorOpen": "Keep the test wallet open.",
   "@ledgerSigningKeepVizorOpen": {
     "description": "Reminder not to close Vizor while a Ledger operation finishes."
   },
-  "ledgerSigningKeepVizorOpenShort": "Keep Vizor open",
+  "ledgerSigningKeepVizorOpenShort": "Keep the test wallet open",
   "@ledgerSigningKeepVizorOpenShort": {
     "description": "Status chip reminding the user not to close Vizor while the transaction finishes."
   },
-  "ledgerSigningMsgPreparing": "Please wait while Vizor prepares your transaction.",
+  "ledgerSigningMsgPreparing": "Please wait while the test wallet prepares your transaction.",
   "@ledgerSigningMsgPreparing": {
     "description": "Body while Vizor prepares a transaction."
   },
@@ -5149,11 +5149,11 @@
   "@ledgerUsbConnection": {
     "description": "Identity chip showing the Ledger is connected over USB."
   },
-  "ledgerUsbCouldNotOpen": "Vizor found your Ledger but could not open it. Close other wallet apps that use the Ledger, reconnect it, then try again.",
+  "ledgerUsbCouldNotOpen": "The test wallet found your Ledger but could not open it. Close other wallet apps that use the Ledger, reconnect it, then try again.",
   "@ledgerUsbCouldNotOpen": {
     "description": "USB error when another app may be holding the Ledger."
   },
-  "ledgerUsbCouldNotStart": "Vizor could not start USB access for your Ledger. Reconnect the device, then try again.",
+  "ledgerUsbCouldNotStart": "The test wallet could not start USB access for your Ledger. Reconnect the device, then try again.",
   "@ledgerUsbCouldNotStart": {
     "description": "USB error when the USB stack failed to start."
   },
@@ -5167,11 +5167,11 @@
       }
     }
   },
-  "ledgerUsbPermissionLinux": "Vizor cannot access your Ledger over USB. Install Ledger's udev rules for Linux (github.com/LedgerHQ/udev-rules), then reconnect your Ledger and try again.",
+  "ledgerUsbPermissionLinux": "The test wallet cannot access your Ledger over USB. Install Ledger's udev rules for Linux (github.com/LedgerHQ/udev-rules), then reconnect your Ledger and try again.",
   "@ledgerUsbPermissionLinux": {
     "description": "Linux USB permission error. Keep the URL github.com/LedgerHQ/udev-rules unchanged."
   },
-  "ledgerUsbPermissionOther": "Vizor cannot access your Ledger over USB. Check USB device permissions, then reconnect and try again.",
+  "ledgerUsbPermissionOther": "The test wallet cannot access your Ledger over USB. Check USB device permissions, then reconnect and try again.",
   "@ledgerUsbPermissionOther": {
     "description": "USB permission error on macOS and Windows."
   },
@@ -5183,7 +5183,7 @@
   "@ledgerVerifyingSavedDevice": {
     "description": "[security] Message while verifying the saved Ledger."
   },
-  "ledgerVizorCheckingZcash": "Vizor is checking the Zcash app.",
+  "ledgerVizorCheckingZcash": "The test wallet is checking the Zcash app.",
   "@ledgerVizorCheckingZcash": {
     "description": "Status message while Vizor checks whether the Zcash app is open on the Ledger."
   },
@@ -5191,11 +5191,11 @@
   "@ledgerWaitingForApproval": {
     "description": "[security] Status while waiting for the user to approve on the Ledger."
   },
-  "lockBodyPaused": "Sync paused. Unlock Vizor to continue.",
+  "lockBodyPaused": "Sync paused. Unlock wallet to continue.",
   "@lockBodyPaused": {
     "description": "[security] Body of the passcode entry screen after sync was interrupted."
   },
-  "lockBodySynced": "Synced successfully. Unlock Vizor to continue.",
+  "lockBodySynced": "Synced successfully. Unlock wallet to continue.",
   "@lockBodySynced": {
     "description": "[security] Body of the passcode entry screen after sync has finished."
   },
@@ -5212,7 +5212,7 @@
   "@lockCheckingPasscode": {
     "description": "[security] Body of the passcode entry screen while the entered passcode is verified."
   },
-  "lockConfirmPasscodeSemantics": "Confirm passcode to unlock Vizor",
+  "lockConfirmPasscodeSemantics": "Confirm passcode to unlock the test wallet",
   "@lockConfirmPasscodeSemantics": {
     "description": "[security] Screen-reader label of the passcode entry screen that unlocks the wallet."
   },
@@ -5220,7 +5220,7 @@
   "@lockSyncCompleteTitle": {
     "description": "Title on the sync lock screen when sync has finished."
   },
-  "lockSyncPausedSemantics": "Vizor sync is paused",
+  "lockSyncPausedSemantics": "The test wallet sync is paused",
   "@lockSyncPausedSemantics": {
     "description": "Screen-reader label of the sync lock screen when sync was interrupted."
   },
@@ -5240,7 +5240,7 @@
   "@lockSyncSlowedPowerSaving": {
     "description": "Note under the progress on the sync lock screen on Android when the device's power saving slows sync. Fits two short lines."
   },
-  "lockSyncingMessage": "Vizor is syncing",
+  "lockSyncingMessage": "Wallet is syncing",
   "@lockSyncingMessage": {
     "description": "Screen-reader label and caption on the sync lock screen while sync is running."
   },
@@ -5256,11 +5256,11 @@
   "@lockUnlockToContinue": {
     "description": "[security] Body of the passcode entry screen while sync is running."
   },
-  "lockUnlockToContinueBody": "Unlock Vizor to continue",
+  "lockUnlockToContinueBody": "Unlock wallet to continue",
   "@lockUnlockToContinueBody": {
     "description": "[security] Body on the sync lock screen asking the user to unlock the wallet to continue."
   },
-  "lockUnlockToContinuePausedBody": "Unlock Vizor to continue.",
+  "lockUnlockToContinuePausedBody": "Unlock wallet to continue.",
   "@lockUnlockToContinuePausedBody": {
     "description": "[security] Body on the sync lock screen after an interrupted sync asking the user to unlock the wallet."
   },
@@ -5278,7 +5278,7 @@
   "@migrationAnalyzingBalance": {
     "description": "Rotating status message while the private migration plan is being computed."
   },
-  "migrationAnalyzingCaption": "Vizor is working hard to find a perfect balance\nof safety, privacy, and speed for your migration",
+  "migrationAnalyzingCaption": "The test wallet is working hard to find a perfect balance\nof safety, privacy, and speed for your migration",
   "@migrationAnalyzingCaption": {
     "description": "Caption under the analysis animation, split over two lines."
   },
@@ -5493,11 +5493,11 @@
   "@migrationErrorStart": {
     "description": "Error shown when starting the migration failed for an unknown reason."
   },
-  "migrationErrorUnlockBeforeContinue": "Unlock Vizor before continuing migration.",
+  "migrationErrorUnlockBeforeContinue": "Unlock the test wallet before continuing migration.",
   "@migrationErrorUnlockBeforeContinue": {
     "description": "[security] Error shown when migration cannot continue because the wallet is locked."
   },
-  "migrationErrorUnlockBeforeStart": "Unlock Vizor before starting migration.",
+  "migrationErrorUnlockBeforeStart": "Unlock the test wallet before starting migration.",
   "@migrationErrorUnlockBeforeStart": {
     "description": "[security] Error shown when migration cannot start because the wallet is locked."
   },
@@ -5557,7 +5557,7 @@
   "@migrationEstimatedArrivalTime": {
     "description": "Label on the legacy migration card for when the batch is expected to arrive."
   },
-  "migrationExpectKeepRunningBody": "Your computer needs to be unlocked with Vizor running so we can send the next migration transaction",
+  "migrationExpectKeepRunningBody": "Your computer needs to be unlocked with the test wallet running so we can send the next migration transaction",
   "@migrationExpectKeepRunningBody": {
     "description": "[security] Explains that the computer must stay unlocked with Vizor running so the next migration transaction can be sent."
   },
@@ -5593,7 +5593,7 @@
   "@migrationFlowTitle": {
     "description": "Title of the Ironwood migration screens."
   },
-  "migrationHowDelayedBody": "Vizor slowly sends parts at staggered intervals across multiple batches to reduce traceability.",
+  "migrationHowDelayedBody": "The test wallet slowly sends parts at staggered intervals across multiple batches to reduce traceability.",
   "@migrationHowDelayedBody": {
     "description": "Explains that parts are sent slowly at staggered times to make tracing harder."
   },
@@ -5609,7 +5609,7 @@
   "@migrationHowFrozenTitle": {
     "description": "Heading of the first step of \"How the Migration Works\"."
   },
-  "migrationHowPreparationBody": "Vizor splits your total balance into many smaller notes (e.g. 0.1 ZEC / 1 ZEC / 5 ZEC) before migrating.",
+  "migrationHowPreparationBody": "The test wallet splits your total balance into many smaller notes (e.g. 0.1 ZEC / 1 ZEC / 5 ZEC) before migrating.",
   "@migrationHowPreparationBody": {
     "description": "Explains that the balance is split into smaller standard notes before migrating."
   },
@@ -5838,15 +5838,15 @@
   "@migrationKeystonePreparingQr": {
     "description": "Disabled button label while QR codes are prepared."
   },
-  "migrationKeystoneProofFailed": "Vizor could not prepare local proofs. Go back and prepare this request again.",
+  "migrationKeystoneProofFailed": "The test wallet could not prepare local proofs. Go back and prepare this request again.",
   "@migrationKeystoneProofFailed": {
     "description": "[security] Error shown when local proof preparation failed."
   },
-  "migrationKeystoneProofWaiting": "Signature captured. Vizor is still preparing local proofs. Keep this screen open.",
+  "migrationKeystoneProofWaiting": "Signature captured. The test wallet is still preparing local proofs. Keep this screen open.",
   "@migrationKeystoneProofWaiting": {
     "description": "[security] Message after the signature was captured while proofs are being prepared; asks the user to keep the screen open."
   },
-  "migrationKeystoneProofWaitingProgress": "Signature captured. Vizor is still preparing local proofs ({ready}/{total}). Keep this screen open.",
+  "migrationKeystoneProofWaitingProgress": "Signature captured. The test wallet is still preparing local proofs ({ready}/{total}). Keep this screen open.",
   "@migrationKeystoneProofWaitingProgress": {
     "description": "[security] Message after the signature was captured while proofs are being prepared; asks the user to keep the screen open.",
     "placeholders": {
@@ -6018,11 +6018,11 @@
   "@migrationKeystoneUnavailableTitle": {
     "description": "Heading shown when Keystone signing cannot be started."
   },
-  "migrationKeystoneUnlockFirst": "Unlock Vizor before signing migration.",
+  "migrationKeystoneUnlockFirst": "Unlock the test wallet before signing migration.",
   "@migrationKeystoneUnlockFirst": {
     "description": "[security] Error shown when the wallet is locked while signing the migration."
   },
-  "migrationKeystoneWaitingForProofsLong": "Signature captured. Vizor will continue when local proofs are ready.",
+  "migrationKeystoneWaitingForProofsLong": "Signature captured. The test wallet will continue when local proofs are ready.",
   "@migrationKeystoneWaitingForProofsLong": {
     "description": "[security] Status after the signature was captured; Vizor continues once local proofs are ready."
   },
@@ -6054,7 +6054,7 @@
   "@migrationLedgerPlanChanged": {
     "description": "Error shown when the migration amount or fee changed while the Ledger was signing."
   },
-  "migrationLedgerProofs": "Vizor could not finish preparing migration proofs.",
+  "migrationLedgerProofs": "The test wallet could not finish preparing migration proofs.",
   "@migrationLedgerProofs": {
     "description": "Error shown when the local proofs for the Ledger migration could not be prepared."
   },
@@ -6324,7 +6324,7 @@
       }
     }
   },
-  "migrationMobileFastSubmittedNotTracked": "The network accepted this migration, but Vizor couldn't record it on this device. Sync will recover it.",
+  "migrationMobileFastSubmittedNotTracked": "The network accepted this migration, but the test wallet couldn't record it on this device. Sync will recover it.",
   "@migrationMobileFastSubmittedNotTracked": {
     "description": "Warning on the Immediate migration success screen when the network accepted the transaction but storing it on the device failed. Raw details follow on the next line."
   },
@@ -6332,7 +6332,7 @@
   "@migrationMobileFastSubmittedTitle": {
     "description": "Heading of the success screen after the Immediate migration was broadcast."
   },
-  "migrationMobileFastSubmittedUnconfirmed": "Vizor couldn't confirm that the network received this migration. It may already be on the network, so don't start it again until sync shows the result.",
+  "migrationMobileFastSubmittedUnconfirmed": "The test wallet couldn't confirm that the network received this migration. It may already be on the network, so don't start it again until sync shows the result.",
   "@migrationMobileFastSubmittedUnconfirmed": {
     "description": "Warning on the Immediate migration success screen when the broadcast response was lost, so the transaction may or may not be on the network. Raw details follow on the next line."
   },
@@ -6361,11 +6361,11 @@
   "@migrationMobileIntroTitle": {
     "description": "Title-case top bar title of the first mobile Ironwood migration screen, which announces the network update."
   },
-  "migrationMobileKeepOpenUnlocked": "Keep Vizor open & unlocked.",
+  "migrationMobileKeepOpenUnlocked": "Keep the test wallet open & unlocked.",
   "@migrationMobileKeepOpenUnlocked": {
     "description": "[security] First line on the mobile migration progress screen telling the user to keep the app open and unlocked so a step needing input can proceed."
   },
-  "migrationMobileKeepRunning": "But keep Vizor open & running.",
+  "migrationMobileKeepRunning": "But keep the test wallet open & running.",
   "@migrationMobileKeepRunning": {
     "description": "[security] Second line on the mobile migration progress screens telling the user to keep the app open and running so the migration continues."
   },
@@ -6473,7 +6473,7 @@
   "@migrationMobileManageWaitingBroadcast": {
     "description": "Note in the manage-migration dialog while it waits for a transaction being broadcast to finish before stopping."
   },
-  "migrationMobileNextConfirmationsArriving": "Confirmations are still arriving.\nYou can leave Vizor and check again later.",
+  "migrationMobileNextConfirmationsArriving": "Confirmations are still arriving.\nYou can leave the test wallet and check again later.",
   "@migrationMobileNextConfirmationsArriving": {
     "description": "Migration status text while transactions wait for confirmations; the second sentence is on its own line."
   },
@@ -6486,7 +6486,7 @@
       }
     }
   },
-  "migrationMobileNextNotificationsOffBlock": "Notifications are disabled. Open Vizor after block {height} ({timing}) and approve the next migration batch.",
+  "migrationMobileNextNotificationsOffBlock": "Notifications are disabled. Open the test wallet after block {height} ({timing}) and approve the next migration batch.",
   "@migrationMobileNextNotificationsOffBlock": {
     "description": "[security] Status text when notifications are off: the user must open the app after the given block and approve the next batch. {height} is a block height; {timing} is an estimated time such as ~in 5 minutes.",
     "placeholders": {
@@ -6498,15 +6498,15 @@
       }
     }
   },
-  "migrationMobileNextNotificationsOffNoTiming": "Notifications are disabled. Open Vizor again when the timing is available and approve the next migration batch.",
+  "migrationMobileNextNotificationsOffNoTiming": "Notifications are disabled. Open the test wallet again when the timing is available and approve the next migration batch.",
   "@migrationMobileNextNotificationsOffNoTiming": {
     "description": "[security] Status text when notifications are off and the next step's timing is not known: the user must open the app again and approve the next batch."
   },
-  "migrationMobileNextNotificationsOffOpen": "Notifications are disabled. Open Vizor again to continue.",
+  "migrationMobileNextNotificationsOffOpen": "Notifications are disabled. Open the test wallet again to continue.",
   "@migrationMobileNextNotificationsOffOpen": {
     "description": "[security] Line of the migration status text saying notifications are off, so the user must reopen the app to continue."
   },
-  "migrationMobileNextNotificationsOnLeave": "Notifications are on. You can leave Vizor and check back later.",
+  "migrationMobileNextNotificationsOnLeave": "Notifications are on. You can leave the test wallet and check back later.",
   "@migrationMobileNextNotificationsOnLeave": {
     "description": "Line of the migration status text saying notifications are on, so the user may leave the app."
   },
@@ -6514,15 +6514,15 @@
   "@migrationMobileNextOnTheWay": {
     "description": "First line of the migration status text while a step is being sent."
   },
-  "migrationMobileNextReadyAuto": "The scheduled transaction is ready for automatic submission. Keep Vizor open.",
+  "migrationMobileNextReadyAuto": "The scheduled transaction is ready for automatic submission. Keep the test wallet open.",
   "@migrationMobileNextReadyAuto": {
     "description": "[security] Migration status text when the scheduled transaction is ready to be sent automatically; the app must stay open."
   },
-  "migrationMobileNextStepReady": "The next migration step is ready. Keep Vizor open to continue.",
+  "migrationMobileNextStepReady": "The next migration step is ready. Keep the test wallet open to continue.",
   "@migrationMobileNextStepReady": {
     "description": "[security] Migration status text when the next step is ready now; the app must stay open."
   },
-  "migrationMobileNextTimingUntil": "Time until the next migration step: {timing}.\nNotifications are on; you can leave Vizor and check back later.",
+  "migrationMobileNextTimingUntil": "Time until the next migration step: {timing}.\nNotifications are on; you can leave the test wallet and check back later.",
   "@migrationMobileNextTimingUntil": {
     "description": "Migration status text with the wait until the next step; the notification sentence is on its own line. {timing} is a duration such as ~5 minutes, or the migrationMobileTimingUpdating text when it is unknown.",
     "placeholders": {
@@ -6531,7 +6531,7 @@
       }
     }
   },
-  "migrationMobileNextTorDisclosure": "While Vizor is closed, migration continues over a direct connection.",
+  "migrationMobileNextTorDisclosure": "While the test wallet is closed, migration continues over a direct connection.",
   "@migrationMobileNextTorDisclosure": {
     "description": "[security] Sentence for iOS users with Tor on, appended on a new line to the migration status text: the background migration uses a direct connection, not Tor, while the app is closed."
   },
@@ -6543,7 +6543,7 @@
   "@migrationMobileNotifyBody": {
     "description": "Body of the notification permission screen explaining why notifications help. The apostrophes are curly."
   },
-  "migrationMobileNotifyConfirmBody": "Without notifications, you’ll need to remember to open Vizor regularly and approve the next migration step when it’s ready.",
+  "migrationMobileNotifyConfirmBody": "Without notifications, you’ll need to remember to open the test wallet regularly and approve the next migration step when it’s ready.",
   "@migrationMobileNotifyConfirmBody": {
     "description": "[security] Body of the confirmation shown when the user declines notifications: they must open the app regularly to approve steps. The apostrophes are curly."
   },
@@ -6671,15 +6671,15 @@
   "@migrationMobilePartsPlaceholder": {
     "description": "Placeholder on the mobile migration progress screen while the list of migration parts is empty."
   },
-  "migrationMobilePrepAdvancing": "Preparing the next transactions. Keep Vizor open.",
+  "migrationMobilePrepAdvancing": "Preparing the next transactions. Keep the test wallet open.",
   "@migrationMobilePrepAdvancing": {
     "description": "[security] Text inside the preparation ring while the next preparation transactions are being made; the app must stay open."
   },
-  "migrationMobilePrepBackgroundTracking": "Confirming in the background. You can close Vizor.",
+  "migrationMobilePrepBackgroundTracking": "Confirming in the background. You can close the test wallet.",
   "@migrationMobilePrepBackgroundTracking": {
     "description": "Text inside the preparation ring while confirmations are tracked in the background; keep it two short sentences."
   },
-  "migrationMobilePrepBackgroundUnsupported": "This device can’t confirm in the background. Keep Vizor open.",
+  "migrationMobilePrepBackgroundUnsupported": "This device can’t confirm in the background. Keep the test wallet open.",
   "@migrationMobilePrepBackgroundUnsupported": {
     "description": "[security] Text inside the preparation ring on a device that cannot track preparation while the app is closed; the app must stay open. The apostrophe is curly."
   },
@@ -6711,7 +6711,7 @@
   "@migrationMobilePrepKeystoneSignature": {
     "description": "[security] Text inside the preparation ring when the preparation needs another signature from the Keystone device."
   },
-  "migrationMobilePrepNotificationsDisabled": "Allow notifications to continue in the background, or keep Vizor open.",
+  "migrationMobilePrepNotificationsDisabled": "Allow notifications to continue in the background, or keep the test wallet open.",
   "@migrationMobilePrepNotificationsDisabled": {
     "description": "[security] Text inside the preparation ring when notifications are off and the preparation cannot continue in the background."
   },
@@ -6747,7 +6747,7 @@
   "@migrationMobileProcessMoveTitle": {
     "description": "Title of step 3 on the how migration works screen."
   },
-  "migrationMobileProcessPrepareBody": "Vizor reorganizes your balance into common-sized parts before migration begins.",
+  "migrationMobileProcessPrepareBody": "The test wallet reorganizes your balance into common-sized parts before migration begins.",
   "@migrationMobileProcessPrepareBody": {
     "description": "Body of step 2 on the how migration works screen."
   },
@@ -6817,7 +6817,7 @@
   "@migrationMobileRebuildAction": {
     "description": "Confirm button of the rebuild migration dialog."
   },
-  "migrationMobileRebuildBody": "Vizor will first check that the pending transactions were not sent. It will then rebuild the migration for only your remaining balance. Any confirmed transfers will stay unchanged.",
+  "migrationMobileRebuildBody": "The test wallet will first check that the pending transactions were not sent. It will then rebuild the migration for only your remaining balance. Any confirmed transfers will stay unchanged.",
   "@migrationMobileRebuildBody": {
     "description": "Body of the rebuild migration confirmation dialog."
   },
@@ -6841,7 +6841,7 @@
   "@migrationMobileResuming": {
     "description": "Label of the action button on the migration progress screen while a paused migration resumes."
   },
-  "migrationMobileRetryAutomatically": "Vizor will retry automatically.",
+  "migrationMobileRetryAutomatically": "The test wallet will retry automatically.",
   "@migrationMobileRetryAutomatically": {
     "description": "Second line on the mobile migration progress screen saying the app retries on its own."
   },
@@ -6939,7 +6939,7 @@
       }
     }
   },
-  "migrationMobileScheduleUnavailableBody": "Vizor couldn't load the latest schedule. Your saved migration state is unchanged.",
+  "migrationMobileScheduleUnavailableBody": "The test wallet couldn't load the latest schedule. Your saved migration state is unchanged.",
   "@migrationMobileScheduleUnavailableBody": {
     "description": "Body of the error state of the migration schedule screen."
   },
@@ -6955,7 +6955,7 @@
   "@migrationMobileStartErrorTitle": {
     "description": "Heading of the error state of the private migration preparation screen."
   },
-  "migrationMobileStartLoadingBody": "Vizor is preparing your migration. This may take a moment.",
+  "migrationMobileStartLoadingBody": "The test wallet is preparing your migration. This may take a moment.",
   "@migrationMobileStartLoadingBody": {
     "description": "Body under the loading indicator while Vizor prepares the private migration."
   },
@@ -7305,7 +7305,7 @@
   "@migrationPreparingBatch": {
     "description": "[security] Button label while a migration batch is being prepared for signing."
   },
-  "migrationPrivacyLockDescription": "We auto-locked Vizor after 10 minutes of inactivity.",
+  "migrationPrivacyLockDescription": "We auto-locked the test wallet after 10 minutes of inactivity.",
   "@migrationPrivacyLockDescription": {
     "description": "[security] Text on the lock screen shown during a running migration, explaining that the wallet auto-locked after inactivity."
   },
@@ -7318,11 +7318,11 @@
       }
     }
   },
-  "migrationProgressTipClose": "You can close Vizor anytime. Migration will pause, and you can resume it when you return.",
+  "migrationProgressTipClose": "You can close the test wallet anytime. Migration will pause, and you can resume it when you return.",
   "@migrationProgressTipClose": {
     "description": "[security] Carousel tip on the migration progress screen: closing the app pauses the migration and it can be resumed later."
   },
-  "migrationProgressTipKeepRunning": "Keep Vizor running and the migration will automatically run in the background.",
+  "migrationProgressTipKeepRunning": "Keep the test wallet running and the migration will automatically run in the background.",
   "@migrationProgressTipKeepRunning": {
     "description": "[security] Carousel tip: leaving Vizor open lets the migration continue automatically in the background."
   },
@@ -7354,7 +7354,7 @@
   "@migrationReviewKeepRunningBody": {
     "description": "[security] Notice body: preparation keeps going while the app is minimized, then the migration starts on its own."
   },
-  "migrationReviewKeepRunningTitle": "Keep Vizor running",
+  "migrationReviewKeepRunningTitle": "Keep the test wallet running",
   "@migrationReviewKeepRunningTitle": {
     "description": "[security] Heading of a notice asking the user to keep Vizor open while the migration runs."
   },
@@ -7442,7 +7442,7 @@
   "@migrationRouteStatusFailed": {
     "description": "Toast shown when the migration state could not be read."
   },
-  "migrationRouteSyncFailed": "Sync could not finish. Try again once Vizor is synced.",
+  "migrationRouteSyncFailed": "Sync could not finish. Try again once the test wallet is synced.",
   "@migrationRouteSyncFailed": {
     "description": "Toast shown when the migration cannot start because the wallet sync failed."
   },
@@ -7747,7 +7747,7 @@
   "@migrationScheduleTitlePreparation": {
     "description": "Title of the screen listing the note-splitting transactions."
   },
-  "migrationScheduleUnavailableBody": "Vizor couldn't load the latest migration schedule. Your saved migration state is unchanged.",
+  "migrationScheduleUnavailableBody": "The test wallet couldn't load the latest migration schedule. Your saved migration state is unchanged.",
   "@migrationScheduleUnavailableBody": {
     "description": "[security] Explains that the schedule could not be loaded and the saved migration state is unchanged."
   },
@@ -7816,11 +7816,11 @@
   "@migrationStagePreparation": {
     "description": "Step label in the migration progress header: the preparation stage."
   },
-  "migrationStatusAttentionBody": "Vizor hit a recoverable migration error before completing the Ironwood transition.",
+  "migrationStatusAttentionBody": "The test wallet hit a recoverable migration error before completing the Ironwood transition.",
   "@migrationStatusAttentionBody": {
     "description": "Explains that a recoverable error interrupted the migration."
   },
-  "migrationStatusAttentionFooter": "No funds are lost. Retry migration after checking that Vizor is synced and online.",
+  "migrationStatusAttentionFooter": "No funds are lost. Retry migration after checking that the test wallet is synced and online.",
   "@migrationStatusAttentionFooter": {
     "description": "[security] Reassures that no funds are lost and tells the user to retry once Vizor is synced and online."
   },
@@ -7832,7 +7832,7 @@
   "@migrationStatusBroadcasted": {
     "description": "Row label showing how many migration transactions were sent to the network."
   },
-  "migrationStatusBroadcastingBody": "Vizor is broadcasting the prepared Ironwood migration transaction.",
+  "migrationStatusBroadcastingBody": "The test wallet is broadcasting the prepared Ironwood migration transaction.",
   "@migrationStatusBroadcastingBody": {
     "description": "Explains that Vizor is sending the prepared migration transaction."
   },
@@ -7840,7 +7840,7 @@
   "@migrationStatusCompleteBody": {
     "description": "Confirms the funds were moved into the Ironwood pool."
   },
-  "migrationStatusCompleteFooter": "You can return home and continue using Vizor.",
+  "migrationStatusCompleteFooter": "You can return home and continue using the test wallet.",
   "@migrationStatusCompleteFooter": {
     "description": "Footer note after migration completes."
   },
@@ -7848,11 +7848,11 @@
   "@migrationStatusCompleteTitle": {
     "description": "Heading of the migration status screen when migration is finished."
   },
-  "migrationStatusConfirmingBody": "The migration transaction was broadcast. Vizor is waiting for network confirmations.",
+  "migrationStatusConfirmingBody": "The migration transaction was broadcast. The test wallet is waiting for network confirmations.",
   "@migrationStatusConfirmingBody": {
     "description": "Explains that the migration transaction was sent and is waiting for confirmations."
   },
-  "migrationStatusDefaultBody": "Vizor is tracking the current Ironwood migration state.",
+  "migrationStatusDefaultBody": "The test wallet is tracking the current Ironwood migration state.",
   "@migrationStatusDefaultBody": {
     "description": "Explains that Vizor is tracking the migration state."
   },
@@ -7868,7 +7868,7 @@
   "@migrationStatusDefaultTitle": {
     "description": "Heading of the migration status screen in an unrecognized state."
   },
-  "migrationStatusLeaveFooter": "You can leave this screen.\nBut keep Vizor open & running.",
+  "migrationStatusLeaveFooter": "You can leave this screen.\nBut keep the test wallet open & running.",
   "@migrationStatusLeaveFooter": {
     "description": "[security] Footer note: the user may leave the screen but must keep the app open so the migration continues."
   },
@@ -7916,7 +7916,7 @@
   "@migrationStatusScheduledBody": {
     "description": "Explains that the migration transaction is ready and waits for its send time."
   },
-  "migrationStatusScheduledFooter": "When Vizor is open, scheduled broadcasts will be advanced by the migration worker.",
+  "migrationStatusScheduledFooter": "When the test wallet is open, scheduled broadcasts will be advanced by the migration worker.",
   "@migrationStatusScheduledFooter": {
     "description": "[security] Footer note: scheduled sends only progress while Vizor is open."
   },
@@ -7928,11 +7928,11 @@
   "@migrationStatusSplitProgress": {
     "description": "Row label showing how many note-splitting transactions are done."
   },
-  "migrationStatusUnavailableBody": "Vizor couldn't verify the current Ironwood migration state. No new migration will start until the status can be checked.",
+  "migrationStatusUnavailableBody": "The test wallet couldn't verify the current Ironwood migration state. No new migration will start until the status can be checked.",
   "@migrationStatusUnavailableBody": {
     "description": "Explains that the migration state could not be verified and no new migration will start meanwhile."
   },
-  "migrationStatusUnavailableHint": "Return home and try again after sync refreshes. If a migration is already in progress, Vizor will continue from the saved state after it can be read.",
+  "migrationStatusUnavailableHint": "Return home and try again after sync refreshes. If a migration is already in progress, the test wallet will continue from the saved state after it can be read.",
   "@migrationStatusUnavailableHint": {
     "description": "Advice on the migration-status-unavailable screen."
   },
@@ -8009,7 +8009,7 @@
   "@nativeBiometricUsePasscode": {
     "description": "Button in the Android system fingerprint prompt that dismisses it so the user can type the 6-digit app passcode instead."
   },
-  "nativeIronwoodContinueBody": "Open Vizor to prepare the next migration transfer.",
+  "nativeIronwoodContinueBody": "Open the test wallet to prepare the next migration transfer.",
   "@nativeIronwoodContinueBody": {
     "description": "Body of the iOS notification posted by background work when the next Ironwood migration transfer can be prepared in the app."
   },
@@ -8017,7 +8017,7 @@
   "@nativeIronwoodContinueTitle": {
     "description": "Title of the iOS notification posted by background work when the next Ironwood migration transfer can be prepared in the app."
   },
-  "nativeIronwoodNeedsAttentionBody": "Open Vizor to review and continue your migration.",
+  "nativeIronwoodNeedsAttentionBody": "Open the test wallet to review and continue your migration.",
   "@nativeIronwoodNeedsAttentionBody": {
     "description": "Body of the iOS notification posted by background work when the Ironwood migration stopped and needs the user in the app."
   },
@@ -8033,7 +8033,7 @@
   "@nativeLedgerApduListInvalid": {
     "description": "Error the iOS and Android Ledger Bluetooth layer returns when the signing command list the app built is empty or malformed; shown in the Ledger error message."
   },
-  "nativeLedgerAppSwitchTimedOut": "Vizor could not resume after opening the Zcash app. Try again.",
+  "nativeLedgerAppSwitchTimedOut": "The test wallet could not resume after opening the Zcash app. Try again.",
   "@nativeLedgerAppSwitchTimedOut": {
     "description": "Error the iOS Ledger Bluetooth layer returns when the app timed out waiting for the Ledger to finish opening its Zcash app."
   },
@@ -8079,7 +8079,7 @@
   "@nativeLedgerZcashAppNotInstalled": {
     "description": "Error the iOS Ledger Bluetooth layer returns when the connected Ledger has no Zcash app installed."
   },
-  "nativeMigrationAccountsNeedAttentionBody": "{count} accounts need attention. Open Vizor to continue.",
+  "nativeMigrationAccountsNeedAttentionBody": "{count} accounts need attention. Open the test wallet to continue.",
   "@nativeMigrationAccountsNeedAttentionBody": {
     "description": "Body of the iOS notification shown by the OS when the migration of several accounts stopped; {count} is always 2 or more.",
     "placeholders": {
@@ -8093,7 +8093,7 @@
   "@nativeMigrationNeedsAttentionTitle": {
     "description": "Title of the iOS notification shown by the OS when the migration preparation of one account stopped and needs the user in the app."
   },
-  "nativeMigrationStoppedByUpgradeBody": "Open Vizor to move the rest of your balance.",
+  "nativeMigrationStoppedByUpgradeBody": "Open the test wallet to move the rest of your balance.",
   "@nativeMigrationStoppedByUpgradeBody": {
     "description": "Body of the iOS notification posted by background work when a network upgrade stopped the migration before the whole balance moved."
   },
@@ -8101,7 +8101,7 @@
   "@nativeMigrationStoppedByUpgradeTitle": {
     "description": "Title of the iOS notification posted by background work when a network upgrade stopped the migration before the whole balance moved."
   },
-  "nativeMigrationTransfersSentBody": "All scheduled transfers were submitted. Open Vizor to check the status.",
+  "nativeMigrationTransfersSentBody": "All scheduled transfers were submitted. Open the test wallet to check the status.",
   "@nativeMigrationTransfersSentBody": {
     "description": "Body of the iOS notification posted by background work after it broadcast every scheduled migration transfer."
   },
@@ -8113,7 +8113,7 @@
   "@nativeMigrationUpdatesTitle": {
     "description": "Title of the iOS notification shown by the OS when the migration of several accounts stopped and needs the user in the app."
   },
-  "nativeOpenToContinue": "Open Vizor to continue.",
+  "nativeOpenToContinue": "Open the test wallet to continue.",
   "@nativeOpenToContinue": {
     "description": "Body of the iOS notification shown by the OS when the migration preparation of one account stopped and needs the user in the app."
   },
@@ -8121,7 +8121,7 @@
   "@nativePrepAccountsChanged": {
     "description": "Subtitle of the iOS system background-task progress item when tracking stopped because the user added or removed an account; no trailing period."
   },
-  "nativePrepAccountsReadyBody": "{count} accounts are ready for the next step. Open Vizor to continue.",
+  "nativePrepAccountsReadyBody": "{count} accounts are ready for the next step. Open the test wallet to continue.",
   "@nativePrepAccountsReadyBody": {
     "description": "Body of the iOS notification shown by the OS when the preparation transactions of several accounts confirmed; {count} is always 2 or more.",
     "placeholders": {
@@ -8143,19 +8143,19 @@
   "@nativePrepConfirmedTitle": {
     "description": "Title of the iOS notification and system background-task item when the current wave of migration preparation transactions confirmed."
   },
-  "nativePrepOpenToContinueMigration": "Open Vizor to continue your migration",
+  "nativePrepOpenToContinueMigration": "Open the test wallet to continue your migration",
   "@nativePrepOpenToContinueMigration": {
     "description": "Subtitle of the iOS system background-task progress item when every migration preparation transaction confirmed; no trailing period."
   },
-  "nativePrepOpenToResume": "Open Vizor to resume",
+  "nativePrepOpenToResume": "Open the test wallet to resume",
   "@nativePrepOpenToResume": {
     "description": "Subtitle of the iOS system background-task progress item when iOS paused confirmation tracking; no trailing period."
   },
-  "nativePrepOpenToStartNextStep": "Open Vizor to start the next step",
+  "nativePrepOpenToStartNextStep": "Open the test wallet to start the next step",
   "@nativePrepOpenToStartNextStep": {
     "description": "Subtitle of the iOS system background-task progress item when the current wave of migration preparation transactions confirmed; no trailing period."
   },
-  "nativePrepOpenToStartNextStepBody": "Open Vizor to start the next step.",
+  "nativePrepOpenToStartNextStepBody": "Open the test wallet to start the next step.",
   "@nativePrepOpenToStartNextStepBody": {
     "description": "Body of the iOS notification shown by the OS when the migration preparation transactions of one account confirmed."
   },
@@ -8181,7 +8181,7 @@
   "@nativePrepTaskTitle": {
     "description": "Title of the iOS system background-task progress item while it waits for migration preparation transactions to confirm."
   },
-  "nativePrepTrackingPausedBody": "Open Vizor to resume migration preparation.",
+  "nativePrepTrackingPausedBody": "Open the test wallet to resume migration preparation.",
   "@nativePrepTrackingPausedBody": {
     "description": "Body of the iOS notification shown by the OS when iOS stopped confirmation tracking for migration preparation before it finished."
   },
@@ -8193,7 +8193,7 @@
   "@nativePrepUpdatesTitle": {
     "description": "Title of the iOS notification shown by the OS when the preparation transactions of several accounts confirmed."
   },
-  "nativeTorUpdateBody": "Updating over Tor may take longer. Turning Tor off switches all Vizor network requests to a direct connection.",
+  "nativeTorUpdateBody": "Updating over Tor may take longer. Turning Tor off switches all test wallet network requests to a direct connection.",
   "@nativeTorUpdateBody": {
     "description": "Body of the macOS alert shown before downloading an app update while Tor is on."
   },
@@ -8261,7 +8261,7 @@
   "@navVote": {
     "description": "Sidebar destination: coinholder voting."
   },
-  "nearSwapPrivacyUnsaved": "Couldn't save this choice. It applies until you close Vizor.",
+  "nearSwapPrivacyUnsaved": "Couldn't save this choice. It applies until you close the test wallet.",
   "@nearSwapPrivacyUnsaved": {
     "description": "Status line under the Enhance swap privacy switch when the saved setting was unreadable and the new choice applies for this session but could not be saved."
   },
@@ -8573,7 +8573,7 @@
   "@onboardingForgotPasscodeAreYouSure": {
     "description": "[security] Title of the final confirmation sheet before the app is reset."
   },
-  "onboardingForgotPasscodeBody": "If you can't remember your passcode, the only way to recover your account is to completely reset the Vizor app, which means deleting all accounts and requiring you to import accounts again. Unshared gift card links will be permanently lost.",
+  "onboardingForgotPasscodeBody": "If you can't remember your passcode, the only way to recover your account is to completely reset the test wallet app, which means deleting all accounts and requiring you to import accounts again. Unshared gift card links will be permanently lost.",
   "@onboardingForgotPasscodeBody": {
     "description": "[security] Explains that a forgotten passcode can only be fixed by wiping the app, which deletes all accounts and unshared gift card links."
   },
@@ -8581,7 +8581,7 @@
   "@onboardingForgotPasscodeCantBeUndone": {
     "description": "[security] First line of the final reset confirmation, shown in red; the trailing line break separates it from the next sentence."
   },
-  "onboardingForgotPasscodeContinueToReset": "Continue to reset Vizor",
+  "onboardingForgotPasscodeContinueToReset": "Continue to reset wallet",
   "@onboardingForgotPasscodeContinueToReset": {
     "description": "[security] Destructive-flow button in the forgot-passcode sheet that goes on to the final reset confirmation."
   },
@@ -8593,7 +8593,7 @@
   "@onboardingForgotPasscodeTitle": {
     "description": "[security] Title of the sheet shown from the unlock screen when the user cannot remember the passcode."
   },
-  "onboardingForgotPasscodeUnbackedWarning": "If you haven’t backed up an account’s secret passphrase, you can’t recover its funds after resetting Vizor.",
+  "onboardingForgotPasscodeUnbackedWarning": "If you haven’t backed up an account’s secret passphrase, you can’t recover its funds after resetting the test wallet.",
   "@onboardingForgotPasscodeUnbackedWarning": {
     "description": "[security] Warning in the forgot-passcode sheet: without a backed-up secret passphrase, the funds are lost after a reset."
   },
@@ -8685,7 +8685,7 @@
   "@onboardingImportMethodSubtitle": {
     "description": "Subtitle of the import method picker."
   },
-  "onboardingImportMethodTitle": "Import Account\nto Vizor",
+  "onboardingImportMethodTitle": "Import Account\nto the test wallet",
   "@onboardingImportMethodTitle": {
     "description": "Heading of the screen where the user picks how to import an account; the line break is intentional."
   },
@@ -8709,11 +8709,11 @@
   "@onboardingImportSecretPassphrase": {
     "description": "[security] Option on the import method picker for importing a wallet from its secret passphrase."
   },
-  "onboardingImportSecretPassphraseDescriptionDesktop": "Vizor or any other Zcash wallet",
+  "onboardingImportSecretPassphraseDescriptionDesktop": "The test wallet or any other Zcash wallet",
   "@onboardingImportSecretPassphraseDescriptionDesktop": {
     "description": "Description of the secret passphrase option on the desktop import method picker."
   },
-  "onboardingImportSecretPassphraseDescriptionMobile": "Vizor, ZODL, or any other wallet",
+  "onboardingImportSecretPassphraseDescriptionMobile": "The test wallet, ZODL, or any other wallet",
   "@onboardingImportSecretPassphraseDescriptionMobile": {
     "description": "Description of the secret passphrase option on the mobile import method picker."
   },
@@ -8762,11 +8762,11 @@
   "@onboardingIntroTitleMobile": {
     "description": "Heading of the mobile Zcash intro step, the first step of creating a wallet."
   },
-  "onboardingLinkVizorDesktop": "Link Vizor Desktop",
+  "onboardingLinkVizorDesktop": "Link the test wallet Desktop",
   "@onboardingLinkVizorDesktop": {
     "description": "Option on the mobile import method picker for linking accounts from the Vizor desktop app."
   },
-  "onboardingLinkVizorDesktopDescription": "Scan & connect to Vizor Desktop",
+  "onboardingLinkVizorDesktopDescription": "Scan & connect to the test wallet Desktop",
   "@onboardingLinkVizorDesktopDescription": {
     "description": "Description of the option that links accounts from the Vizor desktop app by scanning a QR code."
   },
@@ -8786,7 +8786,7 @@
   "@onboardingLostPasswordImportAction": {
     "description": "Bold phrase inside onboardingLostPasswordBody; the user has to import their accounts again after the reset."
   },
-  "onboardingLostPasswordResetAction": "completely reset Vizor app",
+  "onboardingLostPasswordResetAction": "completely reset the test wallet app",
   "@onboardingLostPasswordResetAction": {
     "description": "[security] Bold phrase inside onboardingLostPasswordBody; the action of wiping the whole app. Written so that it fits after 'the only way ... is to'."
   },
@@ -8965,7 +8965,7 @@
   "@onboardingSetPasswordPlaceholder": {
     "description": "[security] Placeholder in the new wallet password field describing the password rules."
   },
-  "onboardingSetPasswordSubtitle": "Set password for signing in to Vizor wallet.",
+  "onboardingSetPasswordSubtitle": "Set password for signing in to the test wallet.",
   "@onboardingSetPasswordSubtitle": {
     "description": "Subtitle under the set-password heading on desktop."
   },
@@ -9001,7 +9001,7 @@
   "@onboardingStopSyncing": {
     "description": "Button label while sync is stopped before import."
   },
-  "onboardingStorageDbMigrationBody": "Vizor needs to update the local wallet database before opening this version. Try again, or quit and restart Vizor.",
+  "onboardingStorageDbMigrationBody": "The test wallet needs to update the local wallet database before opening this version. Try again, or quit and restart the test wallet.",
   "@onboardingStorageDbMigrationBody": {
     "description": "Body of the startup failure screen when the wallet database migration failed."
   },
@@ -9009,7 +9009,7 @@
   "@onboardingStorageDbMigrationTitle": {
     "description": "Title of the startup failure screen when the wallet database could not be migrated."
   },
-  "onboardingStorageKeyringLockedBody": "Vizor needs access to the system keyring before it can open your wallet. Unlock the keyring, then try again.",
+  "onboardingStorageKeyringLockedBody": "The test wallet needs access to the system keyring before it can open your wallet. Unlock the keyring, then try again.",
   "@onboardingStorageKeyringLockedBody": {
     "description": "Body of the Linux startup screen when the system keyring is locked."
   },
@@ -9021,7 +9021,7 @@
   "@onboardingStorageRetryWalletDbFailed": {
     "description": "Error shown on the startup failure screen after the user retried and the wallet database migration failed again."
   },
-  "onboardingStorageSecureStorageLockedBody": "Vizor needs access to secure storage before it can open your wallet. Unlock secure storage, then try again.",
+  "onboardingStorageSecureStorageLockedBody": "The test wallet needs access to secure storage before it can open your wallet. Unlock secure storage, then try again.",
   "@onboardingStorageSecureStorageLockedBody": {
     "description": "Body of the startup screen when the device secure storage is locked or unavailable."
   },
@@ -9029,11 +9029,11 @@
   "@onboardingStorageSecureStorageLockedTitle": {
     "description": "Title of the startup screen when the device secure storage is locked or unavailable."
   },
-  "onboardingStorageStartupFailureBody": "Vizor could not load the local startup state. Try again, or quit and restart Vizor.",
+  "onboardingStorageStartupFailureBody": "The test wallet could not load the local startup state. Try again, or quit and restart the test wallet.",
   "@onboardingStorageStartupFailureBody": {
     "description": "Body of the startup failure screen when the app's local startup state could not be loaded."
   },
-  "onboardingStorageStartupFailureDetail": "Vizor could not load its startup state.",
+  "onboardingStorageStartupFailureDetail": "The test wallet could not load its startup state.",
   "@onboardingStorageStartupFailureDetail": {
     "description": "Detail line on the startup failure screen."
   },
@@ -9069,7 +9069,7 @@
   "@onboardingThingsToKnow": {
     "description": "Sidebar step label and heading of the step that lists a few facts to know before using the wallet."
   },
-  "onboardingUnknownHeightBody": "If you continue without a wallet birthday, Vizor will scan from the earliest supported shielded height. This is safe, but the first sync can take a very long time.",
+  "onboardingUnknownHeightBody": "If you continue without a wallet birthday, the test wallet will scan from the earliest supported shielded height. This is safe, but the first sync can take a very long time.",
   "@onboardingUnknownHeightBody": {
     "description": "Explains that skipping the wallet birthday makes Vizor scan from the earliest supported shielded block, which is safe but slow."
   },
@@ -9085,11 +9085,11 @@
   "@onboardingUnlockBiometricReason": {
     "description": "Reason line shown in the system biometric prompt when the wallet is unlocked with Face ID, Touch ID or fingerprint."
   },
-  "onboardingUnlockDescription": "Enter your password to open Vizor.",
+  "onboardingUnlockDescription": "Enter your password to open the test wallet.",
   "@onboardingUnlockDescription": {
     "description": "Subtitle on the desktop unlock screen asking for the wallet password."
   },
-  "onboardingUnlockEnterPasscode": "Enter your passcode to open Vizor",
+  "onboardingUnlockEnterPasscode": "Enter your passcode to open the test wallet",
   "@onboardingUnlockEnterPasscode": {
     "description": "Subtitle of the mobile unlock screen asking for the 6-digit passcode."
   },
@@ -9640,7 +9640,7 @@
   "@paymentLinkBatchFeeChanged": {
     "description": "Error shown when the network fee of a group changed after the quote."
   },
-  "paymentLinkBatchFundedNotSaved": "Funding was sent, but the cards could not be saved. Try again before closing Vizor.",
+  "paymentLinkBatchFundedNotSaved": "Funding was sent, but the cards could not be saved. Try again before closing the test wallet.",
   "@paymentLinkBatchFundedNotSaved": {
     "description": "[security] Error shown when the funding for a group was sent but the cards could not be saved; the user must retry before closing the app or the links are lost."
   },
@@ -9677,7 +9677,7 @@
   "@paymentLinkBatchOverBalance": {
     "description": "Error shown when the group costs more than the available balance."
   },
-  "paymentLinkBatchPaymentUnconfirmed": "Vizor hasn’t confirmed that the payment was sent. Keep these cards and check again before sharing any links.",
+  "paymentLinkBatchPaymentUnconfirmed": "The test wallet hasn’t confirmed that the payment was sent. Keep these cards and check again before sharing any links.",
   "@paymentLinkBatchPaymentUnconfirmed": {
     "description": "[security] Warning on a batch whose payment could not be confirmed; the links must not be shared until the payment is confirmed."
   },
@@ -9776,7 +9776,7 @@
       }
     }
   },
-  "paymentLinkBatchUncertain": "Vizor couldn’t confirm the payment was sent. Check this group in Gift Cards before creating another.",
+  "paymentLinkBatchUncertain": "The test wallet couldn’t confirm the payment was sent. Check this group in Gift Cards before creating another.",
   "@paymentLinkBatchUncertain": {
     "description": "[security] Error shown when Vizor could not confirm that the funding payment for a group was sent; the user must check before creating another group."
   },
@@ -10215,7 +10215,7 @@
   "@paymentLinkEntryExplainAccountDesktop": {
     "description": "Explanation on the desktop redeem screen when redeeming creates a new account in the wallet."
   },
-  "paymentLinkEntryExplainWalletDesktop": "Once the card is redeemed, we will create a new Vizor wallet with the card’s balance.",
+  "paymentLinkEntryExplainWalletDesktop": "Once the card is redeemed, we will create a new test wallet with the card’s balance.",
   "@paymentLinkEntryExplainWalletDesktop": {
     "description": "Explanation on the desktop redeem screen when redeeming creates a new wallet."
   },
@@ -10223,7 +10223,7 @@
   "@paymentLinkEntryExplanationAccount": {
     "description": "Explanation on the redeem screen when redeeming creates a new account in an existing wallet."
   },
-  "paymentLinkEntryExplanationWallet": "Create a new Vizor wallet to receive the card’s balance.",
+  "paymentLinkEntryExplanationWallet": "Create a new test wallet to receive the card’s balance.",
   "@paymentLinkEntryExplanationWallet": {
     "description": "Explanation on the redeem screen when redeeming creates a new wallet."
   },
@@ -10231,11 +10231,11 @@
   "@paymentLinkEntrySubtitle": {
     "description": "Two-line instruction to paste the received Gift Card link; the line break is intentional."
   },
-  "paymentLinkEntryTitleAccount": "Create account by redeeming Vizor Gift Card",
+  "paymentLinkEntryTitleAccount": "Create account by redeeming the test wallet Gift Card",
   "@paymentLinkEntryTitleAccount": {
     "description": "Title of the screen shown before an account exists; redeeming a Gift Card creates a new account."
   },
-  "paymentLinkEntryTitleWallet": "Create wallet by redeeming Vizor Gift Card",
+  "paymentLinkEntryTitleWallet": "Create wallet by redeeming the test wallet Gift Card",
   "@paymentLinkEntryTitleWallet": {
     "description": "Title of the screen shown to a user with no wallet; redeeming a Gift Card creates a new wallet."
   },
@@ -10287,11 +10287,11 @@
   "@paymentLinkFundingNeedsAttention": {
     "description": "Title of the Ledger signing screen when the funding needs the user's attention."
   },
-  "paymentLinkFundingSentCardNotSaved": "Funding was sent, but the gift card could not be saved. Try again before closing Vizor.",
+  "paymentLinkFundingSentCardNotSaved": "Funding was sent, but the gift card could not be saved. Try again before closing the test wallet.",
   "@paymentLinkFundingSentCardNotSaved": {
     "description": "[security] Error shown when the funding transaction was sent but the Gift Card could not be saved; the user must retry before closing the app or the card link is lost."
   },
-  "paymentLinkFundingStillVerifying": "Funding is still being verified. Vizor will keep checking it.",
+  "paymentLinkFundingStillVerifying": "Funding is still being verified. The test wallet will keep checking it.",
   "@paymentLinkFundingStillVerifying": {
     "description": "Message shown while the Gift Card funding transaction is still being verified."
   },
@@ -10390,7 +10390,7 @@
   "@paymentLinkHowDesktopStepCreate": {
     "description": "First step of the Gift Cards explainer on desktop."
   },
-  "paymentLinkHowDesktopStepRedeem": "Recipient can redeem the Card in their Vizor wallet using the Link. The sender covers the deposit and redeem fees, so the recipient receives the full Card amount.",
+  "paymentLinkHowDesktopStepRedeem": "Recipient can redeem the Card in their test wallet using the Link. The sender covers the deposit and redeem fees, so the recipient receives the full Card amount.",
   "@paymentLinkHowDesktopStepRedeem": {
     "description": "Third step of the Gift Cards explainer on desktop."
   },
@@ -10414,7 +10414,7 @@
   "@paymentLinkHowStepCreate": {
     "description": "First step of the Gift Cards explainer on mobile."
   },
-  "paymentLinkHowStepRedeem": "The recipient opens the link in Vizor and claims the full card amount. The sender covers both fees.",
+  "paymentLinkHowStepRedeem": "The recipient opens the link in the test wallet and claims the full card amount. The sender covers both fees.",
   "@paymentLinkHowStepRedeem": {
     "description": "Third step of the Gift Cards explainer on mobile."
   },
@@ -10518,7 +10518,7 @@
   "@paymentLinkLoadingGiftCard": {
     "description": "Screen reader label shown while a Gift Card is loading."
   },
-  "paymentLinkLongSyncBody": "Vizor needs to scan more history than usual before it can verify the balance. This is safe, but it may take a long time.",
+  "paymentLinkLongSyncBody": "The test wallet needs to scan more history than usual before it can verify the balance. This is safe, but it may take a long time.",
   "@paymentLinkLongSyncBody": {
     "description": "Body of the long-scan warning shown before checking a received Gift Card."
   },
@@ -10705,7 +10705,7 @@
   "@paymentLinkRedeemTheCardTitle": {
     "description": "Title of the screen where a recipient redeems a received Gift Card."
   },
-  "paymentLinkRemovalWarningCheckFailed": "Couldn't check for unshared gift card links. Copy any links you still need before {action, select, reset{resetting Vizor} other{removing this account}}.",
+  "paymentLinkRemovalWarningCheckFailed": "Couldn't check for unshared gift card links. Copy any links you still need before {action, select, reset{resetting the test wallet} other{removing this account}}.",
   "@paymentLinkRemovalWarningCheckFailed": {
     "description": "[security] Warning in the remove-account and reset dialogs when the app could not check for funded Gift Card links that were never shared; {action} is reset or remove.",
     "placeholders": {
@@ -10714,7 +10714,7 @@
       }
     }
   },
-  "paymentLinkRemovalWarningUnshared": "{count, plural, =1{1 funded gift card link has not been shared. {subject, select, reset{Resetting Vizor} other{Removing this account}} loses it. Copy the link first.} other{{count} funded gift card links have not been shared. {subject, select, reset{Resetting Vizor} other{Removing this account}} loses them. Copy the links first.}}",
+  "paymentLinkRemovalWarningUnshared": "{count, plural, =1{1 funded gift card link has not been shared. {subject, select, reset{Resetting the test wallet} other{Removing this account}} loses it. Copy the link first.} other{{count} funded gift card links have not been shared. {subject, select, reset{Resetting the test wallet} other{Removing this account}} loses them. Copy the links first.}}",
   "@paymentLinkRemovalWarningUnshared": {
     "description": "[security] Warning in the remove-account and reset dialogs that funded Gift Card links which were never shared will be permanently lost; {count} is how many, {subject} is reset or remove.",
     "placeholders": {
@@ -10815,11 +10815,11 @@
   "@paymentLinkShareGiftCardTitle": {
     "description": "Title of the desktop dialog where a created Gift Card is shared."
   },
-  "paymentLinkShareLinkInstruction": "Share this link with the intended recipient so they can claim the Card using their Vizor app.",
+  "paymentLinkShareLinkInstruction": "Share this link with the intended recipient so they can claim the Card using their test wallet app.",
   "@paymentLinkShareLinkInstruction": {
     "description": "[security] Instruction on the Gift Card ready screen; the link is a secret that gives access to the funds and must only be shared with the intended recipient."
   },
-  "paymentLinkShareLinkInstructionDesktop": "Share this link with the intended recipient so they\ncan claim the Card using their Vizor app.",
+  "paymentLinkShareLinkInstructionDesktop": "Share this link with the intended recipient so they\ncan claim the Card using their test wallet app.",
   "@paymentLinkShareLinkInstructionDesktop": {
     "description": "[security] Two-line instruction on the desktop Gift Card ready screen; the link is a secret that gives access to the funds and must only be shared with the intended recipient. The line break is intentional."
   },
@@ -10875,7 +10875,7 @@
   "@paymentLinkStepReview": {
     "description": "Label of the third step in the Gift Card creation stepper."
   },
-  "paymentLinkStillNotSaved": "The gift card still could not be saved. Try again before closing Vizor.",
+  "paymentLinkStillNotSaved": "The gift card still could not be saved. Try again before closing the test wallet.",
   "@paymentLinkStillNotSaved": {
     "description": "[security] Error shown when saving a Gift Card failed again; the user must retry before closing the app or the card link is lost."
   },
@@ -11107,11 +11107,11 @@
   "@paymentUriReplaced": {
     "description": "Toast shown when a second payment request link arrives before the first one was handled, so only the newest is kept."
   },
-  "paymentUriUnavailable": "Vizor couldn't open this request link. Open it again once your wallet has loaded.",
+  "paymentUriUnavailable": "The test wallet couldn't open this request link. Open it again once your wallet has loaded.",
   "@paymentUriUnavailable": {
     "description": "Toast shown when a payment request link cannot be opened because of a storage failure or a wallet load error."
   },
-  "paymentUriUnsupported": "This request link uses a feature Vizor doesn't support yet.",
+  "paymentUriUnsupported": "This request link uses a feature the test wallet doesn't support yet.",
   "@paymentUriUnsupported": {
     "description": "Message shown when a payment request link or QR code asks for a feature Vizor does not support, such as several recipients."
   },
@@ -11170,7 +11170,7 @@
   "@poolMigrationPublicTitle": {
     "description": "[security] Heading of the privacy note on the migration review."
   },
-  "poolMigrationQueued": "Not confirmed yet. Vizor will keep trying.",
+  "poolMigrationQueued": "Not confirmed yet. The test wallet will keep trying.",
   "@poolMigrationQueued": {
     "description": "[security] Message on the migration review when a transaction was made but it is unknown whether the network has it. The wallet sends it again by itself."
   },
@@ -11638,7 +11638,7 @@
   "@receiveHardwarePrepare": {
     "description": "Receive. Second Ledger step title."
   },
-  "receiveHardwarePrepareDesktop": "Open {appName} on your Ledger, then click {action} in Vizor.",
+  "receiveHardwarePrepareDesktop": "Open {appName} on your Ledger, then click {action} in the test wallet.",
   "@receiveHardwarePrepareDesktop": {
     "description": "Receive. Second desktop Ledger step. {appName} is the device app. {action} is Prepare address.",
     "placeholders": {
@@ -11650,7 +11650,7 @@
       }
     }
   },
-  "receiveHardwarePrepareMac": "Open {appName} on your Ledger. In Vizor, click {action} and choose USB or Bluetooth.",
+  "receiveHardwarePrepareMac": "Open {appName} on your Ledger. In the test wallet, click {action} and choose USB or Bluetooth.",
   "@receiveHardwarePrepareMac": {
     "description": "Receive. Second Ledger step on macOS. {appName} is the Ledger app. {action} is Prepare address.",
     "placeholders": {
@@ -11662,7 +11662,7 @@
       }
     }
   },
-  "receiveHardwarePrepareMobile": "Open {appName} on your Ledger, then tap {action} in Vizor.",
+  "receiveHardwarePrepareMobile": "Open {appName} on your Ledger, then tap {action} in the test wallet.",
   "@receiveHardwarePrepareMobile": {
     "description": "Receive. Second mobile Ledger step. {appName} is the device app. {action} is Prepare address.",
     "placeholders": {
@@ -11678,7 +11678,7 @@
   "@receiveHardwareRetryHint": {
     "description": "Receive. Guidance when the hardware wallet has no more specific error."
   },
-  "receiveHardwareScanReply": "Scan with Vizor",
+  "receiveHardwareScanReply": "Scan with the test wallet",
   "@receiveHardwareScanReply": {
     "description": "Receive. Last Keystone step title."
   },
@@ -11704,11 +11704,11 @@
   "@receiveHardwareScanRequest": {
     "description": "Receive. Second Keystone step title."
   },
-  "receiveHardwareScanRequestBody": "Use your Keystone camera to scan the QR code in Vizor.",
+  "receiveHardwareScanRequestBody": "Use your Keystone camera to scan the QR code in the test wallet.",
   "@receiveHardwareScanRequestBody": {
     "description": "Receive. Second Keystone step, scanning the request."
   },
-  "receiveHardwareStart": "Start in Vizor",
+  "receiveHardwareStart": "Start in the test wallet",
   "@receiveHardwareStart": {
     "description": "Receive. First Keystone step title."
   },
@@ -11774,11 +11774,11 @@
   "@receiveInfoTransparentPublicMobile": {
     "description": "[security] Bullet in the transparent address explainer on mobile; says transaction details are public. Keep the em dashes."
   },
-  "receiveInfoTransparentRotates": "After this address receives ZEC and Vizor syncs, your next transparent address will automatically change. Previous addresses still belong to this wallet.",
+  "receiveInfoTransparentRotates": "After this address receives ZEC and the test wallet syncs, your next transparent address will automatically change. Previous addresses still belong to this wallet.",
   "@receiveInfoTransparentRotates": {
     "description": "[security] Bullet in the transparent address explainer: the transparent address rotates after receiving funds."
   },
-  "receiveInfoTransparentShieldFirst": "After receiving {ticker} to your transparent address, Vizor will guide you to shield the balance. Otherwise, you won't be able to send it.",
+  "receiveInfoTransparentShieldFirst": "After receiving {ticker} to your transparent address, the test wallet will guide you to shield the balance. Otherwise, you won't be able to send it.",
   "@receiveInfoTransparentShieldFirst": {
     "description": "[security] Bullet in the transparent address explainer: funds must be shielded before sending. {ticker} is the currency ticker.",
     "placeholders": {
@@ -12044,7 +12044,7 @@
   "@sendBroadcastLedgerFirstUnknown": {
     "description": "[security] Ledger-flow status when confirmation of the first transaction timed out; the user must check Activity before sending again."
   },
-  "sendBroadcastLedgerNotStored": "The transaction reached the network, but Vizor could not store it locally. Do not send again until sync or an explorer confirms the latest status.",
+  "sendBroadcastLedgerNotStored": "The transaction reached the network, but the test wallet could not store it locally. Do not send again until sync or an explorer confirms the latest status.",
   "@sendBroadcastLedgerNotStored": {
     "description": "[security] Ledger-flow status when the transaction was broadcast but could not be stored locally; the user must not send again until sync or an explorer confirms the status."
   },
@@ -12110,7 +12110,7 @@
   "@sendConsolidateDestinationLabel": {
     "description": "Summary row label in the note consolidation modal showing where consolidated funds are sent."
   },
-  "sendConsolidateDoNotClose": "Do not close Vizor while consolidation is running.",
+  "sendConsolidateDoNotClose": "Do not close the test wallet while consolidation is running.",
   "@sendConsolidateDoNotClose": {
     "description": "Guidance shown under the progress bar while note consolidation batches are executing."
   },
@@ -12322,7 +12322,7 @@
       }
     }
   },
-  "sendConsolidateKeystoneSubmittingInstruction": "Do not close Vizor while transactions are being submitted.",
+  "sendConsolidateKeystoneSubmittingInstruction": "Do not close the test wallet while transactions are being submitted.",
   "@sendConsolidateKeystoneSubmittingInstruction": {
     "description": "Instruction line in the desktop Keystone consolidation modal while signed transactions are broadcasting."
   },
@@ -12496,7 +12496,7 @@
   "@sendContactPickerTitle": {
     "description": "Title of the contact picker modal opened from the send screen, listing Zcash contacts."
   },
-  "sendDonationAddressTitle": "Vizor donation address",
+  "sendDonationAddressTitle": "The test wallet donation address",
   "@sendDonationAddressTitle": {
     "description": "[security] Title of the sheet that shows the full Vizor donation address so the user can verify it."
   },
@@ -12732,7 +12732,7 @@
   "@sendLedgerCouldNotFinishTitle": {
     "description": "Title of the Ledger signing failure panel when Vizor could not complete preparing or signing the transaction."
   },
-  "sendLedgerCouldNotPrepare": "Vizor could not prepare the transaction. Try again.",
+  "sendLedgerCouldNotPrepare": "The test wallet could not prepare the transaction. Try again.",
   "@sendLedgerCouldNotPrepare": {
     "description": "Ledger failure message when Vizor failed to prepare the transaction proofs before the device signed."
   },
@@ -12740,7 +12740,7 @@
   "@sendLedgerCouldNotSaveTitle": {
     "description": "Title shown when the signed transaction could not be saved locally after the Ledger signed it."
   },
-  "sendLedgerCouldNotVerifySaved": "Vizor could not verify the saved transaction. Do not sign or send it again.",
+  "sendLedgerCouldNotVerifySaved": "The test wallet could not verify the saved transaction. Do not sign or send it again.",
   "@sendLedgerCouldNotVerifySaved": {
     "description": "[security] Warning that the saved signed transaction could not be verified; the user must not sign or send it again to avoid a duplicate payment."
   },
@@ -12752,11 +12752,11 @@
   "@sendLedgerExpiredMessage": {
     "description": "[security] Ledger failure message: the expired transaction cannot be signed anymore and the user must start a new one."
   },
-  "sendLedgerKeepOpenRetry": "Keep Vizor open and try again. No new Ledger approval needed.",
+  "sendLedgerKeepOpenRetry": "Keep the test wallet open and try again. No new Ledger approval needed.",
   "@sendLedgerKeepOpenRetry": {
     "description": "[security] Ledger failure message: the device already signed, so the user only needs to retry in Vizor without approving again on the Ledger."
   },
-  "sendLedgerKeepOpenRetrySaving": "Keep Vizor open and retry saving. No new Ledger approval needed.",
+  "sendLedgerKeepOpenRetrySaving": "Keep the test wallet open and retry saving. No new Ledger approval needed.",
   "@sendLedgerKeepOpenRetrySaving": {
     "description": "[security] Message telling the user to keep Vizor open and retry saving the signed transaction; no new Ledger approval is needed."
   },
@@ -13011,7 +13011,7 @@
   "@sendPaymentRequestReviewPayment": {
     "description": "Label of the primary button on the payment request card that continues to the review step."
   },
-  "sendPaymentRequestScanOriginalHint": "Scan the original QR code directly in Vizor.",
+  "sendPaymentRequestScanOriginalHint": "Scan the original QR code directly in the test wallet.",
   "@sendPaymentRequestScanOriginalHint": {
     "description": "[security] Advice in the check-before-you-pay notice to scan the requester's original QR code in Vizor instead of trusting a link."
   },
@@ -13276,7 +13276,7 @@
   "@sendScanDowngradeScannedUnsupportedMemo": {
     "description": "Message shown after a scanned QR payment request is reduced to its address because the memo it carries cannot be read as text."
   },
-  "sendScanMultipleRecipientsUnsupported": "Vizor doesn’t support payment requests with multiple recipients.",
+  "sendScanMultipleRecipientsUnsupported": "The test wallet doesn’t support payment requests with multiple recipients.",
   "@sendScanMultipleRecipientsUnsupported": {
     "description": "[security] Error when scanning or pasting a payment request that names multiple recipients in Send."
   },
@@ -13387,11 +13387,11 @@
   "@sendStatusMobileDonationQueued": {
     "description": "Title on the mobile status screen when a donation was created and queued for submission."
   },
-  "sendStatusMobileDonationSupport": "Your support keeps Vizor going.",
+  "sendStatusMobileDonationSupport": "Your support keeps the test wallet going.",
   "@sendStatusMobileDonationSupport": {
     "description": "Subtitle on the mobile status screen after a donation succeeded."
   },
-  "sendStatusMobileDonationThanks": "Thank you for\nsupporting Vizor",
+  "sendStatusMobileDonationThanks": "Thank you for\nsupporting the test wallet",
   "@sendStatusMobileDonationThanks": {
     "description": "Title on the mobile status screen after a donation succeeded; the line break is intentional."
   },
@@ -13599,7 +13599,7 @@
       }
     }
   },
-  "settingsBiometricTurnOffBody": "You will use your passcode to unlock Vizor. You can turn {feature} back on in settings anytime.",
+  "settingsBiometricTurnOffBody": "You will use your passcode to unlock the test wallet. You can turn {feature} back on in settings anytime.",
   "@settingsBiometricTurnOffBody": {
     "description": "[security] Body of the sheet that confirms turning off biometric unlock; the placeholder is the lowercase unlock feature name.",
     "placeholders": {
@@ -13879,7 +13879,7 @@
   "@settingsNearSwapPrivacyHardware": {
     "description": "Subtitle under the Enhance swap privacy setting while a hardware wallet account is active."
   },
-  "settingsNearSwapPrivacyInfoChangesBody": "Swaps that send ZEC are paid from your Ironwood balance only. A swap can take a few minutes to prepare while Vizor checks its address's history.",
+  "settingsNearSwapPrivacyInfoChangesBody": "Swaps that send ZEC are paid from your Ironwood balance only. A swap can take a few minutes to prepare while the test wallet checks its address's history.",
   "@settingsNearSwapPrivacyInfoChangesBody": {
     "description": "Body of the \"What changes\" section of the Enhance swap privacy explanation."
   },
@@ -13939,7 +13939,7 @@
   "@settingsNearSwapPrivacyUnavailable": {
     "description": "Status shown in place of the Enhance swap privacy switch for a hardware wallet account. Short."
   },
-  "settingsNearSwapPrivacyUnknown": "Vizor couldn't read your saved choice. Set it again to swap.",
+  "settingsNearSwapPrivacyUnknown": "The test wallet couldn't read your saved choice. Set it again to swap.",
   "@settingsNearSwapPrivacyUnknown": {
     "description": "Subtitle under the Enhance swap privacy setting when its saved value could not be read. Swaps are blocked until the user chooses again."
   },
@@ -14099,7 +14099,7 @@
   "@settingsPrivateQueriesCopy": {
     "description": "[security] Description under the Private queries setting."
   },
-  "settingsPrivateQueriesIosNote": "While on, migration confirmations are checked only when Vizor is open.",
+  "settingsPrivateQueriesIosNote": "While on, migration confirmations are checked only when the test wallet is open.",
   "@settingsPrivateQueriesIosNote": {
     "description": "Extra sentence on iOS under the Private queries description: migration confirmations are not checked in the background while it is on."
   },
@@ -14107,7 +14107,7 @@
   "@settingsPrivateQueriesLabel": {
     "description": "Label of the Settings toggle row and its accessibility label for the private queries feature, which sends wallet lookups to a privacy-preserving server."
   },
-  "settingsPrivateQueriesTurnOffBody": "Vizor will rebuild your transparent history publicly, allowing the server to learn all your addresses.",
+  "settingsPrivateQueriesTurnOffBody": "The test wallet will rebuild your transparent history publicly, allowing the server to learn all your addresses.",
   "@settingsPrivateQueriesTurnOffBody": {
     "description": "[security] Explains that turning off private queries makes the wallet rebuild its transparent history through public lookups, exposing addresses to the server."
   },
@@ -14123,7 +14123,7 @@
   "@settingsProfilePictureCustom": {
     "description": "Value shown on the profile picture row when the picture is not one of the built-in options."
   },
-  "settingsRowAboutVizor": "About Vizor",
+  "settingsRowAboutVizor": "About zeconnect test wallet",
   "@settingsRowAboutVizor": {
     "description": "Settings row that opens the About screen."
   },
@@ -14147,7 +14147,7 @@
   "@settingsRowConnectApp": {
     "description": "Mobile Settings row that opens Connect an app, where another app pairs with this wallet and sends it payment requests."
   },
-  "settingsRowLinkMobile": "Link Vizor mobile",
+  "settingsRowLinkMobile": "Link the test wallet mobile",
   "@settingsRowLinkMobile": {
     "description": "Settings row that links the desktop wallet with the Vizor mobile app."
   },
@@ -14280,7 +14280,7 @@
   "@settingsSwapHistoryChecking": {
     "description": "Status under the swap history check button while it runs."
   },
-  "settingsSwapHistoryContinuing": "The check will keep going while Vizor is open.",
+  "settingsSwapHistoryContinuing": "The check will keep going while the test wallet is open.",
   "@settingsSwapHistoryContinuing": {
     "description": "Status under the swap history check button when the check takes longer and continues in later rounds while the app is open."
   },
@@ -14348,19 +14348,19 @@
   "@settingsThemeUpdateFailed": {
     "description": "Error shown in the theme dialog when saving the theme failed."
   },
-  "settingsTorDescBootstrapFailed": "Vizor could not connect to Tor. Requests stay blocked until it connects or you turn Tor off.",
+  "settingsTorDescBootstrapFailed": "The test wallet could not connect to Tor. Requests stay blocked until it connects or you turn Tor off.",
   "@settingsTorDescBootstrapFailed": {
     "description": "[security] Tor status description on mobile when connecting failed; requests fail closed."
   },
-  "settingsTorDescConnected": "Vizor uses Tor to protect your IP address. Links opened in other apps use those apps’ network settings.",
+  "settingsTorDescConnected": "The test wallet uses Tor to protect your IP address. Links opened in other apps use those apps’ network settings.",
   "@settingsTorDescConnected": {
     "description": "Tor status description when connected."
   },
-  "settingsTorDescConnectedIos": "Vizor uses Tor to protect your IP address. Ironwood private migration uses a direct connection while Vizor is closed. Links opened in other apps use those apps’ network settings.",
+  "settingsTorDescConnectedIos": "The test wallet uses Tor to protect your IP address. Ironwood private migration uses a direct connection while the test wallet is closed. Links opened in other apps use those apps’ network settings.",
   "@settingsTorDescConnectedIos": {
     "description": "[security] Tor status description on iOS: the background Ironwood migration is direct while the app is closed."
   },
-  "settingsTorDescConnectedNoUpdates": "Vizor uses Tor to protect your IP address, but software updates are unavailable.",
+  "settingsTorDescConnectedNoUpdates": "The test wallet uses Tor to protect your IP address, but software updates are unavailable.",
   "@settingsTorDescConnectedNoUpdates": {
     "description": "Tor status description when connected but software updates cannot be reached."
   },
@@ -14380,11 +14380,11 @@
   "@settingsTorDescDirectNoUpdates": {
     "description": "Tor status description when requests are direct and software updates cannot be reached."
   },
-  "settingsTorDescDisableNotSaved": "Requests now use a direct connection, but Vizor could not save the change. Tor turns back on the next time you open the app.",
+  "settingsTorDescDisableNotSaved": "Requests now use a direct connection, but the test wallet could not save the change. Tor turns back on the next time you open the app.",
   "@settingsTorDescDisableNotSaved": {
     "description": "[security] Tor status description on mobile when requests are direct but the setting could not be saved; Tor returns at the next launch."
   },
-  "settingsTorDescEnableNotSaved": "Vizor could not save the change, so Tor was not turned on. Requests keep using a direct connection.",
+  "settingsTorDescEnableNotSaved": "The test wallet could not save the change, so Tor was not turned on. Requests keep using a direct connection.",
   "@settingsTorDescEnableNotSaved": {
     "description": "Tor status description on mobile when the enable toggle could not be saved."
   },
@@ -14392,7 +14392,7 @@
   "@settingsTorDescOff": {
     "description": "Tor status description when Tor is off (desktop)."
   },
-  "settingsTorDescOffLinux": "Tor is off. Vizor requests, including software update checks, connect directly. Update pages and downloads open in another app.",
+  "settingsTorDescOffLinux": "Tor is off. The test wallet requests, including software update checks, connect directly. Update pages and downloads open in another app.",
   "@settingsTorDescOffLinux": {
     "description": "Tor status description when Tor is off on Linux; update pages and downloads open in another app."
   },
@@ -14400,23 +14400,23 @@
   "@settingsTorDescOffMobile": {
     "description": "Tor status description on mobile when Tor is off."
   },
-  "settingsTorDescSwitchFailed": "Vizor could not switch to a direct connection. Try again.",
+  "settingsTorDescSwitchFailed": "The test wallet could not switch to a direct connection. Try again.",
   "@settingsTorDescSwitchFailed": {
     "description": "Tor status description when switching to direct failed (desktop)."
   },
-  "settingsTorDescSwitchFailedStillOn": "Vizor could not switch to a direct connection. Tor is still on and requests keep going through it.",
+  "settingsTorDescSwitchFailedStillOn": "The test wallet could not switch to a direct connection. Tor is still on and requests keep going through it.",
   "@settingsTorDescSwitchFailedStillOn": {
     "description": "Tor status description on mobile when switching to direct failed and Tor is still carrying traffic."
   },
-  "settingsTorDescSwitching": "Vizor is switching network requests and software updates to a direct connection.",
+  "settingsTorDescSwitching": "The test wallet is switching network requests and software updates to a direct connection.",
   "@settingsTorDescSwitching": {
     "description": "Tor status description while switching to direct (desktop)."
   },
-  "settingsTorDescSwitchingLinux": "Vizor is switching its requests, including software update checks, to a direct connection.",
+  "settingsTorDescSwitchingLinux": "The test wallet is switching its requests, including software update checks, to a direct connection.",
   "@settingsTorDescSwitchingLinux": {
     "description": "Tor status description while switching to direct on Linux."
   },
-  "settingsTorDescSwitchingMobile": "Vizor is switching network requests to a direct connection.",
+  "settingsTorDescSwitchingMobile": "The test wallet is switching network requests to a direct connection.",
   "@settingsTorDescSwitchingMobile": {
     "description": "Tor status description while switching to direct (mobile)."
   },
@@ -14424,7 +14424,7 @@
   "@settingsTorGeneralDescription": {
     "description": "Short general description of the Tor setting on mobile."
   },
-  "settingsTorGeneralIosSuffix": " Ironwood private migration connects directly while Vizor is closed.",
+  "settingsTorGeneralIosSuffix": " Ironwood private migration connects directly while the test wallet is closed.",
   "@settingsTorGeneralIosSuffix": {
     "description": "[security] Sentence appended (with a leading space) to the general Tor description on iOS."
   },
@@ -14489,7 +14489,7 @@
   "@settingsUninstallClaimCheckFailed": {
     "description": "Error shown when checking for gift cards that are still being claimed failed."
   },
-  "settingsUninstallCloseApp": "Close Vizor",
+  "settingsUninstallCloseApp": "Close wallet",
   "@settingsUninstallCloseApp": {
     "description": "Button that quits the app after wallet data was removed."
   },
@@ -14509,19 +14509,19 @@
   "@settingsUninstallDoneTitle": {
     "description": "Title shown after wallet data was deleted."
   },
-  "settingsUninstallFinishGeneric": "To finish uninstallation, remove the Vizor app from this device.",
+  "settingsUninstallFinishGeneric": "To finish uninstallation, remove the test wallet app from this device.",
   "@settingsUninstallFinishGeneric": {
     "description": "Final instruction on other platforms after wallet data was removed."
   },
-  "settingsUninstallFinishMac": "To finish uninstallation, remove the Vizor app from Applications.",
+  "settingsUninstallFinishMac": "To finish uninstallation, remove the test wallet app from Applications.",
   "@settingsUninstallFinishMac": {
     "description": "Final instruction on macOS after wallet data was removed."
   },
-  "settingsUninstallFinishWindows": "To finish uninstallation, uninstall Vizor from Windows settings.",
+  "settingsUninstallFinishWindows": "To finish uninstallation, uninstall the test wallet from Windows settings.",
   "@settingsUninstallFinishWindows": {
     "description": "Final instruction on Windows after wallet data was removed."
   },
-  "settingsUninstallPasswordSubtitle": "To uninstall Vizor.",
+  "settingsUninstallPasswordSubtitle": "To uninstall the test wallet.",
   "@settingsUninstallPasswordSubtitle": {
     "description": "Subtitle of the access confirmation card on the uninstall screen."
   },
@@ -14533,7 +14533,7 @@
   "@settingsUninstallSwapCheckFailed": {
     "description": "Error shown when checking for in-progress swaps failed."
   },
-  "settingsUninstallTitle": "Uninstall Vizor",
+  "settingsUninstallTitle": "Uninstall app",
   "@settingsUninstallTitle": {
     "description": "[security] Title and destructive button label of the screen that wipes all wallet data from this device."
   },
@@ -14541,7 +14541,7 @@
   "@settingsUninstallWipeFailed": {
     "description": "Error shown when wiping wallet data failed part way."
   },
-  "settingsUninstallWipeSubtitle": "Vizor will delete wallet data and secure storage from {device}. Unshared gift card links will be permanently lost.",
+  "settingsUninstallWipeSubtitle": "The test wallet will delete wallet data and secure storage from {device}. Unshared gift card links will be permanently lost.",
   "@settingsUninstallWipeSubtitle": {
     "description": "[security] Irreversible-deletion warning on the uninstall screen. {device} is one of the phrases 'this Mac', 'this PC' or 'this device'.",
     "placeholders": {
@@ -14629,7 +14629,7 @@
       }
     }
   },
-  "settingsUpdateStatusRestarting": "Restarting Vizor.",
+  "settingsUpdateStatusRestarting": "Restarting the test wallet.",
   "@settingsUpdateStatusRestarting": {
     "description": "Status line in the Updates dialog while the app restarts."
   },
@@ -14637,7 +14637,7 @@
   "@settingsUpdateStatusUnsupported": {
     "description": "Status line in the Updates dialog for builds that cannot update themselves."
   },
-  "settingsUpdateStatusUpToDate": "Vizor is up to date.",
+  "settingsUpdateStatusUpToDate": "The test wallet is up to date.",
   "@settingsUpdateStatusUpToDate": {
     "description": "Status line in the Updates dialog when no newer version exists."
   },
@@ -14653,7 +14653,7 @@
   "@settingsUpdatingPassword": {
     "description": "Label of the update-password button while the password change is in progress."
   },
-  "settingsVersionFooterLabel": "Vizor, version {version}",
+  "settingsVersionFooterLabel": "zeconnect test wallet, version {version}",
   "@settingsVersionFooterLabel": {
     "description": "Accessibility label of the version footer at the bottom of mobile Settings.",
     "placeholders": {
@@ -14770,7 +14770,7 @@
   "@settingsWinUpdateStartFailedTitle": {
     "description": "Title of the error dialog when the update download could not start; the message below comes from the updater."
   },
-  "settingsWinUpdateTorBlockedBody": "Vizor kept direct requests blocked. Retry updates in Settings, or turn off Tor and try the download again.",
+  "settingsWinUpdateTorBlockedBody": "The test wallet kept direct requests blocked. Retry updates in Settings, or turn off Tor and try the download again.",
   "@settingsWinUpdateTorBlockedBody": {
     "description": "Body of the error dialog when updates are unavailable over Tor; direct requests were deliberately not used."
   },
@@ -14778,7 +14778,7 @@
   "@settingsWinUpdateTorBlockedTitle": {
     "description": "Title of the error dialog shown when the user picked Tor for a Windows update but updates cannot go through Tor."
   },
-  "settingsWinUpdateTorChoiceBody": "Updating over Tor may take longer. Turning Tor off switches all Vizor network requests to a direct connection.",
+  "settingsWinUpdateTorChoiceBody": "Updating over Tor may take longer. Turning Tor off switches all test wallet network requests to a direct connection.",
   "@settingsWinUpdateTorChoiceBody": {
     "description": "[security] Explains that updating over Tor is slower and that turning Tor off makes every Vizor request direct."
   },
@@ -14786,7 +14786,7 @@
   "@settingsWinUpdateTorChoiceTitle": {
     "description": "Title of the dialog that asks whether to download the Windows update over Tor."
   },
-  "settingsWinUpdateTorOffFailedBody": "Tor remains on, so Vizor kept the update blocked. Try again, or turn off Tor in Settings before downloading.",
+  "settingsWinUpdateTorOffFailedBody": "Tor remains on, so the test wallet kept the update blocked. Try again, or turn off Tor in Settings before downloading.",
   "@settingsWinUpdateTorOffFailedBody": {
     "description": "Body of the error dialog when turning off Tor failed and the update stayed blocked."
   },
@@ -14814,7 +14814,7 @@
   "@sharedPaymentImageSeveralCodes": {
     "description": "Toast shown when an image shared into Vizor from another app holds more than one QR code, so none of them is used."
   },
-  "sharedPaymentImageUnreadable": "Vizor couldn't read the shared image.",
+  "sharedPaymentImageUnreadable": "The test wallet couldn't read the shared image.",
   "@sharedPaymentImageUnreadable": {
     "description": "Toast shown when an image shared into Vizor from another app cannot be read."
   },
@@ -15300,7 +15300,7 @@
       }
     }
   },
-  "swapActivityStepFindingPayoutDescription": "NEAR sent it to your one-time address. Vizor is finding it.",
+  "swapActivityStepFindingPayoutDescription": "NEAR sent it to your one-time address. The test wallet is finding it.",
   "@swapActivityStepFindingPayoutDescription": {
     "description": "Description of the last swap status step while the wallet looks for a payout NEAR sent to a one-time address."
   },
@@ -15841,19 +15841,19 @@
   "@swapLedgerDeclined": {
     "description": "[security] Error in the swap Ledger signing modal when the user rejected the ZEC deposit on the device."
   },
-  "swapLedgerMessageBackground": "Vizor is already finishing this transaction in the background.",
+  "swapLedgerMessageBackground": "The test wallet is already finishing this transaction in the background.",
   "@swapLedgerMessageBackground": {
     "description": "[security] Body of the swap Ledger modal when a background operation already owns the transaction."
   },
-  "swapLedgerMessageExpired": "The transaction expired before it was sent. Vizor still needs to release its reserved funds.",
+  "swapLedgerMessageExpired": "The transaction expired before it was sent. The test wallet still needs to release its reserved funds.",
   "@swapLedgerMessageExpired": {
     "description": "[security] Body of the swap Ledger recovery modal when the transaction expired and funds are still reserved."
   },
-  "swapLedgerMessageSentNotSaved": "The transaction was sent, but Vizor could not finish saving it.",
+  "swapLedgerMessageSentNotSaved": "The transaction was sent, but the test wallet could not finish saving it.",
   "@swapLedgerMessageSentNotSaved": {
     "description": "[security] Body of the swap Ledger recovery modal when the transaction was sent but local saving failed."
   },
-  "swapLedgerMessageUncertain": "Vizor could not confirm whether the transaction was sent, and still needs to save its status.",
+  "swapLedgerMessageUncertain": "The test wallet could not confirm whether the transaction was sent, and still needs to save its status.",
   "@swapLedgerMessageUncertain": {
     "description": "[security] Body of the swap Ledger recovery modal when it is unknown whether the transaction was sent."
   },
@@ -15897,7 +15897,7 @@
   "@swapNoticeAllChains": {
     "description": "Network list text meaning the notice applies to every chain."
   },
-  "swapNoticeBroadcastNotStored": "The transaction reached the network, but Vizor could not store it locally. Do not try again until sync or an explorer confirms the latest status.",
+  "swapNoticeBroadcastNotStored": "The transaction reached the network, but the test wallet could not store it locally. Do not try again until sync or an explorer confirms the latest status.",
   "@swapNoticeBroadcastNotStored": {
     "description": "[security] Swap or Pay deposit notice: the deposit was broadcast but the wallet failed to save it. Warns against sending again until the status is confirmed."
   },
@@ -15955,7 +15955,7 @@
       }
     }
   },
-  "swapNoticeNearSwapPrivacyUnknown": "Vizor couldn't read Enhance swap privacy. Set it again in Settings.",
+  "swapNoticeNearSwapPrivacyUnknown": "The test wallet couldn't read Enhance swap privacy. Set it again in Settings.",
   "@swapNoticeNearSwapPrivacyUnknown": {
     "description": "Swap quote error when the saved Enhance swap privacy setting could not be read. Enhance swap privacy is the name of the setting."
   },
@@ -16012,7 +16012,7 @@
       }
     }
   },
-  "swapNoticeStartNotFinished": "Vizor couldn't confirm this swap started. Check whether you already sent its deposit before starting another.",
+  "swapNoticeStartNotFinished": "The test wallet couldn't confirm this swap started. Check whether you already sent its deposit before starting another.",
   "@swapNoticeStartNotFinished": {
     "description": "Shown for a swap whose wallet start couldn't be confirmed, in place of its funding instructions and as its activity status. Its deposit instructions may have been shown, so the user may already have paid it."
   },
@@ -16036,7 +16036,7 @@
   "@swapOneTimeAddressPreparing": {
     "description": "Disabled Swap and Pay button label, and the composer's address label, while the wallet checks a one-time address's history."
   },
-  "swapOneTimeAddressPreparingExplanation": "Vizor is checking this address's history before using it. This can take a few minutes.",
+  "swapOneTimeAddressPreparingExplanation": "The test wallet is checking this address's history before using it. This can take a few minutes.",
   "@swapOneTimeAddressPreparingExplanation": {
     "description": "Tooltip of the composer's address label while the wallet checks a one-time address's history."
   },
@@ -16093,7 +16093,7 @@
   "@swapPayStatusSourceAmount": {
     "description": "Row label for the original ZEC amount of a failed payment."
   },
-  "swapPayoutUpdateRequired": "Update Vizor to keep checking this swap's payout. Your funds are safe.",
+  "swapPayoutUpdateRequired": "Update the test wallet to keep checking this swap's payout. Your funds are safe.",
   "@swapPayoutUpdateRequired": {
     "description": "Notice on a pending private swap into ZEC while the swap recovery service needs a newer app version."
   },
@@ -16123,11 +16123,11 @@
   "@swapQuoteRatePending": {
     "description": "Swap review, value of the exchange rate row when the provider quote has no usable rate yet."
   },
-  "swapRecoveryUpdateRequired": "Update Vizor to keep using private swaps.",
+  "swapRecoveryUpdateRequired": "Update the test wallet to keep using private swaps.",
   "@swapRecoveryUpdateRequired": {
     "description": "Shown in the swap history check and as a swap quote error when the swap recovery service needs a newer app version."
   },
-  "swapRefundUpdateRequired": "Update Vizor to keep checking this swap's refund. Your funds are safe.",
+  "swapRefundUpdateRequired": "Update the test wallet to keep checking this swap's refund. Your funds are safe.",
   "@swapRefundUpdateRequired": {
     "description": "Notice on a pending private swap that sends ZEC while the swap recovery service needs a newer app version."
   },
@@ -16590,11 +16590,11 @@
   "@syncTransparentWarning": {
     "description": "Tooltip on the transparent balance after a private payment check failed."
   },
-  "syncVizorSynced": "Vizor is synced",
+  "syncVizorSynced": "Wallet is synced",
   "@syncVizorSynced": {
     "description": "Sync status, and screen-reader label, when the wallet is up to date. Shared by: lock, sync."
   },
-  "transparentLedgerNeedsNewerBuild": "This wallet needs a newer version of Vizor to use its transparent funds.",
+  "transparentLedgerNeedsNewerBuild": "This wallet needs a newer version of the test wallet to use its transparent funds.",
   "@transparentLedgerNeedsNewerBuild": {
     "description": "Error shown when this build of the app cannot operate on the wallet's transparent funds and the user must update Vizor."
   },
@@ -16606,7 +16606,7 @@
   "@txFeeHelpTooltip": {
     "description": "Tooltip on the fee row of transaction review and receipt screens."
   },
-  "txFeeInfoDescription": "The network fee is set by the Zcash protocol (ZIP 317) based on the transaction size. Vizor adds no extra fee.",
+  "txFeeInfoDescription": "The network fee is set by the Zcash protocol (ZIP 317) based on the transaction size. The test wallet adds no extra fee.",
   "@txFeeInfoDescription": {
     "description": "Body of the transaction fee info sheet."
   },
@@ -16785,7 +16785,7 @@
   "@votingConfigMobileFieldUrl": {
     "description": "Label of the URL field of a custom voting config source on mobile."
   },
-  "votingConfigMobileIntro": "Choose where Vizor gets authenticated voting rounds.",
+  "votingConfigMobileIntro": "Choose where the test wallet gets authenticated voting rounds.",
   "@votingConfigMobileIntro": {
     "description": "Intro text in the mobile voting config sheet."
   },
@@ -17307,7 +17307,7 @@
   "@votingKeystoneUnexpectedUr": {
     "description": "Error shown when the scanned QR is not the signed voting result."
   },
-  "votingLedgerApprovalNotice": "Approving on Ledger authorizes this voting delegation. Review the memo below in Vizor before continuing; the device may not display this memo verbatim.",
+  "votingLedgerApprovalNotice": "Approving on Ledger authorizes this voting delegation. Review the memo below in the test wallet before continuing; the device may not display this memo verbatim.",
   "@votingLedgerApprovalNotice": {
     "description": "[security] Notice on the Ledger panel: approving on the device authorizes the delegation, and the memo must be checked in Vizor because the device may not show it verbatim."
   },
@@ -17323,7 +17323,7 @@
   "@votingLedgerPanelTitle": {
     "description": "Heading of the desktop Ledger signing panel."
   },
-  "votingLedgerPleaseWait": "Please wait while Vizor prepares your request.",
+  "votingLedgerPleaseWait": "Please wait while the test wallet prepares your request.",
   "@votingLedgerPleaseWait": {
     "description": "Body of the Ledger panel while the request is prepared."
   },
@@ -17847,7 +17847,7 @@
   "@votingScanTitle": {
     "description": "Title of the desktop screen that scans the signed voting QR from Keystone."
   },
-  "votingSignedOnlyBody": "Vizor can submit now using only signatures already scanned from Keystone.",
+  "votingSignedOnlyBody": "The test wallet can submit now using only signatures already scanned from Keystone.",
   "@votingSignedOnlyBody": {
     "description": "Body of the dialog offering to submit with only the signed bundles."
   },
@@ -17912,7 +17912,7 @@
   "@votingStatusBodyKeepOpen": {
     "description": "[security] Body of the voting status screen warning not to close the window while proofs are generated."
   },
-  "votingStatusBodyLedger": "Keep Vizor open. Follow the instructions below for each voting bundle.",
+  "votingStatusBodyLedger": "Keep the test wallet open. Follow the instructions below for each voting bundle.",
   "@votingStatusBodyLedger": {
     "description": "Body of the voting status screen while Ledger approvals are pending."
   },
@@ -18136,7 +18136,7 @@
   "@walletLinkDeselectAll": {
     "description": "Action in a list section header that clears the selection."
   },
-  "walletLinkDesktopConfirmSubtitle": "To link Vizor Mobile.",
+  "walletLinkDesktopConfirmSubtitle": "To link the test wallet Mobile.",
   "@walletLinkDesktopConfirmSubtitle": {
     "description": "[security] Subtitle of the desktop password prompt that explains why the password is needed before linking Vizor Mobile."
   },
@@ -18197,11 +18197,11 @@
   "@walletLinkDesktopGenerateNewCode": {
     "description": "Button on the expired-link screen that creates a new one-time code."
   },
-  "walletLinkDesktopInitialBody": "Connect this wallet to your Vizor mobile app by scanning a one-time QR code.",
+  "walletLinkDesktopInitialBody": "Connect this wallet to your test wallet mobile app by scanning a one-time QR code.",
   "@walletLinkDesktopInitialBody": {
     "description": "Body text on the desktop link screen before a code is generated."
   },
-  "walletLinkDesktopLinkedBody": "Vizor Mobile was linked to this wallet.",
+  "walletLinkDesktopLinkedBody": "The test wallet Mobile was linked to this wallet.",
   "@walletLinkDesktopLinkedBody": {
     "description": "Body of the success screen when the number of imported items is unknown."
   },
@@ -18217,7 +18217,7 @@
       }
     }
   },
-  "walletLinkDesktopLinkedTitle": "Vizor Mobile linked successfully",
+  "walletLinkDesktopLinkedTitle": "The test wallet Mobile linked successfully",
   "@walletLinkDesktopLinkedTitle": {
     "description": "Title of the success screen after the phone finished linking."
   },
@@ -18229,11 +18229,11 @@
   "@walletLinkDesktopRegenerate": {
     "description": "Button under the QR code that creates a fresh one-time code."
   },
-  "walletLinkDesktopScanBody": "Open Vizor on your phone → Add a wallet → Link Vizor Desktop",
+  "walletLinkDesktopScanBody": "Open the test wallet on your phone → Add a wallet → Link the test wallet Desktop",
   "@walletLinkDesktopScanBody": {
     "description": "Instruction under the QR title; the arrows separate menu steps in the mobile app and 'Link Vizor Desktop' is a menu name."
   },
-  "walletLinkDesktopScanTitle": "Scan with Vizor mobile",
+  "walletLinkDesktopScanTitle": "Scan with the test wallet mobile",
   "@walletLinkDesktopScanTitle": {
     "description": "Title above the one-time QR code on the desktop link screen."
   },
@@ -18241,7 +18241,7 @@
   "@walletLinkDesktopStartLinking": {
     "description": "Button on the desktop link screen that generates the one-time QR code."
   },
-  "walletLinkDesktopTitle": "Link Vizor Mobile",
+  "walletLinkDesktopTitle": "Link test wallet mobile",
   "@walletLinkDesktopTitle": {
     "description": "Title of the desktop screen that starts linking the desktop wallet to the Vizor mobile app."
   },
@@ -18265,7 +18265,7 @@
   "@walletLinkErrorFailedTitle": {
     "description": "Title of the scan error card when the link could not be opened for another reason."
   },
-  "walletLinkErrorInvalidBody": "The code you scanned isn't a Vizor desktop link. On your computer, open Settings → Link Vizor Mobile.",
+  "walletLinkErrorInvalidBody": "The code you scanned isn't a test wallet desktop link. On your computer, open Settings → Link test wallet mobile.",
   "@walletLinkErrorInvalidBody": {
     "description": "Body of the invalid QR error; 'Settings' and 'Link Vizor Mobile' are menu names in the desktop app."
   },
@@ -18325,7 +18325,7 @@
   "@walletLinkReadingLink": {
     "description": "Caption under the camera view while the scanned link is being read."
   },
-  "walletLinkScanCaption": "Scan the Vizor desktop QR",
+  "walletLinkScanCaption": "Scan the test wallet desktop QR",
   "@walletLinkScanCaption": {
     "description": "Caption under the camera view and title of the camera permission card while scanning the desktop link QR code."
   },
@@ -18337,7 +18337,7 @@
   "@walletLinkSelectAll": {
     "description": "Action in a list section header that selects every importable item."
   },
-  "walletLinkStepOpenSettings": "Go to Settings → Link Vizor Mobile",
+  "walletLinkStepOpenSettings": "Go to Settings → Link test wallet mobile",
   "@walletLinkStepOpenSettings": {
     "description": "Step 2 of the desktop link instructions; 'Settings' and 'Link Vizor Mobile' are menu names in the desktop app (the arrow separates the menu path)."
   },
@@ -18345,7 +18345,7 @@
   "@walletLinkStepScanQr": {
     "description": "Step 3 of the desktop link instructions."
   },
-  "walletLinkStepUnlockDesktop": "Open & unlock your Vizor desktop app",
+  "walletLinkStepUnlockDesktop": "Open & unlock your test wallet desktop app",
   "@walletLinkStepUnlockDesktop": {
     "description": "Step 1 of the desktop link instructions (the number is added by the app)."
   },
@@ -18357,15 +18357,15 @@
   "@walletResetDeviceAuthFailed": {
     "description": "[security] Error when the device passcode check before a wallet reset failed."
   },
-  "walletResetDeviceAuthReason": "Confirm reset Vizor",
+  "walletResetDeviceAuthReason": "Confirm reset the test wallet",
   "@walletResetDeviceAuthReason": {
     "description": "Reason line in the operating system's device-authentication prompt when the user resets the wallet."
   },
-  "walletResetDeviceAuthRequired": "Device authentication is required to reset Vizor.",
+  "walletResetDeviceAuthRequired": "Device authentication is required to reset the test wallet.",
   "@walletResetDeviceAuthRequired": {
     "description": "[security] Error when the user skipped the device passcode check before resetting the wallet."
   },
-  "walletResetFailed": "Couldn't reset Vizor. Please try again.",
+  "walletResetFailed": "Couldn't reset the test wallet. Please try again.",
   "@walletResetFailed": {
     "description": "Error when erasing the wallet failed."
   },
@@ -18385,7 +18385,7 @@
   "@windowsUpdateTorRouteUnavailable": {
     "description": "Error shown when a software update cannot start because the updater has no Tor connection."
   },
-  "zeconnectAppNameClaim": "“{app}” is the name the app gave itself. Vizor has not checked it.",
+  "zeconnectAppNameClaim": "“{app}” is the name the app gave itself. The test wallet has not checked it.",
   "@zeconnectAppNameClaim": {
     "description": "[security] Shown on the review screens of a payment or swap request from a connected app, under the sentence that names the app; {app} is the name the app sent.",
     "placeholders": {
@@ -18402,7 +18402,7 @@
   "@zeconnectEndedByApp": {
     "description": "Shown in place of the review of a request from a connected app when the app disconnected before the person approved it."
   },
-  "zeconnectEndedByWallet": "Vizor disconnected the app, so nothing was paid.",
+  "zeconnectEndedByWallet": "The test wallet disconnected the app, so nothing was paid.",
   "@zeconnectEndedByWallet": {
     "description": "Shown in place of the review of a request from a connected app when the wallet disconnected the app before the person approved it."
   },
@@ -18418,7 +18418,7 @@
   "@zeconnectMemoToPayee": {
     "description": "[security] Label over the whole memo a payment carries, on the review screen of a payment request from a connected app."
   },
-  "zeconnectMemoUnshown": "It carries a memo Vizor cannot show.",
+  "zeconnectMemoUnshown": "It carries a memo the test wallet cannot show.",
   "@zeconnectMemoUnshown": {
     "description": "[security] Reason a payment request from a connected app is refused; also sent to the app. At most 200 bytes of UTF-8."
   },
@@ -18426,7 +18426,7 @@
   "@zeconnectMessageToPayer": {
     "description": "[security] Label over the message the app wrote for the person paying, on the review screen of a payment request from a connected app. The message is not sent to the payee."
   },
-  "zeconnectMessageUnshown": "It carries a message Vizor cannot show.",
+  "zeconnectMessageUnshown": "It carries a message the test wallet cannot show.",
   "@zeconnectMessageUnshown": {
     "description": "[security] Reason a payment request from a connected app is refused; also sent to the app. At most 200 bytes of UTF-8."
   },
@@ -18434,11 +18434,11 @@
   "@zeconnectNoAccount": {
     "description": "Shown on the review screen of a payment request from a connected app when no account was chosen for that app at pairing."
   },
-  "zeconnectRecordsUnreadable": "Vizor could not read what it did with this request, so nothing was sent. Unlock Vizor and open the request again.",
+  "zeconnectRecordsUnreadable": "The test wallet could not read what it did with this request, so nothing was sent. Unlock the test wallet and open the request again.",
   "@zeconnectRecordsUnreadable": {
     "description": "[security] Shown in place of the outcome of a swap request from a connected app when the wallet's own records could not be read, so it was neither paid nor answered. The request stays."
   },
-  "zeconnectRegtestSaplingOnly": "A regtest Vizor pays testnet Sapling addresses only.",
+  "zeconnectRegtestSaplingOnly": "A regtest the test wallet pays testnet Sapling addresses only.",
   "@zeconnectRegtestSaplingOnly": {
     "description": "Developer builds only: shown on the review screen of a payment request when a wallet on the regtest network is asked to pay an address that is not a testnet Sapling address. Regtest is a developer network name and stays in English."
   },
@@ -18458,11 +18458,11 @@
   "@zeconnectRequestExpiredTitle": {
     "description": "Title over zeconnectRequestExpired."
   },
-  "zeconnectRequestMayBePaid": "Vizor already started to pay this request. Check Activity before you pay it another way.",
+  "zeconnectRequestMayBePaid": "The test wallet already started to pay this request. Check Activity before you pay it another way.",
   "@zeconnectRequestMayBePaid": {
     "description": "[security] Shown in place of the review of a request from a connected app when signing began earlier and it is not known whether it was paid. Activity is the wallet's list of transactions."
   },
-  "zeconnectRequestNotRecorded": "Vizor could not record the request: {error}",
+  "zeconnectRequestNotRecorded": "The test wallet could not record the request: {error}",
   "@zeconnectRequestNotRecorded": {
     "description": "Shown when a payment request from a connected app could not be saved before signing, so nothing was sent; {error} is technical error text.",
     "placeholders": {
@@ -18471,7 +18471,7 @@
       }
     }
   },
-  "zeconnectRequestUnreadable": "Vizor cannot read this request: {error}",
+  "zeconnectRequestUnreadable": "The test wallet cannot read this request: {error}",
   "@zeconnectRequestUnreadable": {
     "description": "Shown on the review screen of a payment request from a connected app when the wallet cannot read the payment request; {error} is technical error text.",
     "placeholders": {
@@ -18497,7 +18497,7 @@
   "@zeconnectRequestWithdrawnUnnamed": {
     "description": "As zeconnectRequestWithdrawn, when the app's name is not known."
   },
-  "zeconnectStoppedWhileSending": "Vizor stopped while sending: {error}",
+  "zeconnectStoppedWhileSending": "The test wallet stopped while sending: {error}",
   "@zeconnectStoppedWhileSending": {
     "description": "Shown after a payment request from a connected app when sending stopped part way, so it is not known whether the transaction went out; {error} is technical error text.",
     "placeholders": {
@@ -18515,7 +18515,7 @@
       }
     }
   },
-  "zeconnectTransactionNotBuilt": "Vizor did not build the transaction.",
+  "zeconnectTransactionNotBuilt": "The test wallet did not build the transaction.",
   "@zeconnectTransactionNotBuilt": {
     "description": "Shown after a payment request from a connected app when the transaction was not built, so nothing was sent."
   },

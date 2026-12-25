@@ -1318,7 +1318,7 @@ void main() {
 
     await tester.enterText(find.byType(EditableText), _validDeletePassword);
     await tester.pump();
-    await tester.tap(find.text('Reset Vizor'));
+    await tester.tap(find.text('Reset wallet'));
     await tester.pumpAndSettle();
 
     expect(accountNotifier.resetWalletCalled, isFalse);
@@ -1546,14 +1546,14 @@ void main() {
 
     expect(
       find.text(
-        '2 funded gift card links have not been shared. Resetting Vizor '
+        '2 funded gift card links have not been shared. Resetting the test wallet '
         'loses them. Copy the links first.',
       ),
       findsOneWidget,
     );
     expect(
       find.textContaining(
-        'Removing this account will completely reset the Vizor app.',
+        'Removing this account will completely reset the test wallet app.',
       ),
       findsOneWidget,
     );
@@ -1571,7 +1571,7 @@ void main() {
       findsOneWidget,
     );
 
-    await _submitRemovePassword(tester, buttonLabel: 'Reset Vizor');
+    await _submitRemovePassword(tester, buttonLabel: 'Reset wallet');
     await tester.pumpAndSettle();
 
     expect(events, ['pause', 'resetWallet', 'clearCachedWalletDbPath']);
@@ -1622,11 +1622,11 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Remove account'));
     await tester.pumpAndSettle();
-    await _submitRemovePassword(tester, buttonLabel: 'Reset Vizor');
+    await _submitRemovePassword(tester, buttonLabel: 'Reset wallet');
     await tester.pumpAndSettle();
 
     expect(events, ['pause', 'resetWallet', 'clearCachedWalletDbPath']);
-    expect(find.text("Couldn't reset Vizor."), findsOneWidget);
+    expect(find.text("Couldn't reset the test wallet."), findsOneWidget);
     expect(find.text("Couldn't remove account."), findsNothing);
     expect(find.text('welcome route'), findsNothing);
   });

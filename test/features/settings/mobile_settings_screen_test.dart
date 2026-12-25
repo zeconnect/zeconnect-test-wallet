@@ -731,12 +731,14 @@ void main() {
               ),
               findsNothing,
             );
-            expect(find.text('About Vizor'), findsNothing);
+            expect(find.text('About zeconnect test wallet'), findsNothing);
             final semantics = tester.ensureSemantics();
             try {
               await tester.pump();
               expect(
-                find.bySemanticsLabel('Vizor, version $kVizorReleaseVersion'),
+                find.bySemanticsLabel(
+                  'zeconnect test wallet, version $kVizorReleaseVersion',
+                ),
                 findsOneWidget,
               );
             } finally {
@@ -1223,8 +1225,8 @@ void main() {
           .data;
       expect(
         description,
-        'Vizor uses Tor to protect your IP address. Ironwood private migration '
-        'uses a direct connection while Vizor is closed. Links opened in other '
+        'The test wallet uses Tor to protect your IP address. Ironwood private migration '
+        'uses a direct connection while the test wallet is closed. Links opened in other '
         'apps use those apps’ network settings.',
       );
     } finally {
@@ -1403,7 +1405,7 @@ void main() {
           .data;
       expect(
         description,
-        'Vizor uses Tor to protect your IP address. Links opened in other '
+        'The test wallet uses Tor to protect your IP address. Links opened in other '
         'apps use those apps’ network settings.',
       );
       expect(description, isNot(contains('migration')));
@@ -1724,7 +1726,7 @@ void main() {
       findsOneWidget,
     );
     // The About entry stays hidden until the legal documents are ready.
-    expect(find.text('About Vizor'), findsNothing);
+    expect(find.text('About zeconnect test wallet'), findsNothing);
     // The default preference is automatic, rather than a fixed physical host.
     expect(find.text('Automatic'), findsOneWidget);
     expect(find.text('Explorer'), findsOneWidget);
@@ -1759,7 +1761,7 @@ void main() {
 
     // Mobile keeps its own pieces and never offers to link to itself.
     expect(find.text('Syncing'), findsOneWidget);
-    expect(find.textContaining('Link Vizor'), findsNothing);
+    expect(find.textContaining('Link test wallet'), findsNothing);
   });
 
   testWidgets('Gift Cards settings row opens the feature', (tester) async {

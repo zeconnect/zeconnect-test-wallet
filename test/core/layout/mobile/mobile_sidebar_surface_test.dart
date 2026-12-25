@@ -98,8 +98,8 @@ void main() {
       avatar: const SizedBox(width: 40, height: 40),
       status: const SyncStatusLabel(
         kind: SyncStatusKind.synced,
-        label: 'Vizor is synced',
-        semanticsLabel: 'Vizor is synced',
+        label: 'Wallet is synced',
+        semanticsLabel: 'Wallet is synced',
       ),
       currentPath: '/home',
       swapEnabled: true,
@@ -292,7 +292,7 @@ void main() {
         expect(bar.left, panel.left);
         expect(panel.bottom - sync.bottom, gap);
         expect(
-          tester.getRect(find.text('Vizor is synced')).left,
+          tester.getRect(find.text('Wallet is synced')).left,
           panel.left + 6 + AppSpacing.s,
         );
         expect(tester.takeException(), isNull);

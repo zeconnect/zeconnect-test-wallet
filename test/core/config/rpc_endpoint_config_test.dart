@@ -211,14 +211,14 @@ void main() {
 
       expect(urls, {
         'https://testnet.fastz.cash:443',
-        'https://use.testnet.fastz.cash:443',
+        'https://testnet.zec.rocks:443',
       });
       expect(
         findRpcEndpointPresetByUrl(
-          'use.testnet.fastz.cash:443',
+          'testnet.zec.rocks:443',
           networkName: 'test',
         )?.id,
-        'fastz-use-testnet',
+        'zecrocks-testnet',
       );
       expect(
         findRpcEndpointPresetById('test', 'mysideoftheweb-testnet'),
@@ -550,9 +550,9 @@ void main() {
       );
 
       expect(candidates.map((candidate) => candidate.lightwalletdUrl), [
-        'https://use.testnet.fastz.cash:443',
+        'https://testnet.zec.rocks:443',
       ]);
-      expect(candidates.single.presetId, 'fastz-use-testnet');
+      expect(candidates.single.presetId, 'zecrocks-testnet');
     });
 
     test(

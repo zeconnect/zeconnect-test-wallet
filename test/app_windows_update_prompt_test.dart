@@ -242,7 +242,9 @@ void main() {
     expect(events, ['disable']);
     expect(find.text("Couldn't turn off Tor"), findsOneWidget);
     expect(
-      find.textContaining('Tor remains on, so Vizor kept the update blocked.'),
+      find.textContaining(
+        'Tor remains on, so the test wallet kept the update blocked.',
+      ),
       findsOneWidget,
     );
     expect(downloadsFrom(events), isEmpty);
@@ -491,7 +493,7 @@ class _AvailableWindowsUpdateNotifier extends WindowsUpdateNotifier {
       supported: true,
       status: status,
       currentVersion: '1.0.0',
-      appId: 'Vizor',
+      appId: 'zeconnect test wallet',
       repoUrl: 'https://updates.example.invalid/vizor',
       availableVersion: '9.9.9',
       downloadProgress: 0,
@@ -539,7 +541,7 @@ class _BackgroundFailureWindowsUpdateNotifier extends WindowsUpdateNotifier {
     supported: true,
     status: WindowsUpdateStatus.downloading,
     currentVersion: '1.0.0',
-    appId: 'Vizor',
+    appId: 'zeconnect test wallet',
     repoUrl: 'https://updates.example.invalid/vizor',
     availableVersion: '9.9.9',
     downloadProgress: 42,
@@ -562,7 +564,7 @@ class _BackgroundFailureWindowsUpdateNotifier extends WindowsUpdateNotifier {
       supported: true,
       status: WindowsUpdateStatus.failed,
       currentVersion: '1.0.0',
-      appId: 'Vizor',
+      appId: 'zeconnect test wallet',
       repoUrl: 'https://updates.example.invalid/vizor',
       availableVersion: '9.9.9',
       downloadProgress: 42,

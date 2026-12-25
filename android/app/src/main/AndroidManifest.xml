@@ -11,7 +11,7 @@
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" tools:node="remove" />
     <uses-feature android:name="android.hardware.bluetooth_le" android:required="false" />
     <application
-        android:label="Vizor"
+        android:label="zeconnect test"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round"
@@ -62,14 +62,7 @@
                     android:scheme="https"
                     android:host="${vizorDeeplinkHost}" />
             </intent-filter>
-            <!-- The custom scheme is only for the voting page's Open in Vizor action. -->
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW"/>
-                <category android:name="android.intent.category.DEFAULT"/>
-                <category android:name="android.intent.category.BROWSABLE"/>
-                <data android:scheme="vizor" android:host="voting" android:path="/open"/>
-            </intent-filter>
-            <!-- ZIP-321 payment links: zcash:<address>?amount=... open Vizor.
+            <!-- ZIP-321 payment links: zcash:<address>?amount=... open the wallet.
                  Handled in MainActivity (com.zcash.wallet/payment_uri channel),
                  not Flutter's built-in deep linking. -->
             <intent-filter>
@@ -96,7 +89,7 @@
              app needs it, so any installed app can send it: the activity
              forwards only that String to MainActivity in Vizor's own task,
              and Dart checks it with the kit's offer-text rule before the core
-             reads it. Enabled only in builds with VIZOR_ZECONNECT=true. -->
+             reads it. Disabled in builds with VIZOR_ZECONNECT=false. -->
         <activity
             android:name=".ZeconnectPairActivity"
             android:enabled="${zeconnectHandoffEnabled}"

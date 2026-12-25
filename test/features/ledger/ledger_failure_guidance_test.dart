@@ -396,7 +396,7 @@ void main() {
           reason: LedgerConnectionRequiredReason.usb,
           cause: LedgerAppReadinessException(
             LedgerAppReadinessFailure.rejected,
-            'Vizor could not prepare the Ledger Zcash app. Try again.',
+            'The test wallet could not prepare the Ledger Zcash app. Try again.',
             cause: 'ledger_status_6a80: Ledger rejected the PCZT data',
           ),
         ),

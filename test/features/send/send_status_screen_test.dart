@@ -380,7 +380,10 @@ void main() {
 
     await _flushBroadcast(tester);
 
-    expect(find.text('Thank you for supporting Vizor'), findsOneWidget);
+    expect(
+      find.text('Thank you for supporting the test wallet'),
+      findsOneWidget,
+    );
     expect(_sidebarItem(tester, 'Home').active, isFalse);
     expect(_sidebarItem(tester, 'Settings').active, isFalse);
   });

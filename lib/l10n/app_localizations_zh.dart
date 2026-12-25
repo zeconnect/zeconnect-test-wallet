@@ -10,17 +10,18 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get aboutBuiltByBody =>
-      '我们打造了 Keplr，这款钱包服务于 Cosmos、Ethereum 和 Bitcoin 生态的数百万用户。Vizor 是我们心目中 Zcash 钱包该有的样子。';
+      'zeconnect test wallet is based on Vizor\'s open-source code, with zeconnect added. It is not made or endorsed by Vizor.';
 
   @override
-  String get aboutBuiltByHeading => '由 Keplr 团队打造';
+  String get aboutBuiltByHeading => 'Unofficial test build';
 
   @override
   String get aboutLegalPlaceholderBody =>
       '与 Bitcoin 或 Ethereum 不同，隐私 Zcash 交易会隐藏发送方、接收方和金额。';
 
   @override
-  String get aboutLegalPlaceholderHeading => '来自打造 Keplr 钱包的团队。';
+  String get aboutLegalPlaceholderHeading =>
+      'Unofficial test build, for Zcash testnet only.';
 
   @override
   String aboutLinkSemantics(String label) {
@@ -28,30 +29,30 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get aboutOpenGithub => '打开 Vizor GitHub';
+  String get aboutOpenGithub => 'Open Vizor GitHub';
 
   @override
   String get aboutOpenSourceBody =>
-      'Vizor 采用 Apache 许可证。你的密钥只保存在你的设备上。\n我们看不到你的余额或交易。';
+      'The code is Apache licensed. Your keys stay on your device.\nWe don\'t see your balances or your transactions.';
 
   @override
   String get aboutOpenSourceHeading => '开源，自主托管';
 
   @override
-  String get aboutOpenWebsite => '打开 Vizor 网站';
+  String get aboutOpenWebsite => 'Open zeconnect GitHub';
 
   @override
   String get aboutShieldedBody =>
-      'Vizor 以隐私交易为核心，发送方、接收方和金额均不公开。也支持 Zcash 公开交易，但默认保护隐私。';
+      'It runs on Zcash testnet, whose coins are worth nothing. Never enter the recovery phrase of a real wallet here.';
 
   @override
-  String get aboutShieldedHeading => '为隐私 Zcash 而设计';
+  String get aboutShieldedHeading => 'Test coins only';
 
   @override
   String get aboutTermsTitle => '使用条款';
 
   @override
-  String get aboutTitle => '关于 Vizor 钱包';
+  String get aboutTitle => 'About zeconnect test wallet';
 
   @override
   String aboutVersionLabel(String version) {
@@ -109,7 +110,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get accountsRemovalPasscodeRemoveSubtitle => '输入数字密码以移除此账户。';
 
   @override
-  String get accountsRemovalPasscodeResetSubtitle => '输入数字密码以重置 Vizor。';
+  String get accountsRemovalPasscodeResetSubtitle =>
+      '输入数字密码以重置 zeconnect test wallet。';
 
   @override
   String get accountsRemovalRemoveBiometricReason => '确认移除账户';
@@ -134,7 +136,8 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get accountsRemoveBody => '移除此账户会从 Vizor 中删除其本地数据。继续之前，请确保你可以重新导入该账户。';
+  String get accountsRemoveBody =>
+      '移除此账户会从 zeconnect test wallet 中删除其本地数据。继续之前，请确保你可以重新导入该账户。';
 
   @override
   String get accountsRemoveCheckingGiftCards => '移除前，正在检查此账户是否有领取中的礼品卡。';
@@ -162,7 +165,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get accountsRemoveMigrationBody =>
-      '此账户的迁移将不再在 Vizor 中继续。已提交到 Zcash 网络的交易仍可能完成。重新导入后，请先让该账户完全同步，再重新开始迁移。';
+      '此账户的迁移将不再在 zeconnect test wallet 中继续。已提交到 Zcash 网络的交易仍可能完成。重新导入后，请先让该账户完全同步，再重新开始迁移。';
 
   @override
   String get accountsRemoveModalBody => '确定要移除此账户吗？此操作无法撤销。\n你需要重新导入该账户。';
@@ -184,21 +187,21 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get accountsResetBody =>
-      '重置 Vizor 会删除所有账户和全部本地钱包数据。继续之前，请确保你可以重新导入账户。';
+      '重置 zeconnect test wallet 会删除所有账户和全部本地钱包数据。继续之前，请确保你可以重新导入账户。';
 
   @override
-  String get accountsResetFailed => '无法重置 Vizor。';
+  String get accountsResetFailed => '无法重置 zeconnect test wallet。';
 
   @override
-  String get accountsResetFailedToast => '无法重置 Vizor';
+  String get accountsResetFailedToast => '无法重置 zeconnect test wallet';
 
   @override
   String get accountsResetMigrationBody =>
-      '重置 Vizor 会停止此设备上的迁移，并删除所有账户和全部本地钱包数据。已提交到 Zcash 网络的交易仍可能完成。重新导入后，请先让每个账户完全同步，再重新开始迁移。';
+      '重置 zeconnect test wallet 会停止此设备上的迁移，并删除所有账户和全部本地钱包数据。已提交到 Zcash 网络的交易仍可能完成。重新导入后，请先让每个账户完全同步，再重新开始迁移。';
 
   @override
   String get accountsResetModalBody =>
-      '移除此账户将彻底重置 Vizor 应用，即删除所有账户，并需要重新导入账户。\n未分享的礼品卡链接也将永久丢失。\n此操作无法撤销。';
+      '移除此账户将彻底重置 zeconnect test wallet 应用，即删除所有账户，并需要重新导入账户。\n未分享的礼品卡链接也将永久丢失。\n此操作无法撤销。';
 
   @override
   String get accountsResetting => '正在重置...';
@@ -419,7 +422,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get activityPrivateCheckStopQuarantined => '私密恢复发现此账户的记录相互冲突。';
 
   @override
-  String get activityPublicLookupBody => 'Vizor 会向服务器请求这一笔交易，以显示隐私查询未包含的信息。';
+  String get activityPublicLookupBody =>
+      'zeconnect test wallet 会向服务器请求这一笔交易，以显示隐私查询未包含的信息。';
 
   @override
   String get activityPublicLookupTitle => '要公开加载详情吗？';
@@ -436,14 +440,14 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get activityReceiptCheckStoppedHelp =>
-      'Vizor 以隐私方式核对此交易时中途停止。显示的金额可能会变化。';
+      'zeconnect test wallet 以隐私方式核对此交易时中途停止。显示的金额可能会变化。';
 
   @override
   String get activityReceiptCheckingPrivately => '正在以隐私方式核对';
 
   @override
   String get activityReceiptCheckingPrivatelyHelp =>
-      '一笔交易也可能涉及你的公开资金。Vizor 正在以隐私方式核对这笔交易，核对会自动完成。显示的金额可能会变化。';
+      '一笔交易也可能涉及你的公开资金。zeconnect test wallet 正在以隐私方式核对这笔交易，核对会自动完成。显示的金额可能会变化。';
 
   @override
   String get activityReceiptConfirmations => '确认数';
@@ -899,12 +903,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String appLinuxUpdateAvailable(String version) {
-    return 'Vizor $version 已发布。';
+    return 'zeconnect test wallet $version 已发布。';
   }
 
   @override
   String appLinuxUpdateAvailableTor(String version) {
-    return 'Vizor $version 已发布。发布页面将在浏览器中打开，不经过 Vizor 的 Tor 连接。';
+    return 'zeconnect test wallet $version 已发布。发布页面将在浏览器中打开，不经过 zeconnect test wallet 的 Tor 连接。';
   }
 
   @override
@@ -914,7 +918,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get appLinuxUpdateViewRelease => '查看发布页面';
 
   @override
-  String get appOpenFailedTitle => '无法打开 Vizor';
+  String get appOpenFailedTitle => '无法打开 zeconnect test wallet';
 
   @override
   String get appPrivacyPolicyTitle => '隐私政策';
@@ -923,7 +927,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get appTermsOfUseTitle => '使用条款';
 
   @override
-  String get appUpdateApplyingMessage => '退出 Vizor 后，更新将生效。';
+  String get appUpdateApplyingMessage => '退出 zeconnect test wallet 后，更新将生效。';
 
   @override
   String get appUpdateAvailableMessage => '可立即下载，也可继续使用。';
@@ -963,7 +967,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get appUpdateRestarting => '重启中';
 
   @override
-  String get appUpdateRestartingTitle => '正在重启 Vizor';
+  String get appUpdateRestartingTitle => '正在重启 zeconnect test wallet';
 
   @override
   String biometricChangedMessage(String kind) {
@@ -1098,7 +1102,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String expiryHeight,
     String chainHeight,
   ) {
-    return '硬件签名请求在广播前已过期：txid=$txid，过期区块高度 $expiryHeight，当前区块高度 $chainHeight。请重新开始签名，以便 Vizor 构建新的交易。';
+    return '硬件签名请求在广播前已过期：txid=$txid，过期区块高度 $expiryHeight，当前区块高度 $chainHeight。请重新开始签名，以便 zeconnect test wallet 构建新的交易。';
   }
 
   @override
@@ -1464,7 +1468,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get commonKeepScreenAwake => '保持屏幕常亮';
 
   @override
-  String get commonKeepVizorOpenWhileTheTransaction => '交易发送期间请保持 Vizor 打开。';
+  String get commonKeepVizorOpenWhileTheTransaction =>
+      '交易发送期间请保持 zeconnect test wallet 打开。';
 
   @override
   String get commonKeystoneAfterScan => '扫描后，请点击“获取签名”。';
@@ -1679,7 +1684,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get commonRequestAgain => '重新请求';
 
   @override
-  String get commonResetVizor => '重置 Vizor';
+  String get commonResetVizor => '重置钱包';
 
   @override
   String get commonResults => '结果';
@@ -1805,7 +1810,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get commonSubmittingTransaction => '正在提交交易';
 
   @override
-  String get commonSupportVizor => '支持 Vizor';
+  String get commonSupportVizor => '支持 zeconnect test wallet';
 
   @override
   String get commonSwapFailed => '兑换失败';
@@ -1881,7 +1886,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get commonUnknown => '未知';
 
   @override
-  String get commonUnlockVizor => '解锁 Vizor';
+  String get commonUnlockVizor => '解锁钱包';
 
   @override
   String get commonUpdate => '更改';
@@ -1897,7 +1902,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get commonVizorIsCheckingWhetherTheZcash =>
-      'Vizor 正在检查 Zcash 应用是否已就绪。';
+      'zeconnect test wallet 正在检查 Zcash 应用是否已就绪。';
 
   @override
   String get commonVotingRound => '投票轮次';
@@ -1951,7 +1956,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get donationSwitchCurrency => '在 ZEC 和 USD 之间切换';
 
   @override
-  String get donationThanksTitle => '感谢你支持 Vizor';
+  String get donationThanksTitle => '感谢你支持 zeconnect test wallet';
 
   @override
   String get endpointAutomatic => '自动';
@@ -2084,14 +2089,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get homeEducationTitle => '了解 Zcash';
 
   @override
-  String get homeImportingBodyMobile => '请稍候...这可能需要一些时间。请保持 Vizor 打开并运行。';
+  String get homeImportingBodyMobile =>
+      '请稍候...这可能需要一些时间。请保持 zeconnect test wallet 打开并运行。';
 
   @override
-  String get homeImportingDetail => '这可能需要一些时间。\n请保持 Vizor 打开并运行。';
+  String get homeImportingDetail =>
+      '这可能需要一些时间。\n请保持 zeconnect test wallet 打开并运行。';
 
   @override
   String homeImportingDetailNamed(String name) {
-    return '正在导入 $name\n请保持 Vizor 打开并运行。';
+    return '正在导入 $name\n请保持 zeconnect test wallet 打开并运行。';
   }
 
   @override
@@ -2196,7 +2203,8 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get homePasswordChangeUnverified => '无法确认之前的密码更改。请重试或重新启动 Vizor。';
+  String get homePasswordChangeUnverified =>
+      '无法确认之前的密码更改。请重试或重新启动 zeconnect test wallet。';
 
   @override
   String get homePayInUsdc => '使用 USDC 支付';
@@ -2269,7 +2277,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get homeShieldBroadcastNotStored =>
-      '隐私转换交易已到达网络，但 Vizor 无法将其保存在本地。在同步或区块浏览器确认最新状态之前，请勿重试。';
+      '隐私转换交易已到达网络，但 zeconnect test wallet 无法将其保存在本地。在同步或区块浏览器确认最新状态之前，请勿重试。';
 
   @override
   String get homeShieldBroadcastUnknown => '隐私转换交易可能已到达网络，但确认超时。重试前请先查看活动记录。';
@@ -2365,7 +2373,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get homeShieldWaitingForPrivateRecovery =>
-      'Vizor 正在同步最新区块。请稍后重试，Keystone 签名已保留。';
+      'zeconnect test wallet 正在同步最新区块。请稍后重试，Keystone 签名已保留。';
 
   @override
   String get homeShieldingBalance => '正在转为隐私余额…';
@@ -2376,7 +2384,8 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get homeTransparentCatchingUp => 'Vizor 确认这些资金尚未被花费期间，暂时无法转为隐私余额。';
+  String get homeTransparentCatchingUp =>
+      'zeconnect test wallet 确认这些资金尚未被花费期间，暂时无法转为隐私余额。';
 
   @override
   String homeTransparentLastKnown(String amount) {
@@ -2393,7 +2402,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get homeTransparentStopIncompatibleServer =>
-      '无法使用当前隐私查询服务器。请在设置中选择其他服务器，或更新 Vizor。';
+      '无法使用当前隐私查询服务器。请在设置中选择其他服务器，或更新 zeconnect test wallet。';
 
   @override
   String get homeTransparentStopLegacyDiscrepancy =>
@@ -2408,10 +2417,12 @@ class AppLocalizationsZh extends AppLocalizations {
       '私密恢复发现此账户的记录相互冲突。关闭隐私查询会丢弃私密恢复的记录，并公开查询公开资金。';
 
   @override
-  String get homeTransparentStopStalled => '此账户的私密恢复无法继续。Vizor 稍后会重试。';
+  String get homeTransparentStopStalled =>
+      '此账户的私密恢复无法继续。zeconnect test wallet 稍后会重试。';
 
   @override
-  String get homeTransparentStopWithdrawn => '私密恢复服务撤回了此账户的数据。Vizor 稍后会重试。';
+  String get homeTransparentStopWithdrawn =>
+      '私密恢复服务撤回了此账户的数据。zeconnect test wallet 稍后会重试。';
 
   @override
   String get homeTransparentUnavailable => '无法获取';
@@ -2439,23 +2450,23 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get keyringLockedBody =>
-      'Vizor 无法访问系统密钥环。请解锁密钥环，然后选择“重试”。系统可能会要求输入密钥环密码。';
+      'zeconnect test wallet 无法访问系统密钥环。请解锁密钥环，然后选择“重试”。系统可能会要求输入密钥环密码。';
 
   @override
   String get keyringNoResponse => '密钥环没有响应。请重试。';
 
   @override
-  String get keyringOpeningTitle => '正在打开 Vizor';
+  String get keyringOpeningTitle => '正在打开 zeconnect test wallet';
 
   @override
-  String get keyringPromptBody => '请完成系统密钥环提示以继续使用 Vizor。';
+  String get keyringPromptBody => '请完成系统密钥环提示以继续使用 zeconnect test wallet。';
 
   @override
-  String get keyringRestartHint => '请退出并重新启动 Vizor 后重试。';
+  String get keyringRestartHint => '请退出并重新启动 zeconnect test wallet 后重试。';
 
   @override
   String get keyringSaveUnconfirmedBody =>
-      'Vizor 无法确认你的更改是否已保存。请先退出并重新启动 Vizor 再继续。';
+      'zeconnect test wallet 无法确认你的更改是否已保存。请先退出并重新启动 zeconnect test wallet 再继续。';
 
   @override
   String get keyringSaveUnconfirmedTitle => '无法确认是否已保存';
@@ -2464,7 +2475,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get keyringTryingTitle => '正在尝试访问安全存储';
 
   @override
-  String get keyringUnavailableBody => 'Vizor 无法连接到系统密钥环。请重试，或退出并重新启动 Vizor。';
+  String get keyringUnavailableBody =>
+      'zeconnect test wallet 无法连接到系统密钥环。请重试，或退出并重新启动 zeconnect test wallet。';
 
   @override
   String get keyringUnavailableTitle => '安全存储不可用';
@@ -2474,7 +2486,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get keyringUnreadableBody =>
-      'Vizor 无法读取系统密钥环中的数据。请在恢复访问后重试，或退出 Vizor。';
+      'zeconnect test wallet 无法读取系统密钥环中的数据。请在恢复访问后重试，或退出 zeconnect test wallet。';
 
   @override
   String get keyringUnreadableTitle => '无法读取安全存储';
@@ -2538,7 +2550,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get keystoneBonsaiScanResponse => '打开电脑摄像头，扫描 Keystone 上显示的二维码。';
 
   @override
-  String get keystoneBonsaiScanWithVizor => '使用 Vizor 扫描';
+  String get keystoneBonsaiScanWithVizor => '使用 zeconnect test wallet 扫描';
 
   @override
   String get keystoneBonsaiShare => '共享公钥';
@@ -2612,7 +2624,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get keystoneImReadyNow => '我已准备好';
 
   @override
-  String get keystoneOnVizor => '在 Vizor 中';
+  String get keystoneOnVizor => '在 zeconnect test wallet 中';
 
   @override
   String get keystoneOnYourKeystone => '在 Keystone 上';
@@ -2676,7 +2688,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get keystoneStepSelectAccount => '选择账户';
 
   @override
-  String get keystoneStepSelectVizor => '选择 Vizor（或 ZODL）';
+  String get keystoneStepSelectVizor => '选择 zeconnect test wallet（或 ZODL）';
 
   @override
   String get keystoneSubmittingTransaction => '正在提交交易';
@@ -2709,7 +2721,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ledgerAccountIndexOutOfRange => '账户索引必须在 0 到 100 之间。';
 
   @override
-  String get ledgerAddAccountNote => '你可在 Vizor 中查看余额和活动记录。交易仍需在 Ledger 上批准。';
+  String get ledgerAddAccountNote =>
+      '你可在 zeconnect test wallet 中查看余额和活动记录。交易仍需在 Ledger 上批准。';
 
   @override
   String get ledgerAddAccountTitle => '添加 Ledger 账户';
@@ -2726,7 +2739,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ledgerAppUpdateRequiredTitle => '需要更新 Ledger 应用';
 
   @override
-  String get ledgerApproveShareAccountKeys => '请批准与 Vizor 共享查看密钥和 Bonsai 公钥。';
+  String get ledgerApproveShareAccountKeys =>
+      '请批准与 zeconnect test wallet 共享查看密钥和 Bonsai 公钥。';
 
   @override
   String ledgerApproveShareAccountKeysForAccount(String number) {
@@ -2734,7 +2748,8 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get ledgerApproveShareViewingKey => '请批准与 Vizor 共享你的查看密钥。';
+  String get ledgerApproveShareViewingKey =>
+      '请批准与 zeconnect test wallet 共享你的查看密钥。';
 
   @override
   String ledgerApproveShareViewingKeyForAccount(String number) {
@@ -2743,7 +2758,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get ledgerBalanceActivityNote =>
-      '在 Vizor 中查看余额和活动记录。\n在 Ledger 上批准交易。';
+      '在 zeconnect test wallet 中查看余额和活动记录。\n在 Ledger 上批准交易。';
 
   @override
   String get ledgerBleDeclinedOpen => '你在 Ledger 上拒绝了打开 Zcash。准备好后请重试。';
@@ -2752,11 +2767,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ledgerBleDeclinedShare => '你在 Ledger 上拒绝了共享。准备好后请重试。';
 
   @override
-  String get ledgerBleReadFailedTryAgain => 'Vizor 无法读取此 Ledger 账户。请重试。';
+  String get ledgerBleReadFailedTryAgain =>
+      'zeconnect test wallet 无法读取此 Ledger 账户。请重试。';
 
   @override
   String get ledgerBleReadFailedUsb =>
-      'Vizor 无法读取此 Ledger 账户。请用 USB 数据线重新连接 Ledger，使用 PIN 码解锁，并打开 Zcash 应用，然后重试。';
+      'zeconnect test wallet 无法读取此 Ledger 账户。请用 USB 数据线重新连接 Ledger，使用 PIN 码解锁，并打开 Zcash 应用，然后重试。';
 
   @override
   String get ledgerBluetoothConnection => '蓝牙连接';
@@ -2780,7 +2796,8 @@ class AppLocalizationsZh extends AppLocalizations {
       '请选择“允许访问”以连接 Ledger。如果没有弹出提示，请打开设置。';
 
   @override
-  String get ledgerBtAccessBluetoothSettings => '请在设备设置中允许 Vizor 使用蓝牙。';
+  String get ledgerBtAccessBluetoothSettings =>
+      '请在设备设置中允许 zeconnect test wallet 使用蓝牙。';
 
   @override
   String get ledgerBtAccessKindLocation => '定位';
@@ -2791,11 +2808,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get ledgerBtAccessLocationSettings =>
-      '此 Android 版本需要定位权限才能查找 Ledger。请在设置中允许 Vizor 访问定位。';
+      '此 Android 版本需要定位权限才能查找 Ledger。请在设置中允许 zeconnect test wallet 访问定位。';
 
   @override
   String get ledgerBtAccessMacosSettings =>
-      '请打开“系统设置”>“隐私与安全性”>“蓝牙”，并允许 Vizor 访问。';
+      '请打开“系统设置”>“隐私与安全性”>“蓝牙”，并允许 zeconnect test wallet 访问。';
 
   @override
   String ledgerBtAccessRestricted(String kind) {
@@ -2813,11 +2830,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get ledgerBtCouldNotOpenSettingsAllow =>
-      '无法打开设置。请手动打开设备设置并允许 Vizor 访问。';
+      '无法打开设置。请手动打开设备设置并允许 zeconnect test wallet 访问。';
 
   @override
   String get ledgerBtCouldNotOpenSettingsRestricted =>
-      '无法打开设置。请手动打开设备设置，查看 Vizor 的权限。';
+      '无法打开设置。请手动打开设备设置，查看 zeconnect test wallet 的权限。';
 
   @override
   String get ledgerBtLabelAllowAccess => '允许访问';
@@ -2829,10 +2846,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ledgerBtLabelReconnect => '重新连接';
 
   @override
-  String get ledgerBtMsgBluetoothNeeded => 'Vizor 需要蓝牙权限才能连接你的 Ledger。';
+  String get ledgerBtMsgBluetoothNeeded =>
+      'zeconnect test wallet 需要蓝牙权限才能连接你的 Ledger。';
 
   @override
-  String get ledgerBtMsgChecking => '正在检查 Vizor 能否连接你的 Ledger。';
+  String get ledgerBtMsgChecking => '正在检查 zeconnect test wallet 能否连接你的 Ledger。';
 
   @override
   String get ledgerBtMsgLocationNeeded => '此 Android 版本需要定位权限才能查找 Ledger。';
@@ -2842,11 +2860,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get ledgerBtRestrictedGeneric =>
-      '请在设置中查看 Vizor 的蓝牙权限。设备限制或管理员可能会阻止更改。';
+      '请在设置中查看 zeconnect test wallet 的蓝牙权限。设备限制或管理员可能会阻止更改。';
 
   @override
   String get ledgerBtRestrictedLocation =>
-      '请在设置中查看 Vizor 的定位权限。设备限制或管理员可能会阻止更改。';
+      '请在设置中查看 zeconnect test wallet 的定位权限。设备限制或管理员可能会阻止更改。';
 
   @override
   String get ledgerBtRestrictedMacos =>
@@ -2854,16 +2872,19 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get ledgerBtRestrictedNearby =>
-      '请在设置中查看 Vizor 的“附近设备”权限。设备限制或管理员可能会阻止更改。';
+      '请在设置中查看 zeconnect test wallet 的“附近设备”权限。设备限制或管理员可能会阻止更改。';
 
   @override
-  String get ledgerBtSheetAllowAddAccount => '请在手机设置中允许 Vizor 使用蓝牙以添加你的账户。';
+  String get ledgerBtSheetAllowAddAccount =>
+      '请在手机设置中允许 zeconnect test wallet 使用蓝牙以添加你的账户。';
 
   @override
-  String get ledgerBtSheetAllowContinue => '请在手机设置中允许 Vizor 使用蓝牙以继续。';
+  String get ledgerBtSheetAllowContinue =>
+      '请在手机设置中允许 zeconnect test wallet 使用蓝牙以继续。';
 
   @override
-  String get ledgerBtSheetAllowSigning => '请在手机设置中允许 Vizor 使用蓝牙以继续签名。';
+  String get ledgerBtSheetAllowSigning =>
+      '请在手机设置中允许 zeconnect test wallet 使用蓝牙以继续签名。';
 
   @override
   String get ledgerBtSheetReadyAddAccount => '蓝牙可用。请解锁 Ledger 以添加你的账户。';
@@ -2933,7 +2954,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get ledgerCapabilityUnsupportedPlatform =>
-      'Vizor 支持在 macOS、Windows、Linux、iOS 和 Android 上使用 Ledger。';
+      'zeconnect test wallet 支持在 macOS、Windows、Linux、iOS 和 Android 上使用 Ledger。';
 
   @override
   String get ledgerChangedKeepOne => 'Ledger 已更换。请只连接一个 Ledger，然后重试。';
@@ -3019,21 +3040,23 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ledgerDiscoveryErrorTitle => '无法连接到你的 Ledger';
 
   @override
-  String get ledgerDiscoveryFailed => 'Vizor 未能找到 Ledger 设备。请重试。';
+  String get ledgerDiscoveryFailed =>
+      'zeconnect test wallet 未能找到 Ledger 设备。请重试。';
 
   @override
   String get ledgerEnableBluetoothNearby => '开启蓝牙，并将 Ledger 放在附近。';
 
   @override
-  String get ledgerErrorAlreadyAdded => '此 Ledger 账户已在 Vizor 中。';
+  String get ledgerErrorAlreadyAdded =>
+      '此 Ledger 账户已在 zeconnect test wallet 中。';
 
   @override
   String get ledgerErrorCannotReadCheckConnection =>
-      'Vizor 无法读取此 Ledger 账户。请检查连接后重试。';
+      'zeconnect test wallet 无法读取此 Ledger 账户。请检查连接后重试。';
 
   @override
   String ledgerErrorCannotReadWithInstruction(String instruction) {
-    return 'Vizor 无法读取此 Ledger 账户。$instruction然后请重试。';
+    return 'zeconnect test wallet 无法读取此 Ledger 账户。$instruction然后请重试。';
   }
 
   @override
@@ -3085,7 +3108,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get ledgerFailureMsgMigrationTooLarge =>
-      '此迁移步骤过大，Ledger 无法签名。Vizor 暂时无法拆分。';
+      '此迁移步骤过大，Ledger 无法签名。zeconnect test wallet 暂时无法拆分。';
 
   @override
   String get ledgerFailureMsgOpenZcash => '请在 Ledger 上打开 Zcash 应用。';
@@ -3217,7 +3240,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get ledgerHelpChecksHomeScreen =>
-      '请让 Ledger 停留在主屏幕。Vizor 提示时再打开 Zcash 应用。';
+      '请让 Ledger 停留在主屏幕。zeconnect test wallet 提示时再打开 Zcash 应用。';
 
   @override
   String get ledgerHelpChecksUnlockClose => '请解锁 Ledger，开启蓝牙，并将其放在手机附近。';
@@ -3256,7 +3279,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ledgerHelpNextPhoneSettings => '下一步：手机设置';
 
   @override
-  String get ledgerHelpNextSearchInVizor => '下一步：在 Vizor 中搜索';
+  String get ledgerHelpNextSearchInVizor => '下一步：在 zeconnect test wallet 中搜索';
 
   @override
   String get ledgerHelpNextSearchTitle => '查找你的 Ledger';
@@ -3282,7 +3305,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get ledgerHelpSearchSelectOpenZcash =>
-      '请在 Vizor 中搜索并选择你的 Ledger。Vizor 提示时再打开 Zcash 应用。';
+      '请在 zeconnect test wallet 中搜索并选择你的 Ledger。zeconnect test wallet 提示时再打开 Zcash 应用。';
 
   @override
   String get ledgerHelpSelectModelHint => '选择型号后即可查看移除配对的说明。';
@@ -3296,7 +3319,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String ledgerHelpStepBackInVizor(String step) {
-    return '第 $step 步，共 3 步 · 返回 Vizor';
+    return '第 $step 步，共 3 步 · 返回 zeconnect test wallet';
   }
 
   @override
@@ -3331,7 +3354,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ledgerKeepConnectedUntilCancelled => '请保持 Ledger 连接，直到当前请求被取消。';
 
   @override
-  String get ledgerKeepConnectedWhileChecking => 'Vizor 检查应用期间，请保持 Ledger 连接。';
+  String get ledgerKeepConnectedWhileChecking =>
+      'zeconnect test wallet 检查应用期间，请保持 Ledger 连接。';
 
   @override
   String get ledgerKeepItOpen => '请让该应用在 Ledger 上保持打开。';
@@ -3347,7 +3371,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get ledgerMacosBluetoothPrompt =>
-      'macOS 可能会请求蓝牙权限。如果出现提示，请允许 Vizor 访问。';
+      'macOS 可能会请求蓝牙权限。如果出现提示，请允许 zeconnect test wallet 访问。';
 
   @override
   String get ledgerMismatchChooseHolder => '请选择保存此账户的 Ledger。已保存的连接未更改。';
@@ -3401,7 +3425,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get ledgerMobileUnavailable =>
-      'Vizor 无法连接你的 Ledger。请确认它已开启、已解锁且在附近，然后重试。';
+      'zeconnect test wallet 无法连接你的 Ledger。请确认它已开启、已解锁且在附近，然后重试。';
 
   @override
   String get ledgerMobileUnknownDiscoveryEvent => '搜索 Ledger 时收到未知事件。';
@@ -3457,11 +3481,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get ledgerReadinessAppNotVerified =>
-      'Vizor 无法验证 Ledger 上的 Zcash 应用。请重试。';
+      'zeconnect test wallet 无法验证 Ledger 上的 Zcash 应用。请重试。';
 
   @override
   String get ledgerReadinessCouldNotPrepare =>
-      'Vizor 无法准备 Ledger 上的 Zcash 应用。请重试。';
+      'zeconnect test wallet 无法准备 Ledger 上的 Zcash 应用。请重试。';
 
   @override
   String get ledgerReadinessOpenZcashApp => '请在 Ledger 上打开 Zcash 应用，然后重试。';
@@ -3556,7 +3580,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ledgerSigningApproveToSignNext => '请批准以进行签名。\n\n下一笔交易需要单独批准。';
 
   @override
-  String get ledgerSigningApprovedFinishing => '已在 Ledger 上批准。Vizor 正在完成交易。';
+  String get ledgerSigningApprovedFinishing =>
+      '已在 Ledger 上批准。zeconnect test wallet 正在完成交易。';
 
   @override
   String get ledgerSigningChangeConnection => '更改连接方式';
@@ -3569,7 +3594,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get ledgerSigningConfirmRequestReconnect =>
-      '请在 Ledger 上确认该请求。Vizor 将自动重新连接。';
+      '请在 Ledger 上确认该请求。zeconnect test wallet 将自动重新连接。';
 
   @override
   String get ledgerSigningDeclined => '已在 Ledger 上拒绝签名。准备好后请重试。';
@@ -3582,16 +3607,16 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get ledgerSigningKeepOpenWhileCancelling =>
-      '请在取消 Ledger 请求期间保持 Vizor 处于打开状态。';
+      '请在取消 Ledger 请求期间保持 zeconnect test wallet 处于打开状态。';
 
   @override
-  String get ledgerSigningKeepVizorOpen => '请保持 Vizor 处于打开状态。';
+  String get ledgerSigningKeepVizorOpen => '请保持 zeconnect test wallet 处于打开状态。';
 
   @override
-  String get ledgerSigningKeepVizorOpenShort => '保持 Vizor 打开';
+  String get ledgerSigningKeepVizorOpenShort => '保持 zeconnect test wallet 打开';
 
   @override
-  String get ledgerSigningMsgPreparing => '请稍候，Vizor 正在准备你的交易。';
+  String get ledgerSigningMsgPreparing => '请稍候，zeconnect test wallet 正在准备你的交易。';
 
   @override
   String get ledgerSigningMsgReviewing => '出现提示时，请在 Ledger 上查看并批准。';
@@ -3754,11 +3779,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get ledgerUsbCouldNotOpen =>
-      'Vizor 找到了你的 Ledger，但无法打开。请关闭其他使用 Ledger 的钱包应用，重新连接后重试。';
+      'zeconnect test wallet 找到了你的 Ledger，但无法打开。请关闭其他使用 Ledger 的钱包应用，重新连接后重试。';
 
   @override
   String get ledgerUsbCouldNotStart =>
-      'Vizor 无法启动对 Ledger 的 USB 访问。请重新连接设备后重试。';
+      'zeconnect test wallet 无法启动对 Ledger 的 USB 访问。请重新连接设备后重试。';
 
   @override
   String ledgerUsbInterrupted(String instruction) {
@@ -3767,11 +3792,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get ledgerUsbPermissionLinux =>
-      'Vizor 无法通过 USB 访问你的 Ledger。请安装适用于 Linux 的 Ledger udev 规则（github.com/LedgerHQ/udev-rules），然后重新连接 Ledger 并重试。';
+      'zeconnect test wallet 无法通过 USB 访问你的 Ledger。请安装适用于 Linux 的 Ledger udev 规则（github.com/LedgerHQ/udev-rules），然后重新连接 Ledger 并重试。';
 
   @override
   String get ledgerUsbPermissionOther =>
-      'Vizor 无法通过 USB 访问你的 Ledger。请检查 USB 设备权限，然后重新连接并重试。';
+      'zeconnect test wallet 无法通过 USB 访问你的 Ledger。请检查 USB 设备权限，然后重新连接并重试。';
 
   @override
   String get ledgerVerifyingNewDevice => '如有提示请完成配对，然后批准共享你的查看密钥。';
@@ -3780,16 +3805,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ledgerVerifyingSavedDevice => '请解锁 Ledger，如有提示请确认打开 Zcash。';
 
   @override
-  String get ledgerVizorCheckingZcash => 'Vizor 正在检查 Zcash 应用。';
+  String get ledgerVizorCheckingZcash => 'zeconnect test wallet 正在检查 Zcash 应用。';
 
   @override
   String get ledgerWaitingForApproval => '正在等待批准…';
 
   @override
-  String get lockBodyPaused => '同步已暂停。解锁 Vizor 以继续。';
+  String get lockBodyPaused => '同步已暂停。解锁钱包以继续。';
 
   @override
-  String get lockBodySynced => '同步成功。解锁 Vizor 以继续。';
+  String get lockBodySynced => '同步成功。解锁钱包以继续。';
 
   @override
   String lockCheckingBalance(String lineBreak) {
@@ -3800,13 +3825,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get lockCheckingPasscode => '正在验证数字密码...';
 
   @override
-  String get lockConfirmPasscodeSemantics => '确认数字密码以解锁 Vizor';
+  String get lockConfirmPasscodeSemantics => '确认数字密码以解锁 zeconnect test wallet';
 
   @override
   String get lockSyncCompleteTitle => '同步完成';
 
   @override
-  String get lockSyncPausedSemantics => 'Vizor 同步已暂停';
+  String get lockSyncPausedSemantics => 'zeconnect test wallet 同步已暂停';
 
   @override
   String get lockSyncPausedTitle => '同步已暂停';
@@ -3821,7 +3846,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get lockSyncSlowedPowerSaving => '关闭省电模式可加快同步';
 
   @override
-  String get lockSyncingMessage => 'Vizor 正在同步';
+  String get lockSyncingMessage => '钱包正在同步';
 
   @override
   String get lockSyncingNewBlocks => '正在同步新区块…';
@@ -3833,10 +3858,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get lockUnlockToContinue => '解锁以继续';
 
   @override
-  String get lockUnlockToContinueBody => '解锁 Vizor 以继续';
+  String get lockUnlockToContinueBody => '解锁钱包以继续';
 
   @override
-  String get lockUnlockToContinuePausedBody => '解锁 Vizor 以继续。';
+  String get lockUnlockToContinuePausedBody => '解锁钱包以继续。';
 
   @override
   String migrationAboutMinutes(int count) {
@@ -3852,7 +3877,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get migrationAnalyzingBalance => '正在分析你的余额...';
 
   @override
-  String get migrationAnalyzingCaption => 'Vizor 正在为你的迁移寻找安全、隐私\n与速度之间的最佳平衡';
+  String get migrationAnalyzingCaption =>
+      'zeconnect test wallet 正在为你的迁移寻找安全、隐私\n与速度之间的最佳平衡';
 
   @override
   String get migrationAnalyzingFindingBatches => '正在寻找私密批次...';
@@ -4015,10 +4041,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get migrationErrorStart => '无法开始迁移，请重试。';
 
   @override
-  String get migrationErrorUnlockBeforeContinue => '继续迁移前请先解锁 Vizor。';
+  String get migrationErrorUnlockBeforeContinue =>
+      '继续迁移前请先解锁 zeconnect test wallet。';
 
   @override
-  String get migrationErrorUnlockBeforeStart => '开始迁移前请先解锁 Vizor。';
+  String get migrationErrorUnlockBeforeStart =>
+      '开始迁移前请先解锁 zeconnect test wallet。';
 
   @override
   String get migrationErrorWaitForSync => '请等待同步完成后重试。';
@@ -4067,7 +4095,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get migrationExpectKeepRunningBody =>
-      '你的电脑需要保持解锁且 Vizor 正在运行，这样我们才能发送下一笔迁移交易';
+      '你的电脑需要保持解锁且 zeconnect test wallet 正在运行，这样我们才能发送下一笔迁移交易';
 
   @override
   String get migrationExpectLongBody => '根据迁移金额的不同，Ironwood 迁移可能需要数小时到几天不等。';
@@ -4094,7 +4122,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get migrationFlowTitle => 'Ironwood 迁移';
 
   @override
-  String get migrationHowDelayedBody => '为降低可追踪性，Vizor 会分多个批次、错开时间间隔缓慢发送各部分。';
+  String get migrationHowDelayedBody =>
+      '为降低可追踪性，zeconnect test wallet 会分多个批次、错开时间间隔缓慢发送各部分。';
 
   @override
   String get migrationHowDelayedTitle => '延迟且随机的迁移';
@@ -4107,7 +4136,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get migrationHowPreparationBody =>
-      '迁移前，Vizor 会将你的全部余额拆分为许多较小的票据（例如 0.1 ZEC / 1 ZEC / 5 ZEC）。';
+      '迁移前，zeconnect test wallet 会将你的全部余额拆分为许多较小的票据（例如 0.1 ZEC / 1 ZEC / 5 ZEC）。';
 
   @override
   String get migrationHowPreparationTitle => '迁移前的准备';
@@ -4270,14 +4299,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get migrationKeystonePreparingQr => '正在准备二维码...';
 
   @override
-  String get migrationKeystoneProofFailed => 'Vizor 无法准备本地证明。请返回并重新准备此请求。';
+  String get migrationKeystoneProofFailed =>
+      'zeconnect test wallet 无法准备本地证明。请返回并重新准备此请求。';
 
   @override
-  String get migrationKeystoneProofWaiting => '已获取签名。Vizor 仍在准备本地证明，请保持此页面打开。';
+  String get migrationKeystoneProofWaiting =>
+      '已获取签名。zeconnect test wallet 仍在准备本地证明，请保持此页面打开。';
 
   @override
   String migrationKeystoneProofWaitingProgress(String ready, String total) {
-    return '已获取签名。Vizor 仍在准备本地证明（$ready/$total），请保持此页面打开。';
+    return '已获取签名。zeconnect test wallet 仍在准备本地证明（$ready/$total），请保持此页面打开。';
   }
 
   @override
@@ -4400,11 +4431,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get migrationKeystoneUnavailableTitle => '无法使用 Keystone 签名';
 
   @override
-  String get migrationKeystoneUnlockFirst => '签署迁移前请先解锁 Vizor。';
+  String get migrationKeystoneUnlockFirst => '签署迁移前请先解锁 zeconnect test wallet。';
 
   @override
   String get migrationKeystoneWaitingForProofsLong =>
-      '已获取签名。本地证明准备好后，Vizor 会继续。';
+      '已获取签名。本地证明准备好后，zeconnect test wallet 会继续。';
 
   @override
   String get migrationKeystoneWaitingForProofsShort => '已获取签名，正在等待本地证明。';
@@ -4429,7 +4460,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get migrationLedgerPlanChanged => '金额或手续费已变更。请返回并查看更新后的计划。';
 
   @override
-  String get migrationLedgerProofs => 'Vizor 无法完成迁移证明的准备。';
+  String get migrationLedgerProofs => 'zeconnect test wallet 无法完成迁移证明的准备。';
 
   @override
   String get migrationLedgerRejected => '迁移交易已在你的 Ledger 上被拒绝。';
@@ -4621,14 +4652,14 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get migrationMobileFastSubmittedNotTracked =>
-      '网络已接受此迁移，但 Vizor 无法在此设备上记录它。同步后会恢复。';
+      '网络已接受此迁移，但 zeconnect test wallet 无法在此设备上记录它。同步后会恢复。';
 
   @override
   String get migrationMobileFastSubmittedTitle => '迁移已提交';
 
   @override
   String get migrationMobileFastSubmittedUnconfirmed =>
-      'Vizor 无法确认网络是否已收到此迁移。它可能已在网络上，在同步显示结果之前请勿再次发起。';
+      'zeconnect test wallet 无法确认网络是否已收到此迁移。它可能已在网络上，在同步显示结果之前请勿再次发起。';
 
   @override
   String get migrationMobileFastTitle => '快速迁移';
@@ -4648,10 +4679,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get migrationMobileIntroTitle => 'Zcash 网络升级';
 
   @override
-  String get migrationMobileKeepOpenUnlocked => '请保持 Vizor 打开且处于解锁状态。';
+  String get migrationMobileKeepOpenUnlocked =>
+      '请保持 zeconnect test wallet 打开且处于解锁状态。';
 
   @override
-  String get migrationMobileKeepRunning => '但请保持 Vizor 打开并运行。';
+  String get migrationMobileKeepRunning => '但请保持 zeconnect test wallet 打开并运行。';
 
   @override
   String get migrationMobileKeystoneConfirmPrepSemantics =>
@@ -4741,7 +4773,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get migrationMobileNextConfirmationsArriving =>
-      '确认数仍在增加。\n你可以离开 Vizor，稍后再来查看。';
+      '确认数仍在增加。\n你可以离开 zeconnect test wallet，稍后再来查看。';
 
   @override
   String migrationMobileNextExpectedIn(String timing) {
@@ -4750,37 +4782,40 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String migrationMobileNextNotificationsOffBlock(int height, String timing) {
-    return '通知已关闭。请在区块 $height（$timing）之后打开 Vizor 并批准下一个迁移批次。';
+    return '通知已关闭。请在区块 $height（$timing）之后打开 zeconnect test wallet 并批准下一个迁移批次。';
   }
 
   @override
   String get migrationMobileNextNotificationsOffNoTiming =>
-      '通知已关闭。待时间信息可用后，请再次打开 Vizor 并批准下一个迁移批次。';
+      '通知已关闭。待时间信息可用后，请再次打开 zeconnect test wallet 并批准下一个迁移批次。';
 
   @override
   String get migrationMobileNextNotificationsOffOpen =>
-      '通知已关闭。请再次打开 Vizor 以继续。';
+      '通知已关闭。请再次打开 zeconnect test wallet 以继续。';
 
   @override
   String get migrationMobileNextNotificationsOnLeave =>
-      '通知已开启。你可以离开 Vizor，稍后再来查看。';
+      '通知已开启。你可以离开 zeconnect test wallet，稍后再来查看。';
 
   @override
   String get migrationMobileNextOnTheWay => '下一个迁移步骤正在进行中。';
 
   @override
-  String get migrationMobileNextReadyAuto => '计划的交易已准备好自动提交。请保持 Vizor 打开。';
+  String get migrationMobileNextReadyAuto =>
+      '计划的交易已准备好自动提交。请保持 zeconnect test wallet 打开。';
 
   @override
-  String get migrationMobileNextStepReady => '下一个迁移步骤已准备就绪。请保持 Vizor 打开以继续。';
+  String get migrationMobileNextStepReady =>
+      '下一个迁移步骤已准备就绪。请保持 zeconnect test wallet 打开以继续。';
 
   @override
   String migrationMobileNextTimingUntil(String timing) {
-    return '距离下一个迁移步骤：$timing。\n通知已开启；你可以离开 Vizor，稍后再来查看。';
+    return '距离下一个迁移步骤：$timing。\n通知已开启；你可以离开 zeconnect test wallet，稍后再来查看。';
   }
 
   @override
-  String get migrationMobileNextTorDisclosure => 'Vizor 关闭期间，迁移将通过直接连接继续进行。';
+  String get migrationMobileNextTorDisclosure =>
+      'zeconnect test wallet 关闭期间，迁移将通过直接连接继续进行。';
 
   @override
   String get migrationMobileNotifyAllow => '允许通知';
@@ -4791,7 +4826,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get migrationMobileNotifyConfirmBody =>
-      '没有通知时，你需要记得定期打开 Vizor，并在下一个迁移步骤就绪时批准它。';
+      '没有通知时，你需要记得定期打开 zeconnect test wallet，并在下一个迁移步骤就绪时批准它。';
 
   @override
   String get migrationMobileNotifyConfirmNote => '否则，你的迁移可能需要更长时间。';
@@ -4875,14 +4910,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get migrationMobilePartsPlaceholder => '随着交易准备就绪，迁移部分将显示在此处。';
 
   @override
-  String get migrationMobilePrepAdvancing => '正在准备下一批交易。请保持 Vizor 打开。';
+  String get migrationMobilePrepAdvancing =>
+      '正在准备下一批交易。请保持 zeconnect test wallet 打开。';
 
   @override
-  String get migrationMobilePrepBackgroundTracking => '正在后台确认。你可以关闭 Vizor。';
+  String get migrationMobilePrepBackgroundTracking =>
+      '正在后台确认。你可以关闭 zeconnect test wallet。';
 
   @override
   String get migrationMobilePrepBackgroundUnsupported =>
-      '此设备无法在后台确认。请保持 Vizor 打开。';
+      '此设备无法在后台确认。请保持 zeconnect test wallet 打开。';
 
   @override
   String get migrationMobilePrepContinue => '继续准备';
@@ -4907,7 +4944,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get migrationMobilePrepNotificationsDisabled =>
-      '请允许通知以在后台继续，或保持 Vizor 打开。';
+      '请允许通知以在后台继续，或保持 zeconnect test wallet 打开。';
 
   @override
   String get migrationMobilePrepPausedLeft => '由于你离开了应用，准备已暂停。';
@@ -4935,7 +4972,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get migrationMobileProcessPrepareBody =>
-      '迁移开始前，Vizor 会将你的余额重新整理为若干常见面额。';
+      '迁移开始前，zeconnect test wallet 会将你的余额重新整理为若干常见面额。';
 
   @override
   String get migrationMobileProcessPrepareTitle => '准备你的余额';
@@ -4987,7 +5024,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get migrationMobileRebuildBody =>
-      'Vizor 会先确认待处理的交易尚未发送，然后仅针对你的剩余余额重建迁移。任何已确认的转账都将保持不变。';
+      'zeconnect test wallet 会先确认待处理的交易尚未发送，然后仅针对你的剩余余额重建迁移。任何已确认的转账都将保持不变。';
 
   @override
   String get migrationMobileRebuildTitle => '重建迁移？';
@@ -5005,7 +5042,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get migrationMobileResuming => '正在恢复...';
 
   @override
-  String get migrationMobileRetryAutomatically => 'Vizor 将自动重试。';
+  String get migrationMobileRetryAutomatically =>
+      'zeconnect test wallet 将自动重试。';
 
   @override
   String get migrationMobileSavedTxError => '无法重新打开两笔已保存的交易。';
@@ -5068,7 +5106,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get migrationMobileScheduleUnavailableBody =>
-      'Vizor 无法加载最新时间表。你已保存的迁移状态保持不变。';
+      'zeconnect test wallet 无法加载最新时间表。你已保存的迁移状态保持不变。';
 
   @override
   String get migrationMobileSpendableBalance => '当前可花费余额';
@@ -5080,7 +5118,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get migrationMobileStartErrorTitle => '无法准备你的迁移';
 
   @override
-  String get migrationMobileStartLoadingBody => 'Vizor 正在准备你的迁移。这可能需要一点时间。';
+  String get migrationMobileStartLoadingBody =>
+      'zeconnect test wallet 正在准备你的迁移。这可能需要一点时间。';
 
   @override
   String get migrationMobileStartMessageOrganizing => '正在整理迁移批次...';
@@ -5321,7 +5360,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get migrationPreparingBatch => '正在准备批次...';
 
   @override
-  String get migrationPrivacyLockDescription => '由于 10 分钟无操作，我们已自动锁定 Vizor。';
+  String get migrationPrivacyLockDescription =>
+      '由于 10 分钟无操作，我们已自动锁定 zeconnect test wallet。';
 
   @override
   String migrationProgressTipBlockTime(String seconds) {
@@ -5329,10 +5369,12 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get migrationProgressTipClose => '你可以随时关闭 Vizor。迁移会暂停，返回后可以继续。';
+  String get migrationProgressTipClose =>
+      '你可以随时关闭 zeconnect test wallet。迁移会暂停，返回后可以继续。';
 
   @override
-  String get migrationProgressTipKeepRunning => '保持 Vizor 运行，迁移会在后台自动进行。';
+  String get migrationProgressTipKeepRunning =>
+      '保持 zeconnect test wallet 运行，迁移会在后台自动进行。';
 
   @override
   String get migrationReadyNow => '现在可以开始';
@@ -5356,7 +5398,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get migrationReviewKeepRunningBody => '应用最小化时准备仍会继续，之后迁移会自动开始。';
 
   @override
-  String get migrationReviewKeepRunningTitle => '请保持 Vizor 运行';
+  String get migrationReviewKeepRunningTitle => '请保持 zeconnect test wallet 运行';
 
   @override
   String get migrationReviewStart => '开始迁移';
@@ -5422,7 +5464,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get migrationRouteStatusFailed => '无法确认迁移状态。';
 
   @override
-  String get migrationRouteSyncFailed => '同步未能完成。请在 Vizor 同步后重试。';
+  String get migrationRouteSyncFailed =>
+      '同步未能完成。请在 zeconnect test wallet 同步后重试。';
 
   @override
   String get migrationScheduleBroadcasting => '广播中';
@@ -5600,7 +5643,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get migrationScheduleUnavailableBody =>
-      'Vizor 无法加载最新的迁移时间表。你已保存的迁移状态保持不变。';
+      'zeconnect test wallet 无法加载最新的迁移时间表。你已保存的迁移状态保持不变。';
 
   @override
   String get migrationScheduleUnavailableTitle => '无法获取迁移时间表';
@@ -5642,10 +5685,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get migrationStagePreparation => '准备';
 
   @override
-  String get migrationStatusAttentionBody => 'Vizor 在完成 Ironwood 迁移前遇到了可恢复的错误。';
+  String get migrationStatusAttentionBody =>
+      'zeconnect test wallet 在完成 Ironwood 迁移前遇到了可恢复的错误。';
 
   @override
-  String get migrationStatusAttentionFooter => '资金没有丢失。请确认 Vizor 已同步且在线后重试迁移。';
+  String get migrationStatusAttentionFooter =>
+      '资金没有丢失。请确认 zeconnect test wallet 已同步且在线后重试迁移。';
 
   @override
   String get migrationStatusAttentionTitle => '迁移需要处理';
@@ -5655,22 +5700,25 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get migrationStatusBroadcastingBody =>
-      'Vizor 正在广播已准备好的 Ironwood 迁移交易。';
+      'zeconnect test wallet 正在广播已准备好的 Ironwood 迁移交易。';
 
   @override
   String get migrationStatusCompleteBody => '你的资金已转入 Ironwood 资金池。';
 
   @override
-  String get migrationStatusCompleteFooter => '你可以返回首页继续使用 Vizor。';
+  String get migrationStatusCompleteFooter =>
+      '你可以返回首页继续使用 zeconnect test wallet。';
 
   @override
   String get migrationStatusCompleteTitle => '迁移完成';
 
   @override
-  String get migrationStatusConfirmingBody => '迁移交易已广播。Vizor 正在等待网络确认。';
+  String get migrationStatusConfirmingBody =>
+      '迁移交易已广播。zeconnect test wallet 正在等待网络确认。';
 
   @override
-  String get migrationStatusDefaultBody => 'Vizor 正在跟踪当前的 Ironwood 迁移状态。';
+  String get migrationStatusDefaultBody =>
+      'zeconnect test wallet 正在跟踪当前的 Ironwood 迁移状态。';
 
   @override
   String get migrationStatusDefaultButton => '迁移进行中';
@@ -5682,7 +5730,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get migrationStatusDefaultTitle => '迁移状态';
 
   @override
-  String get migrationStatusLeaveFooter => '你可以离开此页面。\n但请保持 Vizor 打开并运行。';
+  String get migrationStatusLeaveFooter =>
+      '你可以离开此页面。\n但请保持 zeconnect test wallet 打开并运行。';
 
   @override
   String get migrationStatusLedgerUnsupported => '此流程需要批量签名，因此不支持 Ledger 私密迁移。';
@@ -5718,7 +5767,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get migrationStatusScheduledBody => '你的迁移交易已准备好，正在等待预定的广播时间。';
 
   @override
-  String get migrationStatusScheduledFooter => 'Vizor 打开期间，迁移程序会推进已安排的广播。';
+  String get migrationStatusScheduledFooter =>
+      'zeconnect test wallet 打开期间，迁移程序会推进已安排的广播。';
 
   @override
   String get migrationStatusScheduledTitle => '广播已安排';
@@ -5728,11 +5778,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get migrationStatusUnavailableBody =>
-      'Vizor 无法确认当前的 Ironwood 迁移状态。在能够检查状态之前，不会开始新的迁移。';
+      'zeconnect test wallet 无法确认当前的 Ironwood 迁移状态。在能够检查状态之前，不会开始新的迁移。';
 
   @override
   String get migrationStatusUnavailableHint =>
-      '请返回首页，待同步刷新后重试。如果已有迁移正在进行，Vizor 会在能够读取已保存的状态后继续。';
+      '请返回首页，待同步刷新后重试。如果已有迁移正在进行，zeconnect test wallet 会在能够读取已保存的状态后继续。';
 
   @override
   String get migrationStatusUnavailableTitle => '无法获取迁移状态';
@@ -5784,13 +5834,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get nativeBiometricUsePasscode => '使用数字密码';
 
   @override
-  String get nativeIronwoodContinueBody => '打开 Vizor 准备下一笔迁移转账。';
+  String get nativeIronwoodContinueBody =>
+      '打开 zeconnect test wallet 准备下一笔迁移转账。';
 
   @override
   String get nativeIronwoodContinueTitle => '继续你的 Ironwood 迁移';
 
   @override
-  String get nativeIronwoodNeedsAttentionBody => '打开 Vizor 查看并继续你的迁移。';
+  String get nativeIronwoodNeedsAttentionBody =>
+      '打开 zeconnect test wallet 查看并继续你的迁移。';
 
   @override
   String get nativeIronwoodNeedsAttentionTitle => 'Ironwood 迁移需要处理';
@@ -5802,7 +5854,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get nativeLedgerApduListInvalid => 'Ledger 签名 APDU 列表为空或无效。';
 
   @override
-  String get nativeLedgerAppSwitchTimedOut => '打开 Zcash 应用后，Vizor 无法继续。请重试。';
+  String get nativeLedgerAppSwitchTimedOut =>
+      '打开 Zcash 应用后，zeconnect test wallet 无法继续。请重试。';
 
   @override
   String get nativeLedgerBleUnsupported => '此设备不支持低功耗蓝牙。';
@@ -5835,20 +5888,22 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String nativeMigrationAccountsNeedAttentionBody(String count) {
-    return '$count 个账户需要处理。打开 Vizor 以继续。';
+    return '$count 个账户需要处理。打开 zeconnect test wallet 以继续。';
   }
 
   @override
   String get nativeMigrationNeedsAttentionTitle => '迁移需要处理';
 
   @override
-  String get nativeMigrationStoppedByUpgradeBody => '打开 Vizor 转移剩余余额。';
+  String get nativeMigrationStoppedByUpgradeBody =>
+      '打开 zeconnect test wallet 转移剩余余额。';
 
   @override
   String get nativeMigrationStoppedByUpgradeTitle => '迁移因网络升级而停止';
 
   @override
-  String get nativeMigrationTransfersSentBody => '所有已安排的转账都已提交。打开 Vizor 查看状态。';
+  String get nativeMigrationTransfersSentBody =>
+      '所有已安排的转账都已提交。打开 zeconnect test wallet 查看状态。';
 
   @override
   String get nativeMigrationTransfersSentTitle => '迁移转账已发送';
@@ -5857,14 +5912,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String get nativeMigrationUpdatesTitle => '迁移动态';
 
   @override
-  String get nativeOpenToContinue => '打开 Vizor 以继续。';
+  String get nativeOpenToContinue => '打开 zeconnect test wallet 以继续。';
 
   @override
   String get nativePrepAccountsChanged => '钱包账户已变更';
 
   @override
   String nativePrepAccountsReadyBody(String count) {
-    return '$count 个账户已可进行下一步。打开 Vizor 以继续。';
+    return '$count 个账户已可进行下一步。打开 zeconnect test wallet 以继续。';
   }
 
   @override
@@ -5877,16 +5932,18 @@ class AppLocalizationsZh extends AppLocalizations {
   String get nativePrepConfirmedTitle => '准备交易已确认';
 
   @override
-  String get nativePrepOpenToContinueMigration => '打开 Vizor 继续迁移';
+  String get nativePrepOpenToContinueMigration =>
+      '打开 zeconnect test wallet 继续迁移';
 
   @override
-  String get nativePrepOpenToResume => '打开 Vizor 以恢复';
+  String get nativePrepOpenToResume => '打开 zeconnect test wallet 以恢复';
 
   @override
-  String get nativePrepOpenToStartNextStep => '打开 Vizor 开始下一步';
+  String get nativePrepOpenToStartNextStep => '打开 zeconnect test wallet 开始下一步';
 
   @override
-  String get nativePrepOpenToStartNextStepBody => '打开 Vizor 开始下一步。';
+  String get nativePrepOpenToStartNextStepBody =>
+      '打开 zeconnect test wallet 开始下一步。';
 
   @override
   String nativePrepProgress(String completed, String total) {
@@ -5900,7 +5957,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get nativePrepTaskTitle => '正在准备迁移';
 
   @override
-  String get nativePrepTrackingPausedBody => '打开 Vizor 以恢复迁移准备。';
+  String get nativePrepTrackingPausedBody =>
+      '打开 zeconnect test wallet 以恢复迁移准备。';
 
   @override
   String get nativePrepTrackingPausedTitle => '准备进度跟踪已暂停';
@@ -5910,7 +5968,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get nativeTorUpdateBody =>
-      '通过 Tor 更新可能需要更长时间。关闭 Tor 后，Vizor 的所有网络请求都会改为直接连接。';
+      '通过 Tor 更新可能需要更长时间。关闭 Tor 后，zeconnect test wallet 的所有网络请求都会改为直接连接。';
 
   @override
   String get nativeTorUpdateCancel => '取消';
@@ -5962,7 +6020,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get navVote => '投票';
 
   @override
-  String get nearSwapPrivacyUnsaved => '无法保存此选择。它会一直生效，直到你关闭 Vizor。';
+  String get nearSwapPrivacyUnsaved =>
+      '无法保存此选择。它会一直生效，直到你关闭 zeconnect test wallet。';
 
   @override
   String get networkPrivacyFinishUpdateBeforeTorOff => '关闭 Tor 之前，请先完成当前的软件更新。';
@@ -6188,17 +6247,18 @@ class AppLocalizationsZh extends AppLocalizations {
   String get onboardingFinishSetup => '完成设置';
 
   @override
-  String get onboardingForgotPasscodeAreYouSure => '要重置 Vizor 吗？';
+  String get onboardingForgotPasscodeAreYouSure =>
+      '要重置 zeconnect test wallet 吗？';
 
   @override
   String get onboardingForgotPasscodeBody =>
-      '如果你记不起数字密码，恢复账户的唯一方法是完全重置 Vizor 应用，这意味着删除所有账户，并需要你重新导入账户。未分享的礼品卡链接将永久丢失。';
+      '如果你记不起数字密码，恢复账户的唯一方法是完全重置 zeconnect test wallet 应用，这意味着删除所有账户，并需要你重新导入账户。未分享的礼品卡链接将永久丢失。';
 
   @override
   String get onboardingForgotPasscodeCantBeUndone => '此操作无法撤销。\n';
 
   @override
-  String get onboardingForgotPasscodeContinueToReset => '继续重置 Vizor';
+  String get onboardingForgotPasscodeContinueToReset => '继续重置钱包';
 
   @override
   String get onboardingForgotPasscodeProceed => '请确认已了解以上影响，再继续操作。';
@@ -6208,7 +6268,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get onboardingForgotPasscodeUnbackedWarning =>
-      '如果你没有备份某个账户的助记词，重置 Vizor 后将无法找回该账户的资金。';
+      '如果你没有备份某个账户的助记词，重置 zeconnect test wallet 后将无法找回该账户的资金。';
 
   @override
   String get onboardingForgotPassword => '忘记密码？';
@@ -6280,7 +6340,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get onboardingImportMethodSubtitle => '请选择你想要的方式。';
 
   @override
-  String get onboardingImportMethodTitle => '将账户\n导入 Vizor';
+  String get onboardingImportMethodTitle => '将账户\n导入 zeconnect test wallet';
 
   @override
   String get onboardingImportNoPhraseError => '未找到助记词';
@@ -6299,11 +6359,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get onboardingImportSecretPassphraseDescriptionDesktop =>
-      'Vizor 或任何其他 Zcash 钱包';
+      'zeconnect test wallet 或任何其他 Zcash 钱包';
 
   @override
   String get onboardingImportSecretPassphraseDescriptionMobile =>
-      'Vizor、ZODL 或任何其他钱包';
+      'zeconnect test wallet、ZODL 或任何其他钱包';
 
   @override
   String get onboardingImportWalletTitle => '导入钱包';
@@ -6339,10 +6399,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get onboardingIntroTitleMobile => '关于 Zcash';
 
   @override
-  String get onboardingLinkVizorDesktop => '关联 Vizor 桌面版';
+  String get onboardingLinkVizorDesktop => '关联 zeconnect test wallet 桌面版';
 
   @override
-  String get onboardingLinkVizorDesktopDescription => '扫码并连接 Vizor 桌面版';
+  String get onboardingLinkVizorDesktopDescription =>
+      '扫码并连接 zeconnect test wallet 桌面版';
 
   @override
   String onboardingLostPasswordBody(String resetAction, String importAction) {
@@ -6353,7 +6414,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get onboardingLostPasswordImportAction => '重新导入账户';
 
   @override
-  String get onboardingLostPasswordResetAction => '完全重置 Vizor 应用';
+  String get onboardingLostPasswordResetAction =>
+      '完全重置 zeconnect test wallet 应用';
 
   @override
   String onboardingLostPasswordResetCountdown(int seconds) {
@@ -6484,7 +6546,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get onboardingSetPasswordPlaceholder => '至少 8 个字符';
 
   @override
-  String get onboardingSetPasswordSubtitle => '设置用于解锁 Vizor 钱包的密码。';
+  String get onboardingSetPasswordSubtitle =>
+      '设置用于解锁 zeconnect test wallet 钱包的密码。';
 
   @override
   String get onboardingSettingPassword => '正在设置密码...';
@@ -6512,14 +6575,14 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get onboardingStorageDbMigrationBody =>
-      '打开此版本前，Vizor 需要先更新本地钱包数据库。请重试，或退出后重新启动 Vizor。';
+      '打开此版本前，zeconnect test wallet 需要先更新本地钱包数据库。请重试，或退出后重新启动 zeconnect test wallet。';
 
   @override
   String get onboardingStorageDbMigrationTitle => '无法更新钱包数据库';
 
   @override
   String get onboardingStorageKeyringLockedBody =>
-      '打开钱包前，Vizor 需要访问系统密钥环。请解锁密钥环后重试。';
+      '打开钱包前，zeconnect test wallet 需要访问系统密钥环。请解锁密钥环后重试。';
 
   @override
   String get onboardingStorageRetrySecureStorageFailed => '安全存储仍然不可用。';
@@ -6529,17 +6592,18 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get onboardingStorageSecureStorageLockedBody =>
-      '打开钱包前，Vizor 需要访问安全存储。请解锁安全存储后重试。';
+      '打开钱包前，zeconnect test wallet 需要访问安全存储。请解锁安全存储后重试。';
 
   @override
   String get onboardingStorageSecureStorageLockedTitle => '安全存储已锁定';
 
   @override
   String get onboardingStorageStartupFailureBody =>
-      'Vizor 无法加载本地启动状态。请重试，或退出后重新启动 Vizor。';
+      'zeconnect test wallet 无法加载本地启动状态。请重试，或退出后重新启动 zeconnect test wallet。';
 
   @override
-  String get onboardingStorageStartupFailureDetail => 'Vizor 无法加载其启动状态。';
+  String get onboardingStorageStartupFailureDetail =>
+      'zeconnect test wallet 无法加载其启动状态。';
 
   @override
   String get onboardingSubmitFailed => '无法完成此步骤。请重试。';
@@ -6569,7 +6633,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get onboardingUnknownHeightBody =>
-      '如果在没有钱包创建高度的情况下继续，Vizor 将从受支持的最早隐私高度开始扫描。这是安全的，但首次同步可能需要很长时间。';
+      '如果在没有钱包创建高度的情况下继续，zeconnect test wallet 将从受支持的最早隐私高度开始扫描。这是安全的，但首次同步可能需要很长时间。';
 
   @override
   String get onboardingUnknownHeightHint => '即使只选一个大概的日期，速度也会快得多。';
@@ -6581,10 +6645,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get onboardingUnlockBiometricReason => '解锁你的钱包';
 
   @override
-  String get onboardingUnlockDescription => '输入密码以打开 Vizor。';
+  String get onboardingUnlockDescription => '输入密码以打开 zeconnect test wallet。';
 
   @override
-  String get onboardingUnlockEnterPasscode => '输入数字密码以打开 Vizor';
+  String get onboardingUnlockEnterPasscode => '输入数字密码以打开 zeconnect test wallet';
 
   @override
   String get onboardingUnlockIncorrectPassword => '密码不正确。请重试。';
@@ -6974,7 +7038,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get paymentLinkBatchFeeChanged => '网络手续费已变化。请检查新的总额。';
 
   @override
-  String get paymentLinkBatchFundedNotSaved => '充值已发送，但无法保存卡片。关闭 Vizor 前请重试。';
+  String get paymentLinkBatchFundedNotSaved =>
+      '充值已发送，但无法保存卡片。关闭 zeconnect test wallet 前请重试。';
 
   @override
   String paymentLinkBatchGiftCardsCount(int count) {
@@ -7001,7 +7066,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get paymentLinkBatchPaymentUnconfirmed =>
-      'Vizor 尚未确认付款已发送。请保留这些卡片，并在分享任何链接前再次检查。';
+      'zeconnect test wallet 尚未确认付款已发送。请保留这些卡片，并在分享任何链接前再次检查。';
 
   @override
   String get paymentLinkBatchPrepareFailed => '无法准备这些卡片。';
@@ -7078,7 +7143,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get paymentLinkBatchUncertain =>
-      'Vizor 无法确认付款是否已发送。创建其他卡片组前，请先在礼品卡中检查此卡片组。';
+      'zeconnect test wallet 无法确认付款是否已发送。创建其他卡片组前，请先在礼品卡中检查此卡片组。';
 
   @override
   String get paymentLinkBatchUseNotChecked => '尚未检查卡片使用情况';
@@ -7383,22 +7448,24 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get paymentLinkEntryExplainWalletDesktop =>
-      '领取卡片后，我们会创建一个包含卡片余额的新 Vizor 钱包。';
+      '领取卡片后，我们会创建一个包含卡片余额的新 zeconnect test wallet 钱包。';
 
   @override
   String get paymentLinkEntryExplanationAccount => '创建新账户以接收卡片余额。';
 
   @override
-  String get paymentLinkEntryExplanationWallet => '创建新的 Vizor 钱包以接收卡片余额。';
+  String get paymentLinkEntryExplanationWallet =>
+      '创建新的 zeconnect test wallet 钱包以接收卡片余额。';
 
   @override
   String get paymentLinkEntrySubtitle => '复制收到的卡片链接，\n并粘贴到下方。';
 
   @override
-  String get paymentLinkEntryTitleAccount => '领取 Vizor 礼品卡以创建账户';
+  String get paymentLinkEntryTitleAccount =>
+      '领取 zeconnect test wallet 礼品卡以创建账户';
 
   @override
-  String get paymentLinkEntryTitleWallet => '领取 Vizor 礼品卡以创建钱包';
+  String get paymentLinkEntryTitleWallet => '领取 zeconnect test wallet 礼品卡以创建钱包';
 
   @override
   String get paymentLinkExportNotReady => '导出链接前，所有卡片都必须就绪。';
@@ -7438,10 +7505,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get paymentLinkFundingSentCardNotSaved =>
-      '充值已发送，但无法保存礼品卡。关闭 Vizor 前请重试。';
+      '充值已发送，但无法保存礼品卡。关闭 zeconnect test wallet 前请重试。';
 
   @override
-  String get paymentLinkFundingStillVerifying => '仍在验证充值。Vizor 将继续检查。';
+  String get paymentLinkFundingStillVerifying =>
+      '仍在验证充值。zeconnect test wallet 将继续检查。';
 
   @override
   String get paymentLinkFundingStorageNeedsSync => '充值已发送，但本地交易存储需要同步。';
@@ -7512,7 +7580,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get paymentLinkHowDesktopStepRedeem =>
-      '接收人可使用链接在其 Vizor 钱包中领取卡片。发送者承担充值和领取手续费，因此接收人将收到完整的卡片金额。';
+      '接收人可使用链接在其 zeconnect test wallet 钱包中领取卡片。发送者承担充值和领取手续费，因此接收人将收到完整的卡片金额。';
 
   @override
   String get paymentLinkHowDesktopStepShare =>
@@ -7532,7 +7600,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get paymentLinkHowStepRedeem =>
-      '接收人在 Vizor 中打开链接并领取全部卡片金额。发送者承担两笔手续费。';
+      '接收人在 zeconnect test wallet 中打开链接并领取全部卡片金额。发送者承担两笔手续费。';
 
   @override
   String get paymentLinkHowStepShare => '充值到达网络后，复制专属链接，并且只发送给预期的接收人。';
@@ -7612,7 +7680,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get paymentLinkLongSyncBody =>
-      'Vizor 需要扫描比平时更多的历史记录才能验证余额。这样做是安全的，但可能需要很长时间。';
+      'zeconnect test wallet 需要扫描比平时更多的历史记录才能验证余额。这样做是安全的，但可能需要很长时间。';
 
   @override
   String get paymentLinkLongSyncConfirm => '检查礼品卡';
@@ -7749,7 +7817,7 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String paymentLinkRemovalWarningCheckFailed(String action) {
     String _temp0 = intl.Intl.selectLogic(action, {
-      'reset': '重置 Vizor',
+      'reset': '重置 zeconnect test wallet',
       'other': '移除此账户',
     });
     return '无法检查是否有未分享的礼品卡链接。在$_temp0之前，请复制仍需要的链接。';
@@ -7758,7 +7826,7 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String paymentLinkRemovalWarningUnshared(int count, String subject) {
     String _temp0 = intl.Intl.selectLogic(subject, {
-      'reset': '重置 Vizor',
+      'reset': '重置 zeconnect test wallet',
       'other': '移除此账户',
     });
     String _temp1 = intl.Intl.pluralLogic(
@@ -7836,11 +7904,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get paymentLinkShareLinkInstruction =>
-      '请只将此链接分享给预期的接收人，对方即可在 Vizor 应用中领取卡片。';
+      '请只将此链接分享给预期的接收人，对方即可在 zeconnect test wallet 应用中领取卡片。';
 
   @override
   String get paymentLinkShareLinkInstructionDesktop =>
-      '请只将此链接分享给预期的接收人，\n对方即可在 Vizor 应用中领取卡片。';
+      '请只将此链接分享给预期的接收人，\n对方即可在 zeconnect test wallet 应用中领取卡片。';
 
   @override
   String get paymentLinkShareSheetTitle => '分享礼品卡';
@@ -7882,7 +7950,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get paymentLinkStepReview => '检查';
 
   @override
-  String get paymentLinkStillNotSaved => '仍然无法保存礼品卡。关闭 Vizor 前请重试。';
+  String get paymentLinkStillNotSaved =>
+      '仍然无法保存礼品卡。关闭 zeconnect test wallet 前请重试。';
 
   @override
   String get paymentLinkTapToRevealMessage => '点按卡片即可查看留言。';
@@ -8039,10 +8108,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get paymentUriReplaced => '仅保留了最新的收款链接。如需支付之前的请求，请重新打开该链接。';
 
   @override
-  String get paymentUriUnavailable => 'Vizor 无法打开此收款链接。请在钱包加载完成后重新打开。';
+  String get paymentUriUnavailable =>
+      'zeconnect test wallet 无法打开此收款链接。请在钱包加载完成后重新打开。';
 
   @override
-  String get paymentUriUnsupported => '此收款链接使用了 Vizor 尚不支持的功能。';
+  String get paymentUriUnsupported => '此收款链接使用了 zeconnect test wallet 尚不支持的功能。';
 
   @override
   String poolMigrationBannerTitle(String amount, String from) {
@@ -8073,7 +8143,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get poolMigrationPublicTitle => '迁移金额会公开';
 
   @override
-  String get poolMigrationQueued => '尚未确认，Vizor 会继续尝试。';
+  String get poolMigrationQueued => '尚未确认，zeconnect test wallet 会继续尝试。';
 
   @override
   String poolMigrationRefused(String from) {
@@ -8423,24 +8493,24 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String receiveHardwarePrepareDesktop(String appName, String action) {
-    return '在 Ledger 上打开“$appName”应用，然后在 Vizor 中点击“$action”。';
+    return '在 Ledger 上打开“$appName”应用，然后在 zeconnect test wallet 中点击“$action”。';
   }
 
   @override
   String receiveHardwarePrepareMac(String appName, String action) {
-    return '在 Ledger 上打开“$appName”应用。在 Vizor 中点击“$action”，然后选择 USB 或蓝牙。';
+    return '在 Ledger 上打开“$appName”应用。在 zeconnect test wallet 中点击“$action”，然后选择 USB 或蓝牙。';
   }
 
   @override
   String receiveHardwarePrepareMobile(String appName, String action) {
-    return '在 Ledger 上打开“$appName”应用，然后在 Vizor 中点按“$action”。';
+    return '在 Ledger 上打开“$appName”应用，然后在 zeconnect test wallet 中点按“$action”。';
   }
 
   @override
   String get receiveHardwareRetryHint => '请稍后重试。';
 
   @override
-  String get receiveHardwareScanReply => '用 Vizor 扫码';
+  String get receiveHardwareScanReply => '用 zeconnect test wallet 扫码';
 
   @override
   String receiveHardwareScanReplyDesktop(String action) {
@@ -8456,10 +8526,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get receiveHardwareScanRequest => '用 Keystone 扫码';
 
   @override
-  String get receiveHardwareScanRequestBody => '用 Keystone 的摄像头扫描 Vizor 中的二维码。';
+  String get receiveHardwareScanRequestBody =>
+      '用 Keystone 的摄像头扫描 zeconnect test wallet 中的二维码。';
 
   @override
-  String get receiveHardwareStart => '在 Vizor 中开始';
+  String get receiveHardwareStart => '在 zeconnect test wallet 中开始';
 
   @override
   String receiveHardwareStartDesktop(String action) {
@@ -8512,11 +8583,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get receiveInfoTransparentRotates =>
-      '此地址收到 ZEC 且 Vizor 同步后，你的下一个公开地址会自动更换。之前的地址仍属于此钱包。';
+      '此地址收到 ZEC 且 zeconnect test wallet 同步后，你的下一个公开地址会自动更换。之前的地址仍属于此钱包。';
 
   @override
   String receiveInfoTransparentShieldFirst(String ticker) {
-    return '公开地址收到 $ticker 后，Vizor 会引导你将其转为隐私余额，完成转换后才能发送。';
+    return '公开地址收到 $ticker 后，zeconnect test wallet 会引导你将其转为隐私余额，完成转换后才能发送。';
   }
 
   @override
@@ -8705,7 +8776,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get sendBroadcastLedgerNotStored =>
-      '交易已到达网络，但 Vizor 无法将其保存在本地。在同步或区块浏览器确认最新状态之前，请勿再次发送。';
+      '交易已到达网络，但 zeconnect test wallet 无法将其保存在本地。在同步或区块浏览器确认最新状态之前，请勿再次发送。';
 
   @override
   String get sendBroadcastLedgerRejected => '交易被网络拒绝。请稍后重试。';
@@ -8755,7 +8826,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get sendConsolidateDestinationLabel => '目标';
 
   @override
-  String get sendConsolidateDoNotClose => '合并进行期间请勿关闭 Vizor。';
+  String get sendConsolidateDoNotClose => '合并进行期间请勿关闭 zeconnect test wallet。';
 
   @override
   String sendConsolidateDoneCapReached(
@@ -8889,7 +8960,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get sendConsolidateKeystoneSubmittingInstruction =>
-      '交易提交期间请勿关闭 Vizor。';
+      '交易提交期间请勿关闭 zeconnect test wallet。';
 
   @override
   String get sendConsolidateKeystoneSubmittingSubtitle => '正在提交已签名的合并交易…';
@@ -8995,7 +9066,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get sendContactPickerTitle => 'Zcash 联系人';
 
   @override
-  String get sendDonationAddressTitle => 'Vizor 捐赠地址';
+  String get sendDonationAddressTitle => 'zeconnect test wallet 捐赠地址';
 
   @override
   String get sendEnterAddressToContinue => '输入地址以继续';
@@ -9154,13 +9225,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String get sendLedgerCouldNotFinishTitle => '无法完成交易';
 
   @override
-  String get sendLedgerCouldNotPrepare => 'Vizor 无法准备交易，请重试。';
+  String get sendLedgerCouldNotPrepare => 'zeconnect test wallet 无法准备交易，请重试。';
 
   @override
   String get sendLedgerCouldNotSaveTitle => '无法保存已签名的交易';
 
   @override
-  String get sendLedgerCouldNotVerifySaved => 'Vizor 无法验证已保存的交易。请勿再次签名或发送。';
+  String get sendLedgerCouldNotVerifySaved =>
+      'zeconnect test wallet 无法验证已保存的交易。请勿再次签名或发送。';
 
   @override
   String get sendLedgerCreateNewTransaction => '新建交易';
@@ -9169,11 +9241,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get sendLedgerExpiredMessage => '此交易无法再签名。请新建并确认交易。';
 
   @override
-  String get sendLedgerKeepOpenRetry => '请保持 Vizor 打开并重试。无需再次在 Ledger 上确认。';
+  String get sendLedgerKeepOpenRetry =>
+      '请保持 zeconnect test wallet 打开并重试。无需再次在 Ledger 上确认。';
 
   @override
   String get sendLedgerKeepOpenRetrySaving =>
-      '请保持 Vizor 打开并重试保存。无需再次在 Ledger 上确认。';
+      '请保持 zeconnect test wallet 打开并重试保存。无需再次在 Ledger 上确认。';
 
   @override
   String get sendLedgerRejectedOnDevice => '交易已在 Ledger 上被拒绝。';
@@ -9363,7 +9436,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get sendPaymentRequestReviewPayment => '核对付款信息';
 
   @override
-  String get sendPaymentRequestScanOriginalHint => '请直接在 Vizor 中扫描原始二维码。';
+  String get sendPaymentRequestScanOriginalHint =>
+      '请直接在 zeconnect test wallet 中扫描原始二维码。';
 
   @override
   String get sendPaymentRequestShowFullAddress => '显示完整收款地址';
@@ -9548,7 +9622,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get sendScanDowngradeScannedUnsupportedMemo => '仅扫描了地址——无法读取此请求中的留言';
 
   @override
-  String get sendScanMultipleRecipientsUnsupported => 'Vizor 不支持有多个收款方的付款请求。';
+  String get sendScanMultipleRecipientsUnsupported =>
+      'zeconnect test wallet 不支持有多个收款方的付款请求。';
 
   @override
   String get sendScanNotZcashAddress => '此二维码不是 Zcash 地址。';
@@ -9625,10 +9700,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get sendStatusMobileDonationQueued => '捐赠已排队';
 
   @override
-  String get sendStatusMobileDonationSupport => '你的支持让 Vizor 得以持续发展。';
+  String get sendStatusMobileDonationSupport =>
+      '你的支持让 zeconnect test wallet 得以持续发展。';
 
   @override
-  String get sendStatusMobileDonationThanks => '感谢你\n支持 Vizor';
+  String get sendStatusMobileDonationThanks => '感谢你\n支持 zeconnect test wallet';
 
   @override
   String get sendStatusMobileNothingSent => '未发送任何内容，你的资金没有变动。请重试。';
@@ -9766,7 +9842,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String settingsBiometricTurnOffBody(String feature) {
-    return '你将使用数字密码解锁 Vizor。你可以随时在设置中重新开启“$feature”。';
+    return '你将使用数字密码解锁 zeconnect test wallet。你可以随时在设置中重新开启“$feature”。';
   }
 
   @override
@@ -9964,7 +10040,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsNearSwapPrivacyInfoChangesBody =>
-      '发送 ZEC 的兑换只使用你的 Ironwood 余额支付。Vizor 检查地址历史期间，兑换可能需要几分钟才能准备好。';
+      '发送 ZEC 的兑换只使用你的 Ironwood 余额支付。zeconnect test wallet 检查地址历史期间，兑换可能需要几分钟才能准备好。';
 
   @override
   String get settingsNearSwapPrivacyInfoChangesTitle => '有何变化';
@@ -10013,7 +10089,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsNearSwapPrivacyUnavailable => '不可用';
 
   @override
-  String get settingsNearSwapPrivacyUnknown => 'Vizor 无法读取你保存的选择。请重新设置后再兑换。';
+  String get settingsNearSwapPrivacyUnknown =>
+      'zeconnect test wallet 无法读取你保存的选择。请重新设置后再兑换。';
 
   @override
   String get settingsNewBadge => '新';
@@ -10136,14 +10213,15 @@ class AppLocalizationsZh extends AppLocalizations {
       '实验性功能。以隐私方式恢复公开资金，使服务器无法得知你的公开地址。查询受支持的交易时不会向服务器透露其 ID。';
 
   @override
-  String get settingsPrivateQueriesIosNote => '开启期间，仅在 Vizor 打开时才会检查迁移交易的确认情况。';
+  String get settingsPrivateQueriesIosNote =>
+      '开启期间，仅在 zeconnect test wallet 打开时才会检查迁移交易的确认情况。';
 
   @override
   String get settingsPrivateQueriesLabel => '隐私查询';
 
   @override
   String get settingsPrivateQueriesTurnOffBody =>
-      'Vizor 将以公开方式重建你的公开交易记录，服务器会获知你的所有地址。';
+      'zeconnect test wallet 将以公开方式重建你的公开交易记录，服务器会获知你的所有地址。';
 
   @override
   String get settingsPrivateQueriesTurnOffDisclosure =>
@@ -10156,7 +10234,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsProfilePictureCustom => '自定义';
 
   @override
-  String get settingsRowAboutVizor => '关于 Vizor';
+  String get settingsRowAboutVizor => 'About zeconnect test wallet';
 
   @override
   String get settingsRowAccountNameMobile => '账户名称';
@@ -10174,7 +10252,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsRowConnectApp => '连接应用';
 
   @override
-  String get settingsRowLinkMobile => '关联 Vizor 手机端';
+  String get settingsRowLinkMobile => '关联 zeconnect test wallet 手机端';
 
   @override
   String get settingsRowMyGiftCards => '我的礼品卡';
@@ -10272,7 +10350,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsSwapHistoryChecking => '正在检查… 可能需要几分钟。';
 
   @override
-  String get settingsSwapHistoryContinuing => 'Vizor 保持打开期间，检查会继续进行。';
+  String get settingsSwapHistoryContinuing =>
+      'zeconnect test wallet 保持打开期间，检查会继续进行。';
 
   @override
   String get settingsSwapHistoryDone => '检查已完成。';
@@ -10324,19 +10403,19 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsTorDescBootstrapFailed =>
-      'Vizor 无法连接到 Tor。在连接成功或你关闭 Tor 之前，请求会一直被阻止。';
+      'zeconnect test wallet 无法连接到 Tor。在连接成功或你关闭 Tor 之前，请求会一直被阻止。';
 
   @override
   String get settingsTorDescConnected =>
-      'Vizor 使用 Tor 保护你的 IP 地址。在其他应用中打开的链接使用这些应用的网络设置。';
+      'zeconnect test wallet 使用 Tor 保护你的 IP 地址。在其他应用中打开的链接使用这些应用的网络设置。';
 
   @override
   String get settingsTorDescConnectedIos =>
-      'Vizor 使用 Tor 保护你的 IP 地址。Vizor 关闭期间，Ironwood 私密迁移使用直接连接。在其他应用中打开的链接使用这些应用的网络设置。';
+      'zeconnect test wallet 使用 Tor 保护你的 IP 地址。zeconnect test wallet 关闭期间，Ironwood 私密迁移使用直接连接。在其他应用中打开的链接使用这些应用的网络设置。';
 
   @override
   String get settingsTorDescConnectedNoUpdates =>
-      'Vizor 使用 Tor 保护你的 IP 地址，但无法进行软件更新。';
+      'zeconnect test wallet 使用 Tor 保护你的 IP 地址，但无法进行软件更新。';
 
   @override
   String get settingsTorDescConnecting =>
@@ -10354,44 +10433,49 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsTorDescDisableNotSaved =>
-      '请求现在使用直接连接，但 Vizor 无法保存此更改。下次打开应用时 Tor 将重新开启。';
+      '请求现在使用直接连接，但 zeconnect test wallet 无法保存此更改。下次打开应用时 Tor 将重新开启。';
 
   @override
   String get settingsTorDescEnableNotSaved =>
-      'Vizor 无法保存此更改，因此未开启 Tor。请求仍使用直接连接。';
+      'zeconnect test wallet 无法保存此更改，因此未开启 Tor。请求仍使用直接连接。';
 
   @override
   String get settingsTorDescOff => 'Tor 已关闭。对 Zcash 网络、应用内服务和软件更新的请求均直接连接。';
 
   @override
   String get settingsTorDescOffLinux =>
-      'Tor 已关闭。Vizor 的请求（包括软件更新检查）直接连接。更新页面和下载会在其他应用中打开。';
+      'Tor 已关闭。zeconnect test wallet 的请求（包括软件更新检查）直接连接。更新页面和下载会在其他应用中打开。';
 
   @override
   String get settingsTorDescOffMobile => '钱包同步和应用内请求直接连接。开启 Tor 可保护你的 IP 地址。';
 
   @override
-  String get settingsTorDescSwitchFailed => 'Vizor 无法切换为直接连接。请重试。';
+  String get settingsTorDescSwitchFailed =>
+      'zeconnect test wallet 无法切换为直接连接。请重试。';
 
   @override
   String get settingsTorDescSwitchFailedStillOn =>
-      'Vizor 无法切换为直接连接。Tor 仍处于开启状态，请求继续通过 Tor 发送。';
+      'zeconnect test wallet 无法切换为直接连接。Tor 仍处于开启状态，请求继续通过 Tor 发送。';
 
   @override
-  String get settingsTorDescSwitching => 'Vizor 正在将网络请求和软件更新切换为直接连接。';
+  String get settingsTorDescSwitching =>
+      'zeconnect test wallet 正在将网络请求和软件更新切换为直接连接。';
 
   @override
-  String get settingsTorDescSwitchingLinux => 'Vizor 正在将其请求（包括软件更新检查）切换为直接连接。';
+  String get settingsTorDescSwitchingLinux =>
+      'zeconnect test wallet 正在将其请求（包括软件更新检查）切换为直接连接。';
 
   @override
-  String get settingsTorDescSwitchingMobile => 'Vizor 正在将网络请求切换为直接连接。';
+  String get settingsTorDescSwitchingMobile =>
+      'zeconnect test wallet 正在将网络请求切换为直接连接。';
 
   @override
   String get settingsTorGeneralDescription =>
       '使用 Tor 可保护你的 IP 地址。其他应用使用各自的网络设置。';
 
   @override
-  String get settingsTorGeneralIosSuffix => ' Vizor 关闭期间，Ironwood 私密迁移使用直接连接。';
+  String get settingsTorGeneralIosSuffix =>
+      ' zeconnect test wallet 关闭期间，Ironwood 私密迁移使用直接连接。';
 
   @override
   String get settingsTorRetryUpdates => '重试更新';
@@ -10438,7 +10522,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsUninstallClaimCheckFailed => '无法检查领取中的礼品卡。卸载前请重试。';
 
   @override
-  String get settingsUninstallCloseApp => '关闭 Vizor';
+  String get settingsUninstallCloseApp => '关闭 zeconnect test wallet';
 
   @override
   String get settingsUninstallDeviceGeneric => '此设备';
@@ -10453,16 +10537,20 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsUninstallDoneTitle => '你的数据已被删除';
 
   @override
-  String get settingsUninstallFinishGeneric => '要完成卸载，请从此设备移除 Vizor 应用。';
+  String get settingsUninstallFinishGeneric =>
+      '要完成卸载，请从此设备移除 zeconnect test wallet 应用。';
 
   @override
-  String get settingsUninstallFinishMac => '要完成卸载，请从“应用程序”中移除 Vizor 应用。';
+  String get settingsUninstallFinishMac =>
+      '要完成卸载，请从“应用程序”中移除 zeconnect test wallet 应用。';
 
   @override
-  String get settingsUninstallFinishWindows => '要完成卸载，请在 Windows 设置中卸载 Vizor。';
+  String get settingsUninstallFinishWindows =>
+      '要完成卸载，请在 Windows 设置中卸载 zeconnect test wallet。';
 
   @override
-  String get settingsUninstallPasswordSubtitle => '请输入密码以卸载 Vizor。';
+  String get settingsUninstallPasswordSubtitle =>
+      '请输入密码以卸载 zeconnect test wallet。';
 
   @override
   String get settingsUninstallRemovingTitle => '正在删除数据...';
@@ -10471,14 +10559,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsUninstallSwapCheckFailed => '无法检查进行中的兑换。卸载前请重试。';
 
   @override
-  String get settingsUninstallTitle => '卸载 Vizor';
+  String get settingsUninstallTitle => '卸载钱包';
 
   @override
   String get settingsUninstallWipeFailed => '无法完成数据删除。请重试。';
 
   @override
   String settingsUninstallWipeSubtitle(String device) {
-    return 'Vizor 将从$device删除钱包数据和安全存储。尚未分享的礼品卡链接将永久丢失。';
+    return 'zeconnect test wallet 将从$device删除钱包数据和安全存储。尚未分享的礼品卡链接将永久丢失。';
   }
 
   @override
@@ -10536,13 +10624,13 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get settingsUpdateStatusRestarting => '正在重启 Vizor。';
+  String get settingsUpdateStatusRestarting => '正在重启 zeconnect test wallet。';
 
   @override
   String get settingsUpdateStatusUnsupported => '请在已安装的 Windows 应用中更新。';
 
   @override
-  String get settingsUpdateStatusUpToDate => 'Vizor 已是最新版本。';
+  String get settingsUpdateStatusUpToDate => 'zeconnect test wallet 已是最新版本。';
 
   @override
   String get settingsUpdateUnavailable => '不可用';
@@ -10555,7 +10643,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String settingsVersionFooterLabel(String version) {
-    return 'Vizor，版本 $version';
+    return 'zeconnect test wallet, version $version';
   }
 
   @override
@@ -10644,21 +10732,21 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsWinUpdateTorBlockedBody =>
-      'Vizor 仍在阻止直接请求。请在设置中重试更新，或关闭 Tor 后重新下载。';
+      'zeconnect test wallet 仍在阻止直接请求。请在设置中重试更新，或关闭 Tor 后重新下载。';
 
   @override
   String get settingsWinUpdateTorBlockedTitle => '无法通过 Tor 进行软件更新';
 
   @override
   String get settingsWinUpdateTorChoiceBody =>
-      '通过 Tor 更新可能耗时更长。关闭 Tor 会将 Vizor 的所有网络请求切换为直接连接。';
+      '通过 Tor 更新可能耗时更长。关闭 Tor 会将 zeconnect test wallet 的所有网络请求切换为直接连接。';
 
   @override
   String get settingsWinUpdateTorChoiceTitle => '此次更新是否使用 Tor？';
 
   @override
   String get settingsWinUpdateTorOffFailedBody =>
-      'Tor 仍处于开启状态，因此 Vizor 继续阻止更新。请重试，或在设置中关闭 Tor 后再下载。';
+      'Tor 仍处于开启状态，因此 zeconnect test wallet 继续阻止更新。请重试，或在设置中关闭 Tor 后再下载。';
 
   @override
   String get settingsWinUpdateTorOffFailedTitle => '无法关闭 Tor';
@@ -10680,7 +10768,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get sharedPaymentImageSeveralCodes => '分享的图片包含多个二维码。';
 
   @override
-  String get sharedPaymentImageUnreadable => 'Vizor 无法读取分享的图片。';
+  String get sharedPaymentImageUnreadable => 'zeconnect test wallet 无法读取分享的图片。';
 
   @override
   String get sharedPaymentNoPayment => '分享的内容不包含 Zcash 地址或支付链接。';
@@ -10989,7 +11077,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get swapActivityStepFindingPayoutDescription =>
-      'NEAR 已将其发送到你的一次性地址。Vizor 正在查找。';
+      'NEAR 已将其发送到你的一次性地址。zeconnect test wallet 正在查找。';
 
   @override
   String get swapActivityStepRecipientReceives => '收款方接收';
@@ -11373,16 +11461,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String get swapLedgerDeclined => 'ZEC 存入已在 Ledger 上被拒绝。';
 
   @override
-  String get swapLedgerMessageBackground => 'Vizor 正在后台完成此交易。';
+  String get swapLedgerMessageBackground => 'zeconnect test wallet 正在后台完成此交易。';
 
   @override
-  String get swapLedgerMessageExpired => '交易在发送前已过期。Vizor 仍需释放其保留的资金。';
+  String get swapLedgerMessageExpired =>
+      '交易在发送前已过期。zeconnect test wallet 仍需释放其保留的资金。';
 
   @override
-  String get swapLedgerMessageSentNotSaved => '交易已发送，但 Vizor 未能完成保存。';
+  String get swapLedgerMessageSentNotSaved =>
+      '交易已发送，但 zeconnect test wallet 未能完成保存。';
 
   @override
-  String get swapLedgerMessageUncertain => 'Vizor 无法确认交易是否已发送，仍需保存其状态。';
+  String get swapLedgerMessageUncertain =>
+      'zeconnect test wallet 无法确认交易是否已发送，仍需保存其状态。';
 
   @override
   String get swapLedgerRetryCleanup => '重试清理';
@@ -11416,7 +11507,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get swapNoticeBroadcastNotStored =>
-      '交易已到达网络，但 Vizor 无法在本地保存。在同步或区块浏览器确认最新状态之前，请勿重试。';
+      '交易已到达网络，但 zeconnect test wallet 无法在本地保存。在同步或区块浏览器确认最新状态之前，请勿重试。';
 
   @override
   String get swapNoticeBroadcastPartial => '部分存入交易可能已到达网络。重试前请先查看活动记录。';
@@ -11458,7 +11549,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get swapNoticeNearSwapPrivacyUnknown =>
-      'Vizor 无法读取增强兑换隐私设置。请在设置中重新设置。';
+      'zeconnect test wallet 无法读取增强兑换隐私设置。请在设置中重新设置。';
 
   @override
   String get swapNoticeNoConfidentialQuoteForAmount => '此金额暂无可用保密报价';
@@ -11502,7 +11593,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get swapNoticeStartNotFinished =>
-      'Vizor 无法确认此兑换已开始。开始新的兑换前，请检查是否已完成存入。';
+      'zeconnect test wallet 无法确认此兑换已开始。开始新的兑换前，请检查是否已完成存入。';
 
   @override
   String get swapNoticeStatusPage => 'NEAR Intents 状态页面';
@@ -11522,7 +11613,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get swapOneTimeAddressPreparingExplanation =>
-      'Vizor 正在使用此地址前检查其历史记录。可能需要几分钟。';
+      'zeconnect test wallet 正在使用此地址前检查其历史记录。可能需要几分钟。';
 
   @override
   String get swapOneTimeAddressPreparingSemantics => '正在准备一次性地址';
@@ -11564,7 +11655,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get swapPayStatusSourceAmount => '原始金额';
 
   @override
-  String get swapPayoutUpdateRequired => '请更新 Vizor 以继续检查此兑换的收款。资金是安全的。';
+  String get swapPayoutUpdateRequired =>
+      '请更新 zeconnect test wallet 以继续检查此兑换的收款。资金是安全的。';
 
   @override
   String get swapPoweredByLabel => '由以下提供支持';
@@ -11584,10 +11676,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get swapQuoteRatePending => '汇率待定';
 
   @override
-  String get swapRecoveryUpdateRequired => '请更新 Vizor 以继续使用隐私兑换。';
+  String get swapRecoveryUpdateRequired =>
+      '请更新 zeconnect test wallet 以继续使用隐私兑换。';
 
   @override
-  String get swapRefundUpdateRequired => '请更新 Vizor 以继续检查此兑换的退款。资金是安全的。';
+  String get swapRefundUpdateRequired =>
+      '请更新 zeconnect test wallet 以继续检查此兑换的退款。资金是安全的。';
 
   @override
   String get swapReviewBackPay => '支付';
@@ -11905,10 +11999,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get syncTransparentWarning => '公开地址的收款可能尚未显示。';
 
   @override
-  String get syncVizorSynced => 'Vizor 已同步';
+  String get syncVizorSynced => '钱包已同步';
 
   @override
-  String get transparentLedgerNeedsNewerBuild => '此钱包的公开资金需要更新版本的 Vizor 才能使用。';
+  String get transparentLedgerNeedsNewerBuild =>
+      '此钱包的公开资金需要更新版本的 zeconnect test wallet 才能使用。';
 
   @override
   String get transparentRecoveryIncomplete => '在私密恢复完成之前，公开资金不可用。';
@@ -11918,7 +12013,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get txFeeInfoDescription =>
-      '网络手续费由 Zcash 协议（ZIP 317）根据交易大小确定。Vizor 不收取额外费用。';
+      '网络手续费由 Zcash 协议（ZIP 317）根据交易大小确定。zeconnect test wallet 不收取额外费用。';
 
   @override
   String get txFeeInfoTitle => '交易手续费';
@@ -12044,7 +12139,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get votingConfigMobileFieldUrl => '来源网址';
 
   @override
-  String get votingConfigMobileIntro => '选择 Vizor 从何处获取已认证的投票轮次。';
+  String get votingConfigMobileIntro =>
+      '选择 zeconnect test wallet 从何处获取已认证的投票轮次。';
 
   @override
   String get votingConfigMobileSave => '保存来源';
@@ -12404,7 +12500,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get votingLedgerApprovalNotice =>
-      '在 Ledger 上批准即授权此投票委托。继续之前，请在 Vizor 中查看下方备注；设备可能不会逐字显示此备注。';
+      '在 Ledger 上批准即授权此投票委托。继续之前，请在 zeconnect test wallet 中查看下方备注；设备可能不会逐字显示此备注。';
 
   @override
   String get votingLedgerConfirmOpenBody => '请在你的 Ledger 上批准打开 Zcash 应用的请求。';
@@ -12416,7 +12512,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get votingLedgerPanelTitle => '投票委托';
 
   @override
-  String get votingLedgerPleaseWait => '请稍候，Vizor 正在准备你的请求。';
+  String get votingLedgerPleaseWait => '请稍候，zeconnect test wallet 正在准备你的请求。';
 
   @override
   String get votingLedgerPreparing => '正在准备投票委托';
@@ -12759,7 +12855,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get votingScanTitle => '扫描投票签名';
 
   @override
-  String get votingSignedOnlyBody => 'Vizor 现在可以仅使用已从 Keystone 扫描的签名进行提交。';
+  String get votingSignedOnlyBody =>
+      'zeconnect test wallet 现在可以仅使用已从 Keystone 扫描的签名进行提交。';
 
   @override
   String get votingSignedOnlyTitle => '仅使用已签名的票据包？';
@@ -12803,7 +12900,8 @@ class AppLocalizationsZh extends AppLocalizations {
       '请勿关闭窗口。生成零知识证明可能需要一些时间；现在关闭可能会丢失正在进行的证明工作。';
 
   @override
-  String get votingStatusBodyLedger => '请保持 Vizor 打开，并按下方说明处理每个投票票据包。';
+  String get votingStatusBodyLedger =>
+      '请保持 zeconnect test wallet 打开，并按下方说明处理每个投票票据包。';
 
   @override
   String get votingStatusClosed => '已截止';
@@ -12939,7 +13037,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get walletLinkDeselectAll => '取消全选';
 
   @override
-  String get walletLinkDesktopConfirmSubtitle => '请输入密码以关联 Vizor 手机端。';
+  String get walletLinkDesktopConfirmSubtitle =>
+      '请输入密码以关联 zeconnect test wallet 手机端。';
 
   @override
   String get walletLinkDesktopEncryptedNotice => '该二维码使用一次性密钥加密，一分钟后失效。';
@@ -12983,10 +13082,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get walletLinkDesktopGenerateNewCode => '生成新二维码';
 
   @override
-  String get walletLinkDesktopInitialBody => '扫描一次性二维码，将此钱包连接到 Vizor 手机应用。';
+  String get walletLinkDesktopInitialBody =>
+      '扫描一次性二维码，将此钱包连接到 zeconnect test wallet 手机应用。';
 
   @override
-  String get walletLinkDesktopLinkedBody => 'Vizor 手机端已与此钱包关联。';
+  String get walletLinkDesktopLinkedBody => 'zeconnect test wallet 手机端已与此钱包关联。';
 
   @override
   String walletLinkDesktopLinkedCounts(int accountCount, int contactCount) {
@@ -12994,7 +13094,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get walletLinkDesktopLinkedTitle => 'Vizor 手机端关联成功';
+  String get walletLinkDesktopLinkedTitle => 'zeconnect test wallet 手机端关联成功';
 
   @override
   String get walletLinkDesktopReadyToScan => '1/1 已可扫描...';
@@ -13003,16 +13103,17 @@ class AppLocalizationsZh extends AppLocalizations {
   String get walletLinkDesktopRegenerate => '重新生成';
 
   @override
-  String get walletLinkDesktopScanBody => '在手机上打开 Vizor → 添加钱包 → 关联 Vizor 桌面版';
+  String get walletLinkDesktopScanBody =>
+      '在手机上打开 zeconnect test wallet → 添加钱包 → 关联 zeconnect test wallet 桌面版';
 
   @override
-  String get walletLinkDesktopScanTitle => '用 Vizor 手机端扫描';
+  String get walletLinkDesktopScanTitle => '用 zeconnect test wallet 手机端扫描';
 
   @override
   String get walletLinkDesktopStartLinking => '开始关联';
 
   @override
-  String get walletLinkDesktopTitle => '关联 Vizor 手机端';
+  String get walletLinkDesktopTitle => '关联 zeconnect test wallet 手机端';
 
   @override
   String get walletLinkDesktopUnavailableTitle => '无法关联';
@@ -13031,7 +13132,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get walletLinkErrorInvalidBody =>
-      '你扫描的二维码不是 Vizor 桌面端关联码。请在电脑上打开“设置 → 关联 Vizor 手机端”。';
+      '你扫描的二维码不是 zeconnect test wallet 桌面端关联码。请在电脑上打开“设置 → 关联 zeconnect test wallet 手机端”。';
 
   @override
   String get walletLinkErrorInvalidTitle => '二维码无效';
@@ -13071,7 +13172,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get walletLinkReadingLink => '正在读取关联码...';
 
   @override
-  String get walletLinkScanCaption => '扫描 Vizor 桌面端二维码';
+  String get walletLinkScanCaption => '扫描 zeconnect test wallet 桌面端二维码';
 
   @override
   String get walletLinkScanSubtitleDesktop => '扫描桌面端上的二维码';
@@ -13080,13 +13181,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String get walletLinkSelectAll => '全选';
 
   @override
-  String get walletLinkStepOpenSettings => '前往“设置 → 关联 Vizor 手机端”';
+  String get walletLinkStepOpenSettings =>
+      '前往“设置 → 关联 zeconnect test wallet 手机端”';
 
   @override
   String get walletLinkStepScanQr => '在下一页扫描桌面端上的二维码。';
 
   @override
-  String get walletLinkStepUnlockDesktop => '打开并解锁 Vizor 桌面应用';
+  String get walletLinkStepUnlockDesktop => '打开并解锁 zeconnect test wallet 桌面应用';
 
   @override
   String get walletMutationBusy => '请先完成当前的钱包操作，再开始其他操作。';
@@ -13095,13 +13197,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String get walletResetDeviceAuthFailed => '无法验证设备所有权，请重试。';
 
   @override
-  String get walletResetDeviceAuthReason => '确认重置 Vizor';
+  String get walletResetDeviceAuthReason => '确认重置 zeconnect test wallet';
 
   @override
-  String get walletResetDeviceAuthRequired => '重置 Vizor 需要进行设备验证。';
+  String get walletResetDeviceAuthRequired =>
+      '重置 zeconnect test wallet 需要进行设备验证。';
 
   @override
-  String get walletResetFailed => '无法重置 Vizor，请重试。';
+  String get walletResetFailed => '无法重置 zeconnect test wallet，请重试。';
 
   @override
   String get walletResetGiftCardInFlight => '仍在领取礼品卡，请等待完成。';
@@ -13118,7 +13221,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String zeconnectAppNameClaim(String app) {
-    return '“$app”是该应用自报的名称，Vizor 未经核实。';
+    return '“$app”是该应用自报的名称，zeconnect test wallet 未经核实。';
   }
 
   @override
@@ -13128,7 +13231,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get zeconnectEndedByApp => '该应用已断开连接，因此未付款。';
 
   @override
-  String get zeconnectEndedByWallet => 'Vizor 已断开该应用的连接，因此未付款。';
+  String get zeconnectEndedByWallet => 'zeconnect test wallet 已断开该应用的连接，因此未付款。';
 
   @override
   String get zeconnectEndedTitle => '连接已结束';
@@ -13140,24 +13243,24 @@ class AppLocalizationsZh extends AppLocalizations {
   String get zeconnectMemoToPayee => '发送给收款方的备注';
 
   @override
-  String get zeconnectMemoUnshown => '其中包含 Vizor 无法显示的备注。';
+  String get zeconnectMemoUnshown => '其中包含 zeconnect test wallet 无法显示的备注。';
 
   @override
   String get zeconnectMessageToPayer => '应用给你的留言';
 
   @override
-  String get zeconnectMessageUnshown => '其中包含 Vizor 无法显示的留言。';
+  String get zeconnectMessageUnshown => '其中包含 zeconnect test wallet 无法显示的留言。';
 
   @override
   String get zeconnectNoAccount => '尚未为此应用设置账户。';
 
   @override
   String get zeconnectRecordsUnreadable =>
-      'Vizor 无法读取此请求的处理记录，因此未发送任何款项。请解锁 Vizor 后重新打开此请求。';
+      'zeconnect test wallet 无法读取此请求的处理记录，因此未发送任何款项。请解锁 zeconnect test wallet 后重新打开此请求。';
 
   @override
   String get zeconnectRegtestSaplingOnly =>
-      'regtest 模式的 Vizor 只能向测试网 Sapling 地址付款。';
+      'regtest 模式的 zeconnect test wallet 只能向测试网 Sapling 地址付款。';
 
   @override
   String get zeconnectRequestAnswered => '此请求已答复。';
@@ -13172,16 +13275,17 @@ class AppLocalizationsZh extends AppLocalizations {
   String get zeconnectRequestExpiredTitle => '请求已过期';
 
   @override
-  String get zeconnectRequestMayBePaid => 'Vizor 已开始支付此请求。用其他方式付款前，请先查看活动记录。';
+  String get zeconnectRequestMayBePaid =>
+      'zeconnect test wallet 已开始支付此请求。用其他方式付款前，请先查看活动记录。';
 
   @override
   String zeconnectRequestNotRecorded(String error) {
-    return 'Vizor 无法记录此请求：$error';
+    return 'zeconnect test wallet 无法记录此请求：$error';
   }
 
   @override
   String zeconnectRequestUnreadable(String error) {
-    return 'Vizor 无法读取此请求：$error';
+    return 'zeconnect test wallet 无法读取此请求：$error';
   }
 
   @override
@@ -13197,7 +13301,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String zeconnectStoppedWhileSending(String error) {
-    return 'Vizor 在发送过程中停止：$error';
+    return 'zeconnect test wallet 在发送过程中停止：$error';
   }
 
   @override
@@ -13206,7 +13310,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get zeconnectTransactionNotBuilt => 'Vizor 未能构建交易。';
+  String get zeconnectTransactionNotBuilt => 'zeconnect test wallet 未能构建交易。';
 
   @override
   String get zeconnectUnavailableBuild => '此版本不包含连接应用功能。';

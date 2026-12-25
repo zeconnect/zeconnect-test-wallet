@@ -1632,7 +1632,7 @@ void main() {
     await tester.pumpWidget(_app(synced, syncNotifier: notifier));
     await tester.pump();
     await tester.pump();
-    expect(find.text('Vizor is synced'), findsOneWidget);
+    expect(find.text('Wallet is synced'), findsOneWidget);
 
     final startedAt = DateTime.now();
     SyncState catchUp(int remainingScanBlocks) => SyncState(
@@ -1650,7 +1650,7 @@ void main() {
     final slot = find.byKey(const ValueKey('mobile_top_nav_sync_label_slot'));
     final syncedSlot = tester.getRect(slot);
     final syncedColor = tester
-        .widget<Text>(find.text('Vizor is synced'))
+        .widget<Text>(find.text('Wallet is synced'))
         .style
         ?.color;
     final colors = AppThemeData.dark.colors;
@@ -1670,7 +1670,7 @@ void main() {
 
     expect(find.text('Syncing\u2026'), findsOneWidget);
     expect(find.bySemanticsLabel('Syncing'), findsOneWidget);
-    expect(find.text('Vizor is synced'), findsNothing);
+    expect(find.text('Wallet is synced'), findsNothing);
     expect(find.textContaining('% Syncing'), findsNothing);
     // The synced look stays: color, bar, no shimmer, and the label's slot.
     expect(

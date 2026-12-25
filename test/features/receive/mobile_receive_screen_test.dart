@@ -1176,7 +1176,7 @@ void main() {
     );
     expect(
       find.textContaining(
-        'Vizor will guide you to shield the balance',
+        'the test wallet will guide you to shield the balance',
         findRichText: true,
       ),
       findsOneWidget,

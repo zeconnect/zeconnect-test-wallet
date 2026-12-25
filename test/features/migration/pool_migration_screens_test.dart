@@ -203,7 +203,7 @@ void main() {
         ];
       await approve(tester);
       expect(
-        find.text('Not confirmed yet. Vizor will keep trying.'),
+        find.text('Not confirmed yet. The test wallet will keep trying.'),
         findsOneWidget,
       );
       expect(find.widgetWithText(AppButton, 'Return home'), findsOneWidget);

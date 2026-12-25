@@ -105,7 +105,7 @@ String? outputsMismatch(
   List<ReviewPayment> read,
 ) {
   if (requested.length != read.length) {
-    return 'Vizor reads ${read.length} payments in this request, '
+    return 'The test wallet reads ${read.length} payments in this request, '
         'the app sent ${requested.length}.';
   }
   final want = <(String, int, String?, String?, String?), int>{};
@@ -116,7 +116,7 @@ String? outputsMismatch(
   for (final p in read) {
     final k = (p.address, p.amountZat, p.label, p.memo, p.message);
     final n = want[k] ?? 0;
-    if (n == 0) return 'Vizor reads a payment the app did not send.';
+    if (n == 0) return 'The test wallet reads a payment the app did not send.';
     want[k] = n - 1;
   }
   return null;

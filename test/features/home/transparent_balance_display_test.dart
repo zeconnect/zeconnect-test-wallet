@@ -180,7 +180,7 @@ void main() {
       expect(display.textWithTicker(testL10n, _format), 'Recovery stopped');
       expect(
         display.hint(testL10n),
-        contains('Choose another in Settings or update Vizor'),
+        contains('Choose another in Settings or update the test wallet'),
       );
     });
 

@@ -274,7 +274,7 @@ void main() {
     expect(find.text('New'), findsOneWidget);
     expect(
       tester.getTopLeft(find.text('My gift cards')).dy,
-      lessThan(tester.getTopLeft(find.text('Link Vizor mobile')).dy),
+      lessThan(tester.getTopLeft(find.text('Link the test wallet mobile')).dy),
     );
 
     await tester.tap(row);
@@ -433,7 +433,7 @@ void main() {
     expect(sectionTop('Address book'), lessThan(sectionTop('Account')));
 
     // Account keeps the renamed mobile-link row.
-    expect(find.text('Link Vizor mobile'), findsOneWidget);
+    expect(find.text('Link the test wallet mobile'), findsOneWidget);
     expect(find.text('Link mobile'), findsNothing);
   });
 
@@ -445,7 +445,7 @@ void main() {
       await tester.pump();
 
       expect(find.text('Danger zone'), findsNothing);
-      expect(find.text('Uninstall Vizor'), findsNothing);
+      expect(find.text('Uninstall app'), findsNothing);
     } finally {
       _resetPlatformOverride();
     }
@@ -541,7 +541,7 @@ void main() {
     await tester.pumpWidget(_settingsHarness());
     await tester.pump();
 
-    expect(find.text('About Vizor'), findsOneWidget);
+    expect(find.text('About zeconnect test wallet'), findsOneWidget);
     expect(find.text('Privacy policy'), findsNothing);
     expect(find.text('Terms of usage'), findsNothing);
     expect(find.text('Use Tor'), findsOneWidget);
@@ -1328,7 +1328,7 @@ void main() {
     expect(find.text('Connected'), findsOneWidget);
     expect(
       find.text(
-        'Vizor uses Tor to protect your IP address. Links opened in other '
+        'The test wallet uses Tor to protect your IP address. Links opened in other '
         'apps use those apps’ network settings.',
       ),
       findsOneWidget,
@@ -1402,7 +1402,7 @@ void main() {
 
       expect(
         find.text(
-          'Vizor uses Tor to protect your IP address. Links opened in other '
+          'The test wallet uses Tor to protect your IP address. Links opened in other '
           'apps use those apps’ network settings.',
         ),
         findsOneWidget,
@@ -1610,7 +1610,7 @@ void main() {
       );
       expect(
         _en.settingsPrivateQueriesTurnOffBody,
-        'Vizor will rebuild your transparent history publicly, allowing the '
+        'The test wallet will rebuild your transparent history publicly, allowing the '
         'server to learn all your addresses.',
       );
 
@@ -1677,7 +1677,7 @@ void main() {
     expect(find.text('Switching to direct…'), findsOneWidget);
     expect(
       find.text(
-        'Vizor is switching network requests and software updates to a direct connection.',
+        'The test wallet is switching network requests and software updates to a direct connection.',
       ),
       findsOneWidget,
     );
@@ -1705,7 +1705,7 @@ void main() {
 
     expect(
       find.text(
-        'Vizor uses Tor to protect your IP address, but software updates are '
+        'The test wallet uses Tor to protect your IP address, but software updates are '
         'unavailable.',
       ),
       findsOneWidget,
@@ -1757,7 +1757,7 @@ void main() {
         await tester.pump();
 
         expect(find.text('Danger zone'), findsOneWidget);
-        expect(find.text('Uninstall Vizor'), findsOneWidget);
+        expect(find.text('Uninstall app'), findsOneWidget);
       }
     } finally {
       _resetPlatformOverride();
@@ -1967,7 +1967,7 @@ class _RecordingWindowsUpdateNotifier extends WindowsUpdateNotifier {
     supported: true,
     status: WindowsUpdateStatus.available,
     currentVersion: '1.0.0',
-    appId: 'Vizor',
+    appId: 'zeconnect test wallet',
     repoUrl: 'https://updates.example.invalid/vizor',
     availableVersion: '9.9.9',
     downloadProgress: 0,
@@ -1989,7 +1989,7 @@ class _FailedWindowsUpdateNotifier extends WindowsUpdateNotifier {
     supported: true,
     status: WindowsUpdateStatus.failed,
     currentVersion: '1.0.0',
-    appId: 'Vizor',
+    appId: 'zeconnect test wallet',
     repoUrl: 'https://updates.example.invalid/vizor',
     availableVersion: '9.9.9',
     downloadProgress: 0,

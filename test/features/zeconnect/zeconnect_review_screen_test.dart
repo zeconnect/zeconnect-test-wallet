@@ -400,7 +400,7 @@ void main() {
           )));
       await settle(t, find.byKey(const Key('zeconnect_cannot')));
       expect(find.byType(ReviewNote), findsOneWidget);
-      expect(textOf(t, 'zeconnect_cannot'), 'Vizor cannot pay this request: Insufficient balance.');
+      expect(textOf(t, 'zeconnect_cannot'), 'The test wallet cannot pay this request: Insufficient balance.');
       expect(find.byKey(const Key('zeconnect_approve')), findsNothing);
       expect(find.byKey(const Key('zeconnect_fee')), findsNothing);
       expect(find.byType(SendReviewInfoSection), findsNWidgets(2));

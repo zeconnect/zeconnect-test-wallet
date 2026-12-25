@@ -211,11 +211,16 @@ void main() {
     expect(find.text('Migration in progress'), findsOneWidget);
     expect(find.text('Welcome back'), findsOneWidget);
     expect(
-      find.text('We auto-locked Vizor after 10 minutes of inactivity.'),
+      find.text(
+        'We auto-locked the test wallet after 10 minutes of inactivity.',
+      ),
       findsOneWidget,
     );
-    expect(find.text('Enter your password to open Vizor.'), findsNothing);
-    expect(find.text('Unlock Vizor'), findsOneWidget);
+    expect(
+      find.text('Enter your password to open the test wallet.'),
+      findsNothing,
+    );
+    expect(find.text('Unlock wallet'), findsOneWidget);
     expect(find.text('Forgot password?'), findsNothing);
     expect(find.byKey(ironwoodMigrationVirtualUnlockScreenKey), findsOneWidget);
     expect(find.byKey(ironwoodMigrationInProgressBadgeKey), findsOneWidget);
@@ -530,7 +535,7 @@ void main() {
 
       expect(find.text('Migration in progress'), findsNothing);
       expect(find.text('Welcome back'), findsOneWidget);
-      expect(find.text('Unlock Vizor'), findsOneWidget);
+      expect(find.text('Unlock wallet'), findsOneWidget);
       expect(
         find.byKey(ironwoodMigrationVirtualUnlockScreenKey),
         findsOneWidget,
@@ -577,7 +582,7 @@ void main() {
     // A screen reader can neither read nor activate the covered app; its
     // keyboard focus is in the lock's password field.
     expect(protected, findsNothing);
-    expect(find.semantics.byLabel(RegExp('Unlock Vizor')), findsOneWidget);
+    expect(find.semantics.byLabel(RegExp('Unlock wallet')), findsOneWidget);
     expect(
       FocusManager.instance.primaryFocus?.context
           ?.findAncestorWidgetOfExactType<

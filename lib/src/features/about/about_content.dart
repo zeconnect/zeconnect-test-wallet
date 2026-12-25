@@ -14,7 +14,7 @@ class AboutParagraph {
 }
 
 const kVizorGithubUrl = 'https://github.com/chainapsis/vizor-wallet/';
-const kVizorWebsiteUrl = 'https://vizor.cash';
+const kVizorWebsiteUrl = 'https://github.com/zeconnect/zeconnect';
 
 List<AboutParagraph> aboutParagraphs(AppLocalizations l10n) => [
   AboutParagraph(

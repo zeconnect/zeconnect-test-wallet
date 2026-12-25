@@ -9998,7 +9998,7 @@ void main() {
     (
       const ReceiveError(
         message:
-            'Update Vizor to keep checking private swap addresses. '
+            'Update the test wallet to keep checking private swap addresses. '
             'Your saved progress is kept.',
         kind: ReceiveErrorKind.upgradeRequired,
       ),

@@ -10,10 +10,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutBuiltByBody =>
-      'We built Keplr, the wallet used by millions across Cosmos, Ethereum, and Bitcoin. Vizor is our take on what a Zcash wallet should feel like.';
+      'zeconnect test wallet is based on Vizor\'s open-source code, with zeconnect added. It is not made or endorsed by Vizor.';
 
   @override
-  String get aboutBuiltByHeading => 'Built by the Keplr team';
+  String get aboutBuiltByHeading => 'Unofficial test build';
 
   @override
   String get aboutLegalPlaceholderBody =>
@@ -21,7 +21,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutLegalPlaceholderHeading =>
-      'From the team that brought you Keplr Wallet.';
+      'Unofficial test build, for Zcash testnet only.';
 
   @override
   String aboutLinkSemantics(String label) {
@@ -33,26 +33,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutOpenSourceBody =>
-      'Vizor is Apache licensed. Your keys stay on your device.\nWe don\'t see your balances or your transactions.';
+      'The code is Apache licensed. Your keys stay on your device.\nWe don\'t see your balances or your transactions.';
 
   @override
   String get aboutOpenSourceHeading => 'Open source, self-custodied';
 
   @override
-  String get aboutOpenWebsite => 'Open Vizor website';
+  String get aboutOpenWebsite => 'Open zeconnect GitHub';
 
   @override
   String get aboutShieldedBody =>
-      'Vizor is built around shielded transactions, where the sender, recipient, and amount stay private. Transparent Zcash works too, but private is the default.';
+      'It runs on Zcash testnet, whose coins are worth nothing. Never enter the recovery phrase of a real wallet here.';
 
   @override
-  String get aboutShieldedHeading => 'Designed for shielded Zcash';
+  String get aboutShieldedHeading => 'Test coins only';
 
   @override
   String get aboutTermsTitle => 'Terms of Usage';
 
   @override
-  String get aboutTitle => 'About Vizor Wallet';
+  String get aboutTitle => 'About zeconnect test wallet';
 
   @override
   String aboutVersionLabel(String version) {
@@ -112,7 +112,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get accountsRemovalPasscodeResetSubtitle =>
-      'Enter your passcode to reset Vizor.';
+      'Enter your passcode to reset the test wallet.';
 
   @override
   String get accountsRemovalRemoveBiometricReason => 'Confirm account removal';
@@ -155,7 +155,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get accountsRemoveBody =>
-      'Removing this account deletes its local data from Vizor. Make sure you can re-import it before continuing.';
+      'Removing this account deletes its local data from the test wallet. Make sure you can re-import it before continuing.';
 
   @override
   String get accountsRemoveCheckingGiftCards =>
@@ -188,7 +188,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get accountsRemoveMigrationBody =>
-      'This account\'s migration will no longer continue in Vizor. Transactions already submitted to the Zcash network may still complete. After re-importing, let the account fully sync before starting migration again.';
+      'This account\'s migration will no longer continue in the test wallet. Transactions already submitted to the Zcash network may still complete. After re-importing, let the account fully sync before starting migration again.';
 
   @override
   String get accountsRemoveModalBody =>
@@ -213,21 +213,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get accountsResetBody =>
-      'Resetting Vizor deletes every account and all local wallet data. Make sure you can re-import your accounts before continuing.';
+      'Resetting the test wallet deletes every account and all local wallet data. Make sure you can re-import your accounts before continuing.';
 
   @override
-  String get accountsResetFailed => 'Couldn\'t reset Vizor.';
+  String get accountsResetFailed => 'Couldn\'t reset the test wallet.';
 
   @override
-  String get accountsResetFailedToast => 'Couldn\'t reset Vizor';
+  String get accountsResetFailedToast => 'Couldn\'t reset the test wallet';
 
   @override
   String get accountsResetMigrationBody =>
-      'Resetting Vizor stops migrations on this device and deletes every account and all local wallet data. Transactions already submitted to the Zcash network may still complete. After re-importing, let each account fully sync before starting migration again.';
+      'Resetting the test wallet stops migrations on this device and deletes every account and all local wallet data. Transactions already submitted to the Zcash network may still complete. After re-importing, let each account fully sync before starting migration again.';
 
   @override
   String get accountsResetModalBody =>
-      'Removing this account will completely reset the Vizor app. This means deleting all accounts and requiring you to import accounts again.\nUnshared gift card links will also be permanently lost.\nThis cannot be undone.';
+      'Removing this account will completely reset the test wallet app. This means deleting all accounts and requiring you to import accounts again.\nUnshared gift card links will also be permanently lost.\nThis cannot be undone.';
 
   @override
   String get accountsResetting => 'Resetting...';
@@ -456,7 +456,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get activityPublicLookupBody =>
-      'Vizor will ask the server for this one transaction to show what private lookups leave out.';
+      'The test wallet will ask the server for this one transaction to show what private lookups leave out.';
 
   @override
   String get activityPublicLookupTitle => 'Load details publicly?';
@@ -473,14 +473,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get activityReceiptCheckStoppedHelp =>
-      'Vizor stopped checking this transaction privately before it finished. The amount shown may change.';
+      'The test wallet stopped checking this transaction privately before it finished. The amount shown may change.';
 
   @override
   String get activityReceiptCheckingPrivately => 'Checking privately';
 
   @override
   String get activityReceiptCheckingPrivatelyHelp =>
-      'A transaction can also involve your transparent funds. Vizor is still checking this one privately, and the check finishes on its own. The amount shown may change.';
+      'A transaction can also involve your transparent funds. The test wallet is still checking this one privately, and the check finishes on its own. The amount shown may change.';
 
   @override
   String get activityReceiptConfirmations => 'Confirmations';
@@ -951,12 +951,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String appLinuxUpdateAvailable(String version) {
-    return 'Vizor $version is available.';
+    return 'The test wallet $version is available.';
   }
 
   @override
   String appLinuxUpdateAvailableTor(String version) {
-    return 'Vizor $version is available. The release page opens in your browser, outside Vizor’s Tor connection.';
+    return 'The test wallet $version is available. The release page opens in your browser, outside the test wallet’s Tor connection.';
   }
 
   @override
@@ -966,7 +966,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appLinuxUpdateViewRelease => 'View release';
 
   @override
-  String get appOpenFailedTitle => 'Unable to open Vizor';
+  String get appOpenFailedTitle => 'Unable to open the test wallet';
 
   @override
   String get appPrivacyPolicyTitle => 'Privacy Policy';
@@ -975,7 +975,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appTermsOfUseTitle => 'Terms of Use';
 
   @override
-  String get appUpdateApplyingMessage => 'Applying after Vizor closes.';
+  String get appUpdateApplyingMessage =>
+      'Applying after the test wallet closes.';
 
   @override
   String get appUpdateAvailableMessage => 'Download now or keep working.';
@@ -1015,7 +1016,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appUpdateRestarting => 'Restarting';
 
   @override
-  String get appUpdateRestartingTitle => 'Restarting Vizor';
+  String get appUpdateRestartingTitle => 'Restarting the test wallet';
 
   @override
   String biometricChangedMessage(String kind) {
@@ -1150,7 +1151,7 @@ class AppLocalizationsEn extends AppLocalizations {
     String expiryHeight,
     String chainHeight,
   ) {
-    return 'Hardware signing request expired before broadcast: txid=$txid, expiry height $expiryHeight, current chain height $chainHeight. Start the signing flow again so Vizor can build a fresh transaction.';
+    return 'Hardware signing request expired before broadcast: txid=$txid, expiry height $expiryHeight, current chain height $chainHeight. Start the signing flow again so the test wallet can build a fresh transaction.';
   }
 
   @override
@@ -1526,7 +1527,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get commonKeepVizorOpenWhileTheTransaction =>
-      'Keep Vizor open while the transaction is sent.';
+      'Keep the test wallet open while the transaction is sent.';
 
   @override
   String get commonKeystoneAfterScan =>
@@ -1752,7 +1753,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get commonRequestAgain => 'Request again';
 
   @override
-  String get commonResetVizor => 'Reset Vizor';
+  String get commonResetVizor => 'Reset wallet';
 
   @override
   String get commonResults => 'Results';
@@ -1880,7 +1881,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get commonSubmittingTransaction => 'Submitting transaction';
 
   @override
-  String get commonSupportVizor => 'Support Vizor';
+  String get commonSupportVizor => 'Support the test wallet';
 
   @override
   String get commonSwapFailed => 'Swap failed';
@@ -1958,7 +1959,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get commonUnknown => 'Unknown';
 
   @override
-  String get commonUnlockVizor => 'Unlock Vizor';
+  String get commonUnlockVizor => 'Unlock wallet';
 
   @override
   String get commonUpdate => 'Update';
@@ -1974,7 +1975,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get commonVizorIsCheckingWhetherTheZcash =>
-      'Vizor is checking whether the Zcash app is ready.';
+      'The test wallet is checking whether the Zcash app is ready.';
 
   @override
   String get commonVotingRound => 'Voting round';
@@ -2028,7 +2029,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get donationSwitchCurrency => 'Switch between ZEC and USD';
 
   @override
-  String get donationThanksTitle => 'Thank you for supporting Vizor';
+  String get donationThanksTitle => 'Thank you for supporting the test wallet';
 
   @override
   String get endpointAutomatic => 'Automatic';
@@ -2170,15 +2171,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeImportingBodyMobile =>
-      'Hang tight ... It might take some time. Keep Vizor open & running.';
+      'Hang tight ... It might take some time. Keep the test wallet open & running.';
 
   @override
   String get homeImportingDetail =>
-      'It might take some time.\nKeep Vizor open & running.';
+      'It might take some time.\nKeep the test wallet open & running.';
 
   @override
   String homeImportingDetailNamed(String name) {
-    return 'Importing $name\nKeep Vizor open & running.';
+    return 'Importing $name\nKeep the test wallet open & running.';
   }
 
   @override
@@ -2297,7 +2298,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homePasswordChangeUnverified =>
-      'We couldn\'t verify the previous password change. Try again or restart Vizor.';
+      'We couldn\'t verify the previous password change. Try again or restart the test wallet.';
 
   @override
   String get homePayInUsdc => 'Pay in USDC';
@@ -2372,7 +2373,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeShieldBroadcastNotStored =>
-      'The shield transaction reached the network, but Vizor could not store it locally. Do not try again until sync or an explorer confirms the latest status.';
+      'The shield transaction reached the network, but the test wallet could not store it locally. Do not try again until sync or an explorer confirms the latest status.';
 
   @override
   String get homeShieldBroadcastUnknown =>
@@ -2483,7 +2484,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeShieldWaitingForPrivateRecovery =>
-      'Vizor is catching up with the latest block. Try again in a moment; your Keystone signature is kept.';
+      'The test wallet is catching up with the latest block. Try again in a moment; your Keystone signature is kept.';
 
   @override
   String get homeShieldingBalance => 'Shielding your balance…';
@@ -2495,7 +2496,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeTransparentCatchingUp =>
-      'Shield is unavailable while Vizor checks that these funds are still unspent.';
+      'Shield is unavailable while the test wallet checks that these funds are still unspent.';
 
   @override
   String homeTransparentLastKnown(String amount) {
@@ -2512,7 +2513,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeTransparentStopIncompatibleServer =>
-      'This private query server couldn\'t be used. Choose another in Settings or update Vizor.';
+      'This private query server couldn\'t be used. Choose another in Settings or update the test wallet.';
 
   @override
   String get homeTransparentStopLegacyDiscrepancy =>
@@ -2528,11 +2529,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeTransparentStopStalled =>
-      'Private recovery can\'t make progress for this account. Vizor will try again later.';
+      'Private recovery can\'t make progress for this account. The test wallet will try again later.';
 
   @override
   String get homeTransparentStopWithdrawn =>
-      'The private recovery service withdrew data for this account. Vizor will try again later.';
+      'The private recovery service withdrew data for this account. The test wallet will try again later.';
 
   @override
   String get homeTransparentUnavailable => 'Unavailable';
@@ -2565,24 +2566,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get keyringLockedBody =>
-      'Vizor cannot access your system keyring. Unlock the keyring, then choose Retry. A system prompt may ask for your keyring password.';
+      'The test wallet cannot access your system keyring. Unlock the keyring, then choose Retry. A system prompt may ask for your keyring password.';
 
   @override
   String get keyringNoResponse => 'The keyring did not respond. Try again.';
 
   @override
-  String get keyringOpeningTitle => 'Opening Vizor';
+  String get keyringOpeningTitle => 'Opening the test wallet';
 
   @override
   String get keyringPromptBody =>
-      'Complete any system keyring prompt to continue in Vizor.';
+      'Complete any system keyring prompt to continue in the test wallet.';
 
   @override
-  String get keyringRestartHint => 'Quit and restart Vizor to try again.';
+  String get keyringRestartHint =>
+      'Quit and restart the test wallet to try again.';
 
   @override
   String get keyringSaveUnconfirmedBody =>
-      'Vizor could not confirm whether your changes were saved. Quit and restart Vizor before continuing.';
+      'The test wallet could not confirm whether your changes were saved. Quit and restart the test wallet before continuing.';
 
   @override
   String get keyringSaveUnconfirmedTitle => 'Unable to confirm the save';
@@ -2592,7 +2594,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get keyringUnavailableBody =>
-      'Vizor cannot connect to the system keyring. Try again, or quit and restart Vizor.';
+      'The test wallet cannot connect to the system keyring. Try again, or quit and restart the test wallet.';
 
   @override
   String get keyringUnavailableTitle => 'Secure storage is unavailable';
@@ -2602,7 +2604,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get keyringUnreadableBody =>
-      'Vizor could not read the data in your system keyring. Retry after restoring access, or quit Vizor.';
+      'The test wallet could not read the data in your system keyring. Retry after restoring access, or quit the test wallet.';
 
   @override
   String get keyringUnreadableTitle => 'Unable to read secure storage';
@@ -2681,7 +2683,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Open this computer’s camera and scan the QR code on your Keystone.';
 
   @override
-  String get keystoneBonsaiScanWithVizor => 'Scan with Vizor';
+  String get keystoneBonsaiScanWithVizor => 'Scan with the test wallet';
 
   @override
   String get keystoneBonsaiShare => 'Share public key';
@@ -2759,7 +2761,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get keystoneImReadyNow => 'I\'m ready now';
 
   @override
-  String get keystoneOnVizor => 'On Vizor';
+  String get keystoneOnVizor => 'On the test wallet';
 
   @override
   String get keystoneOnYourKeystone => 'On your Keystone';
@@ -2828,7 +2830,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get keystoneStepSelectAccount => 'Select Account';
 
   @override
-  String get keystoneStepSelectVizor => 'Select Vizor (or ZODL)';
+  String get keystoneStepSelectVizor => 'Select the test wallet (or ZODL)';
 
   @override
   String get keystoneSubmittingTransaction => 'Submitting the transaction';
@@ -2867,7 +2869,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ledgerAddAccountNote =>
-      'View your balance and activity in Vizor. Transactions still need approval on Ledger.';
+      'View your balance and activity in the test wallet. Transactions still need approval on Ledger.';
 
   @override
   String get ledgerAddAccountTitle => 'Add Ledger account';
@@ -2885,7 +2887,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ledgerApproveShareAccountKeys =>
-      'Approve sharing your viewing key and Bonsai public key with Vizor.';
+      'Approve sharing your viewing key and Bonsai public key with the test wallet.';
 
   @override
   String ledgerApproveShareAccountKeysForAccount(String number) {
@@ -2894,7 +2896,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ledgerApproveShareViewingKey =>
-      'Approve sharing your viewing key with Vizor.';
+      'Approve sharing your viewing key with the test wallet.';
 
   @override
   String ledgerApproveShareViewingKeyForAccount(String number) {
@@ -2903,7 +2905,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ledgerBalanceActivityNote =>
-      'See your balance and activity in Vizor.\nApprove transactions on Ledger.';
+      'See your balance and activity in the test wallet.\nApprove transactions on Ledger.';
 
   @override
   String get ledgerBleDeclinedOpen =>
@@ -2915,11 +2917,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ledgerBleReadFailedTryAgain =>
-      'Vizor could not read this Ledger account. Try again.';
+      'The test wallet could not read this Ledger account. Try again.';
 
   @override
   String get ledgerBleReadFailedUsb =>
-      'Vizor could not read this Ledger account. Reconnect Ledger with a USB cable, unlock it with your PIN, and open the Zcash app. Then try again.';
+      'The test wallet could not read this Ledger account. Reconnect Ledger with a USB cable, unlock it with your PIN, and open the Zcash app. Then try again.';
 
   @override
   String get ledgerBluetoothConnection => 'Bluetooth connection';
@@ -2945,7 +2947,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ledgerBtAccessBluetoothSettings =>
-      'Allow Bluetooth access for Vizor in your device settings.';
+      'Allow Bluetooth access for the test wallet in your device settings.';
 
   @override
   String get ledgerBtAccessKindLocation => 'Location';
@@ -2956,11 +2958,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ledgerBtAccessLocationSettings =>
-      'This Android version needs location permission to find your Ledger. Allow location access for Vizor in Settings.';
+      'This Android version needs location permission to find your Ledger. Allow location access for the test wallet in Settings.';
 
   @override
   String get ledgerBtAccessMacosSettings =>
-      'Open System Settings > Privacy & Security > Bluetooth and allow access for Vizor.';
+      'Open System Settings > Privacy & Security > Bluetooth and allow access for the test wallet.';
 
   @override
   String ledgerBtAccessRestricted(String kind) {
@@ -2981,11 +2983,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ledgerBtCouldNotOpenSettingsAllow =>
-      'Could not open Settings. Open your device settings manually and allow access for Vizor.';
+      'Could not open Settings. Open your device settings manually and allow access for the test wallet.';
 
   @override
   String get ledgerBtCouldNotOpenSettingsRestricted =>
-      'Could not open Settings. Open your device settings manually to review access for Vizor.';
+      'Could not open Settings. Open your device settings manually to review access for the test wallet.';
 
   @override
   String get ledgerBtLabelAllowAccess => 'Allow access';
@@ -2998,11 +3000,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ledgerBtMsgBluetoothNeeded =>
-      'Vizor needs Bluetooth access to connect to your Ledger.';
+      'The test wallet needs Bluetooth access to connect to your Ledger.';
 
   @override
   String get ledgerBtMsgChecking =>
-      'Checking whether Vizor can connect to your Ledger.';
+      'Checking whether the test wallet can connect to your Ledger.';
 
   @override
   String get ledgerBtMsgLocationNeeded =>
@@ -3014,11 +3016,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ledgerBtRestrictedGeneric =>
-      'Check Vizor’s Bluetooth access in Settings. Device restrictions or your administrator may prevent changes.';
+      'Check the test wallet’s Bluetooth access in Settings. Device restrictions or your administrator may prevent changes.';
 
   @override
   String get ledgerBtRestrictedLocation =>
-      'Check location access for Vizor in Settings. Device restrictions or your administrator may prevent changes.';
+      'Check location access for the test wallet in Settings. Device restrictions or your administrator may prevent changes.';
 
   @override
   String get ledgerBtRestrictedMacos =>
@@ -3026,19 +3028,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ledgerBtRestrictedNearby =>
-      'Check Nearby devices access for Vizor in Settings. Device restrictions or your administrator may prevent changes.';
+      'Check Nearby devices access for the test wallet in Settings. Device restrictions or your administrator may prevent changes.';
 
   @override
   String get ledgerBtSheetAllowAddAccount =>
-      'Allow Bluetooth access for Vizor in your phone settings to add your account.';
+      'Allow Bluetooth access for the test wallet in your phone settings to add your account.';
 
   @override
   String get ledgerBtSheetAllowContinue =>
-      'Allow Bluetooth access for Vizor in your phone settings to continue.';
+      'Allow Bluetooth access for the test wallet in your phone settings to continue.';
 
   @override
   String get ledgerBtSheetAllowSigning =>
-      'Allow Bluetooth access for Vizor in your phone settings to continue signing.';
+      'Allow Bluetooth access for the test wallet in your phone settings to continue signing.';
 
   @override
   String get ledgerBtSheetReadyAddAccount =>
@@ -3116,7 +3118,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ledgerCapabilityUnsupportedPlatform =>
-      'Ledger is supported on Vizor for macOS, Windows, Linux, iOS, and Android.';
+      'Ledger is supported on the test wallet for macOS, Windows, Linux, iOS, and Android.';
 
   @override
   String get ledgerChangedKeepOne =>
@@ -3208,7 +3210,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ledgerDiscoveryFailed =>
-      'Vizor could not find Ledger devices. Try again.';
+      'The test wallet could not find Ledger devices. Try again.';
 
   @override
   String get ledgerEnableBluetoothNearby =>
@@ -3216,15 +3218,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ledgerErrorAlreadyAdded =>
-      'This Ledger account is already in Vizor.';
+      'This Ledger account is already in the test wallet.';
 
   @override
   String get ledgerErrorCannotReadCheckConnection =>
-      'Vizor could not read this Ledger account. Check the connection and try again.';
+      'The test wallet could not read this Ledger account. Check the connection and try again.';
 
   @override
   String ledgerErrorCannotReadWithInstruction(String instruction) {
-    return 'Vizor could not read this Ledger account. $instruction Then try again.';
+    return 'The test wallet could not read this Ledger account. $instruction Then try again.';
   }
 
   @override
@@ -3284,7 +3286,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ledgerFailureMsgMigrationTooLarge =>
-      'This migration step is too large for your Ledger to sign. Vizor can’t split it yet.';
+      'This migration step is too large for your Ledger to sign. The test wallet can’t split it yet.';
 
   @override
   String get ledgerFailureMsgOpenZcash => 'Open the Zcash app on your Ledger.';
@@ -3426,7 +3428,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ledgerHelpChecksHomeScreen =>
-      'Leave Ledger on its home screen. Open the Zcash app when Vizor asks.';
+      'Leave Ledger on its home screen. Open the Zcash app when the test wallet asks.';
 
   @override
   String get ledgerHelpChecksUnlockClose =>
@@ -3473,7 +3475,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ledgerHelpNextPhoneSettings => 'Next: phone settings';
 
   @override
-  String get ledgerHelpNextSearchInVizor => 'Next: search in Vizor';
+  String get ledgerHelpNextSearchInVizor => 'Next: search in the test wallet';
 
   @override
   String get ledgerHelpNextSearchTitle => 'Find your Ledger';
@@ -3500,7 +3502,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ledgerHelpSearchSelectOpenZcash =>
-      'Search in Vizor and select your Ledger. Open the Zcash app when Vizor asks.';
+      'Search in the test wallet and select your Ledger. Open the Zcash app when the test wallet asks.';
 
   @override
   String get ledgerHelpSelectModelHint =>
@@ -3516,7 +3518,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String ledgerHelpStepBackInVizor(String step) {
-    return 'Step $step of 3 · Back in Vizor';
+    return 'Step $step of 3 · Back in the test wallet';
   }
 
   @override
@@ -3554,7 +3556,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ledgerKeepConnectedWhileChecking =>
-      'Keep Ledger connected while Vizor checks the app.';
+      'Keep Ledger connected while the test wallet checks the app.';
 
   @override
   String get ledgerKeepItOpen => 'Keep it open on your Ledger.';
@@ -3572,7 +3574,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ledgerMacosBluetoothPrompt =>
-      'macOS may ask for Bluetooth access. If prompted, allow access for Vizor.';
+      'macOS may ask for Bluetooth access. If prompted, allow access for the test wallet.';
 
   @override
   String get ledgerMismatchChooseHolder =>
@@ -3633,7 +3635,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ledgerMobileUnavailable =>
-      'Vizor could not reach your Ledger. Make sure it is on, unlocked and nearby, then try again.';
+      'The test wallet could not reach your Ledger. Make sure it is on, unlocked and nearby, then try again.';
 
   @override
   String get ledgerMobileUnknownDiscoveryEvent =>
@@ -3694,11 +3696,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ledgerReadinessAppNotVerified =>
-      'Vizor could not verify the Ledger Zcash app. Try again.';
+      'The test wallet could not verify the Ledger Zcash app. Try again.';
 
   @override
   String get ledgerReadinessCouldNotPrepare =>
-      'Vizor could not prepare the Ledger Zcash app. Try again.';
+      'The test wallet could not prepare the Ledger Zcash app. Try again.';
 
   @override
   String get ledgerReadinessOpenZcashApp =>
@@ -3806,7 +3808,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ledgerSigningApprovedFinishing =>
-      'Approved on Ledger. Vizor is finishing the transaction.';
+      'Approved on Ledger. The test wallet is finishing the transaction.';
 
   @override
   String get ledgerSigningChangeConnection => 'Change connection';
@@ -3820,7 +3822,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ledgerSigningConfirmRequestReconnect =>
-      'Confirm the request on your Ledger. Vizor will reconnect automatically.';
+      'Confirm the request on your Ledger. The test wallet will reconnect automatically.';
 
   @override
   String get ledgerSigningDeclined =>
@@ -3834,17 +3836,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ledgerSigningKeepOpenWhileCancelling =>
-      'Keep Vizor open while the Ledger request is cancelled.';
+      'Keep the test wallet open while the Ledger request is cancelled.';
 
   @override
-  String get ledgerSigningKeepVizorOpen => 'Keep Vizor open.';
+  String get ledgerSigningKeepVizorOpen => 'Keep the test wallet open.';
 
   @override
-  String get ledgerSigningKeepVizorOpenShort => 'Keep Vizor open';
+  String get ledgerSigningKeepVizorOpenShort => 'Keep the test wallet open';
 
   @override
   String get ledgerSigningMsgPreparing =>
-      'Please wait while Vizor prepares your transaction.';
+      'Please wait while the test wallet prepares your transaction.';
 
   @override
   String get ledgerSigningMsgReviewing =>
@@ -4014,11 +4016,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ledgerUsbCouldNotOpen =>
-      'Vizor found your Ledger but could not open it. Close other wallet apps that use the Ledger, reconnect it, then try again.';
+      'The test wallet found your Ledger but could not open it. Close other wallet apps that use the Ledger, reconnect it, then try again.';
 
   @override
   String get ledgerUsbCouldNotStart =>
-      'Vizor could not start USB access for your Ledger. Reconnect the device, then try again.';
+      'The test wallet could not start USB access for your Ledger. Reconnect the device, then try again.';
 
   @override
   String ledgerUsbInterrupted(String instruction) {
@@ -4027,11 +4029,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ledgerUsbPermissionLinux =>
-      'Vizor cannot access your Ledger over USB. Install Ledger\'s udev rules for Linux (github.com/LedgerHQ/udev-rules), then reconnect your Ledger and try again.';
+      'The test wallet cannot access your Ledger over USB. Install Ledger\'s udev rules for Linux (github.com/LedgerHQ/udev-rules), then reconnect your Ledger and try again.';
 
   @override
   String get ledgerUsbPermissionOther =>
-      'Vizor cannot access your Ledger over USB. Check USB device permissions, then reconnect and try again.';
+      'The test wallet cannot access your Ledger over USB. Check USB device permissions, then reconnect and try again.';
 
   @override
   String get ledgerVerifyingNewDevice =>
@@ -4042,16 +4044,18 @@ class AppLocalizationsEn extends AppLocalizations {
       'Unlock Ledger and confirm opening Zcash if prompted.';
 
   @override
-  String get ledgerVizorCheckingZcash => 'Vizor is checking the Zcash app.';
+  String get ledgerVizorCheckingZcash =>
+      'The test wallet is checking the Zcash app.';
 
   @override
   String get ledgerWaitingForApproval => 'Waiting for approval…';
 
   @override
-  String get lockBodyPaused => 'Sync paused. Unlock Vizor to continue.';
+  String get lockBodyPaused => 'Sync paused. Unlock wallet to continue.';
 
   @override
-  String get lockBodySynced => 'Synced successfully. Unlock Vizor to continue.';
+  String get lockBodySynced =>
+      'Synced successfully. Unlock wallet to continue.';
 
   @override
   String lockCheckingBalance(String lineBreak) {
@@ -4062,13 +4066,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lockCheckingPasscode => 'Checking passcode...';
 
   @override
-  String get lockConfirmPasscodeSemantics => 'Confirm passcode to unlock Vizor';
+  String get lockConfirmPasscodeSemantics =>
+      'Confirm passcode to unlock the test wallet';
 
   @override
   String get lockSyncCompleteTitle => 'Sync Complete';
 
   @override
-  String get lockSyncPausedSemantics => 'Vizor sync is paused';
+  String get lockSyncPausedSemantics => 'The test wallet sync is paused';
 
   @override
   String get lockSyncPausedTitle => 'Sync paused';
@@ -4085,7 +4090,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Turn off power saving to sync faster';
 
   @override
-  String get lockSyncingMessage => 'Vizor is syncing';
+  String get lockSyncingMessage => 'Wallet is syncing';
 
   @override
   String get lockSyncingNewBlocks => 'Syncing new blocks…';
@@ -4097,10 +4102,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lockUnlockToContinue => 'Unlock to continue';
 
   @override
-  String get lockUnlockToContinueBody => 'Unlock Vizor to continue';
+  String get lockUnlockToContinueBody => 'Unlock wallet to continue';
 
   @override
-  String get lockUnlockToContinuePausedBody => 'Unlock Vizor to continue.';
+  String get lockUnlockToContinuePausedBody => 'Unlock wallet to continue.';
 
   @override
   String migrationAboutMinutes(int count) {
@@ -4118,7 +4123,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get migrationAnalyzingCaption =>
-      'Vizor is working hard to find a perfect balance\nof safety, privacy, and speed for your migration';
+      'The test wallet is working hard to find a perfect balance\nof safety, privacy, and speed for your migration';
 
   @override
   String get migrationAnalyzingFindingBatches => 'Finding private batches...';
@@ -4296,11 +4301,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get migrationErrorUnlockBeforeContinue =>
-      'Unlock Vizor before continuing migration.';
+      'Unlock the test wallet before continuing migration.';
 
   @override
   String get migrationErrorUnlockBeforeStart =>
-      'Unlock Vizor before starting migration.';
+      'Unlock the test wallet before starting migration.';
 
   @override
   String get migrationErrorWaitForSync =>
@@ -4352,7 +4357,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get migrationExpectKeepRunningBody =>
-      'Your computer needs to be unlocked with Vizor running so we can send the next migration transaction';
+      'Your computer needs to be unlocked with the test wallet running so we can send the next migration transaction';
 
   @override
   String get migrationExpectLongBody =>
@@ -4383,7 +4388,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get migrationHowDelayedBody =>
-      'Vizor slowly sends parts at staggered intervals across multiple batches to reduce traceability.';
+      'The test wallet slowly sends parts at staggered intervals across multiple batches to reduce traceability.';
 
   @override
   String get migrationHowDelayedTitle => 'Delayed and randomized migrations';
@@ -4398,7 +4403,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get migrationHowPreparationBody =>
-      'Vizor splits your total balance into many smaller notes (e.g. 0.1 ZEC / 1 ZEC / 5 ZEC) before migrating.';
+      'The test wallet splits your total balance into many smaller notes (e.g. 0.1 ZEC / 1 ZEC / 5 ZEC) before migrating.';
 
   @override
   String get migrationHowPreparationTitle => 'Pre-migration preparations';
@@ -4575,15 +4580,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get migrationKeystoneProofFailed =>
-      'Vizor could not prepare local proofs. Go back and prepare this request again.';
+      'The test wallet could not prepare local proofs. Go back and prepare this request again.';
 
   @override
   String get migrationKeystoneProofWaiting =>
-      'Signature captured. Vizor is still preparing local proofs. Keep this screen open.';
+      'Signature captured. The test wallet is still preparing local proofs. Keep this screen open.';
 
   @override
   String migrationKeystoneProofWaitingProgress(String ready, String total) {
-    return 'Signature captured. Vizor is still preparing local proofs ($ready/$total). Keep this screen open.';
+    return 'Signature captured. The test wallet is still preparing local proofs ($ready/$total). Keep this screen open.';
   }
 
   @override
@@ -4718,11 +4723,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get migrationKeystoneUnlockFirst =>
-      'Unlock Vizor before signing migration.';
+      'Unlock the test wallet before signing migration.';
 
   @override
   String get migrationKeystoneWaitingForProofsLong =>
-      'Signature captured. Vizor will continue when local proofs are ready.';
+      'Signature captured. The test wallet will continue when local proofs are ready.';
 
   @override
   String get migrationKeystoneWaitingForProofsShort =>
@@ -4753,7 +4758,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get migrationLedgerProofs =>
-      'Vizor could not finish preparing migration proofs.';
+      'The test wallet could not finish preparing migration proofs.';
 
   @override
   String get migrationLedgerRejected =>
@@ -4967,14 +4972,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get migrationMobileFastSubmittedNotTracked =>
-      'The network accepted this migration, but Vizor couldn\'t record it on this device. Sync will recover it.';
+      'The network accepted this migration, but the test wallet couldn\'t record it on this device. Sync will recover it.';
 
   @override
   String get migrationMobileFastSubmittedTitle => 'Migration submitted';
 
   @override
   String get migrationMobileFastSubmittedUnconfirmed =>
-      'Vizor couldn\'t confirm that the network received this migration. It may already be on the network, so don\'t start it again until sync shows the result.';
+      'The test wallet couldn\'t confirm that the network received this migration. It may already be on the network, so don\'t start it again until sync shows the result.';
 
   @override
   String get migrationMobileFastTitle => 'Fast Migration';
@@ -4994,10 +4999,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get migrationMobileIntroTitle => 'Zcash Network Update';
 
   @override
-  String get migrationMobileKeepOpenUnlocked => 'Keep Vizor open & unlocked.';
+  String get migrationMobileKeepOpenUnlocked =>
+      'Keep the test wallet open & unlocked.';
 
   @override
-  String get migrationMobileKeepRunning => 'But keep Vizor open & running.';
+  String get migrationMobileKeepRunning =>
+      'But keep the test wallet open & running.';
 
   @override
   String get migrationMobileKeystoneConfirmPrepSemantics =>
@@ -5096,7 +5103,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get migrationMobileNextConfirmationsArriving =>
-      'Confirmations are still arriving.\nYou can leave Vizor and check again later.';
+      'Confirmations are still arriving.\nYou can leave the test wallet and check again later.';
 
   @override
   String migrationMobileNextExpectedIn(String timing) {
@@ -5105,20 +5112,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String migrationMobileNextNotificationsOffBlock(int height, String timing) {
-    return 'Notifications are disabled. Open Vizor after block $height ($timing) and approve the next migration batch.';
+    return 'Notifications are disabled. Open the test wallet after block $height ($timing) and approve the next migration batch.';
   }
 
   @override
   String get migrationMobileNextNotificationsOffNoTiming =>
-      'Notifications are disabled. Open Vizor again when the timing is available and approve the next migration batch.';
+      'Notifications are disabled. Open the test wallet again when the timing is available and approve the next migration batch.';
 
   @override
   String get migrationMobileNextNotificationsOffOpen =>
-      'Notifications are disabled. Open Vizor again to continue.';
+      'Notifications are disabled. Open the test wallet again to continue.';
 
   @override
   String get migrationMobileNextNotificationsOnLeave =>
-      'Notifications are on. You can leave Vizor and check back later.';
+      'Notifications are on. You can leave the test wallet and check back later.';
 
   @override
   String get migrationMobileNextOnTheWay =>
@@ -5126,20 +5133,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get migrationMobileNextReadyAuto =>
-      'The scheduled transaction is ready for automatic submission. Keep Vizor open.';
+      'The scheduled transaction is ready for automatic submission. Keep the test wallet open.';
 
   @override
   String get migrationMobileNextStepReady =>
-      'The next migration step is ready. Keep Vizor open to continue.';
+      'The next migration step is ready. Keep the test wallet open to continue.';
 
   @override
   String migrationMobileNextTimingUntil(String timing) {
-    return 'Time until the next migration step: $timing.\nNotifications are on; you can leave Vizor and check back later.';
+    return 'Time until the next migration step: $timing.\nNotifications are on; you can leave the test wallet and check back later.';
   }
 
   @override
   String get migrationMobileNextTorDisclosure =>
-      'While Vizor is closed, migration continues over a direct connection.';
+      'While the test wallet is closed, migration continues over a direct connection.';
 
   @override
   String get migrationMobileNotifyAllow => 'Allow notifications';
@@ -5150,7 +5157,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get migrationMobileNotifyConfirmBody =>
-      'Without notifications, you’ll need to remember to open Vizor regularly and approve the next migration step when it’s ready.';
+      'Without notifications, you’ll need to remember to open the test wallet regularly and approve the next migration step when it’s ready.';
 
   @override
   String get migrationMobileNotifyConfirmNote =>
@@ -5242,15 +5249,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get migrationMobilePrepAdvancing =>
-      'Preparing the next transactions. Keep Vizor open.';
+      'Preparing the next transactions. Keep the test wallet open.';
 
   @override
   String get migrationMobilePrepBackgroundTracking =>
-      'Confirming in the background. You can close Vizor.';
+      'Confirming in the background. You can close the test wallet.';
 
   @override
   String get migrationMobilePrepBackgroundUnsupported =>
-      'This device can’t confirm in the background. Keep Vizor open.';
+      'This device can’t confirm in the background. Keep the test wallet open.';
 
   @override
   String get migrationMobilePrepContinue => 'Continue preparation';
@@ -5278,7 +5285,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get migrationMobilePrepNotificationsDisabled =>
-      'Allow notifications to continue in the background, or keep Vizor open.';
+      'Allow notifications to continue in the background, or keep the test wallet open.';
 
   @override
   String get migrationMobilePrepPausedLeft =>
@@ -5310,7 +5317,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get migrationMobileProcessPrepareBody =>
-      'Vizor reorganizes your balance into common-sized parts before migration begins.';
+      'The test wallet reorganizes your balance into common-sized parts before migration begins.';
 
   @override
   String get migrationMobileProcessPrepareTitle => 'Prepare your balance';
@@ -5368,7 +5375,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get migrationMobileRebuildBody =>
-      'Vizor will first check that the pending transactions were not sent. It will then rebuild the migration for only your remaining balance. Any confirmed transfers will stay unchanged.';
+      'The test wallet will first check that the pending transactions were not sent. It will then rebuild the migration for only your remaining balance. Any confirmed transfers will stay unchanged.';
 
   @override
   String get migrationMobileRebuildTitle => 'Rebuild migration?';
@@ -5387,7 +5394,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get migrationMobileRetryAutomatically =>
-      'Vizor will retry automatically.';
+      'The test wallet will retry automatically.';
 
   @override
   String get migrationMobileSavedTxError =>
@@ -5452,7 +5459,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get migrationMobileScheduleUnavailableBody =>
-      'Vizor couldn\'t load the latest schedule. Your saved migration state is unchanged.';
+      'The test wallet couldn\'t load the latest schedule. Your saved migration state is unchanged.';
 
   @override
   String get migrationMobileSpendableBalance => 'Currently spendable balance';
@@ -5467,7 +5474,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get migrationMobileStartLoadingBody =>
-      'Vizor is preparing your migration. This may take a moment.';
+      'The test wallet is preparing your migration. This may take a moment.';
 
   @override
   String get migrationMobileStartMessageOrganizing =>
@@ -5730,7 +5737,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get migrationPrivacyLockDescription =>
-      'We auto-locked Vizor after 10 minutes of inactivity.';
+      'We auto-locked the test wallet after 10 minutes of inactivity.';
 
   @override
   String migrationProgressTipBlockTime(String seconds) {
@@ -5739,11 +5746,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get migrationProgressTipClose =>
-      'You can close Vizor anytime. Migration will pause, and you can resume it when you return.';
+      'You can close the test wallet anytime. Migration will pause, and you can resume it when you return.';
 
   @override
   String get migrationProgressTipKeepRunning =>
-      'Keep Vizor running and the migration will automatically run in the background.';
+      'Keep the test wallet running and the migration will automatically run in the background.';
 
   @override
   String get migrationReadyNow => 'ready now';
@@ -5769,7 +5776,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Preparation continues while the app is minimized, then migration starts automatically.';
 
   @override
-  String get migrationReviewKeepRunningTitle => 'Keep Vizor running';
+  String get migrationReviewKeepRunningTitle => 'Keep the test wallet running';
 
   @override
   String get migrationReviewStart => 'Start migration';
@@ -5839,7 +5846,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get migrationRouteSyncFailed =>
-      'Sync could not finish. Try again once Vizor is synced.';
+      'Sync could not finish. Try again once the test wallet is synced.';
 
   @override
   String get migrationScheduleBroadcasting => 'Broadcasting';
@@ -6018,7 +6025,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get migrationScheduleUnavailableBody =>
-      'Vizor couldn\'t load the latest migration schedule. Your saved migration state is unchanged.';
+      'The test wallet couldn\'t load the latest migration schedule. Your saved migration state is unchanged.';
 
   @override
   String get migrationScheduleUnavailableTitle =>
@@ -6063,11 +6070,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get migrationStatusAttentionBody =>
-      'Vizor hit a recoverable migration error before completing the Ironwood transition.';
+      'The test wallet hit a recoverable migration error before completing the Ironwood transition.';
 
   @override
   String get migrationStatusAttentionFooter =>
-      'No funds are lost. Retry migration after checking that Vizor is synced and online.';
+      'No funds are lost. Retry migration after checking that the test wallet is synced and online.';
 
   @override
   String get migrationStatusAttentionTitle => 'Migration Needs Attention';
@@ -6077,7 +6084,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get migrationStatusBroadcastingBody =>
-      'Vizor is broadcasting the prepared Ironwood migration transaction.';
+      'The test wallet is broadcasting the prepared Ironwood migration transaction.';
 
   @override
   String get migrationStatusCompleteBody =>
@@ -6085,18 +6092,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get migrationStatusCompleteFooter =>
-      'You can return home and continue using Vizor.';
+      'You can return home and continue using the test wallet.';
 
   @override
   String get migrationStatusCompleteTitle => 'Migration Complete';
 
   @override
   String get migrationStatusConfirmingBody =>
-      'The migration transaction was broadcast. Vizor is waiting for network confirmations.';
+      'The migration transaction was broadcast. The test wallet is waiting for network confirmations.';
 
   @override
   String get migrationStatusDefaultBody =>
-      'Vizor is tracking the current Ironwood migration state.';
+      'The test wallet is tracking the current Ironwood migration state.';
 
   @override
   String get migrationStatusDefaultButton => 'Migration in progress';
@@ -6110,7 +6117,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get migrationStatusLeaveFooter =>
-      'You can leave this screen.\nBut keep Vizor open & running.';
+      'You can leave this screen.\nBut keep the test wallet open & running.';
 
   @override
   String get migrationStatusLedgerUnsupported =>
@@ -6154,7 +6161,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get migrationStatusScheduledFooter =>
-      'When Vizor is open, scheduled broadcasts will be advanced by the migration worker.';
+      'When the test wallet is open, scheduled broadcasts will be advanced by the migration worker.';
 
   @override
   String get migrationStatusScheduledTitle => 'Broadcast Scheduled';
@@ -6164,11 +6171,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get migrationStatusUnavailableBody =>
-      'Vizor couldn\'t verify the current Ironwood migration state. No new migration will start until the status can be checked.';
+      'The test wallet couldn\'t verify the current Ironwood migration state. No new migration will start until the status can be checked.';
 
   @override
   String get migrationStatusUnavailableHint =>
-      'Return home and try again after sync refreshes. If a migration is already in progress, Vizor will continue from the saved state after it can be read.';
+      'Return home and try again after sync refreshes. If a migration is already in progress, the test wallet will continue from the saved state after it can be read.';
 
   @override
   String get migrationStatusUnavailableTitle => 'Migration status unavailable';
@@ -6223,14 +6230,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get nativeIronwoodContinueBody =>
-      'Open Vizor to prepare the next migration transfer.';
+      'Open the test wallet to prepare the next migration transfer.';
 
   @override
   String get nativeIronwoodContinueTitle => 'Continue your Ironwood migration';
 
   @override
   String get nativeIronwoodNeedsAttentionBody =>
-      'Open Vizor to review and continue your migration.';
+      'Open the test wallet to review and continue your migration.';
 
   @override
   String get nativeIronwoodNeedsAttentionTitle =>
@@ -6246,7 +6253,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get nativeLedgerAppSwitchTimedOut =>
-      'Vizor could not resume after opening the Zcash app. Try again.';
+      'The test wallet could not resume after opening the Zcash app. Try again.';
 
   @override
   String get nativeLedgerBleUnsupported =>
@@ -6286,7 +6293,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String nativeMigrationAccountsNeedAttentionBody(String count) {
-    return '$count accounts need attention. Open Vizor to continue.';
+    return '$count accounts need attention. Open the test wallet to continue.';
   }
 
   @override
@@ -6294,7 +6301,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get nativeMigrationStoppedByUpgradeBody =>
-      'Open Vizor to move the rest of your balance.';
+      'Open the test wallet to move the rest of your balance.';
 
   @override
   String get nativeMigrationStoppedByUpgradeTitle =>
@@ -6302,7 +6309,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get nativeMigrationTransfersSentBody =>
-      'All scheduled transfers were submitted. Open Vizor to check the status.';
+      'All scheduled transfers were submitted. Open the test wallet to check the status.';
 
   @override
   String get nativeMigrationTransfersSentTitle => 'Migration transfers sent';
@@ -6311,14 +6318,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get nativeMigrationUpdatesTitle => 'Migration updates';
 
   @override
-  String get nativeOpenToContinue => 'Open Vizor to continue.';
+  String get nativeOpenToContinue => 'Open the test wallet to continue.';
 
   @override
   String get nativePrepAccountsChanged => 'Your wallet accounts changed';
 
   @override
   String nativePrepAccountsReadyBody(String count) {
-    return '$count accounts are ready for the next step. Open Vizor to continue.';
+    return '$count accounts are ready for the next step. Open the test wallet to continue.';
   }
 
   @override
@@ -6333,18 +6340,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get nativePrepOpenToContinueMigration =>
-      'Open Vizor to continue your migration';
+      'Open the test wallet to continue your migration';
 
   @override
-  String get nativePrepOpenToResume => 'Open Vizor to resume';
+  String get nativePrepOpenToResume => 'Open the test wallet to resume';
 
   @override
   String get nativePrepOpenToStartNextStep =>
-      'Open Vizor to start the next step';
+      'Open the test wallet to start the next step';
 
   @override
   String get nativePrepOpenToStartNextStepBody =>
-      'Open Vizor to start the next step.';
+      'Open the test wallet to start the next step.';
 
   @override
   String nativePrepProgress(String completed, String total) {
@@ -6359,7 +6366,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get nativePrepTrackingPausedBody =>
-      'Open Vizor to resume migration preparation.';
+      'Open the test wallet to resume migration preparation.';
 
   @override
   String get nativePrepTrackingPausedTitle => 'Preparation tracking paused';
@@ -6369,7 +6376,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get nativeTorUpdateBody =>
-      'Updating over Tor may take longer. Turning Tor off switches all Vizor network requests to a direct connection.';
+      'Updating over Tor may take longer. Turning Tor off switches all test wallet network requests to a direct connection.';
 
   @override
   String get nativeTorUpdateCancel => 'Cancel';
@@ -6423,7 +6430,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get nearSwapPrivacyUnsaved =>
-      'Couldn\'t save this choice. It applies until you close Vizor.';
+      'Couldn\'t save this choice. It applies until you close the test wallet.';
 
   @override
   String get networkPrivacyFinishUpdateBeforeTorOff =>
@@ -6672,14 +6679,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onboardingForgotPasscodeBody =>
-      'If you can\'t remember your passcode, the only way to recover your account is to completely reset the Vizor app, which means deleting all accounts and requiring you to import accounts again. Unshared gift card links will be permanently lost.';
+      'If you can\'t remember your passcode, the only way to recover your account is to completely reset the test wallet app, which means deleting all accounts and requiring you to import accounts again. Unshared gift card links will be permanently lost.';
 
   @override
   String get onboardingForgotPasscodeCantBeUndone => 'This can\'t be undone.\n';
 
   @override
   String get onboardingForgotPasscodeContinueToReset =>
-      'Continue to reset Vizor';
+      'Continue to reset wallet';
 
   @override
   String get onboardingForgotPasscodeProceed =>
@@ -6690,7 +6697,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onboardingForgotPasscodeUnbackedWarning =>
-      'If you haven’t backed up an account’s secret passphrase, you can’t recover its funds after resetting Vizor.';
+      'If you haven’t backed up an account’s secret passphrase, you can’t recover its funds after resetting the test wallet.';
 
   @override
   String get onboardingForgotPassword => 'Forgot password?';
@@ -6768,7 +6775,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingImportMethodSubtitle => 'Select the method you want.';
 
   @override
-  String get onboardingImportMethodTitle => 'Import Account\nto Vizor';
+  String get onboardingImportMethodTitle =>
+      'Import Account\nto the test wallet';
 
   @override
   String get onboardingImportNoPhraseError => 'No secret passphrase found';
@@ -6788,11 +6796,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onboardingImportSecretPassphraseDescriptionDesktop =>
-      'Vizor or any other Zcash wallet';
+      'The test wallet or any other Zcash wallet';
 
   @override
   String get onboardingImportSecretPassphraseDescriptionMobile =>
-      'Vizor, ZODL, or any other wallet';
+      'The test wallet, ZODL, or any other wallet';
 
   @override
   String get onboardingImportWalletTitle => 'Import a Wallet';
@@ -6832,11 +6840,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingIntroTitleMobile => 'About Zcash';
 
   @override
-  String get onboardingLinkVizorDesktop => 'Link Vizor Desktop';
+  String get onboardingLinkVizorDesktop => 'Link the test wallet Desktop';
 
   @override
   String get onboardingLinkVizorDesktopDescription =>
-      'Scan & connect to Vizor Desktop';
+      'Scan & connect to the test wallet Desktop';
 
   @override
   String onboardingLostPasswordBody(String resetAction, String importAction) {
@@ -6847,7 +6855,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingLostPasswordImportAction => 'import accounts again';
 
   @override
-  String get onboardingLostPasswordResetAction => 'completely reset Vizor app';
+  String get onboardingLostPasswordResetAction =>
+      'completely reset the test wallet app';
 
   @override
   String onboardingLostPasswordResetCountdown(int seconds) {
@@ -6988,7 +6997,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onboardingSetPasswordSubtitle =>
-      'Set password for signing in to Vizor wallet.';
+      'Set password for signing in to the test wallet.';
 
   @override
   String get onboardingSettingPassword => 'Setting password...';
@@ -7017,7 +7026,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onboardingStorageDbMigrationBody =>
-      'Vizor needs to update the local wallet database before opening this version. Try again, or quit and restart Vizor.';
+      'The test wallet needs to update the local wallet database before opening this version. Try again, or quit and restart the test wallet.';
 
   @override
   String get onboardingStorageDbMigrationTitle =>
@@ -7025,7 +7034,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onboardingStorageKeyringLockedBody =>
-      'Vizor needs access to the system keyring before it can open your wallet. Unlock the keyring, then try again.';
+      'The test wallet needs access to the system keyring before it can open your wallet. Unlock the keyring, then try again.';
 
   @override
   String get onboardingStorageRetrySecureStorageFailed =>
@@ -7037,7 +7046,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onboardingStorageSecureStorageLockedBody =>
-      'Vizor needs access to secure storage before it can open your wallet. Unlock secure storage, then try again.';
+      'The test wallet needs access to secure storage before it can open your wallet. Unlock secure storage, then try again.';
 
   @override
   String get onboardingStorageSecureStorageLockedTitle =>
@@ -7045,11 +7054,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onboardingStorageStartupFailureBody =>
-      'Vizor could not load the local startup state. Try again, or quit and restart Vizor.';
+      'The test wallet could not load the local startup state. Try again, or quit and restart the test wallet.';
 
   @override
   String get onboardingStorageStartupFailureDetail =>
-      'Vizor could not load its startup state.';
+      'The test wallet could not load its startup state.';
 
   @override
   String get onboardingSubmitFailed => 'Couldn’t finish this step. Try again.';
@@ -7079,7 +7088,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onboardingUnknownHeightBody =>
-      'If you continue without a wallet birthday, Vizor will scan from the earliest supported shielded height. This is safe, but the first sync can take a very long time.';
+      'If you continue without a wallet birthday, the test wallet will scan from the earliest supported shielded height. This is safe, but the first sync can take a very long time.';
 
   @override
   String get onboardingUnknownHeightHint =>
@@ -7093,11 +7102,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onboardingUnlockDescription =>
-      'Enter your password to open Vizor.';
+      'Enter your password to open the test wallet.';
 
   @override
   String get onboardingUnlockEnterPasscode =>
-      'Enter your passcode to open Vizor';
+      'Enter your passcode to open the test wallet';
 
   @override
   String get onboardingUnlockIncorrectPassword =>
@@ -7510,7 +7519,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get paymentLinkBatchFundedNotSaved =>
-      'Funding was sent, but the cards could not be saved. Try again before closing Vizor.';
+      'Funding was sent, but the cards could not be saved. Try again before closing the test wallet.';
 
   @override
   String paymentLinkBatchGiftCardsCount(int count) {
@@ -7542,7 +7551,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get paymentLinkBatchPaymentUnconfirmed =>
-      'Vizor hasn’t confirmed that the payment was sent. Keep these cards and check again before sharing any links.';
+      'The test wallet hasn’t confirmed that the payment was sent. Keep these cards and check again before sharing any links.';
 
   @override
   String get paymentLinkBatchPrepareFailed =>
@@ -7622,7 +7631,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get paymentLinkBatchUncertain =>
-      'Vizor couldn’t confirm the payment was sent. Check this group in Gift Cards before creating another.';
+      'The test wallet couldn’t confirm the payment was sent. Check this group in Gift Cards before creating another.';
 
   @override
   String get paymentLinkBatchUseNotChecked => 'Card use not checked yet';
@@ -7954,7 +7963,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get paymentLinkEntryExplainWalletDesktop =>
-      'Once the card is redeemed, we will create a new Vizor wallet with the card’s balance.';
+      'Once the card is redeemed, we will create a new test wallet with the card’s balance.';
 
   @override
   String get paymentLinkEntryExplanationAccount =>
@@ -7962,7 +7971,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get paymentLinkEntryExplanationWallet =>
-      'Create a new Vizor wallet to receive the card’s balance.';
+      'Create a new test wallet to receive the card’s balance.';
 
   @override
   String get paymentLinkEntrySubtitle =>
@@ -7970,11 +7979,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get paymentLinkEntryTitleAccount =>
-      'Create account by redeeming Vizor Gift Card';
+      'Create account by redeeming the test wallet Gift Card';
 
   @override
   String get paymentLinkEntryTitleWallet =>
-      'Create wallet by redeeming Vizor Gift Card';
+      'Create wallet by redeeming the test wallet Gift Card';
 
   @override
   String get paymentLinkExportNotReady =>
@@ -8022,11 +8031,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get paymentLinkFundingSentCardNotSaved =>
-      'Funding was sent, but the gift card could not be saved. Try again before closing Vizor.';
+      'Funding was sent, but the gift card could not be saved. Try again before closing the test wallet.';
 
   @override
   String get paymentLinkFundingStillVerifying =>
-      'Funding is still being verified. Vizor will keep checking it.';
+      'Funding is still being verified. The test wallet will keep checking it.';
 
   @override
   String get paymentLinkFundingStorageNeedsSync =>
@@ -8100,7 +8109,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get paymentLinkHowDesktopStepRedeem =>
-      'Recipient can redeem the Card in their Vizor wallet using the Link. The sender covers the deposit and redeem fees, so the recipient receives the full Card amount.';
+      'Recipient can redeem the Card in their test wallet using the Link. The sender covers the deposit and redeem fees, so the recipient receives the full Card amount.';
 
   @override
   String get paymentLinkHowDesktopStepShare =>
@@ -8122,7 +8131,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get paymentLinkHowStepRedeem =>
-      'The recipient opens the link in Vizor and claims the full card amount. The sender covers both fees.';
+      'The recipient opens the link in the test wallet and claims the full card amount. The sender covers both fees.';
 
   @override
   String get paymentLinkHowStepShare =>
@@ -8217,7 +8226,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get paymentLinkLongSyncBody =>
-      'Vizor needs to scan more history than usual before it can verify the balance. This is safe, but it may take a long time.';
+      'The test wallet needs to scan more history than usual before it can verify the balance. This is safe, but it may take a long time.';
 
   @override
   String get paymentLinkLongSyncConfirm => 'Check gift card';
@@ -8368,7 +8377,7 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String paymentLinkRemovalWarningCheckFailed(String action) {
     String _temp0 = intl.Intl.selectLogic(action, {
-      'reset': 'resetting Vizor',
+      'reset': 'resetting the test wallet',
       'other': 'removing this account',
     });
     return 'Couldn\'t check for unshared gift card links. Copy any links you still need before $_temp0.';
@@ -8377,11 +8386,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String paymentLinkRemovalWarningUnshared(int count, String subject) {
     String _temp0 = intl.Intl.selectLogic(subject, {
-      'reset': 'Resetting Vizor',
+      'reset': 'Resetting the test wallet',
       'other': 'Removing this account',
     });
     String _temp1 = intl.Intl.selectLogic(subject, {
-      'reset': 'Resetting Vizor',
+      'reset': 'Resetting the test wallet',
       'other': 'Removing this account',
     });
     String _temp2 = intl.Intl.pluralLogic(
@@ -8468,11 +8477,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get paymentLinkShareLinkInstruction =>
-      'Share this link with the intended recipient so they can claim the Card using their Vizor app.';
+      'Share this link with the intended recipient so they can claim the Card using their test wallet app.';
 
   @override
   String get paymentLinkShareLinkInstructionDesktop =>
-      'Share this link with the intended recipient so they\ncan claim the Card using their Vizor app.';
+      'Share this link with the intended recipient so they\ncan claim the Card using their test wallet app.';
 
   @override
   String get paymentLinkShareSheetTitle => 'Share gift card';
@@ -8518,7 +8527,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get paymentLinkStillNotSaved =>
-      'The gift card still could not be saved. Try again before closing Vizor.';
+      'The gift card still could not be saved. Try again before closing the test wallet.';
 
   @override
   String get paymentLinkTapToRevealMessage =>
@@ -8693,11 +8702,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get paymentUriUnavailable =>
-      'Vizor couldn\'t open this request link. Open it again once your wallet has loaded.';
+      'The test wallet couldn\'t open this request link. Open it again once your wallet has loaded.';
 
   @override
   String get paymentUriUnsupported =>
-      'This request link uses a feature Vizor doesn\'t support yet.';
+      'This request link uses a feature the test wallet doesn\'t support yet.';
 
   @override
   String poolMigrationBannerTitle(String amount, String from) {
@@ -8729,7 +8738,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get poolMigrationQueued =>
-      'Not confirmed yet. Vizor will keep trying.';
+      'Not confirmed yet. The test wallet will keep trying.';
 
   @override
   String poolMigrationRefused(String from) {
@@ -9103,24 +9112,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String receiveHardwarePrepareDesktop(String appName, String action) {
-    return 'Open $appName on your Ledger, then click $action in Vizor.';
+    return 'Open $appName on your Ledger, then click $action in the test wallet.';
   }
 
   @override
   String receiveHardwarePrepareMac(String appName, String action) {
-    return 'Open $appName on your Ledger. In Vizor, click $action and choose USB or Bluetooth.';
+    return 'Open $appName on your Ledger. In the test wallet, click $action and choose USB or Bluetooth.';
   }
 
   @override
   String receiveHardwarePrepareMobile(String appName, String action) {
-    return 'Open $appName on your Ledger, then tap $action in Vizor.';
+    return 'Open $appName on your Ledger, then tap $action in the test wallet.';
   }
 
   @override
   String get receiveHardwareRetryHint => 'Try again in a moment.';
 
   @override
-  String get receiveHardwareScanReply => 'Scan with Vizor';
+  String get receiveHardwareScanReply => 'Scan with the test wallet';
 
   @override
   String receiveHardwareScanReplyDesktop(String action) {
@@ -9137,10 +9146,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get receiveHardwareScanRequestBody =>
-      'Use your Keystone camera to scan the QR code in Vizor.';
+      'Use your Keystone camera to scan the QR code in the test wallet.';
 
   @override
-  String get receiveHardwareStart => 'Start in Vizor';
+  String get receiveHardwareStart => 'Start in the test wallet';
 
   @override
   String receiveHardwareStartDesktop(String action) {
@@ -9196,11 +9205,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get receiveInfoTransparentRotates =>
-      'After this address receives ZEC and Vizor syncs, your next transparent address will automatically change. Previous addresses still belong to this wallet.';
+      'After this address receives ZEC and the test wallet syncs, your next transparent address will automatically change. Previous addresses still belong to this wallet.';
 
   @override
   String receiveInfoTransparentShieldFirst(String ticker) {
-    return 'After receiving $ticker to your transparent address, Vizor will guide you to shield the balance. Otherwise, you won\'t be able to send it.';
+    return 'After receiving $ticker to your transparent address, the test wallet will guide you to shield the balance. Otherwise, you won\'t be able to send it.';
   }
 
   @override
@@ -9406,7 +9415,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sendBroadcastLedgerNotStored =>
-      'The transaction reached the network, but Vizor could not store it locally. Do not send again until sync or an explorer confirms the latest status.';
+      'The transaction reached the network, but the test wallet could not store it locally. Do not send again until sync or an explorer confirms the latest status.';
 
   @override
   String get sendBroadcastLedgerRejected =>
@@ -9461,7 +9470,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sendConsolidateDoNotClose =>
-      'Do not close Vizor while consolidation is running.';
+      'Do not close the test wallet while consolidation is running.';
 
   @override
   String sendConsolidateDoneCapReached(
@@ -9685,7 +9694,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sendConsolidateKeystoneSubmittingInstruction =>
-      'Do not close Vizor while transactions are being submitted.';
+      'Do not close the test wallet while transactions are being submitted.';
 
   @override
   String get sendConsolidateKeystoneSubmittingSubtitle =>
@@ -9820,7 +9829,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sendContactPickerTitle => 'Contacts Zcash';
 
   @override
-  String get sendDonationAddressTitle => 'Vizor donation address';
+  String get sendDonationAddressTitle => 'The test wallet donation address';
 
   @override
   String get sendEnterAddressToContinue => 'Enter address to continue';
@@ -10008,14 +10017,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sendLedgerCouldNotPrepare =>
-      'Vizor could not prepare the transaction. Try again.';
+      'The test wallet could not prepare the transaction. Try again.';
 
   @override
   String get sendLedgerCouldNotSaveTitle => 'Could not save signed transaction';
 
   @override
   String get sendLedgerCouldNotVerifySaved =>
-      'Vizor could not verify the saved transaction. Do not sign or send it again.';
+      'The test wallet could not verify the saved transaction. Do not sign or send it again.';
 
   @override
   String get sendLedgerCreateNewTransaction => 'Create new transaction';
@@ -10026,11 +10035,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sendLedgerKeepOpenRetry =>
-      'Keep Vizor open and try again. No new Ledger approval needed.';
+      'Keep the test wallet open and try again. No new Ledger approval needed.';
 
   @override
   String get sendLedgerKeepOpenRetrySaving =>
-      'Keep Vizor open and retry saving. No new Ledger approval needed.';
+      'Keep the test wallet open and retry saving. No new Ledger approval needed.';
 
   @override
   String get sendLedgerRejectedOnDevice =>
@@ -10243,7 +10252,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sendPaymentRequestScanOriginalHint =>
-      'Scan the original QR code directly in Vizor.';
+      'Scan the original QR code directly in the test wallet.';
 
   @override
   String get sendPaymentRequestShowFullAddress => 'Show full recipient address';
@@ -10460,7 +10469,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sendScanMultipleRecipientsUnsupported =>
-      'Vizor doesn’t support payment requests with multiple recipients.';
+      'The test wallet doesn’t support payment requests with multiple recipients.';
 
   @override
   String get sendScanNotZcashAddress => 'This QR code isn\'t a Zcash address.';
@@ -10542,11 +10551,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sendStatusMobileDonationSupport =>
-      'Your support keeps Vizor going.';
+      'Your support keeps the test wallet going.';
 
   @override
   String get sendStatusMobileDonationThanks =>
-      'Thank you for\nsupporting Vizor';
+      'Thank you for\nsupporting the test wallet';
 
   @override
   String get sendStatusMobileNothingSent =>
@@ -10693,7 +10702,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String settingsBiometricTurnOffBody(String feature) {
-    return 'You will use your passcode to unlock Vizor. You can turn $feature back on in settings anytime.';
+    return 'You will use your passcode to unlock the test wallet. You can turn $feature back on in settings anytime.';
   }
 
   @override
@@ -10900,7 +10909,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsNearSwapPrivacyInfoChangesBody =>
-      'Swaps that send ZEC are paid from your Ironwood balance only. A swap can take a few minutes to prepare while Vizor checks its address\'s history.';
+      'Swaps that send ZEC are paid from your Ironwood balance only. A swap can take a few minutes to prepare while the test wallet checks its address\'s history.';
 
   @override
   String get settingsNearSwapPrivacyInfoChangesTitle => 'What changes';
@@ -10953,7 +10962,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsNearSwapPrivacyUnknown =>
-      'Vizor couldn\'t read your saved choice. Set it again to swap.';
+      'The test wallet couldn\'t read your saved choice. Set it again to swap.';
 
   @override
   String get settingsNewBadge => 'New';
@@ -11095,14 +11104,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsPrivateQueriesIosNote =>
-      'While on, migration confirmations are checked only when Vizor is open.';
+      'While on, migration confirmations are checked only when the test wallet is open.';
 
   @override
   String get settingsPrivateQueriesLabel => 'Private queries';
 
   @override
   String get settingsPrivateQueriesTurnOffBody =>
-      'Vizor will rebuild your transparent history publicly, allowing the server to learn all your addresses.';
+      'The test wallet will rebuild your transparent history publicly, allowing the server to learn all your addresses.';
 
   @override
   String get settingsPrivateQueriesTurnOffDisclosure =>
@@ -11115,7 +11124,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsProfilePictureCustom => 'Custom';
 
   @override
-  String get settingsRowAboutVizor => 'About Vizor';
+  String get settingsRowAboutVizor => 'About zeconnect test wallet';
 
   @override
   String get settingsRowAccountNameMobile => 'Account Name';
@@ -11133,7 +11142,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsRowConnectApp => 'Connect an app';
 
   @override
-  String get settingsRowLinkMobile => 'Link Vizor mobile';
+  String get settingsRowLinkMobile => 'Link the test wallet mobile';
 
   @override
   String get settingsRowMyGiftCards => 'My gift cards';
@@ -11239,7 +11248,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsSwapHistoryContinuing =>
-      'The check will keep going while Vizor is open.';
+      'The check will keep going while the test wallet is open.';
 
   @override
   String get settingsSwapHistoryDone => 'Check complete.';
@@ -11297,19 +11306,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsTorDescBootstrapFailed =>
-      'Vizor could not connect to Tor. Requests stay blocked until it connects or you turn Tor off.';
+      'The test wallet could not connect to Tor. Requests stay blocked until it connects or you turn Tor off.';
 
   @override
   String get settingsTorDescConnected =>
-      'Vizor uses Tor to protect your IP address. Links opened in other apps use those apps’ network settings.';
+      'The test wallet uses Tor to protect your IP address. Links opened in other apps use those apps’ network settings.';
 
   @override
   String get settingsTorDescConnectedIos =>
-      'Vizor uses Tor to protect your IP address. Ironwood private migration uses a direct connection while Vizor is closed. Links opened in other apps use those apps’ network settings.';
+      'The test wallet uses Tor to protect your IP address. Ironwood private migration uses a direct connection while the test wallet is closed. Links opened in other apps use those apps’ network settings.';
 
   @override
   String get settingsTorDescConnectedNoUpdates =>
-      'Vizor uses Tor to protect your IP address, but software updates are unavailable.';
+      'The test wallet uses Tor to protect your IP address, but software updates are unavailable.';
 
   @override
   String get settingsTorDescConnecting =>
@@ -11329,11 +11338,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsTorDescDisableNotSaved =>
-      'Requests now use a direct connection, but Vizor could not save the change. Tor turns back on the next time you open the app.';
+      'Requests now use a direct connection, but the test wallet could not save the change. Tor turns back on the next time you open the app.';
 
   @override
   String get settingsTorDescEnableNotSaved =>
-      'Vizor could not save the change, so Tor was not turned on. Requests keep using a direct connection.';
+      'The test wallet could not save the change, so Tor was not turned on. Requests keep using a direct connection.';
 
   @override
   String get settingsTorDescOff =>
@@ -11341,7 +11350,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsTorDescOffLinux =>
-      'Tor is off. Vizor requests, including software update checks, connect directly. Update pages and downloads open in another app.';
+      'Tor is off. The test wallet requests, including software update checks, connect directly. Update pages and downloads open in another app.';
 
   @override
   String get settingsTorDescOffMobile =>
@@ -11349,23 +11358,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsTorDescSwitchFailed =>
-      'Vizor could not switch to a direct connection. Try again.';
+      'The test wallet could not switch to a direct connection. Try again.';
 
   @override
   String get settingsTorDescSwitchFailedStillOn =>
-      'Vizor could not switch to a direct connection. Tor is still on and requests keep going through it.';
+      'The test wallet could not switch to a direct connection. Tor is still on and requests keep going through it.';
 
   @override
   String get settingsTorDescSwitching =>
-      'Vizor is switching network requests and software updates to a direct connection.';
+      'The test wallet is switching network requests and software updates to a direct connection.';
 
   @override
   String get settingsTorDescSwitchingLinux =>
-      'Vizor is switching its requests, including software update checks, to a direct connection.';
+      'The test wallet is switching its requests, including software update checks, to a direct connection.';
 
   @override
   String get settingsTorDescSwitchingMobile =>
-      'Vizor is switching network requests to a direct connection.';
+      'The test wallet is switching network requests to a direct connection.';
 
   @override
   String get settingsTorGeneralDescription =>
@@ -11373,7 +11382,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsTorGeneralIosSuffix =>
-      ' Ironwood private migration connects directly while Vizor is closed.';
+      ' Ironwood private migration connects directly while the test wallet is closed.';
 
   @override
   String get settingsTorRetryUpdates => 'Retry updates';
@@ -11427,7 +11436,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Couldn\'t check for incoming gift cards. Try again before uninstalling.';
 
   @override
-  String get settingsUninstallCloseApp => 'Close Vizor';
+  String get settingsUninstallCloseApp => 'Close wallet';
 
   @override
   String get settingsUninstallDeviceGeneric => 'this device';
@@ -11443,18 +11452,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsUninstallFinishGeneric =>
-      'To finish uninstallation, remove the Vizor app from this device.';
+      'To finish uninstallation, remove the test wallet app from this device.';
 
   @override
   String get settingsUninstallFinishMac =>
-      'To finish uninstallation, remove the Vizor app from Applications.';
+      'To finish uninstallation, remove the test wallet app from Applications.';
 
   @override
   String get settingsUninstallFinishWindows =>
-      'To finish uninstallation, uninstall Vizor from Windows settings.';
+      'To finish uninstallation, uninstall the test wallet from Windows settings.';
 
   @override
-  String get settingsUninstallPasswordSubtitle => 'To uninstall Vizor.';
+  String get settingsUninstallPasswordSubtitle =>
+      'To uninstall the test wallet.';
 
   @override
   String get settingsUninstallRemovingTitle => 'Removing data...';
@@ -11464,7 +11474,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Couldn\'t check for active swaps. Try again before uninstalling.';
 
   @override
-  String get settingsUninstallTitle => 'Uninstall Vizor';
+  String get settingsUninstallTitle => 'Uninstall app';
 
   @override
   String get settingsUninstallWipeFailed =>
@@ -11472,7 +11482,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String settingsUninstallWipeSubtitle(String device) {
-    return 'Vizor will delete wallet data and secure storage from $device. Unshared gift card links will be permanently lost.';
+    return 'The test wallet will delete wallet data and secure storage from $device. Unshared gift card links will be permanently lost.';
   }
 
   @override
@@ -11530,14 +11540,14 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get settingsUpdateStatusRestarting => 'Restarting Vizor.';
+  String get settingsUpdateStatusRestarting => 'Restarting the test wallet.';
 
   @override
   String get settingsUpdateStatusUnsupported =>
       'Updates are available in the installed Windows app.';
 
   @override
-  String get settingsUpdateStatusUpToDate => 'Vizor is up to date.';
+  String get settingsUpdateStatusUpToDate => 'The test wallet is up to date.';
 
   @override
   String get settingsUpdateUnavailable => 'Unavailable';
@@ -11550,7 +11560,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String settingsVersionFooterLabel(String version) {
-    return 'Vizor, version $version';
+    return 'zeconnect test wallet, version $version';
   }
 
   @override
@@ -11648,7 +11658,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsWinUpdateTorBlockedBody =>
-      'Vizor kept direct requests blocked. Retry updates in Settings, or turn off Tor and try the download again.';
+      'The test wallet kept direct requests blocked. Retry updates in Settings, or turn off Tor and try the download again.';
 
   @override
   String get settingsWinUpdateTorBlockedTitle =>
@@ -11656,14 +11666,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsWinUpdateTorChoiceBody =>
-      'Updating over Tor may take longer. Turning Tor off switches all Vizor network requests to a direct connection.';
+      'Updating over Tor may take longer. Turning Tor off switches all test wallet network requests to a direct connection.';
 
   @override
   String get settingsWinUpdateTorChoiceTitle => 'Use Tor for this update?';
 
   @override
   String get settingsWinUpdateTorOffFailedBody =>
-      'Tor remains on, so Vizor kept the update blocked. Try again, or turn off Tor in Settings before downloading.';
+      'Tor remains on, so the test wallet kept the update blocked. Try again, or turn off Tor in Settings before downloading.';
 
   @override
   String get settingsWinUpdateTorOffFailedTitle => 'Couldn\'t turn off Tor';
@@ -11689,7 +11699,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sharedPaymentImageUnreadable =>
-      'Vizor couldn\'t read the shared image.';
+      'The test wallet couldn\'t read the shared image.';
 
   @override
   String get sharedPaymentNoPayment =>
@@ -12005,7 +12015,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get swapActivityStepFindingPayoutDescription =>
-      'NEAR sent it to your one-time address. Vizor is finding it.';
+      'NEAR sent it to your one-time address. The test wallet is finding it.';
 
   @override
   String get swapActivityStepRecipientReceives => 'Recipient receives';
@@ -12428,19 +12438,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get swapLedgerMessageBackground =>
-      'Vizor is already finishing this transaction in the background.';
+      'The test wallet is already finishing this transaction in the background.';
 
   @override
   String get swapLedgerMessageExpired =>
-      'The transaction expired before it was sent. Vizor still needs to release its reserved funds.';
+      'The transaction expired before it was sent. The test wallet still needs to release its reserved funds.';
 
   @override
   String get swapLedgerMessageSentNotSaved =>
-      'The transaction was sent, but Vizor could not finish saving it.';
+      'The transaction was sent, but the test wallet could not finish saving it.';
 
   @override
   String get swapLedgerMessageUncertain =>
-      'Vizor could not confirm whether the transaction was sent, and still needs to save its status.';
+      'The test wallet could not confirm whether the transaction was sent, and still needs to save its status.';
 
   @override
   String get swapLedgerRetryCleanup => 'Retry cleanup';
@@ -12476,7 +12486,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get swapNoticeBroadcastNotStored =>
-      'The transaction reached the network, but Vizor could not store it locally. Do not try again until sync or an explorer confirms the latest status.';
+      'The transaction reached the network, but the test wallet could not store it locally. Do not try again until sync or an explorer confirms the latest status.';
 
   @override
   String get swapNoticeBroadcastPartial =>
@@ -12522,7 +12532,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get swapNoticeNearSwapPrivacyUnknown =>
-      'Vizor couldn\'t read Enhance swap privacy. Set it again in Settings.';
+      'The test wallet couldn\'t read Enhance swap privacy. Set it again in Settings.';
 
   @override
   String get swapNoticeNoConfidentialQuoteForAmount =>
@@ -12571,7 +12581,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get swapNoticeStartNotFinished =>
-      'Vizor couldn\'t confirm this swap started. Check whether you already sent its deposit before starting another.';
+      'The test wallet couldn\'t confirm this swap started. Check whether you already sent its deposit before starting another.';
 
   @override
   String get swapNoticeStatusPage => 'NEAR Intents status page';
@@ -12591,7 +12601,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get swapOneTimeAddressPreparingExplanation =>
-      'Vizor is checking this address\'s history before using it. This can take a few minutes.';
+      'The test wallet is checking this address\'s history before using it. This can take a few minutes.';
 
   @override
   String get swapOneTimeAddressPreparingSemantics =>
@@ -12637,7 +12647,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get swapPayoutUpdateRequired =>
-      'Update Vizor to keep checking this swap\'s payout. Your funds are safe.';
+      'Update the test wallet to keep checking this swap\'s payout. Your funds are safe.';
 
   @override
   String get swapPoweredByLabel => 'Powered by';
@@ -12658,11 +12668,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get swapRecoveryUpdateRequired =>
-      'Update Vizor to keep using private swaps.';
+      'Update the test wallet to keep using private swaps.';
 
   @override
   String get swapRefundUpdateRequired =>
-      'Update Vizor to keep checking this swap\'s refund. Your funds are safe.';
+      'Update the test wallet to keep checking this swap\'s refund. Your funds are safe.';
 
   @override
   String get swapReviewBackPay => 'Pay';
@@ -12996,11 +13006,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get syncTransparentWarning => 'Transparent payments may be missing.';
 
   @override
-  String get syncVizorSynced => 'Vizor is synced';
+  String get syncVizorSynced => 'Wallet is synced';
 
   @override
   String get transparentLedgerNeedsNewerBuild =>
-      'This wallet needs a newer version of Vizor to use its transparent funds.';
+      'This wallet needs a newer version of the test wallet to use its transparent funds.';
 
   @override
   String get transparentRecoveryIncomplete =>
@@ -13012,7 +13022,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get txFeeInfoDescription =>
-      'The network fee is set by the Zcash protocol (ZIP 317) based on the transaction size. Vizor adds no extra fee.';
+      'The network fee is set by the Zcash protocol (ZIP 317) based on the transaction size. The test wallet adds no extra fee.';
 
   @override
   String get txFeeInfoTitle => 'Tx fee';
@@ -13152,7 +13162,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get votingConfigMobileIntro =>
-      'Choose where Vizor gets authenticated voting rounds.';
+      'Choose where the test wallet gets authenticated voting rounds.';
 
   @override
   String get votingConfigMobileSave => 'Save source';
@@ -13546,7 +13556,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get votingLedgerApprovalNotice =>
-      'Approving on Ledger authorizes this voting delegation. Review the memo below in Vizor before continuing; the device may not display this memo verbatim.';
+      'Approving on Ledger authorizes this voting delegation. Review the memo below in the test wallet before continuing; the device may not display this memo verbatim.';
 
   @override
   String get votingLedgerConfirmOpenBody =>
@@ -13560,7 +13570,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get votingLedgerPleaseWait =>
-      'Please wait while Vizor prepares your request.';
+      'Please wait while the test wallet prepares your request.';
 
   @override
   String get votingLedgerPreparing => 'Preparing voting delegation';
@@ -13924,7 +13934,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get votingSignedOnlyBody =>
-      'Vizor can submit now using only signatures already scanned from Keystone.';
+      'The test wallet can submit now using only signatures already scanned from Keystone.';
 
   @override
   String get votingSignedOnlyTitle => 'Use signed bundles only?';
@@ -13971,7 +13981,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get votingStatusBodyLedger =>
-      'Keep Vizor open. Follow the instructions below for each voting bundle.';
+      'Keep the test wallet open. Follow the instructions below for each voting bundle.';
 
   @override
   String get votingStatusClosed => 'Closed';
@@ -14135,7 +14145,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get walletLinkDeselectAll => 'Deselect all';
 
   @override
-  String get walletLinkDesktopConfirmSubtitle => 'To link Vizor Mobile.';
+  String get walletLinkDesktopConfirmSubtitle =>
+      'To link the test wallet Mobile.';
 
   @override
   String get walletLinkDesktopEncryptedNotice =>
@@ -14191,11 +14202,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get walletLinkDesktopInitialBody =>
-      'Connect this wallet to your Vizor mobile app by scanning a one-time QR code.';
+      'Connect this wallet to your test wallet mobile app by scanning a one-time QR code.';
 
   @override
   String get walletLinkDesktopLinkedBody =>
-      'Vizor Mobile was linked to this wallet.';
+      'The test wallet Mobile was linked to this wallet.';
 
   @override
   String walletLinkDesktopLinkedCounts(int accountCount, int contactCount) {
@@ -14215,7 +14226,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get walletLinkDesktopLinkedTitle => 'Vizor Mobile linked successfully';
+  String get walletLinkDesktopLinkedTitle =>
+      'The test wallet Mobile linked successfully';
 
   @override
   String get walletLinkDesktopReadyToScan => '1/1 Ready to scan...';
@@ -14225,16 +14237,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get walletLinkDesktopScanBody =>
-      'Open Vizor on your phone → Add a wallet → Link Vizor Desktop';
+      'Open the test wallet on your phone → Add a wallet → Link the test wallet Desktop';
 
   @override
-  String get walletLinkDesktopScanTitle => 'Scan with Vizor mobile';
+  String get walletLinkDesktopScanTitle => 'Scan with the test wallet mobile';
 
   @override
   String get walletLinkDesktopStartLinking => 'Start linking';
 
   @override
-  String get walletLinkDesktopTitle => 'Link Vizor Mobile';
+  String get walletLinkDesktopTitle => 'Link test wallet mobile';
 
   @override
   String get walletLinkDesktopUnavailableTitle => 'Link unavailable';
@@ -14255,7 +14267,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get walletLinkErrorInvalidBody =>
-      'The code you scanned isn\'t a Vizor desktop link. On your computer, open Settings → Link Vizor Mobile.';
+      'The code you scanned isn\'t a test wallet desktop link. On your computer, open Settings → Link test wallet mobile.';
 
   @override
   String get walletLinkErrorInvalidTitle => 'Invalid QR code';
@@ -14311,7 +14323,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get walletLinkReadingLink => 'Reading link...';
 
   @override
-  String get walletLinkScanCaption => 'Scan the Vizor desktop QR';
+  String get walletLinkScanCaption => 'Scan the test wallet desktop QR';
 
   @override
   String get walletLinkScanSubtitleDesktop => 'Scan the code on your desktop';
@@ -14320,7 +14332,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get walletLinkSelectAll => 'Select all';
 
   @override
-  String get walletLinkStepOpenSettings => 'Go to Settings → Link Vizor Mobile';
+  String get walletLinkStepOpenSettings =>
+      'Go to Settings → Link test wallet mobile';
 
   @override
   String get walletLinkStepScanQr =>
@@ -14328,7 +14341,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get walletLinkStepUnlockDesktop =>
-      'Open & unlock your Vizor desktop app';
+      'Open & unlock your test wallet desktop app';
 
   @override
   String get walletMutationBusy =>
@@ -14339,14 +14352,15 @@ class AppLocalizationsEn extends AppLocalizations {
       'Couldn\'t verify device ownership. Please try again.';
 
   @override
-  String get walletResetDeviceAuthReason => 'Confirm reset Vizor';
+  String get walletResetDeviceAuthReason => 'Confirm reset the test wallet';
 
   @override
   String get walletResetDeviceAuthRequired =>
-      'Device authentication is required to reset Vizor.';
+      'Device authentication is required to reset the test wallet.';
 
   @override
-  String get walletResetFailed => 'Couldn\'t reset Vizor. Please try again.';
+  String get walletResetFailed =>
+      'Couldn\'t reset the test wallet. Please try again.';
 
   @override
   String get walletResetGiftCardInFlight =>
@@ -14366,7 +14380,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String zeconnectAppNameClaim(String app) {
-    return '“$app” is the name the app gave itself. Vizor has not checked it.';
+    return '“$app” is the name the app gave itself. The test wallet has not checked it.';
   }
 
   @override
@@ -14379,7 +14393,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get zeconnectEndedByWallet =>
-      'Vizor disconnected the app, so nothing was paid.';
+      'The test wallet disconnected the app, so nothing was paid.';
 
   @override
   String get zeconnectEndedTitle => 'Connection ended';
@@ -14392,25 +14406,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get zeconnectMemoToPayee => 'Memo sent to the payee';
 
   @override
-  String get zeconnectMemoUnshown => 'It carries a memo Vizor cannot show.';
+  String get zeconnectMemoUnshown =>
+      'It carries a memo the test wallet cannot show.';
 
   @override
   String get zeconnectMessageToPayer => 'Message to you from the app';
 
   @override
   String get zeconnectMessageUnshown =>
-      'It carries a message Vizor cannot show.';
+      'It carries a message the test wallet cannot show.';
 
   @override
   String get zeconnectNoAccount => 'No account is set for this app.';
 
   @override
   String get zeconnectRecordsUnreadable =>
-      'Vizor could not read what it did with this request, so nothing was sent. Unlock Vizor and open the request again.';
+      'The test wallet could not read what it did with this request, so nothing was sent. Unlock the test wallet and open the request again.';
 
   @override
   String get zeconnectRegtestSaplingOnly =>
-      'A regtest Vizor pays testnet Sapling addresses only.';
+      'A regtest the test wallet pays testnet Sapling addresses only.';
 
   @override
   String get zeconnectRequestAnswered => 'This request was already answered.';
@@ -14427,16 +14442,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get zeconnectRequestMayBePaid =>
-      'Vizor already started to pay this request. Check Activity before you pay it another way.';
+      'The test wallet already started to pay this request. Check Activity before you pay it another way.';
 
   @override
   String zeconnectRequestNotRecorded(String error) {
-    return 'Vizor could not record the request: $error';
+    return 'The test wallet could not record the request: $error';
   }
 
   @override
   String zeconnectRequestUnreadable(String error) {
-    return 'Vizor cannot read this request: $error';
+    return 'The test wallet cannot read this request: $error';
   }
 
   @override
@@ -14453,7 +14468,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String zeconnectStoppedWhileSending(String error) {
-    return 'Vizor stopped while sending: $error';
+    return 'The test wallet stopped while sending: $error';
   }
 
   @override
@@ -14463,7 +14478,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get zeconnectTransactionNotBuilt =>
-      'Vizor did not build the transaction.';
+      'The test wallet did not build the transaction.';
 
   @override
   String get zeconnectUnavailableBuild =>

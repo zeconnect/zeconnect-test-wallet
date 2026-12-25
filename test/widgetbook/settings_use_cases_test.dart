@@ -243,7 +243,7 @@ void main() {
     );
 
     _expectNoCrash(errors);
-    expect(find.text('Uninstall Vizor'), findsWidgets);
+    expect(find.text('Uninstall app'), findsWidgets);
     expect(find.text('This cannot be undone.'), findsOneWidget);
   });
 
@@ -271,7 +271,7 @@ void main() {
     );
 
     _expectNoCrash(errors);
-    expect(find.text('Link Vizor Mobile'), findsOneWidget);
+    expect(find.text('Link test wallet mobile'), findsOneWidget);
     expect(find.text('Start linking'), findsOneWidget);
   });
 
@@ -285,7 +285,7 @@ void main() {
 
     _expectNoCrash(errors);
     expect(find.text('Confirm access'), findsOneWidget);
-    expect(find.text('To link Vizor Mobile.'), findsOneWidget);
+    expect(find.text('To link the test wallet Mobile.'), findsOneWidget);
   });
 
   testWidgets('settings wallet link QR use case renders the timer', (
@@ -297,9 +297,11 @@ void main() {
     );
 
     _expectNoCrash(errors);
-    expect(find.text('Scan with Vizor mobile'), findsOneWidget);
+    expect(find.text('Scan with the test wallet mobile'), findsOneWidget);
     expect(
-      find.text('Open Vizor on your phone → Add a wallet → Link Vizor Desktop'),
+      find.text(
+        'Open the test wallet on your phone → Add a wallet → Link the test wallet Desktop',
+      ),
       findsOneWidget,
     );
     expect(find.text('Expires in 0:59'), findsOneWidget);
@@ -314,7 +316,10 @@ void main() {
     );
 
     _expectNoCrash(errors);
-    expect(find.text('Vizor Mobile linked successfully'), findsOneWidget);
+    expect(
+      find.text('The test wallet Mobile linked successfully'),
+      findsOneWidget,
+    );
     expect(
       find.text('6 accounts and 20 contacts were imported on mobile.'),
       findsOneWidget,

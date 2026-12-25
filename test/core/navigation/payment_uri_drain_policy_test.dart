@@ -378,7 +378,7 @@ void main() {
     test('the unavailable notice states the recovery, not the cause', () {
       expect(
         PaymentUriNotice.unavailable.text(testL10n),
-        "Vizor couldn't open this request link. "
+        "The test wallet couldn't open this request link. "
         'Open it again once your wallet has loaded.',
       );
     });

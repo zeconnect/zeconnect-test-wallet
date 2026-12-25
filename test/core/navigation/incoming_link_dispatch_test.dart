@@ -61,7 +61,7 @@ void main() {
     });
 
     test('host-like text after the scheme is still a payment request', () {
-      // `zcash://link.vizor.cash/...` parses with a *host* equal to the Gift
+      // `zcash://zeconnect-test-wallet.invalid/...` parses with a *host* equal to the Gift
       // Card origin's host. Only the scheme separates it, so this pins that
       // the host test cannot swallow a `zcash:` link.
       for (final raw in [
@@ -118,30 +118,49 @@ void main() {
     const offer =
         'zeconnect1:AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyAhIiMkJSYnKCkqKywtLi8wMTIzNDU2Nzg5Ojs8PT4_QEFCQ0RFRkdISUpLTE1OT1BRUlNUVVZXWFlaW1xdXl9gYWJjZGVmZ2hpamtsbW5v';
 
-    test('on the Vizor origin at /zeconnect/pair, goes to the zeconnect lane whole', () {
-      final link = 'https://$host/zeconnect/pair#$offer';
-      final target = classifyIncomingLink(link);
-      expect(target, isA<IncomingZeconnectPairLink>());
-      expect((target as IncomingZeconnectPairLink).raw, link);
-      expect(VizorDeepLink.zeconnectLinkPrefix, 'https://$host/zeconnect/pair');
-    });
+    test(
+      'on the Vizor origin at /zeconnect/pair, goes to the zeconnect lane whole',
+      () {
+        final link = 'https://$host/zeconnect/pair#$offer';
+        final target = classifyIncomingLink(link);
+        expect(target, isA<IncomingZeconnectPairLink>());
+        expect((target as IncomingZeconnectPairLink).raw, link);
+        expect(
+          VizorDeepLink.zeconnectLinkPrefix,
+          'https://$host/zeconnect/pair',
+        );
+      },
+    );
 
-    test('another path on the origin stays unknown; another host is not the lane', () {
-      for (final link in [
-        'https://$host/zeconnect/pair/x#$offer',
-        'https://$host/zeconnect#$offer',
-        'https://$host:8443/zeconnect/pair#$offer',
-        'https://example.com/zeconnect/pair#$offer',
-        'http://$host/zeconnect/pair#$offer',
-        offer,
-      ]) {
-        expect(classifyIncomingLink(link), isNot(isA<IncomingZeconnectPairLink>()), reason: link);
-      }
-      expect(classifyIncomingLink('https://$host/zeconnect/pair/x#$offer'), isA<IncomingLinkUnknown>());
-    });
+    test(
+      'another path on the origin stays unknown; another host is not the lane',
+      () {
+        for (final link in [
+          'https://$host/zeconnect/pair/x#$offer',
+          'https://$host/zeconnect#$offer',
+          'https://$host:8443/zeconnect/pair#$offer',
+          'https://example.com/zeconnect/pair#$offer',
+          'http://$host/zeconnect/pair#$offer',
+          offer,
+        ]) {
+          expect(
+            classifyIncomingLink(link),
+            isNot(isA<IncomingZeconnectPairLink>()),
+            reason: link,
+          );
+        }
+        expect(
+          classifyIncomingLink('https://$host/zeconnect/pair/x#$offer'),
+          isA<IncomingLinkUnknown>(),
+        );
+      },
+    );
 
     test('a gift card link is still a gift card', () {
-      expect(classifyIncomingLink('https://$host/payment-links/open#v1=abcdef'), isA<IncomingGiftCardLink>());
+      expect(
+        classifyIncomingLink('https://$host/payment-links/open#v1=abcdef'),
+        isA<IncomingGiftCardLink>(),
+      );
     });
   });
 }

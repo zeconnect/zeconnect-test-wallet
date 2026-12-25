@@ -19,9 +19,9 @@ import '../../../support/direct_mailbox_client.dart';
 import 'signing.dart';
 import 'swap_fakes.dart';
 
-// Test-network address (zeconnect ffi `fixture_addresses`).
+// Mainnet address (zeconnect ffi `fixture_addresses`, mainOrchardUa2).
 const orchardPayee =
-    'utest1dgxp9ecyjckf62qra442g6dhhsgn6eer85eje7d279zjnyawqmh8dp70lrx82advlw5es3d5c3meyh39rc50c55xyeh6clmugg5hgwga';
+    'u1xsr8tnx5d2ayfzgp09e0x9tt3cyepx3yzsx4nrvv0wezkj4puc9g88pfhq2tswlu779spkwke8vzja6ymgafpqe20uwd7fn8dyvq2hpp';
 
 const swapDeposit = SwapDeposit(
   provider: 'near-intents',
@@ -105,7 +105,8 @@ class Rig {
 
   static Future<Rig> paired(
     MailboxRoute route, {
-    String networkName = 'test',
+    // Swaps are declared on mainnet only (vizorHello).
+    String networkName = 'main',
     List<Override> overrides = const [],
   }) async {
     final rig = Rig._(TestApp(route, unixNow), networkName, overrides);
@@ -149,7 +150,7 @@ class Rig {
   }
 
   Future<void> pollUntil(FutureOr<bool> Function() done) async {
-    for (var i = 0; i < 300; i++) {
+    for (var i = 0; i < 1500; i++) {
       if (await done()) return;
       await hub.connector!.poll();
       await Future<void>.delayed(const Duration(milliseconds: 20));

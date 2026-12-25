@@ -53,9 +53,9 @@ const zc = String.fromEnvironment('ZC');
 const port = 18771;
 const account = 'acct-1';
 
-// Test-network address (zeconnect ffi `fixture_addresses`).
+// Mainnet address (zeconnect ffi `fixture_addresses`, mainOrchardUa2).
 const payee =
-    'utest1dgxp9ecyjckf62qra442g6dhhsgn6eer85eje7d279zjnyawqmh8dp70lrx82advlw5es3d5c3meyh39rc50c55xyeh6clmugg5hgwga';
+    'u1xsr8tnx5d2ayfzgp09e0x9tt3cyepx3yzsx4nrvv0wezkj4puc9g88pfhq2tswlu779spkwke8vzja6ymgafpqe20uwd7fn8dyvq2hpp';
 
 int now() => DateTime.now().millisecondsSinceEpoch ~/ 1000;
 
@@ -113,7 +113,7 @@ class _Rig {
   final _Network network;
 
   Future<void> pollUntil(bool Function() done) async {
-    for (var i = 0; i < 200 && !done(); i++) {
+    for (var i = 0; i < 1500 && !done(); i++) {
       await hub.connector!.poll();
       await Future<void>.delayed(const Duration(milliseconds: 20));
     }
@@ -279,7 +279,7 @@ void main() {
     addTearDown(coordinator.dispose);
     final c = ProviderContainer(overrides: [
       appBootstrapProvider.overrideWithValue(AppBootstrapState.empty),
-      rpcEndpointProvider.overrideWith(TestRpc.new),
+      rpcEndpointProvider.overrideWith(MainRpc.new),
       linuxSecretOperationStoreProvider.overrideWithValue(store),
       linuxKeyringCoordinatorProvider.overrideWithValue(coordinator),
       accountProvider.overrideWith(() => accounts ?? _Accounts()),

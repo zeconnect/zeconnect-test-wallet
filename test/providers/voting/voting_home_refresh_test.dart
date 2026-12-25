@@ -532,24 +532,20 @@ void main() {
     },
   );
   test(
-    'testnet stage probes its own endpoint and reuses its revision',
+    'testnet asks no discovery server and lists rounds from the config source',
     () async {
       setup([roundId], stage: true);
       final refresh = container.read(votingHomeRefreshProvider);
       await refresh.refresh();
       await refresh.refresh();
-      expect(discovery.scopes, [
-        VotingDiscoveryScope.stage,
-        VotingDiscoveryScope.stage,
-      ]);
-      expect(discovery.endpoints.toSet(), {Uri.parse(votingDiscoveryStageUrl)});
-      expect(api.calls, 1);
+      expect(discovery.scopes, isEmpty);
+      expect(discovery.endpoints, isEmpty);
       final cache = container.read(votingHomeCacheProvider.notifier);
       expect(
         cache
             .list(votingHomeListKey('test', kStageStaticVotingConfigSource))
             ?.discoveryRevision,
-        discovery.revision,
+        null,
       );
       expect(
         cache.list(
@@ -561,7 +557,7 @@ void main() {
   );
 
   test(
-    'network and source switch during prod request only applies stage result',
+    'network and source switch during prod request drops the prod result',
     () async {
       setup([roundId], prod: true);
       discovery.gate = Completer<void>();
@@ -577,10 +573,7 @@ void main() {
       final second = refresh.refresh();
       discovery.gate!.complete();
       await Future.wait([first, second]);
-      expect(discovery.scopes, [
-        VotingDiscoveryScope.prod,
-        VotingDiscoveryScope.stage,
-      ]);
+      expect(discovery.scopes, [VotingDiscoveryScope.prod]);
       expect(api.calls, 1);
       expect(
         container
@@ -617,7 +610,7 @@ void main() {
       );
       expect(
         votingDiscoveryScopeForSource('test', kStageStaticVotingConfigMirror),
-        VotingDiscoveryScope.stage,
+        null,
       );
     },
   );

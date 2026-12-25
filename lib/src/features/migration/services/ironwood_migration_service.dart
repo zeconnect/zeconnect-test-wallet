@@ -2436,7 +2436,7 @@ class IronwoodMigrationService {
         }
         throw StateError(
           '$_credentialRecoveryRequiredError '
-          'Vizor will only continue transactions preserved in the verified '
+          'The test wallet will only continue transactions preserved in the verified '
           'native migration outbox.',
         );
       }

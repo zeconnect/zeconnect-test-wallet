@@ -61,7 +61,7 @@ String _describe(AppLocalizations l10n, Object? e) => switch (e) {
   null => '',
   ZeconnectUnavailable() => zeconnectUnavailableText(l10n, e),
   StateError() when e.message.contains('already active') =>
-    'Vizor is already connecting to or connected with an app. '
+    'The test wallet is already connecting to or connected with an app. '
         'Disconnect it first.',
   ConnectErrorExceptionExpired() => 'That code has expired. Ask the app for a new one.',
   ConcurrentOffers() =>
@@ -385,7 +385,7 @@ class _ZeconnectScreenState extends ConsumerState<ZeconnectScreen> {
       if (!returned) {
         // The app never learns of the approval: the session is dropped.
         await hub.disconnect();
-        if (mounted) setState(() => _error = 'Could not return to the app, so Vizor disconnected it.');
+        if (mounted) setState(() => _error = 'Could not return to the app, so the test wallet disconnected it.');
       } else if (mounted) {
         // The person is back in the app. Vizor waits at its home, where the
         // app's next request opens its review.
@@ -520,14 +520,14 @@ class _ZeconnectScreenState extends ConsumerState<ZeconnectScreen> {
         return [
           _note(
             context,
-            'Connect ${c.app?.appName ?? 'this app'} to Vizor?',
+            'Connect ${c.app?.appName ?? 'this app'} to the test wallet?',
             align: TextAlign.center,
           ),
           const SizedBox(height: AppSpacing.s),
           _note(
             context,
             'Opened from ${_openedFrom(c) ?? 'an app on this phone'}. Approve only if you just '
-            'tapped Connect there. It can then ask Vizor for payments; you approve each one. $_kCanCheck',
+            'tapped Connect there. It can then ask the test wallet for payments; you approve each one. $_kCanCheck',
             align: TextAlign.center,
           ),
           const SizedBox(height: AppSpacing.md),
@@ -917,7 +917,7 @@ class _ZeconnectReviewScreenState extends ConsumerState<ZeconnectReviewScreen>
   Future<void> _notBuilt() async {
     setState(() => _sending = true);
     await _give(
-      notBuilt(_cannot ?? 'Vizor cannot pay this request.'),
+      notBuilt(_cannot ?? 'The test wallet cannot pay this request.'),
       (a) => _hub.answer(widget.request.requestId, a),
     );
   }
@@ -1004,7 +1004,7 @@ class _ZeconnectReviewScreenState extends ConsumerState<ZeconnectReviewScreen>
                 )
               else
                 ReviewNote(
-                  'Vizor cannot pay this request: $_cannot',
+                  'The test wallet cannot pay this request: $_cannot',
                   textKey: const Key('zeconnect_cannot'),
                 ),
               _ReviewActions(
@@ -1336,7 +1336,7 @@ class _ZeconnectSwapReviewScreenState
   Future<void> _notBuilt() async {
     setState(() => _sending = true);
     await _give(
-      notBuilt(_cannot ?? 'Vizor cannot pay this swap.'),
+      notBuilt(_cannot ?? 'The test wallet cannot pay this swap.'),
       (a) => _hub.answerSwap(widget.request.requestId, a),
     );
   }
@@ -1475,7 +1475,7 @@ class _ZeconnectSwapReviewScreenState
                 ),
               ] else
                 ReviewNote(
-                  'Vizor cannot pay this swap: $_cannot',
+                  'The test wallet cannot pay this swap: $_cannot',
                   textKey: const Key('zeconnect_swap_cannot'),
                 ),
               _ReviewActions(
