@@ -64,6 +64,12 @@ require(
 }
 val vizorDeeplinkHost = vizorDeeplinkUri.host.lowercase()
 
+// The zeconnect PAIR intent filter exists only where Dart builds the feature.
+val vizorZeconnectValue = dartDefines["VIZOR_ZECONNECT"] ?: "false"
+require(vizorZeconnectValue == "true" || vizorZeconnectValue == "false") {
+    "VIZOR_ZECONNECT must be true or false."
+}
+
 val allowUnsignedAndroidRelease =
     System.getenv("ANDROID_ALLOW_UNSIGNED_RELEASE") == "true"
 val hasAndroidReleaseSigning = listOf(
@@ -144,6 +150,7 @@ android {
         versionName = flutter.versionName
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         manifestPlaceholders["vizorDeeplinkHost"] = vizorDeeplinkHost
+        manifestPlaceholders["zeconnectHandoffEnabled"] = vizorZeconnectValue
         buildConfigField("String", "VIZOR_DEEPLINK_HOST", "\"$vizorDeeplinkHost\"")
     }
 

@@ -28,6 +28,7 @@ environment:
 # the latest version available on pub.dev. To see which dependencies have newer
 # versions available, run `flutter pub outdated`.
 dependencies:
+  http: ^1.6.0
   flutter:
     sdk: flutter
   flutter_localizations:
@@ -41,6 +42,17 @@ dependencies:
   cupertino_icons: ^1.0.8
   rust_lib_zcash_wallet:
     path: rust_builder
+  # App-to-wallet connect (zeconnect, docs/CONNECT.md there): the wallet
+  # side of a pairing with another app. A Flutter plugin that takes its
+  # native library from ZECONNECT_NATIVE_DIR; tool/zeconnect-native.sh builds
+  # it from a checkout of the same commit. Screens under
+  # lib/src/features/zeconnect/.
+  zeconnect_wallet:
+    git:
+      url: https://github.com/zeconnect/zeconnect.git
+      ref: 786b260347ee1661226ba3e0b417ffdf5402cb22
+      path: dart/zeconnect_wallet
+
   flutter_rust_bridge: 2.11.1
   flutter_riverpod: ^3.4.3
   go_router: ^17.1.0

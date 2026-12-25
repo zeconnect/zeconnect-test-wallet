@@ -94,6 +94,7 @@ import 'route_owned_redirect.dart';
 import 'payload_page_key.dart';
 import 'mobile_page.dart';
 import 'mobile_shield_page.dart';
+import '../../features/zeconnect/zeconnect_screen.dart';
 
 /// The mobile route tree: the shared entry/onboarding routes, a
 /// stateful tab shell (home / swap / activity / settings), and
@@ -218,6 +219,11 @@ List<RouteBase> _walletRoutes() {
           isLastAccount: state.extra == true,
         ),
       ),
+    ),
+    GoRoute(
+      path: '/connect-app',
+      pageBuilder: (context, state) =>
+          _mobilePage(key: state.pageKey, child: const ZeconnectScreen()),
     ),
     GoRoute(
       path: '/settings/seed-phrase',

@@ -224,6 +224,40 @@ void main() {
     },
   );
 
+  for (final stops in [true, false]) {
+    test(
+      'a swap deposit asks its caller again once the key is read: ${stops ? 'stopped' : 'sent'}',
+      () async {
+        var maySign = true;
+        final asked = <bool>[];
+        final sender =
+            container.read(swapDepositSenderProvider)
+                as StoppableSwapDepositSender;
+        final send = sender.sendZecDeposit(
+          accountUuid: _accountUuid,
+          quote: _quote(),
+          maySign: () async {
+            asked.add(maySign);
+            return maySign;
+          },
+        );
+        final ended = stops
+            ? expectLater(send, throwsA(isA<SwapDepositNotSigned>()))
+            : expectLater(send, completes);
+        await accounts.started.future.timeout(const Duration(seconds: 3));
+        // Asked once so far, before the key read.
+        expect(asked, [true]);
+        maySign = !stops;
+        accounts.release();
+        await ended;
+        expect(asked, [true, !stops]);
+        expect(rust.executeCalls, stops ? 0 : 1);
+        expect(rust.discardCalls, stops ? 1 : 0);
+        expect(accounts.bytes, everyElement(0));
+      },
+    );
+  }
+
   for (final interruption in [
     'lock and unlock',
     'account removal',

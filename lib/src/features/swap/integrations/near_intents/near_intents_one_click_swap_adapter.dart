@@ -1018,6 +1018,7 @@ class NearIntentsOneClickSwapAdapter
       symbol: token.symbol,
       blockchain: token.blockchain,
       decimals: token.decimals,
+      contractAddress: token.contractAddress,
     );
   }
 

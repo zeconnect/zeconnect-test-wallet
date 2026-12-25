@@ -45,6 +45,12 @@ class MainActivity : FlutterFragmentActivity() {
      */
     private var launchIncomingUriDigest: String? = null
 
+    private var zeconnectPairHandler: ZeconnectPairHandler? = null
+
+    /** Whether this activity record is a restore, whose creating intent was
+     *  already handled before the process died. */
+    private var restored = false
+
     private val sharedPaymentHandler = SharedPaymentHandler()
 
     /**
@@ -65,6 +71,7 @@ class MainActivity : FlutterFragmentActivity() {
         }
         launchIncomingUriDigest =
             savedInstanceState?.getString(KEY_LAUNCH_INCOMING_URI_DIGEST)
+        restored = savedInstanceState != null
         // Links captured but not yet handed to Dart when the activity was
         // saved. A link is recorded as consumed at capture, so without this the
         // restore would recognise the creating intent as already delivered and
@@ -271,6 +278,12 @@ class MainActivity : FlutterFragmentActivity() {
                 }
             }
         }
+        // A zeconnect PAIR intent that cold-starts Vizor. A restore hands back
+        // the creating intent, whose offer was already delivered, so it is
+        // taken only on a fresh start.
+        zeconnectPairHandler = ZeconnectPairHandler(flutterEngine.dartExecutor.binaryMessenger, this)
+        if (!restored) zeconnectPairHandler?.capture(intent)
+
         sharedPaymentHandler.attach(flutterEngine.dartExecutor.binaryMessenger, this)
         // A link or share that cold-starts Vizor arrives as the launch intent,
         // which a task restore hands back again; see captureIncomingIntent.
@@ -341,6 +354,7 @@ class MainActivity : FlutterFragmentActivity() {
         // is already running is delivered here instead of through a fresh
         // launch intent.
         setIntent(intent)
+        if (zeconnectPairHandler?.capture(intent) == true) return
         // Not checked against the replay guard: tapping the same link again
         // is a deliberate user action and must be delivered again. It is still
         // recorded as consumed; setIntent() only rewrites this process's copy,

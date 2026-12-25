@@ -11130,6 +11130,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsRowChangePassword => 'Change password';
 
   @override
+  String get settingsRowConnectApp => 'Connect an app';
+
+  @override
   String get settingsRowLinkMobile => 'Link Vizor mobile';
 
   @override
@@ -14360,4 +14363,122 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get windowsUpdateTorRouteUnavailable =>
       'The software updater is not connected to Tor. Retry updates in Settings, or turn off Tor and try again.';
+
+  @override
+  String zeconnectAppNameClaim(String app) {
+    return '“$app” is the name the app gave itself. Vizor has not checked it.';
+  }
+
+  @override
+  String get zeconnectAppNotTold =>
+      'The connection to the app has ended, so the app could not be told.';
+
+  @override
+  String get zeconnectEndedByApp =>
+      'The app ended the connection, so nothing was paid.';
+
+  @override
+  String get zeconnectEndedByWallet =>
+      'Vizor disconnected the app, so nothing was paid.';
+
+  @override
+  String get zeconnectEndedTitle => 'Connection ended';
+
+  @override
+  String get zeconnectHardwareWalletUnsupported =>
+      'Requests from apps cannot be signed on a hardware wallet yet.';
+
+  @override
+  String get zeconnectMemoToPayee => 'Memo sent to the payee';
+
+  @override
+  String get zeconnectMemoUnshown => 'It carries a memo Vizor cannot show.';
+
+  @override
+  String get zeconnectMessageToPayer => 'Message to you from the app';
+
+  @override
+  String get zeconnectMessageUnshown =>
+      'It carries a message Vizor cannot show.';
+
+  @override
+  String get zeconnectNoAccount => 'No account is set for this app.';
+
+  @override
+  String get zeconnectRecordsUnreadable =>
+      'Vizor could not read what it did with this request, so nothing was sent. Unlock Vizor and open the request again.';
+
+  @override
+  String get zeconnectRegtestSaplingOnly =>
+      'A regtest Vizor pays testnet Sapling addresses only.';
+
+  @override
+  String get zeconnectRequestAnswered => 'This request was already answered.';
+
+  @override
+  String get zeconnectRequestClosedTitle => 'Request closed';
+
+  @override
+  String get zeconnectRequestExpired =>
+      'This request expired before you approved it, so nothing was paid.';
+
+  @override
+  String get zeconnectRequestExpiredTitle => 'Request expired';
+
+  @override
+  String get zeconnectRequestMayBePaid =>
+      'Vizor already started to pay this request. Check Activity before you pay it another way.';
+
+  @override
+  String zeconnectRequestNotRecorded(String error) {
+    return 'Vizor could not record the request: $error';
+  }
+
+  @override
+  String zeconnectRequestUnreadable(String error) {
+    return 'Vizor cannot read this request: $error';
+  }
+
+  @override
+  String zeconnectRequestWithdrawn(String app) {
+    return '$app withdrew this request before you approved it, so nothing was paid.';
+  }
+
+  @override
+  String get zeconnectRequestWithdrawnTitle => 'Request withdrawn';
+
+  @override
+  String get zeconnectRequestWithdrawnUnnamed =>
+      'The app withdrew this request before you approved it, so nothing was paid.';
+
+  @override
+  String zeconnectStoppedWhileSending(String error) {
+    return 'Vizor stopped while sending: $error';
+  }
+
+  @override
+  String zeconnectSwapOwed(String app) {
+    return 'Owed, according to $app';
+  }
+
+  @override
+  String get zeconnectTransactionNotBuilt =>
+      'Vizor did not build the transaction.';
+
+  @override
+  String get zeconnectUnavailableBuild =>
+      'Connecting apps is not part of this build.';
+
+  @override
+  String get zeconnectUnavailableDevice =>
+      'Connecting apps is not available on this device.';
+
+  @override
+  String get zeconnectUnavailableNetwork =>
+      'Connecting apps works on mainnet and testnet only.';
+
+  @override
+  String zeconnectUnavailableSavedConnection(String error) {
+    return 'The saved connection could not be read: $error';
+  }
 }

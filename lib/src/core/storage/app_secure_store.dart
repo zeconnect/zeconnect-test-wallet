@@ -1367,8 +1367,15 @@ class AppSecureStore {
         : _storage;
   }
 
+  static const String _zeconnectKeyPrefix = 'zeconnect_';
+
   bool _isAppManagedGeneralSecretKey(String key) {
     return key.startsWith(_votingHotkeyKeyPrefix) ||
+        // zeconnect's session, request queue and request records
+        // (features/zeconnect/zeconnect_store.dart), written under the session
+        // password: left out of a rotation, the next read decrypts with the new
+        // password and fails.
+        key.startsWith(_zeconnectKeyPrefix) ||
         key == kPaymentLinkRecoveryStorageKey ||
         key == kPaymentLinkReceivedStorageKey ||
         key == kPendingAccountMnemonicStorageKey;

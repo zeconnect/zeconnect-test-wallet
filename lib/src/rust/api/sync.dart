@@ -416,6 +416,62 @@ Future<WalletFeePolicy> getWalletFeePolicy({
   network: network,
 );
 
+/// Propose a transfer fulfilling a ZIP 321 payment request URI.
+///
+/// The request may name several recipients, all paid by one transaction, so a
+/// payer settling debts to five people signs once and pays one fee. Everything
+/// after the proposal is the ordinary send path.
+Future<ProposalResult> proposeSendMulti({
+  required String dbPath,
+  required String network,
+  required String accountUuid,
+  required String sendFlowId,
+  required String paymentUri,
+}) => RustLib.instance.api.crateApiSyncProposeSendMulti(
+  dbPath: dbPath,
+  network: network,
+  accountUuid: accountUuid,
+  sendFlowId: sendFlowId,
+  paymentUri: paymentUri,
+);
+
+/// The payments `payment_uri` asks for, read exactly as `propose_send_multi`
+/// reads it, so a caller can hold what will be signed against the request it
+/// was shown before proposing.
+Future<List<PaymentUriOutput>> paymentUriOutputs({
+  required String paymentUri,
+}) =>
+    RustLib.instance.api.crateApiSyncPaymentUriOutputs(paymentUri: paymentUri);
+
+/// The highest expiry height of any transaction this wallet can still build
+/// from a send proposed so far, or proposed now: nothing signed for one can be
+/// mined above it. Fails while the wallet knows no chain height.
+Future<BigInt> getLatestSendExpiry({
+  required String dbPath,
+  required String network,
+}) => RustLib.instance.api.crateApiSyncGetLatestSendExpiry(
+  dbPath: dbPath,
+  network: network,
+);
+
+/// The account's transactions mined above `above_height` that pay every one
+/// of `outputs`, each by an output of its own. An empty answer means that none
+/// did; it fails for an account the wallet does not have, and when the wallet
+/// does not know every output of a transaction the account sent in that range.
+Future<List<PayingTransaction>> getTransactionsPaying({
+  required String dbPath,
+  required String network,
+  required String accountUuid,
+  required BigInt aboveHeight,
+  required List<PaidOutput> outputs,
+}) => RustLib.instance.api.crateApiSyncGetTransactionsPaying(
+  dbPath: dbPath,
+  network: network,
+  accountUuid: accountUuid,
+  aboveHeight: aboveHeight,
+  outputs: outputs,
+);
+
 /// Mobile Review has no proposal yet. This estimate neither reserves inputs
 /// nor asks the device for approval. Only the signed proposal is authoritative.
 Future<int> estimateLedgerPqCoins({
@@ -3711,6 +3767,44 @@ class OrchardMigrationPrivatePlan {
           scheduledTransfers == other.scheduledTransfers;
 }
 
+/// One output to look for with [`get_transactions_paying`].
+class PaidOutput {
+  final String address;
+  final BigInt zatoshi;
+
+  const PaidOutput({required this.address, required this.zatoshi});
+
+  @override
+  int get hashCode => address.hashCode ^ zatoshi.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is PaidOutput &&
+          runtimeType == other.runtimeType &&
+          address == other.address &&
+          zatoshi == other.zatoshi;
+}
+
+/// A mined transaction, `txid_hex` as [`TransactionInfo::txid_hex`].
+class PayingTransaction {
+  final String txidHex;
+  final BigInt minedHeight;
+
+  const PayingTransaction({required this.txidHex, required this.minedHeight});
+
+  @override
+  int get hashCode => txidHex.hashCode ^ minedHeight.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is PayingTransaction &&
+          runtimeType == other.runtimeType &&
+          txidHex == other.txidHex &&
+          minedHeight == other.minedHeight;
+}
+
 /// Outstanding payment discovery for this balance. A normal check can
 /// finish after the block scan. Only a failed check warrants a warning.
 enum PaymentCheck {
@@ -3760,6 +3854,53 @@ class PaymentLinkSpendEvidence {
           conflictedTxids == other.conflictedTxids &&
           localClaimTxids == other.localClaimTxids &&
           verifiedHeight == other.verifiedHeight;
+}
+
+/// One payment a request asks for, as this wallet reads it.
+class PaymentUriOutput {
+  final String address;
+  final BigInt zatoshi;
+  final String? label;
+
+  /// The memo sent to the payee, when it is ZIP 302 text; None for none.
+  final String? memo;
+
+  /// The memo's bytes in hex when it is sent but is not ZIP 302 text, so no
+  /// screen can show it.
+  final String? memoHex;
+
+  /// The ZIP 321 `message`, for the payer; not sent.
+  final String? message;
+
+  const PaymentUriOutput({
+    required this.address,
+    required this.zatoshi,
+    this.label,
+    this.memo,
+    this.memoHex,
+    this.message,
+  });
+
+  @override
+  int get hashCode =>
+      address.hashCode ^
+      zatoshi.hashCode ^
+      label.hashCode ^
+      memo.hashCode ^
+      memoHex.hashCode ^
+      message.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is PaymentUriOutput &&
+          runtimeType == other.runtimeType &&
+          address == other.address &&
+          zatoshi == other.zatoshi &&
+          label == other.label &&
+          memo == other.memo &&
+          memoHex == other.memoHex &&
+          message == other.message;
 }
 
 /// Funds one transaction gave the account that are short of

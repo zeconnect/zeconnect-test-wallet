@@ -916,6 +916,15 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<NextStepView> dco_decode_list_next_step_view(dynamic raw);
 
   @protected
+  List<PaidOutput> dco_decode_list_paid_output(dynamic raw);
+
+  @protected
+  List<PayingTransaction> dco_decode_list_paying_transaction(dynamic raw);
+
+  @protected
+  List<PaymentUriOutput> dco_decode_list_payment_uri_output(dynamic raw);
+
+  @protected
   List<PendingSpendableEntry> dco_decode_list_pending_spendable_entry(
     dynamic raw,
   );
@@ -1328,10 +1337,19 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  PaidOutput dco_decode_paid_output(dynamic raw);
+
+  @protected
+  PayingTransaction dco_decode_paying_transaction(dynamic raw);
+
+  @protected
   PaymentCheck dco_decode_payment_check(dynamic raw);
 
   @protected
   PaymentLinkSpendEvidence dco_decode_payment_link_spend_evidence(dynamic raw);
+
+  @protected
+  PaymentUriOutput dco_decode_payment_uri_output(dynamic raw);
 
   @protected
   PendingSpendableEntry dco_decode_pending_spendable_entry(dynamic raw);
@@ -2790,6 +2808,19 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  List<PaidOutput> sse_decode_list_paid_output(SseDeserializer deserializer);
+
+  @protected
+  List<PayingTransaction> sse_decode_list_paying_transaction(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<PaymentUriOutput> sse_decode_list_payment_uri_output(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   List<PendingSpendableEntry> sse_decode_list_pending_spendable_entry(
     SseDeserializer deserializer,
   );
@@ -3304,12 +3335,21 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  PaidOutput sse_decode_paid_output(SseDeserializer deserializer);
+
+  @protected
+  PayingTransaction sse_decode_paying_transaction(SseDeserializer deserializer);
+
+  @protected
   PaymentCheck sse_decode_payment_check(SseDeserializer deserializer);
 
   @protected
   PaymentLinkSpendEvidence sse_decode_payment_link_spend_evidence(
     SseDeserializer deserializer,
   );
+
+  @protected
+  PaymentUriOutput sse_decode_payment_uri_output(SseDeserializer deserializer);
 
   @protected
   PendingSpendableEntry sse_decode_pending_spendable_entry(
@@ -5116,6 +5156,24 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_list_paid_output(
+    List<PaidOutput> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_paying_transaction(
+    List<PayingTransaction> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_payment_uri_output(
+    List<PaymentUriOutput> self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_list_pending_spendable_entry(
     List<PendingSpendableEntry> self,
     SseSerializer serializer,
@@ -5722,11 +5780,26 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_paid_output(PaidOutput self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_paying_transaction(
+    PayingTransaction self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_payment_check(PaymentCheck self, SseSerializer serializer);
 
   @protected
   void sse_encode_payment_link_spend_evidence(
     PaymentLinkSpendEvidence self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_payment_uri_output(
+    PaymentUriOutput self,
     SseSerializer serializer,
   );
 

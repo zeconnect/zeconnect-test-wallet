@@ -60,6 +60,7 @@ class SendReviewInfoSection extends StatelessWidget {
     this.connectorIconName = AppIcons.arrowDown,
     this.recipientStruckThrough = false,
     this.recipientRow,
+    this.amountRow,
     this.onShowFullAddress,
     super.key,
   }) : assert(recipient != null || recipientRow != null);
@@ -106,6 +107,10 @@ class SendReviewInfoSection extends StatelessWidget {
   /// or contact recipient rendering is preserved.
   final Widget? recipientRow;
 
+  /// Optional flow-specific amount row. When omitted, the normal amount row
+  /// built from [amountText] and [fiatText] is preserved.
+  final Widget? amountRow;
+
   final VoidCallback? onShowFullAddress;
 
   String? get _normalizedRecipientAddressType =>
@@ -150,24 +155,26 @@ class SendReviewInfoSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final amountRow = ReviewInfoRow(
-      label: context.l10n.commonAmount,
-      value: amountText,
-      leading: const ReviewZecCoinImage(),
-      bottomLeftText: fiatText,
-    );
+    final shownAmountRow =
+        amountRow ??
+        ReviewInfoRow(
+          label: context.l10n.commonAmount,
+          value: amountText,
+          leading: const ReviewZecCoinImage(),
+          bottomLeftText: fiatText,
+        );
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
       child: ReviewInfoFlow(
         connectorIconName: connectorIconName,
         rows: [
           if (requestedAmountText == null)
-            amountRow
+            shownAmountRow
           else
             Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                amountRow,
+                shownAmountRow,
                 Padding(
                   padding: const EdgeInsets.only(left: AppSpacing.xl),
                   child: Text(
@@ -392,7 +399,8 @@ class ReviewZecCoinImage extends StatelessWidget {
     }
     return ClipOval(
       child: Image.asset(
-        'assets/icons/desktop/network_zec.png',
+        // Bundled on every platform; assets/icons/desktop/ is desktop only.
+        'assets/swap/tokens/zec.webp',
         width: AppAssetSize.size,
         height: AppAssetSize.size,
         fit: BoxFit.cover,

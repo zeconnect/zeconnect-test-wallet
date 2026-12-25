@@ -989,6 +989,9 @@ final class IncomingUriChannelBridge {
     (Bundle.main.object(forInfoDictionaryKey: "VizorDeeplinkHost") as? String)?
     .lowercased() ?? "link.vizor.cash"
   private static let paymentLinkPath = "/payment-links/open"
+  /// zeconnect same-device pairing (zeconnect CONNECT §2.1): the offer rides
+  /// in the fragment; Dart checks it (VizorDeepLink.zeconnectPairPath).
+  private static let zeconnectPairPath = "/zeconnect/pair"
   /// Sanity ceiling, set far above every link this app actually accepts.
   ///
   /// Dart owns the real size limits -- `VizorPaymentLink.maxEncodedLength` and
@@ -1054,6 +1057,7 @@ final class IncomingUriChannelBridge {
       && url.query == nil
       && url.fragment == nil
     return isHome || url.path == Self.paymentLinkPath || url.path == "/voting/open"
+      || url.path == Self.zeconnectPairPath
   }
 
   @discardableResult

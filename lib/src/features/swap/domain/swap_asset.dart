@@ -11,6 +11,7 @@ class SwapAsset {
     required this.decimals,
     required double fallbackExternalPerZec,
     this.assetId,
+    this.contractAddress,
     String? railLabel,
   }) : _fallbackExternalPerZec = fallbackExternalPerZec,
        _railLabel = railLabel;
@@ -20,12 +21,16 @@ class SwapAsset {
     required String symbol,
     required String blockchain,
     required int decimals,
+    String? contractAddress,
   }) {
     final chainTicker = _normalizeKey(blockchain);
     final displaySymbol = _displaySymbol(symbol, chainTicker);
     final staticAsset = _staticAssetFor(displaySymbol, chainTicker, decimals);
     if (staticAsset != null) {
-      return staticAsset._withAssetId(assetId);
+      return staticAsset._withAssetId(
+        assetId,
+        contractAddress: contractAddress,
+      );
     }
     return SwapAsset._(
       name: _assetName(displaySymbol, chainTicker, decimals),
@@ -35,6 +40,7 @@ class SwapAsset {
       chainLabel: swapChainDisplayName(chainTicker),
       decimals: decimals,
       assetId: assetId,
+      contractAddress: contractAddress,
       fallbackExternalPerZec: _fallbackRateFor(displaySymbol),
     );
   }
@@ -160,6 +166,11 @@ class SwapAsset {
   final String chainLabel;
   final int decimals;
   final String? assetId;
+
+  /// The token's address on its own chain as the provider lists it (1Click
+  /// `contractAddress`); null for a static asset or when not listed. Not
+  /// persisted.
+  final String? contractAddress;
   final String? _railLabel;
   final double _fallbackExternalPerZec;
 
@@ -193,7 +204,7 @@ class SwapAsset {
     return _pricingMarketKey == other._pricingMarketKey;
   }
 
-  SwapAsset _withAssetId(String assetId) {
+  SwapAsset _withAssetId(String assetId, {String? contractAddress}) {
     return SwapAsset._(
       name: name,
       symbol: symbol,
@@ -202,6 +213,7 @@ class SwapAsset {
       chainLabel: chainLabel,
       decimals: decimals,
       assetId: assetId,
+      contractAddress: contractAddress,
       railLabel: _railLabel,
       fallbackExternalPerZec: _fallbackExternalPerZec,
     );

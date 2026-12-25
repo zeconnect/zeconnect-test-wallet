@@ -24,6 +24,7 @@ import 'package:zcash_wallet/src/features/payment_links/services/payment_link_re
 import 'package:zcash_wallet/src/features/payment_links/services/payment_link_recovery_store.dart';
 import 'package:zcash_wallet/src/features/send/services/recent_send_recipients.dart';
 import 'package:zcash_wallet/src/features/voting/voting_flow_models.dart';
+import 'package:zcash_wallet/src/features/zeconnect/zeconnect_hub.dart';
 import 'package:zcash_wallet/src/providers/account_provider.dart';
 import 'package:zcash_wallet/src/providers/app_security_provider.dart';
 import 'package:zcash_wallet/src/providers/enhance_pir_provider.dart';
@@ -86,6 +87,66 @@ void main() {
         await expectation;
         expect(destructiveWorkStarted, isTrue);
         expect(ledger.isPaused, isFalse);
+      },
+    );
+  }
+
+  for (final reset in [false, true]) {
+    test(
+      'a connected app hears of the end before ${reset ? "a reset deletes the wallet" : "an account is deleted"}',
+      () async {
+        const dbName = 'zcash_wallet_connected.db';
+        FlutterSecureStorage.setMockInitialValues({kWalletDbNameKey: dbName});
+        final supportDirectory = Directory.systemTemp.createTempSync(
+          'vizor-connected-erase',
+        );
+        addTearDown(() => supportDirectory.deleteSync(recursive: true));
+        final database = File(
+          '${supportDirectory.path}${Platform.pathSeparator}$dbName',
+        )..writeAsStringSync('wallet');
+        const pathProvider = MethodChannel('plugins.flutter.io/path_provider');
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+            .setMockMethodCallHandler(pathProvider, (call) async {
+              if (call.method == 'getApplicationSupportDirectory') {
+                return supportDirectory.path;
+              }
+              throw MissingPluginException('Unexpected path provider call.');
+            });
+        addTearDown(() {
+          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+              .setMockMethodCallHandler(pathProvider, null);
+        });
+        final gate = Completer<void>();
+        late final _ErasedHub hub;
+        final container = ProviderContainer(
+          overrides: [
+            appBootstrapProvider.overrideWithValue(_bootstrapWithAccounts()),
+            zeconnectHubProvider.overrideWith(
+              (ref) => hub = _ErasedHub(ref, gate.future),
+            ),
+          ],
+        );
+        addTearDown(container.dispose);
+        await container.read(accountProvider.future);
+        final account = container.read(accountProvider.notifier);
+        final erase = reset
+            ? account.resetWallet()
+            : account.removeAccount('account-2');
+        for (var i = 0; i < 200 && !gate.isCompleted; i++) {
+          await Future<void>.delayed(const Duration(milliseconds: 5));
+          if (container.exists(zeconnectHubProvider) && hub.ended.isNotEmpty) {
+            break;
+          }
+        }
+        // The erase waits for it, with everything still in place.
+        expect(hub.ended, [reset ? null : 'account-2']);
+        expect(_rustApi.deletedAccountUuids, isEmpty);
+        expect(database.existsSync(), isTrue);
+        gate.complete();
+        await erase;
+        expect(hub.ended, hasLength(1));
+        expect(database.existsSync(), !reset);
+        if (!reset) expect(_rustApi.deletedAccountUuids, ['account-2']);
       },
     );
   }
@@ -1833,6 +1894,22 @@ class _SwitchTestSecurityNotifier extends AppSecurityNotifier {
       const AppSecurityState(isPasswordConfigured: true, isUnlocked: true);
 
   void unlockForTest() => state = state.copyWith(isUnlocked: true);
+}
+
+/// Records which account each erase named and holds it until [_gate].
+class _ErasedHub extends ZeconnectHub {
+  _ErasedHub(super.ref, this._gate);
+  final Future<void> _gate;
+  final ended = <String?>[];
+
+  @override
+  Future<void> endForErase({
+    String? forAccount,
+    Duration wait = kZeconnectEraseWait,
+  }) {
+    ended.add(forAccount);
+    return _gate;
+  }
 }
 
 class _AccountMutationRustApiFake implements RustLibApi {

@@ -7,7 +7,9 @@ use incrementalmerkletree::Position;
 use rusqlite::{params, Connection};
 use shardtree::store::ShardStore;
 use transparent::bundle::{OutPoint, TxOut};
-use zcash_client_backend::{data_api::WalletWrite, wallet::WalletTransparentOutput};
+use zcash_client_backend::{
+    data_api::WalletWrite, wallet::WalletTransparentOutput, zip321,
+};
 use zcash_keys::keys::{ReceiverRequirement, UnifiedSpendingKey};
 use zcash_protocol::consensus::BlockHeight;
 
@@ -420,6 +422,30 @@ fn nu7_triples_the_default_expiry_delta() {
         shielding_expiry_for_proposal(&network, BlockHeight::from_u32(1_000), 1_100).unwrap(),
         BlockHeight::from_u32(1_221),
     );
+}
+
+/// The bound holds for every height a proposal can still be built at, on
+/// either side of an upgrade and across it, and is reached after NU7.
+#[test]
+fn latest_send_expiry_bounds_every_build_of_a_proposal() {
+    let mut reached = 0;
+    for nu7 in [None, Some(1), Some(1_020)] {
+        let network = ExpiryTestNetwork { nu7 };
+        for target in 900..1_100u32 {
+            let bound = latest_send_expiry_for_target(target).unwrap();
+            for live_tip in target - 1..target + 300 {
+                let Ok(expiry) = send_expiry_height_for_live_tip(&network, target.into(), live_tip)
+                else {
+                    continue;
+                };
+                assert!(u32::from(expiry) <= bound, "{nu7:?} {target} {live_tip}");
+                reached += usize::from(u32::from(expiry) == bound);
+            }
+        }
+    }
+    assert!(reached > 0);
+    assert!(latest_send_expiry_for_target(u32::MAX - 238).is_err());
+    assert_eq!(latest_send_expiry_for_target(u32::MAX - 239), Ok(u32::MAX));
 }
 
 #[test]
@@ -5575,6 +5601,164 @@ fn fee_rebuild_waits_for_upgrade_stop_but_reprices_new_branch_replacements() {
     }
 }
 
+// --- ZIP 321 requests naming several recipients -----------------------------
+//
+// The addresses are taken from the Splitz conformance vectors
+// (`vectors/zip321.json`), which pins them against librustzcash's own `zip321`
+// crate, so a change in address parsing shows up here as a parse failure
+// rather than as a test that quietly stopped covering anything.
+
+const RECIPIENT_A: &str = "u13j3q8q8f9hx2nx0w9l52dqksy4png7fgm0lqjh8ahn9enyvz5z9xnwzdcdjmpf756s2y88rnyr9px4f4k9w03sl6fr4vwsqcvg8ggfjx";
+const RECIPIENT_B: &str = "u1nztelxna9h7w0vtpd2xjhxt4lpu8s9cmdl8n8vcr7actf2ny45nd07cy8cyuhuvw3axcp545y0ktq9cezuzx84jyhex8dk4tdvwhu4dl";
+
+#[test]
+fn a_request_naming_two_recipients_builds_two_payments() {
+    let uri = format!(
+        "zcash:{RECIPIENT_A}?amount=0.0878323&address.1={RECIPIENT_B}&amount.1=0.5"
+    );
+    let request = build_send_request_from_uri(&uri).expect("a well-formed request");
+
+    // One transaction, two outputs: this is the whole reason the multi path
+    // exists, so it is asserted rather than assumed.
+    assert_eq!(request.payments().len(), 2);
+    validate_multi_payment_uri(&uri).expect("both recipients carry an amount");
+}
+
+#[test]
+fn a_single_recipient_request_is_still_a_request() {
+    let uri = format!("zcash:{RECIPIENT_A}?amount=0.0878323");
+    assert_eq!(
+        build_send_request_from_uri(&uri)
+            .expect("a well-formed request")
+            .payments()
+            .len(),
+        1
+    );
+    validate_multi_payment_uri(&uri).expect("its one recipient carries an amount");
+}
+
+#[test]
+fn a_recipient_with_no_amount_is_refused() {
+    // ZIP 321 permits it — the payer chooses — which is meaningless for a
+    // settlement and would propose a zero-value output. This is the witness
+    // for that guard: the input that reaches it, and the refusal it gives.
+    let uri = format!("zcash:{RECIPIENT_A}?amount=0.0878323&address.1={RECIPIENT_B}");
+    let error = validate_multi_payment_uri(&uri).expect_err("the second has no amount");
+    assert!(
+        error.contains("has no amount"),
+        "refused for the wrong reason: {error}"
+    );
+
+    // And the request itself parses, so the refusal is this guard's and not
+    // the parser's.
+    assert_eq!(
+        build_send_request_from_uri(&uri)
+            .expect("it parses")
+            .payments()
+            .len(),
+        2
+    );
+}
+
+#[test]
+fn a_request_naming_nobody_is_refused() {
+    let uri = format!("zcash:{RECIPIENT_A}");
+    // A bare address with no amount is one payment with no amount, so it is
+    // refused for that — the empty case cannot be spelled in ZIP 321.
+    assert!(validate_multi_payment_uri(&uri).is_err());
+}
+
+#[test]
+fn something_that_is_not_a_payment_request_is_refused_as_one() {
+    for text in ["", "not a uri", "https://example.com", "zcash:not-an-address"] {
+        let error = validate_multi_payment_uri(text)
+            .expect_err("nothing here is a payment request");
+        assert!(
+            error.starts_with("Bad payment request"),
+            "{text:?} refused with: {error}"
+        );
+    }
+}
+
+#[test]
+fn a_broadcast_that_panics_reports_its_stored_transactions_as_pending() {
+    let txids = [TxId::from_bytes([7; 32]), TxId::from_bytes([9; 32])];
+    let runtime = tokio::runtime::Runtime::new().unwrap();
+    let accepted = AtomicU32::new(0);
+    let result = runtime.block_on(broadcast_guarded(
+        async { panic!("transport went away") },
+        &txids,
+        &accepted,
+        "test",
+    ));
+    assert_eq!(result.status, CreatedBroadcastResult::PENDING_BROADCAST);
+    assert_eq!(result.broadcasted_count, 0);
+    assert_eq!(result.total_count, 2);
+    assert_eq!(
+        result.txids,
+        format!(
+            "{},{}",
+            TxId::from_bytes([7; 32]),
+            TxId::from_bytes([9; 32])
+        )
+    );
+    assert!(result.message.unwrap().contains("transport went away"));
+
+    let executed = runtime
+        .block_on(broadcast_guarded(
+            async { panic!("again") },
+            &txids,
+            &accepted,
+            "test",
+        ))
+        .into_execute_result();
+    assert_eq!(executed.status, "pending_broadcast");
+}
+
+#[test]
+fn a_broadcast_that_panics_after_one_was_accepted_reports_partial() {
+    let txids = [TxId::from_bytes([7; 32]), TxId::from_bytes([9; 32])];
+    let runtime = tokio::runtime::Runtime::new().unwrap();
+    let accepted = AtomicU32::new(0);
+    let result = runtime.block_on(broadcast_guarded(
+        async {
+            accepted.fetch_add(1, Ordering::SeqCst);
+            panic!("transport went away after the first")
+        },
+        &txids,
+        &accepted,
+        "test",
+    ));
+    assert_eq!(result.status, CreatedBroadcastResult::PARTIAL_BROADCAST);
+    assert_eq!(result.broadcasted_count, 1);
+    assert_eq!(result.total_count, 2);
+    assert_eq!(result.into_execute_result().status, "partial_broadcast");
+}
+
+#[test]
+fn a_broadcast_that_returns_is_passed_through() {
+    let txids = [TxId::from_bytes([7; 32])];
+    let runtime = tokio::runtime::Runtime::new().unwrap();
+    let result = runtime.block_on(broadcast_guarded(
+        async {
+            CreatedBroadcastResult {
+                broadcast_failure_kind: None,
+                txids: "x".into(),
+                status: CreatedBroadcastResult::BROADCASTED,
+                broadcasted_count: 1,
+                total_count: 1,
+                message: None,
+                notices: Vec::new(),
+            }
+        },
+        &txids,
+        &AtomicU32::new(0),
+        "test",
+    ));
+    assert_eq!(result.status, CreatedBroadcastResult::BROADCASTED);
+    assert_eq!(result.txids, "x");
+}
+
 /// A wallet whose only spendable notes are the given legacy Orchard notes.
 struct LegacyOrchardNotes(Vec<ReceivedNote<u32, orchard::Note>>);
 
@@ -5918,4 +6102,75 @@ fn oversized_raw_tx_is_rejected_on_broadcast_and_resubmission_paths() {
         // 1 initial check + 1 per-iteration check; NO retry check (which would be 3).
         assert_eq!(exit_checks.get(), 2);
     });
+}
+
+// A testnet Unified Address with an Orchard receiver alone (zeconnect ffi
+// `fixture_addresses`).
+const URI_PAYEE: &str = "utest1dgxp9ecyjckf62qra442g6dhhsgn6eer85eje7d279zjnyawqmh8dp70lrx82advlw5es3d5c3meyh39rc50c55xyeh6clmugg5hgwga";
+
+fn uri_with_memo(bytes: &[u8]) -> String {
+    let memo = zip321::memo_to_base64(&MemoBytes::from_bytes(bytes).unwrap());
+    format!("zcash:{URI_PAYEE}?amount=0.001&memo={memo}")
+}
+
+/// What a caller shows of each payment is what the proposal is built from:
+/// the same request, memo by memo.
+#[test]
+fn payment_uri_outputs_carry_every_shown_part() {
+    let memo =
+        zip321::memo_to_base64(&MemoBytes::from_bytes("Row 1\nRow 2 \u{e9}".as_bytes()).unwrap());
+    let uri = format!(
+        "zcash:?address={URI_PAYEE}&amount=0.001&label=Ana%20B&message=For%20lunch&memo={memo}\
+         &address.1={URI_PAYEE}&amount.1=0.002"
+    );
+    let read = payment_uri_outputs(&uri).unwrap();
+    assert_eq!(
+        read,
+        vec![
+            PaymentUriPayment {
+                address: URI_PAYEE.to_string(),
+                zatoshi: 100_000,
+                label: Some("Ana B".to_string()),
+                memo: Some("Row 1\nRow 2 \u{e9}".to_string()),
+                memo_hex: None,
+                message: Some("For lunch".to_string()),
+            },
+            PaymentUriPayment {
+                address: URI_PAYEE.to_string(),
+                zatoshi: 200_000,
+                label: None,
+                memo: None,
+                memo_hex: None,
+                message: None,
+            },
+        ]
+    );
+    let request = build_send_request_from_uri(&uri).unwrap();
+    for (shown, paid) in read.iter().zip(request.payments().values()) {
+        let paid = paid.memo().map(|m| match Memo::try_from(m).unwrap() {
+            Memo::Text(t) => String::from(t),
+            other => panic!("{other:?}"),
+        });
+        assert_eq!(shown.memo, paid);
+    }
+}
+
+#[test]
+fn payment_uri_outputs_tell_a_memo_that_is_not_text() {
+    // 0xFF is arbitrary data, 0xF5 is reserved, and 0x80 begins no UTF-8.
+    for bytes in [&[0xffu8, 1, 2][..], &[0xf5, 1], &[0x80, 1]] {
+        let read = payment_uri_outputs(&uri_with_memo(bytes)).unwrap();
+        let hex = read[0].memo_hex.as_deref().expect("told");
+        assert!(hex.starts_with(&hex::encode(bytes)), "{hex}");
+        assert_eq!((hex.len(), read[0].memo.as_deref()), (1024, None));
+    }
+    // The "no memo" encoding and an empty text are no memo.
+    for bytes in [&[0xf6u8][..], &[], &[0, 0]] {
+        let read = payment_uri_outputs(&uri_with_memo(bytes)).unwrap();
+        assert_eq!(
+            (&read[0].memo, &read[0].memo_hex),
+            (&None, &None),
+            "{bytes:?}"
+        );
+    }
 }

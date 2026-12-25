@@ -55,6 +55,7 @@ import '../../widgets/language_picker.dart';
 import '../../widgets/settings_new_badge.dart';
 import '../../widgets/settings_option_card.dart';
 import '../../../donation/donation_config.dart';
+import '../../../zeconnect/zeconnect_native.dart' show kZeconnectEnabled;
 
 /// Mobile settings tab — Figma `SETTINGS` root frame (4494:65997).
 ///
@@ -168,6 +169,20 @@ class MobileSettingsScreen extends ConsumerWidget {
                         showChevron: true,
                         onTap: () => context.push('/settings/address-book'),
                       ),
+                      if (kZeconnectEnabled)
+                        MobileListRow(
+                          key: const ValueKey(
+                            'mobile_settings_connect_app_row',
+                          ),
+                          leading: _RowIcon(AppIcons.link),
+                          label: context.l10n.settingsRowConnectApp,
+                          minRowHeight: _settingsRowHeight,
+                          textStyle: settingsRowStyle,
+                          chevronColor: settingsChevronColor,
+                          chevronSize: _settingsChevronSize,
+                          showChevron: true,
+                          onTap: () => context.push('/connect-app'),
+                        ),
                     ],
                   ),
                   const SizedBox(height: AppSpacing.md),

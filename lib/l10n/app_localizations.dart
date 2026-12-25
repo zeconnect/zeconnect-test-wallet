@@ -17999,6 +17999,12 @@ abstract class AppLocalizations {
   /// **'Change password'**
   String get settingsRowChangePassword;
 
+  /// Mobile Settings row that opens Connect an app, where another app pairs with this wallet and sends it payment requests.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect an app'**
+  String get settingsRowConnectApp;
+
   /// Settings row that links the desktop wallet with the Vizor mobile app.
   ///
   /// In en, this message translates to:
@@ -23159,6 +23165,186 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The software updater is not connected to Tor. Retry updates in Settings, or turn off Tor and try again.'**
   String get windowsUpdateTorRouteUnavailable;
+
+  /// [security] Shown on the review screens of a payment or swap request from a connected app, under the sentence that names the app; {app} is the name the app sent.
+  ///
+  /// In en, this message translates to:
+  /// **'“{app}” is the name the app gave itself. Vizor has not checked it.'**
+  String zeconnectAppNameClaim(String app);
+
+  /// Shown after the outcome of a request from a connected app (sent, not sent or not confirmed) when the connection ended before the app could be told of it.
+  ///
+  /// In en, this message translates to:
+  /// **'The connection to the app has ended, so the app could not be told.'**
+  String get zeconnectAppNotTold;
+
+  /// Shown in place of the review of a request from a connected app when the app disconnected before the person approved it.
+  ///
+  /// In en, this message translates to:
+  /// **'The app ended the connection, so nothing was paid.'**
+  String get zeconnectEndedByApp;
+
+  /// Shown in place of the review of a request from a connected app when the wallet disconnected the app before the person approved it.
+  ///
+  /// In en, this message translates to:
+  /// **'Vizor disconnected the app, so nothing was paid.'**
+  String get zeconnectEndedByWallet;
+
+  /// Title over zeconnectEndedByApp and zeconnectEndedByWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection ended'**
+  String get zeconnectEndedTitle;
+
+  /// [security] Shown on the review screen of a payment request from a connected app when the paying account is a hardware wallet account.
+  ///
+  /// In en, this message translates to:
+  /// **'Requests from apps cannot be signed on a hardware wallet yet.'**
+  String get zeconnectHardwareWalletUnsupported;
+
+  /// [security] Label over the whole memo a payment carries, on the review screen of a payment request from a connected app.
+  ///
+  /// In en, this message translates to:
+  /// **'Memo sent to the payee'**
+  String get zeconnectMemoToPayee;
+
+  /// [security] Reason a payment request from a connected app is refused; also sent to the app. At most 200 bytes of UTF-8.
+  ///
+  /// In en, this message translates to:
+  /// **'It carries a memo Vizor cannot show.'**
+  String get zeconnectMemoUnshown;
+
+  /// [security] Label over the message the app wrote for the person paying, on the review screen of a payment request from a connected app. The message is not sent to the payee.
+  ///
+  /// In en, this message translates to:
+  /// **'Message to you from the app'**
+  String get zeconnectMessageToPayer;
+
+  /// [security] Reason a payment request from a connected app is refused; also sent to the app. At most 200 bytes of UTF-8.
+  ///
+  /// In en, this message translates to:
+  /// **'It carries a message Vizor cannot show.'**
+  String get zeconnectMessageUnshown;
+
+  /// Shown on the review screen of a payment request from a connected app when no account was chosen for that app at pairing.
+  ///
+  /// In en, this message translates to:
+  /// **'No account is set for this app.'**
+  String get zeconnectNoAccount;
+
+  /// [security] Shown in place of the outcome of a swap request from a connected app when the wallet's own records could not be read, so it was neither paid nor answered. The request stays.
+  ///
+  /// In en, this message translates to:
+  /// **'Vizor could not read what it did with this request, so nothing was sent. Unlock Vizor and open the request again.'**
+  String get zeconnectRecordsUnreadable;
+
+  /// Developer builds only: shown on the review screen of a payment request when a wallet on the regtest network is asked to pay an address that is not a testnet Sapling address. Regtest is a developer network name and stays in English.
+  ///
+  /// In en, this message translates to:
+  /// **'A regtest Vizor pays testnet Sapling addresses only.'**
+  String get zeconnectRegtestSaplingOnly;
+
+  /// Shown in place of the review of a request from a connected app when the app already has an answer to it.
+  ///
+  /// In en, this message translates to:
+  /// **'This request was already answered.'**
+  String get zeconnectRequestAnswered;
+
+  /// Title over zeconnectRequestAnswered, zeconnectRequestMayBePaid and zeconnectRecordsUnreadable.
+  ///
+  /// In en, this message translates to:
+  /// **'Request closed'**
+  String get zeconnectRequestClosedTitle;
+
+  /// Shown in place of the review of a request from a connected app once the end time the app gave it has passed.
+  ///
+  /// In en, this message translates to:
+  /// **'This request expired before you approved it, so nothing was paid.'**
+  String get zeconnectRequestExpired;
+
+  /// Title over zeconnectRequestExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Request expired'**
+  String get zeconnectRequestExpiredTitle;
+
+  /// [security] Shown in place of the review of a request from a connected app when signing began earlier and it is not known whether it was paid. Activity is the wallet's list of transactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Vizor already started to pay this request. Check Activity before you pay it another way.'**
+  String get zeconnectRequestMayBePaid;
+
+  /// Shown when a payment request from a connected app could not be saved before signing, so nothing was sent; {error} is technical error text.
+  ///
+  /// In en, this message translates to:
+  /// **'Vizor could not record the request: {error}'**
+  String zeconnectRequestNotRecorded(String error);
+
+  /// Shown on the review screen of a payment request from a connected app when the wallet cannot read the payment request; {error} is technical error text.
+  ///
+  /// In en, this message translates to:
+  /// **'Vizor cannot read this request: {error}'**
+  String zeconnectRequestUnreadable(String error);
+
+  /// Shown in place of the review of a request from a connected app when the app took the request back; {app} is the name the app sent.
+  ///
+  /// In en, this message translates to:
+  /// **'{app} withdrew this request before you approved it, so nothing was paid.'**
+  String zeconnectRequestWithdrawn(String app);
+
+  /// Title over zeconnectRequestWithdrawn.
+  ///
+  /// In en, this message translates to:
+  /// **'Request withdrawn'**
+  String get zeconnectRequestWithdrawnTitle;
+
+  /// As zeconnectRequestWithdrawn, when the app's name is not known.
+  ///
+  /// In en, this message translates to:
+  /// **'The app withdrew this request before you approved it, so nothing was paid.'**
+  String get zeconnectRequestWithdrawnUnnamed;
+
+  /// Shown after a payment request from a connected app when sending stopped part way, so it is not known whether the transaction went out; {error} is technical error text.
+  ///
+  /// In en, this message translates to:
+  /// **'Vizor stopped while sending: {error}'**
+  String zeconnectStoppedWhileSending(String error);
+
+  /// [security] Label over the amount the recipient is owed, as the connected app says it, on the review of a swap payment; next to it is the amount the swap is quoted to deliver. {app} is the name the app sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Owed, according to {app}'**
+  String zeconnectSwapOwed(String app);
+
+  /// Shown after a payment request from a connected app when the transaction was not built, so nothing was sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Vizor did not build the transaction.'**
+  String get zeconnectTransactionNotBuilt;
+
+  /// Shown on the Connect an app screen when this build of the wallet does not include the feature.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting apps is not part of this build.'**
+  String get zeconnectUnavailableBuild;
+
+  /// Shown on the Connect an app screen when the feature cannot run on this device.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting apps is not available on this device.'**
+  String get zeconnectUnavailableDevice;
+
+  /// Shown on the Connect an app screen when the wallet is on a network other than mainnet or testnet.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting apps works on mainnet and testnet only.'**
+  String get zeconnectUnavailableNetwork;
+
+  /// Shown on the Connect an app screen when the stored pairing with an app could not be read; {error} is technical error text.
+  ///
+  /// In en, this message translates to:
+  /// **'The saved connection could not be read: {error}'**
+  String zeconnectUnavailableSavedConnection(String error);
 }
 
 class _AppLocalizationsDelegate

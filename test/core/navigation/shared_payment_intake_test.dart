@@ -86,6 +86,17 @@ void main() {
     }
   });
 
+  test('a zeconnect offer is not a payment', () {
+    const offer =
+        'zeconnect1:AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyAhIiMkJSYnKCkqKywtLi8wMTIzNDU2Nzg5Ojs8PT4_QEFCQ0RFRkdISUpLTE1OT1BRUlNUVVZXWFlaW1xdXl9gYWJjZGVmZ2hpamtsbW5v';
+    expect(
+      resolveSharedText('https://${VizorDeepLink.host}/zeconnect/pair#$offer'),
+      SharedPaymentNotice.noPayment,
+    );
+    // A payment request is still taken.
+    expect(resolveSharedText(request), isA<SharedPaymentRequest>());
+  });
+
   test(
     'prose, wrappers, captions, and multiple values are never extracted',
     () {

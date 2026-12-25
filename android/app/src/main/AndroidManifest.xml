@@ -89,6 +89,32 @@
                 <data android:mimeType="image/*"/>
             </intent-filter>
         </activity>
+        <!-- zeconnect same-device pairing (zeconnect CONNECT §2.1): another app
+             starts this with setPackage(<this app>), the action
+             zeconnect.action.PAIR and the offer in the String extra
+             zeconnect.extra.OFFER. Exported because an intent from another
+             app needs it, so any installed app can send it: the activity
+             forwards only that String to MainActivity in Vizor's own task,
+             and Dart checks it with the kit's offer-text rule before the core
+             reads it. Enabled only in builds with VIZOR_ZECONNECT=true. -->
+        <activity
+            android:name=".ZeconnectPairActivity"
+            android:enabled="${zeconnectHandoffEnabled}"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.NoDisplay">
+            <intent-filter>
+                <action android:name="zeconnect.action.PAIR"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <!-- The zeconnect_wallet plugin's own PAIR activity: Vizor takes the
+             intent with the activity above, so the plugin's is left out. -->
+        <activity
+            android:name="io.github.zeconnect.wallet.ZeconnectPairActivity"
+            tools:node="remove" />
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
         <meta-data
@@ -101,6 +127,12 @@
 
          In particular, this is used by the Flutter engine in io.flutter.plugin.text.ProcessTextPlugin. -->
     <queries>
+        <!-- zeconnect same-device approval (CONNECT §2.2): makes an app that
+             takes the return action visible, to resolve the return intent
+             and show the app's label. -->
+        <intent>
+            <action android:name="zeconnect.action.RETURN"/>
+        </intent>
         <intent>
             <action android:name="android.intent.action.PROCESS_TEXT"/>
             <data android:mimeType="text/plain"/>

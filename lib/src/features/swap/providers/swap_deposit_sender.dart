@@ -1,3 +1,4 @@
+import 'dart:async' show FutureOr;
 import 'dart:io' show Platform;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -31,7 +32,28 @@ abstract interface class SwapDepositSender {
   });
 }
 
-class RustSwapDepositSender implements SwapDepositSender {
+/// A [SwapDepositSender] whose caller may still stop the deposit while it is
+/// being proposed.
+abstract interface class StoppableSwapDepositSender
+    implements SwapDepositSender {
+  /// [maySign] is asked once the deposit is proposed and again once the
+  /// spending key is read, right before signing. When it answers false
+  /// nothing is signed, the proposal is discarded, and
+  /// [SwapDepositNotSigned] is thrown.
+  @override
+  Future<SwapDepositBroadcastResult> sendZecDeposit({
+    required String accountUuid,
+    required SwapQuote quote,
+    FutureOr<bool> Function()? maySign,
+  });
+}
+
+/// The caller stopped the deposit before anything was signed.
+class SwapDepositNotSigned implements Exception {
+  const SwapDepositNotSigned();
+}
+
+class RustSwapDepositSender implements StoppableSwapDepositSender {
   RustSwapDepositSender(this._ref);
 
   final Ref _ref;
@@ -86,7 +108,12 @@ class RustSwapDepositSender implements SwapDepositSender {
   Future<SwapDepositBroadcastResult> sendZecDeposit({
     required String accountUuid,
     required SwapQuote quote,
+    FutureOr<bool> Function()? maySign,
   }) async {
+    Future<void> checkMaySign() async {
+      if (await maySign?.call() == false) throw const SwapDepositNotSigned();
+    }
+
     final requestGeneration = ++_depositRequestGeneration;
     final secretGuard = LinuxSecretOperationGuard(
       store: _ref.read(linuxSecretOperationStoreProvider),
@@ -162,6 +189,7 @@ class RustSwapDepositSender implements SwapDepositSender {
         );
       }
 
+      await checkMaySign();
       late final rust_sync.ExecuteProposalResult result;
       log(
         'SwapDepositSender: broadcast begin flow=$sendFlowId '
@@ -185,6 +213,7 @@ class RustSwapDepositSender implements SwapDepositSender {
             .getMnemonicBytesForAccount(accountUuid);
         late final Future<rust_sync.ExecuteProposalResult> resultFuture;
         try {
+          await checkMaySign();
           secretGuard.check();
           if (secretGuard.enabled) {
             final deadline = quote.actionDeadline;

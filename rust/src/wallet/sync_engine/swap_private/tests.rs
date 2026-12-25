@@ -17,6 +17,7 @@ macro_rules! isolated {
     };
 }
 
+mod app_requests;
 mod fixture;
 mod scenarios;
 use fixture::*;

@@ -39,6 +39,16 @@ final class IncomingGiftCardLink extends IncomingLinkTarget {
   final Uri uri;
 }
 
+/// A zeconnect offer handed over by an app on this phone, on the Vizor
+/// origin at [VizorDeepLink.zeconnectPairPath] (zeconnect CONNECT §2.1).
+/// [raw] is the trimmed link, unchecked: the zeconnect lane reads the offer
+/// out of the fragment and refuses anything else.
+final class IncomingZeconnectPairLink extends IncomingLinkTarget {
+  const IncomingZeconnectPairLink(this.raw);
+
+  final String raw;
+}
+
 /// The bare Vizor deeplink origin — "open the app", nothing more.
 final class IncomingVizorHomeLink extends IncomingLinkTarget {
   const IncomingVizorHomeLink();
@@ -71,6 +81,8 @@ IncomingLinkTarget classifyIncomingLink(String raw) {
         return IncomingVotingRequestLink(trimmed);
       case VizorDeepLinkRoute.paymentLink:
         return IncomingGiftCardLink(uri);
+      case VizorDeepLinkRoute.zeconnectPair:
+        return IncomingZeconnectPairLink(trimmed);
       case null:
         if (VizorDeepLink.matchesOrigin(uri)) {
           return const IncomingLinkUnknown();

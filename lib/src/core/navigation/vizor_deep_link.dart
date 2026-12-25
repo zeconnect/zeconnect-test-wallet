@@ -1,4 +1,4 @@
-enum VizorDeepLinkRoute { home, paymentLink, votingRequest }
+enum VizorDeepLinkRoute { home, paymentLink, votingRequest, zeconnectPair }
 
 const kVizorDeeplinkBaseUrlEnvKey = 'VIZOR_DEEPLINK_BASE_URL';
 const kDefaultVizorDeeplinkBaseUrl = 'https://link.vizor.cash';
@@ -16,6 +16,13 @@ abstract final class VizorDeepLink {
   static const votingSchemePrefix = 'vizor://voting/open#';
   static const votingHttpsPrefix = '$baseUrl$votingRequestPath#';
   static const paymentLinkPath = '/payment-links/open';
+
+  /// An app on this phone hands Vizor its zeconnect offer here, in the
+  /// fragment (zeconnect CONNECT §2.1).
+  static const zeconnectPairPath = '/zeconnect/pair';
+
+  /// The link prefix apps put before `#<offer text>`.
+  static String get zeconnectLinkPrefix => 'https://$host$zeconnectPairPath';
   static final Uri _origin = _parseOrigin(baseUrl);
 
   static String get scheme => _origin.scheme;
@@ -29,6 +36,7 @@ abstract final class VizorDeepLink {
       '/' when !uri.hasQuery && uri.fragment.isEmpty => VizorDeepLinkRoute.home,
       votingRequestPath => VizorDeepLinkRoute.votingRequest,
       paymentLinkPath => VizorDeepLinkRoute.paymentLink,
+      zeconnectPairPath => VizorDeepLinkRoute.zeconnectPair,
       _ => null,
     };
   }

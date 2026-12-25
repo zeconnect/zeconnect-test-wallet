@@ -7,6 +7,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:go_router/go_router.dart';
+import 'package:zeconnect_wallet/zeconnect_wallet.dart'
+    show IncomingRequest, IncomingSwapRequest, WalletPhase;
 import 'package:desktop_window_bootstrap/desktop_window_bootstrap.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -65,6 +67,13 @@ import 'src/features/ledger/ledger_capability.dart';
 import 'src/features/ledger/widgets/ledger_bonsai_host.dart';
 import 'src/features/ledger/services/ledger_account_service.dart';
 import 'src/features/ledger/services/ledger_operation_recovery.dart';
+import 'src/features/zeconnect/zeconnect_handoff.dart';
+import 'src/features/zeconnect/zeconnect_hub.dart'
+    show ZeconnectHub, pollOnResume, zeconnectHubProvider;
+import 'src/features/zeconnect/zeconnect_native.dart';
+import 'src/features/zeconnect/zeconnect_screen.dart'
+    show ZeconnectReviewScreen, ZeconnectSwapReviewScreen, refusalShown;
+import 'src/features/zeconnect/zeconnect_surface.dart';
 import 'src/features/migration/providers/ironwood_migration_coordinator_provider.dart';
 import 'src/features/migration/models/pool_crossing.dart';
 import 'src/features/migration/screens/ironwood_migration_flow_screen.dart';
@@ -233,6 +242,7 @@ Future<void> initializeZcashWalletRuntime() async {
   await SecureStorageDiagnostics.instance.initialize();
   log('runtime: initializing RustLib');
   await RustLib.init();
+  loadZeconnectOnce(log: log);
   _startVotingObservabilityLogging();
   log('runtime: applying network privacy policy');
   await initializeNetworkPrivacyRuntime();
@@ -2186,6 +2196,15 @@ class _IncomingLinkHostState extends ConsumerState<_IncomingLinkHost> {
   // covered page's more recently mounted host cannot receive them offstage.
   final _toastScopeKey = GlobalKey();
   StreamSubscription<String>? _subscription;
+  StreamSubscription<Object?>? _pairSubscription;
+  ProviderSubscription<ZeconnectHandoff?>? _handoffSubscription;
+  bool _zeconnectPushScheduled = false;
+
+  // --- zeconnect request lane ---
+  ZeconnectHub? _zeconnectHub;
+  ProviderSubscription<bool>? _zeconnectLockSubscription;
+  AppLifecycleListener? _zeconnectResume;
+  bool _zeconnectReviewScheduled = false;
   StreamSubscription<SharedPaymentOutcome>? _sharedSubscription;
   ProviderSubscription<List<VizorPaymentLink>>? _intakeSubscription;
 
@@ -2227,6 +2246,41 @@ class _IncomingLinkHostState extends ConsumerState<_IncomingLinkHost> {
     final service = ref.read(incomingUriServiceProvider);
     _subscription = service.uriStream.listen(_handleIncomingUri);
     unawaited(service.initialize());
+    // An emptied intake (the screen took it) ends a scheduled push.
+    _handoffSubscription = ref.listenManual(zeconnectHandoffIntakeProvider, (
+      _,
+      next,
+    ) {
+      if (next == null) _zeconnectPushScheduled = false;
+    });
+    final pair = ref.read(zeconnectHandoffChannelProvider);
+    _pairSubscription = pair.extras.listen(
+      (e) => _handleZeconnectHandoff(
+        () => ref
+            .read(zeconnectHandoffIntakeProvider.notifier)
+            .receiveExtra(e.extra, from: e.from),
+      ),
+    );
+    unawaited(pair.initialize());
+    if (kZeconnectEnabled) {
+      final hub = ref.read(zeconnectHubProvider);
+      _zeconnectHub = hub;
+      hub.addListener(_surfaceZeconnectRequest);
+      _zeconnectResume = pollOnResume(hub.pollOnWake);
+      _zeconnectLockSubscription = ref.listenManual(
+        appSecurityProvider.select((s) => s.requiresUnlock),
+        (_, locked) {
+          if (locked) {
+            hub.pause();
+          } else {
+            _openZeconnect();
+          }
+        },
+      );
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _openZeconnect();
+      });
+    }
     // A link tapped while a share is still resolving overtakes it, as it
     // would a parked link; the runner numbers both channels so the inbox
     // can tell, see `SharedPaymentInbox`. Only a wallet reset is reported
@@ -2251,8 +2305,13 @@ class _IncomingLinkHostState extends ConsumerState<_IncomingLinkHost> {
     widget.router.routerDelegate.removeListener(_handleRouteChanged);
     _clearVote();
     unawaited(_subscription?.cancel());
+    unawaited(_pairSubscription?.cancel());
     unawaited(_sharedSubscription?.cancel());
     _intakeSubscription?.close();
+    _handoffSubscription?.close();
+    _zeconnectLockSubscription?.close();
+    _zeconnectResume?.dispose();
+    _zeconnectHub?.removeListener(_surfaceZeconnectRequest);
     super.dispose();
   }
 
@@ -2292,6 +2351,9 @@ class _IncomingLinkHostState extends ConsumerState<_IncomingLinkHost> {
           _clearVote();
           ref.read(paymentUriPrefillProvider.notifier).clear();
           ref.read(paymentRequestFlowProvider.notifier).clear();
+          // The open zeconnect connector belongs to the wiped wallet: drop
+          // it, so the next wallet's unlock reads its own store.
+          _zeconnectHub?.close();
           ref.read(sharedPaymentInboxProvider).supersede();
           return;
         }
@@ -2432,6 +2494,12 @@ class _IncomingLinkHostState extends ConsumerState<_IncomingLinkHost> {
         _handlePaymentRequestLink(raw, PaymentRequestSource.link);
       case IncomingGiftCardLink():
         _handleGiftCardLink(rawUri);
+      case IncomingZeconnectPairLink(:final raw):
+        _handleZeconnectHandoff(
+          () => ref
+              .read(zeconnectHandoffIntakeProvider.notifier)
+              .receiveLink(raw),
+        );
       case IncomingVizorHomeLink():
         _handleHomeLink();
       case IncomingLinkUnknown():
@@ -2508,6 +2576,142 @@ class _IncomingLinkHostState extends ConsumerState<_IncomingLinkHost> {
   void _handleRouteChanged() {
     _lastHomeNoticeLocation = null;
     _openPendingPaymentLink();
+    _openZeconnectHandoff();
+    _openZeconnect();
+    _surfaceZeconnectRequest();
+  }
+
+  // ---------------------------------------------------------------------
+  // zeconnect request lane (the paired app's payment and swap requests)
+  // ---------------------------------------------------------------------
+
+  /// Opens the stored pairing once the wallet exists and is unlocked, and
+  /// outside onboarding; polling stops while locked ([ZeconnectHub.pause]).
+  /// A locked keychain is never read: the open needs an unlocked session.
+  void _openZeconnect() {
+    final hub = _zeconnectHub;
+    if (hub == null || ref.read(appSecurityProvider).requiresUnlock) return;
+    final hasWallet =
+        ref.read(walletProvider).value?.hasWallet ??
+        ref.read(appBootstrapProvider).hasWallet;
+    if (!hasWallet) return;
+    final location = _currentLocation;
+    if (location == '/' ||
+        location == '/unlock' ||
+        isOnboardingLocation(location)) {
+      return;
+    }
+    unawaited(
+      hub.openForRequests().catchError((Object e) {
+        log('zeconnect: open failed: $e');
+      }),
+    );
+  }
+
+  /// Opens the review screen of the oldest request not yet shown, once,
+  /// where a gift card link would also open ([zeconnectReviewBlockedAt]);
+  /// elsewhere it waits for the next route change or hub change. One
+  /// review at a time: the next is opened after it closes.
+  void _surfaceZeconnectRequest() {
+    final hub = _zeconnectHub;
+    if (hub == null ||
+        _zeconnectReviewScheduled ||
+        !_zeconnectReviewAllowed(hub)) {
+      return;
+    }
+    _zeconnectReviewScheduled = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _zeconnectReviewScheduled = false;
+      if (!mounted || !_zeconnectReviewAllowed(hub)) return;
+      final navigator = widget.router.routerDelegate.navigatorKey.currentState;
+      final Widget screen;
+      final String id;
+      switch (hub.nextUnsurfaced) {
+        case IncomingRequest r:
+          (id, screen) = (r.requestIdHex, ZeconnectReviewScreen(request: r));
+        case IncomingSwapRequest r:
+          (id, screen) = (
+            r.requestIdHex,
+            ZeconnectSwapReviewScreen(request: r),
+          );
+        default:
+          return;
+      }
+      if (navigator == null || !hub.claimReview(id)) return;
+      unawaited(
+        navigator.push(MaterialPageRoute<void>(builder: (_) => screen)),
+      );
+    });
+    // A request arrives from a poll, with no frame of its own: ask for one,
+    // or the callback waits for the next unrelated repaint.
+    WidgetsBinding.instance.ensureVisualUpdate();
+  }
+
+  bool _zeconnectReviewAllowed(ZeconnectHub hub) =>
+      !ref.read(appSecurityProvider).requiresUnlock &&
+      hub.nextUnsurfaced != null &&
+      !zeconnectReviewBlockedAt(
+        _currentLocation,
+        paymentRequestCardPresented: _paymentRequestCardPresented,
+      );
+
+  // ---------------------------------------------------------------------
+  // zeconnect handoff lane (an app on this phone hands over its offer)
+  // ---------------------------------------------------------------------
+
+  /// Checks and parks the handoff, then opens Connect an app. Without the
+  /// feature in this build it is dropped unread. A locked wallet or one
+  /// mid-onboarding keeps it parked; the next route change after unlock
+  /// opens the screen.
+  void _handleZeconnectHandoff(void Function() receive) {
+    if (!kZeconnectEnabled) return;
+    receive();
+    // A handoff with no valid offer over an open session or pairing is no
+    // pairing attempt: drop it rather than open the screen to show it.
+    final intake = ref.read(zeconnectHandoffIntakeProvider.notifier);
+    // A wake (§2.2) opens this screen only for a pairing in progress, so no
+    // app can open it with one. While paired it reads the mailbox now: the
+    // request it announces then opens its review (_surfaceZeconnectRequest).
+    if (ref.read(zeconnectHandoffIntakeProvider) is ZeconnectHandoffWake &&
+        ref.read(zeconnectHubProvider).connector?.phase !=
+            WalletPhase.handshaking) {
+      intake.take();
+      unawaited(ref.read(zeconnectHubProvider).pollOnWake());
+      return;
+    }
+    if (ref.read(zeconnectHandoffIntakeProvider) is ZeconnectHandoffRefusal &&
+        !intake.screenOpen &&
+        !refusalShown(ref.read(zeconnectHubProvider).connector?.phase)) {
+      intake.take();
+      return;
+    }
+    _openZeconnectHandoff();
+  }
+
+  void _openZeconnectHandoff() {
+    final intake = ref.read(zeconnectHandoffIntakeProvider.notifier);
+    if (_zeconnectPushScheduled ||
+        ref.read(zeconnectHandoffIntakeProvider) == null ||
+        intake.screenOpen ||
+        ref.read(appSecurityProvider).requiresUnlock) {
+      return;
+    }
+    final location = _currentLocation;
+    if (location == '/' ||
+        location == '/unlock' ||
+        isOnboardingLocation(location)) {
+      return;
+    }
+    _zeconnectPushScheduled = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted ||
+          intake.screenOpen ||
+          ref.read(zeconnectHandoffIntakeProvider) == null) {
+        _zeconnectPushScheduled = false;
+        return;
+      }
+      widget.router.push('/connect-app');
+    });
   }
 
   void _showRejectedPaymentLinkMessage() {

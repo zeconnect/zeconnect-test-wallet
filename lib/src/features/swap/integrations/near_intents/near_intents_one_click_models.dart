@@ -6,6 +6,7 @@ class _OneClickToken {
     required this.decimals,
     required this.blockchain,
     required this.symbol,
+    this.contractAddress,
     this.price,
   });
 
@@ -15,6 +16,11 @@ class _OneClickToken {
       decimals: _int(json, 'decimals'),
       blockchain: _string(json, 'blockchain'),
       symbol: _string(json, 'symbol'),
+      // Read leniently: a token whose address is missing or not a string is
+      // still listed, and is only never matched to a swap request's asset.
+      contractAddress: json['contractAddress'] is String
+          ? json['contractAddress'] as String
+          : null,
       price: _optionalDouble(json, 'price'),
     );
   }
@@ -23,6 +29,10 @@ class _OneClickToken {
   final int decimals;
   final String blockchain;
   final String symbol;
+
+  /// The token's address on its own chain (an ERC-20 contract, an SPL
+  /// mint, a NEP-141 account, a Sui coin type, ...).
+  final String? contractAddress;
   final double? price;
 }
 

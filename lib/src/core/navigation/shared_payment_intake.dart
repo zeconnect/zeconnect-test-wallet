@@ -136,6 +136,10 @@ SharedPaymentOutcome resolveSharedText(String text) {
       return SharedGiftCard(raw);
     case IncomingVotingRequestLink():
       return SharedPaymentNotice.noPayment;
+    // Not a payment: a pairing offer opens a session, so it enters only
+    // through its own link or scanner.
+    case IncomingZeconnectPairLink():
+      return SharedPaymentNotice.noPayment;
     case IncomingVizorHomeLink() || IncomingLinkUnknown():
       return _addressPattern.hasMatch(raw)
           ? SharedPaymentRequest('zcash:$raw')

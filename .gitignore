@@ -85,3 +85,9 @@ app.*.map.json
 /linux/FlavorOverrides.cmake
 .design-refs/
 test/.fast_bundles*/
+
+# zeconnect native artefacts (tool/zeconnect-native.sh)
+/android/app/src/main/jniLibs/*/libzeconnect_ffi.so
+/android/app/src/main/jniLibs/*/STAMP
+/ios/rust/
+/macos/rust/

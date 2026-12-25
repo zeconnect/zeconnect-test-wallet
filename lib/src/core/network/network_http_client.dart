@@ -258,12 +258,17 @@ NetworkHttpResponse networkHttpResponseFromRust(
 /// Routes app-owned HTTP traffic through the process-wide network privacy
 /// policy. Tor mode never falls back to [HttpClient] when Tor is unavailable.
 class NetworkHttpClient {
+  /// [newDirectClient] makes the direct client, and makes it again when a
+  /// route switch has closed it. A given [directClient] is replaced by a plain
+  /// [HttpClient] then.
   NetworkHttpClient({
     HttpClient? directClient,
+    HttpClient Function()? newDirectClient,
     bool Function()? torDesired,
     bool Function()? torBootstrapping,
     TorHttpBridge? torBridge,
-  }) : _directClient = directClient ?? HttpClient(),
+  }) : _newDirectClient = newDirectClient ?? HttpClient.new,
+       _directClient = directClient ?? (newDirectClient ?? HttpClient.new)(),
        _torDesired = torDesired ?? rust_network_privacy.isTorEnabled,
        _torBootstrapping = torBootstrapping ?? _rustTorBootstrapping,
        _torBridge = torBridge ?? const RustTorHttpBridge() {
@@ -277,6 +282,7 @@ class NetworkHttpClient {
   static final Set<NetworkHttpClient> _instances = {};
   static bool _directRequestsBlocked = false;
 
+  final HttpClient Function() _newDirectClient;
   HttpClient _directClient;
   final bool Function() _torDesired;
   final bool Function() _torBootstrapping;
@@ -462,7 +468,7 @@ class NetworkHttpClient {
 
   void _resetDirectClientAfterQuiesce() {
     if (_closed || !_directClientNeedsReset) return;
-    _directClient = HttpClient();
+    _directClient = _newDirectClient();
     _directClientNeedsReset = false;
   }
 

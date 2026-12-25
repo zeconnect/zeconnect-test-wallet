@@ -38,7 +38,7 @@ use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 use std::convert::Infallible;
 use std::num::NonZeroUsize;
 use std::sync::{
-    atomic::{AtomicBool, Ordering},
+    atomic::{AtomicBool, AtomicU32, Ordering},
     Mutex, OnceLock,
 };
 use std::thread;
@@ -86,7 +86,10 @@ use zcash_keys::{address::Address, keys::UnifiedSpendingKey};
 use zcash_primitives::block::BlockHash;
 use zcash_primitives::transaction::TxVersion;
 use zcash_primitives::transaction::{
-    builder::{default_tx_expiry_delta, BuildConfig, Builder, BundlePadding},
+    builder::{
+        default_tx_expiry_delta, BuildConfig, Builder, BundlePadding, NU7_DEFAULT_TX_EXPIRY_DELTA,
+        PRE_NU7_DEFAULT_TX_EXPIRY_DELTA,
+    },
     fees::{
         transparent::InputSize as TransparentInputSize,
         zip317::{
@@ -855,6 +858,24 @@ pub(crate) fn fee_policy_target(db_path: &str, network: WalletNetwork) -> Result
         .ok_or_else(|| "Wallet must sync before estimating fees".to_string())
 }
 
+/// The highest expiry height of any transaction this wallet can still build
+/// from a send proposed so far, and so the last height one can be mined at.
+///
+/// A proposal's target is at most the wallet's target now. It is built only
+/// while the live target is below the proposal's own expiry
+/// ([`send_expiry_height_for_live_tip`]), with an expiry one delta past the
+/// live target. The larger delta stands for every network upgrade.
+pub(crate) fn latest_send_expiry(db_path: &str, network: WalletNetwork) -> Result<u32, String> {
+    latest_send_expiry_for_target(fee_policy_target(db_path, network)?)
+}
+
+fn latest_send_expiry_for_target(target: u32) -> Result<u32, String> {
+    let delta = PRE_NU7_DEFAULT_TX_EXPIRY_DELTA.max(NU7_DEFAULT_TX_EXPIRY_DELTA);
+    target
+        .checked_add(2 * delta - 1)
+        .ok_or_else(|| "Send expiry height overflow".to_string())
+}
+
 pub(in crate::wallet) type WalletFeeRule = ConservativeZip317FeeRule;
 
 impl FeeRule for ConservativeZip317FeeRule {
@@ -1016,6 +1037,7 @@ fn retry_store_then_pending_migration_policy_rebuild_message(
     pending_migration_policy_rebuild_message(db_path, network, run_id, chain_tip_height)
 }
 
+/// Propose a transfer to a single recipient.
 pub(crate) fn propose_send(
     db_path: &str,
     network: WalletNetwork,
@@ -1125,6 +1147,39 @@ pub(crate) fn estimate_fee_with_swap_refund(
             amount_zatoshi,
             refund_index: None,
         },
+    )
+    .map_err(String::from)
+}
+
+/// Propose a transfer fulfilling a ZIP 321 payment request URI.
+///
+/// Unlike [`propose_send`], the request may name several recipients: ZIP 321
+/// indexes additional payments as `address.1`, `amount.1`, `memo.1` and so on.
+/// All of them are paid by a single transaction, so settling debts to five
+/// people costs one signature, one fee and one on-chain event instead of five.
+///
+/// Everything after the request is built — input selection, the transaction
+/// version downgrade retry, migration-aware spend policy, input locking and the
+/// proposal store — is the ordinary send path, so confirmation, signing and
+/// broadcast need no special case for a multi-recipient proposal.
+pub(crate) fn propose_send_multi(
+    db_path: &str,
+    network: WalletNetwork,
+    account_uuid: &str,
+    send_flow_id: &str,
+    payment_uri: &str,
+) -> Result<ProposalResult, String> {
+    // Parse once up front so a malformed request fails before the write lock is
+    // taken, rather than from inside the proposal retry.
+    validate_multi_payment_uri(payment_uri)?;
+
+    propose_send_with_request(
+        db_path,
+        network,
+        account_uuid,
+        send_flow_id,
+        SendRequest::PaymentUri(payment_uri),
+        SendPurpose::Ordinary,
     )
     .map_err(String::from)
 }
@@ -1355,6 +1410,8 @@ enum SendRequest<'a> {
         memo_str: Option<&'a str>,
     },
     PaymentLinkBatch(&'a [(String, u64)]),
+    /// A ZIP 321 payment request, which may name several recipients.
+    PaymentUri(&'a str),
 }
 
 impl SendRequest<'_> {
@@ -1371,6 +1428,7 @@ impl SendRequest<'_> {
                 memo_str,
             } => build_send_request(to_address, amount_zatoshi, memo_str),
             Self::PaymentLinkBatch(payments) => build_payment_link_batch_request(payments),
+            Self::PaymentUri(payment_uri) => build_send_request_from_uri(payment_uri),
         }
     }
 
@@ -1381,7 +1439,7 @@ impl SendRequest<'_> {
         match self {
             Self::SwapFunding { .. } => SpendPolicy::shielded_pools(vec![ShieldedPool::Ironwood])
                 .with_note_selection(NoteSelection::PreferConsolidation),
-            Self::Single { .. } | Self::PaymentLinkBatch(_) => {
+            Self::Single { .. } | Self::PaymentLinkBatch(_) | Self::PaymentUri(_) => {
                 ordinary_send_spend_policy(orchard_reserved_for_migration)
             }
         }
@@ -4779,6 +4837,75 @@ fn build_ledger_shielding_round(
     Ok((proposal, selected))
 }
 
+fn build_send_request_from_uri(payment_uri: &str) -> Result<TransactionRequest, String> {
+    TransactionRequest::from_uri(payment_uri).map_err(|e| format!("Bad payment request: {e:?}"))
+}
+
+/// One payment of a request, as this wallet reads it.
+#[derive(Debug, PartialEq, Eq)]
+pub(crate) struct PaymentUriPayment {
+    pub address: String,
+    /// Zero for a payment with no amount.
+    pub zatoshi: u64,
+    pub label: Option<String>,
+    /// The memo sent to the payee, when it is ZIP 302 text. None for the "no
+    /// memo" encoding and for an empty text.
+    pub memo: Option<String>,
+    /// The memo's 512 bytes in hex when it is sent but is not ZIP 302 text.
+    pub memo_hex: Option<String>,
+    /// The ZIP 321 `message`, for the payer; not sent.
+    pub message: Option<String>,
+}
+
+/// The payments `payment_uri` asks for, as this wallet reads it: the same
+/// reading `propose_send_multi` builds a transaction from.
+pub(crate) fn payment_uri_outputs(payment_uri: &str) -> Result<Vec<PaymentUriPayment>, String> {
+    let request = build_send_request_from_uri(payment_uri)?;
+    Ok(request
+        .payments()
+        .values()
+        .map(|p| {
+            let (memo, memo_hex) = match p.memo().map(|m| (m, Memo::try_from(m))) {
+                None | Some((_, Ok(Memo::Empty))) => (None, None),
+                Some((_, Ok(Memo::Text(t)))) => {
+                    (Some(String::from(t)).filter(|t| !t.is_empty()), None)
+                }
+                Some((bytes, _)) => (None, Some(hex::encode(bytes.as_array()))),
+            };
+            PaymentUriPayment {
+                address: p.recipient_address().encode(),
+                zatoshi: p.amount().map(u64::from).unwrap_or(0),
+                label: p.label().cloned(),
+                memo,
+                memo_hex,
+                message: p.message().cloned(),
+            }
+        })
+        .collect())
+}
+
+/// Rejects payment requests that parse but cannot be settled.
+///
+/// ZIP 321 permits a payment with no amount — the payer chooses one — which is
+/// meaningless for a settlement and would otherwise propose a zero-value
+/// output. Every recipient must be given an amount.
+fn validate_multi_payment_uri(payment_uri: &str) -> Result<(), String> {
+    let request = build_send_request_from_uri(payment_uri)?;
+
+    if request.payments().is_empty() {
+        return Err("Payment request names no recipients".to_string());
+    }
+    for (index, payment) in request.payments() {
+        if payment.amount().is_none() {
+            return Err(format!(
+                "Payment {index} in the request has no amount; \
+                 every recipient must be given one"
+            ));
+        }
+    }
+    Ok(())
+}
+
 fn build_send_request(
     to_address: &str,
     amount_zatoshi: u64,
@@ -7786,12 +7913,92 @@ impl CreatedBroadcastResult {
     }
 }
 
+/// Broadcasts transactions the wallet has already stored.
+///
+/// Every caller reaches this after the transactions exist, so a panic while
+/// broadcasting is reported as `pending_broadcast` (or `partial_broadcast`
+/// once any were accepted) with their txids rather than unwinding into an
+/// error: an error reads as "nothing was sent", and the stored transactions
+/// may still reach the network.
 pub(super) async fn broadcast_created_transactions(
     db_path: &str,
     lightwalletd_url: &str,
     network: WalletNetwork,
     txids: &[TxId],
     log_label: &str,
+) -> CreatedBroadcastResult {
+    let accepted = AtomicU32::new(0);
+    broadcast_guarded(
+        broadcast_created_transactions_unguarded(
+            db_path,
+            lightwalletd_url,
+            network,
+            txids,
+            log_label,
+            &accepted,
+        ),
+        txids,
+        &accepted,
+        log_label,
+    )
+    .await
+}
+
+/// Runs a broadcast of the stored `txids`, turning a panic into
+/// `pending_broadcast`, or `partial_broadcast` when `accepted` counts any the
+/// server took before it.
+async fn broadcast_guarded<F>(
+    broadcast: F,
+    txids: &[TxId],
+    accepted: &AtomicU32,
+    log_label: &str,
+) -> CreatedBroadcastResult
+where
+    F: std::future::Future<Output = CreatedBroadcastResult>,
+{
+    use futures::FutureExt;
+    match std::panic::AssertUnwindSafe(broadcast).catch_unwind().await {
+        Ok(result) => result,
+        Err(panic) => {
+            let reason = panic
+                .downcast_ref::<&str>()
+                .map(|s| s.to_string())
+                .or_else(|| panic.downcast_ref::<String>().cloned())
+                .unwrap_or_else(|| "unknown panic".to_string());
+            log::warn!(
+                "{log_label}: broadcast panicked after the transactions were stored: {reason}"
+            );
+            let broadcasted_count = accepted.load(Ordering::SeqCst);
+            CreatedBroadcastResult {
+                broadcast_failure_kind: None,
+                txids: txids
+                    .iter()
+                    .map(|id| format!("{id}"))
+                    .collect::<Vec<_>>()
+                    .join(","),
+                status: if broadcasted_count == 0 {
+                    CreatedBroadcastResult::PENDING_BROADCAST
+                } else {
+                    CreatedBroadcastResult::PARTIAL_BROADCAST
+                },
+                broadcasted_count,
+                total_count: txids.len() as u32,
+                message: Some(format!(
+                    "The transaction was created, but its broadcast stopped unexpectedly ({reason})"
+                )),
+                notices: Vec::new(),
+            }
+        }
+    }
+}
+
+async fn broadcast_created_transactions_unguarded(
+    db_path: &str,
+    lightwalletd_url: &str,
+    network: WalletNetwork,
+    txids: &[TxId],
+    log_label: &str,
+    accepted: &AtomicU32,
 ) -> CreatedBroadcastResult {
     let txid_strings: Vec<String> = txids.iter().map(|id| format!("{id}")).collect();
     let txids_joined = txid_strings.join(",");
@@ -7865,6 +8072,7 @@ pub(super) async fn broadcast_created_transactions(
         match broadcast_raw_transaction_isolated(lightwalletd_url, network, &raw_tx).await {
             Ok(()) => {
                 broadcast_ok.push(format!("{txid}"));
+                accepted.fetch_add(1, Ordering::SeqCst);
                 log::info!("{log_label}: broadcast {txid} ({} bytes)", raw_tx.len());
             }
             Err(e) => {

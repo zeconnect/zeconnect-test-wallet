@@ -1346,6 +1346,98 @@ pub(crate) fn get_transaction_rows_for_txids(
     Ok(result)
 }
 
+/// The account's transactions mined above `above_height` that pay every one of
+/// `outputs`, an address and an amount in zatoshi each, by an output of its
+/// own: the txid as [`TransactionInfo::txid_hex`] writes it, and the height.
+///
+/// Fails for an account the wallet does not have, and when a transaction the
+/// account sent in that range does not pay them by what the wallet knows, and
+/// the wallet does not know all it paid: an empty answer means that none paid
+/// them.
+pub(crate) fn transactions_paying(
+    db_path: &str,
+    network: WalletNetwork,
+    account_uuid: &str,
+    above_height: u32,
+    outputs: &[(String, u64)],
+) -> Result<Vec<(String, u32)>, String> {
+    if outputs.is_empty() {
+        return Err("No outputs to look for".to_string());
+    }
+    let wanted = outputs
+        .iter()
+        .map(|(address, zatoshi)| Ok((paid_receiver(&network, address)?, *zatoshi)))
+        .collect::<Result<Vec<_>, String>>()?;
+    let account = parse_account_uuid(account_uuid)?;
+    let conn = open_readonly_conn(db_path)?;
+    let read_tx = conn
+        .unchecked_transaction()
+        .map_err(|e| format!("SQL error: {e}"))?;
+    // Fails for an account the wallet does not have.
+    let mut bases = read_history_bases(&read_tx, db_path, network, account)?;
+    bases.retain(|base| {
+        base.mined_height
+            .is_some_and(|height| height > above_height)
+            && (base.total_spent > 0 || base.account_balance_delta < 0 || base.created.is_some())
+    });
+    attach_history_details(&read_tx, db_path, network, account, &mut bases)?;
+    let mut stmt = read_tx
+        .prepare(
+            "SELECT sn.to_address, sn.value
+             FROM sent_notes sn
+             JOIN transactions t ON t.id_tx = sn.transaction_id
+             JOIN accounts a ON a.id = sn.from_account_id
+             WHERE a.uuid = ?1 AND t.txid = ?2 AND sn.to_address IS NOT NULL",
+        )
+        .map_err(|e| format!("SQL error: {e}"))?;
+    let mut paying = vec![];
+    for base in &bases {
+        let mut sent = stmt
+            .query_map(
+                rusqlite::params![account.expose_uuid().as_bytes(), base.txid],
+                |row| Ok((row.get::<_, String>(0)?, row.get::<_, i64>(1)?)),
+            )
+            .and_then(Iterator::collect::<Result<Vec<_>, _>>)
+            .map_err(|e| format!("Query error: {e}"))?
+            .into_iter()
+            .map(|(address, value)| Ok((paid_receiver(&network, &address)?, value.unsigned_abs())))
+            .collect::<Result<Vec<_>, String>>()?;
+        let pays = wanted.iter().all(|want| {
+            sent.iter()
+                .position(|output| output == want)
+                .map(|at| sent.swap_remove(at))
+                .is_some()
+        });
+        if pays {
+            paying.push((hex::encode(&base.txid), base.mined_height.unwrap_or(0)));
+        } else if !base.history.details_complete {
+            return Err("A sent transaction's outputs are not known yet".to_string());
+        }
+    }
+    Ok(paying)
+}
+
+/// Whom an output to `address` pays: the Orchard receiver of a unified
+/// address, else the address itself. A send recovered from the chain is stored
+/// under the receiver it paid alone, not the address it was made to.
+#[derive(Debug, PartialEq)]
+enum PaidReceiver {
+    Orchard([u8; 43]),
+    Address(String),
+}
+
+fn paid_receiver(network: &WalletNetwork, address: &str) -> Result<PaidReceiver, String> {
+    use zcash_keys::address::Address;
+    let decoded = Address::decode(network, address).ok_or("Bad address")?;
+    Ok(match &decoded {
+        Address::Unified(ua) => ua
+            .orchard()
+            .map(|receiver| PaidReceiver::Orchard(receiver.to_raw_address_bytes())),
+        _ => None,
+    }
+    .unwrap_or_else(|| PaidReceiver::Address(decoded.encode(network))))
+}
+
 fn read_transaction_history(
     conn: &rusqlite::Connection,
     db_path: &str,

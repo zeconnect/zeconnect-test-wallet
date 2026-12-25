@@ -10171,6 +10171,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsRowChangePassword => '修改密码';
 
   @override
+  String get settingsRowConnectApp => '连接应用';
+
+  @override
   String get settingsRowLinkMobile => '关联 Vizor 手机端';
 
   @override
@@ -13112,4 +13115,110 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get windowsUpdateTorRouteUnavailable =>
       '软件更新程序未连接到 Tor。请在设置中重试更新，或关闭 Tor 后重试。';
+
+  @override
+  String zeconnectAppNameClaim(String app) {
+    return '“$app”是该应用自报的名称，Vizor 未经核实。';
+  }
+
+  @override
+  String get zeconnectAppNotTold => '与该应用的连接已结束，因此无法通知该应用。';
+
+  @override
+  String get zeconnectEndedByApp => '该应用已断开连接，因此未付款。';
+
+  @override
+  String get zeconnectEndedByWallet => 'Vizor 已断开该应用的连接，因此未付款。';
+
+  @override
+  String get zeconnectEndedTitle => '连接已结束';
+
+  @override
+  String get zeconnectHardwareWalletUnsupported => '暂不支持用硬件钱包签名来自应用的请求。';
+
+  @override
+  String get zeconnectMemoToPayee => '发送给收款方的备注';
+
+  @override
+  String get zeconnectMemoUnshown => '其中包含 Vizor 无法显示的备注。';
+
+  @override
+  String get zeconnectMessageToPayer => '应用给你的留言';
+
+  @override
+  String get zeconnectMessageUnshown => '其中包含 Vizor 无法显示的留言。';
+
+  @override
+  String get zeconnectNoAccount => '尚未为此应用设置账户。';
+
+  @override
+  String get zeconnectRecordsUnreadable =>
+      'Vizor 无法读取此请求的处理记录，因此未发送任何款项。请解锁 Vizor 后重新打开此请求。';
+
+  @override
+  String get zeconnectRegtestSaplingOnly =>
+      'regtest 模式的 Vizor 只能向测试网 Sapling 地址付款。';
+
+  @override
+  String get zeconnectRequestAnswered => '此请求已答复。';
+
+  @override
+  String get zeconnectRequestClosedTitle => '请求已关闭';
+
+  @override
+  String get zeconnectRequestExpired => '此请求在你批准前已过期，因此未付款。';
+
+  @override
+  String get zeconnectRequestExpiredTitle => '请求已过期';
+
+  @override
+  String get zeconnectRequestMayBePaid => 'Vizor 已开始支付此请求。用其他方式付款前，请先查看活动记录。';
+
+  @override
+  String zeconnectRequestNotRecorded(String error) {
+    return 'Vizor 无法记录此请求：$error';
+  }
+
+  @override
+  String zeconnectRequestUnreadable(String error) {
+    return 'Vizor 无法读取此请求：$error';
+  }
+
+  @override
+  String zeconnectRequestWithdrawn(String app) {
+    return '“$app”在你批准前撤回了此请求，因此未付款。';
+  }
+
+  @override
+  String get zeconnectRequestWithdrawnTitle => '请求已撤回';
+
+  @override
+  String get zeconnectRequestWithdrawnUnnamed => '该应用在你批准前撤回了此请求，因此未付款。';
+
+  @override
+  String zeconnectStoppedWhileSending(String error) {
+    return 'Vizor 在发送过程中停止：$error';
+  }
+
+  @override
+  String zeconnectSwapOwed(String app) {
+    return '“$app”所称的应付金额';
+  }
+
+  @override
+  String get zeconnectTransactionNotBuilt => 'Vizor 未能构建交易。';
+
+  @override
+  String get zeconnectUnavailableBuild => '此版本不包含连接应用功能。';
+
+  @override
+  String get zeconnectUnavailableDevice => '此设备无法连接应用。';
+
+  @override
+  String get zeconnectUnavailableNetwork => '连接应用仅适用于主网和测试网。';
+
+  @override
+  String zeconnectUnavailableSavedConnection(String error) {
+    return '无法读取已保存的连接：$error';
+  }
 }

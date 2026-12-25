@@ -2165,6 +2165,120 @@ pub fn get_wallet_fee_policy(db_path: String, network: String) -> Result<WalletF
     })
 }
 
+/// Propose a transfer fulfilling a ZIP 321 payment request URI.
+///
+/// The request may name several recipients, all paid by one transaction, so a
+/// payer settling debts to five people signs once and pays one fee. Everything
+/// after the proposal is the ordinary send path.
+pub fn propose_send_multi(
+    db_path: String,
+    network: String,
+    account_uuid: String,
+    send_flow_id: String,
+    payment_uri: String,
+) -> Result<ProposalResult, String> {
+    catch(|| {
+        let network = parse_network_and_migrate(&db_path, &network)?;
+        let r = wallet_sync::propose_send_multi(
+            &db_path,
+            network,
+            &account_uuid,
+            &send_flow_id,
+            &payment_uri,
+        )?;
+        Ok(ProposalResult {
+            proposal_id: r.proposal_id,
+            needs_sapling_params: r.needs_sapling_params,
+            fee_zatoshi: r.fee_zatoshi,
+        })
+    })
+}
+
+/// One payment a request asks for, as this wallet reads it.
+pub struct PaymentUriOutput {
+    pub address: String,
+    pub zatoshi: u64,
+    pub label: Option<String>,
+    /// The memo sent to the payee, when it is ZIP 302 text; None for none.
+    pub memo: Option<String>,
+    /// The memo's bytes in hex when it is sent but is not ZIP 302 text, so no
+    /// screen can show it.
+    pub memo_hex: Option<String>,
+    /// The ZIP 321 `message`, for the payer; not sent.
+    pub message: Option<String>,
+}
+
+/// The payments `payment_uri` asks for, read exactly as `propose_send_multi`
+/// reads it, so a caller can hold what will be signed against the request it
+/// was shown before proposing.
+pub fn payment_uri_outputs(payment_uri: String) -> Result<Vec<PaymentUriOutput>, String> {
+    catch(|| {
+        Ok(wallet_sync::payment_uri_outputs(&payment_uri)?
+            .into_iter()
+            .map(|p| PaymentUriOutput {
+                address: p.address,
+                zatoshi: p.zatoshi,
+                label: p.label,
+                memo: p.memo,
+                memo_hex: p.memo_hex,
+                message: p.message,
+            })
+            .collect())
+    })
+}
+
+/// The highest expiry height of any transaction this wallet can still build
+/// from a send proposed so far, or proposed now: nothing signed for one can be
+/// mined above it. Fails while the wallet knows no chain height.
+pub fn get_latest_send_expiry(db_path: String, network: String) -> Result<u64, String> {
+    catch(|| {
+        let network = parse_network_and_migrate(&db_path, &network)?;
+        Ok(wallet_sync::latest_send_expiry(&db_path, network)?.into())
+    })
+}
+
+/// One output to look for with [`get_transactions_paying`].
+pub struct PaidOutput {
+    pub address: String,
+    pub zatoshi: u64,
+}
+
+/// A mined transaction, `txid_hex` as [`TransactionInfo::txid_hex`].
+pub struct PayingTransaction {
+    pub txid_hex: String,
+    pub mined_height: u64,
+}
+
+/// The account's transactions mined above `above_height` that pay every one
+/// of `outputs`, each by an output of its own. An empty answer means that none
+/// did; it fails for an account the wallet does not have, and when the wallet
+/// does not know every output of a transaction the account sent in that range.
+pub fn get_transactions_paying(
+    db_path: String,
+    network: String,
+    account_uuid: String,
+    above_height: u64,
+    outputs: Vec<PaidOutput>,
+) -> Result<Vec<PayingTransaction>, String> {
+    catch(|| {
+        let network = parse_network_and_migrate(&db_path, &network)?;
+        let above = u32::try_from(above_height).map_err(|_| "Height out of range")?;
+        let outputs: Vec<_> = outputs
+            .into_iter()
+            .map(|o| (o.address, o.zatoshi))
+            .collect();
+        Ok(
+            wallet_sync::transactions_paying(&db_path, network, &account_uuid, above, &outputs)?
+                .into_iter()
+                .map(|(txid_hex, height)| PayingTransaction {
+                    txid_hex,
+                    mined_height: height.into(),
+                })
+                .collect(),
+        )
+    })
+}
+
 /// Mobile Review has no proposal yet. This estimate neither reserves inputs
 /// nor asks the device for approval. Only the signed proposal is authoritative.
 pub fn estimate_ledger_pq_coins(

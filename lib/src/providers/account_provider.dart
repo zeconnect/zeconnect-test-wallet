@@ -36,6 +36,7 @@ import '../features/payment_links/services/payment_link_received_store.dart';
 import '../features/payment_links/models/vizor_payment_link.dart';
 import '../features/payment_links/services/payment_link_recovery_store.dart';
 import '../features/voting/voting_flow_models.dart';
+import '../features/zeconnect/zeconnect_hub.dart' show zeconnectHubProvider;
 import '../features/quantum_safe/post_quantum_native.dart' as rust_sync;
 import '../rust/api/voting.dart' as rust_voting;
 import '../rust/api/wallet.dart' as rust_wallet;
@@ -1913,6 +1914,9 @@ class AccountNotifier extends AsyncNotifier<AccountState> {
         network: network,
         accountUuid: uuid,
       );
+      // The app connected to this account hears of the end before its
+      // session goes with it.
+      await ref.read(zeconnectHubProvider).endForErase(forAccount: uuid);
       final rustDeleteWatch = Stopwatch()..start();
       await rust_wallet.deleteAccount(
         dbPath: dbPath,
@@ -2235,6 +2239,10 @@ class AccountNotifier extends AsyncNotifier<AccountState> {
     await ref
         .read(rpcEndpointFailoverProvider.notifier)
         .clearAutomaticSelectionCache();
+
+    // A connected app hears of the end while the session, its request records
+    // and the network route it uses still exist.
+    await ref.read(zeconnectHubProvider).endForErase();
 
     var dbDeleted = false;
     try {

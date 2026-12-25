@@ -14143,6 +14143,10 @@
   "@settingsRowChangePassword": {
     "description": "[security] Settings row that opens the change wallet password screen."
   },
+  "settingsRowConnectApp": "Connect an app",
+  "@settingsRowConnectApp": {
+    "description": "Mobile Settings row that opens Connect an app, where another app pairs with this wallet and sends it payment requests."
+  },
   "settingsRowLinkMobile": "Link Vizor mobile",
   "@settingsRowLinkMobile": {
     "description": "Settings row that links the desktop wallet with the Vizor mobile app."
@@ -18380,5 +18384,160 @@
   "windowsUpdateTorRouteUnavailable": "The software updater is not connected to Tor. Retry updates in Settings, or turn off Tor and try again.",
   "@windowsUpdateTorRouteUnavailable": {
     "description": "Error shown when a software update cannot start because the updater has no Tor connection."
+  },
+  "zeconnectAppNameClaim": "“{app}” is the name the app gave itself. Vizor has not checked it.",
+  "@zeconnectAppNameClaim": {
+    "description": "[security] Shown on the review screens of a payment or swap request from a connected app, under the sentence that names the app; {app} is the name the app sent.",
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "zeconnectAppNotTold": "The connection to the app has ended, so the app could not be told.",
+  "@zeconnectAppNotTold": {
+    "description": "Shown after the outcome of a request from a connected app (sent, not sent or not confirmed) when the connection ended before the app could be told of it."
+  },
+  "zeconnectEndedByApp": "The app ended the connection, so nothing was paid.",
+  "@zeconnectEndedByApp": {
+    "description": "Shown in place of the review of a request from a connected app when the app disconnected before the person approved it."
+  },
+  "zeconnectEndedByWallet": "Vizor disconnected the app, so nothing was paid.",
+  "@zeconnectEndedByWallet": {
+    "description": "Shown in place of the review of a request from a connected app when the wallet disconnected the app before the person approved it."
+  },
+  "zeconnectEndedTitle": "Connection ended",
+  "@zeconnectEndedTitle": {
+    "description": "Title over zeconnectEndedByApp and zeconnectEndedByWallet."
+  },
+  "zeconnectHardwareWalletUnsupported": "Requests from apps cannot be signed on a hardware wallet yet.",
+  "@zeconnectHardwareWalletUnsupported": {
+    "description": "[security] Shown on the review screen of a payment request from a connected app when the paying account is a hardware wallet account."
+  },
+  "zeconnectMemoToPayee": "Memo sent to the payee",
+  "@zeconnectMemoToPayee": {
+    "description": "[security] Label over the whole memo a payment carries, on the review screen of a payment request from a connected app."
+  },
+  "zeconnectMemoUnshown": "It carries a memo Vizor cannot show.",
+  "@zeconnectMemoUnshown": {
+    "description": "[security] Reason a payment request from a connected app is refused; also sent to the app. At most 200 bytes of UTF-8."
+  },
+  "zeconnectMessageToPayer": "Message to you from the app",
+  "@zeconnectMessageToPayer": {
+    "description": "[security] Label over the message the app wrote for the person paying, on the review screen of a payment request from a connected app. The message is not sent to the payee."
+  },
+  "zeconnectMessageUnshown": "It carries a message Vizor cannot show.",
+  "@zeconnectMessageUnshown": {
+    "description": "[security] Reason a payment request from a connected app is refused; also sent to the app. At most 200 bytes of UTF-8."
+  },
+  "zeconnectNoAccount": "No account is set for this app.",
+  "@zeconnectNoAccount": {
+    "description": "Shown on the review screen of a payment request from a connected app when no account was chosen for that app at pairing."
+  },
+  "zeconnectRecordsUnreadable": "Vizor could not read what it did with this request, so nothing was sent. Unlock Vizor and open the request again.",
+  "@zeconnectRecordsUnreadable": {
+    "description": "[security] Shown in place of the outcome of a swap request from a connected app when the wallet's own records could not be read, so it was neither paid nor answered. The request stays."
+  },
+  "zeconnectRegtestSaplingOnly": "A regtest Vizor pays testnet Sapling addresses only.",
+  "@zeconnectRegtestSaplingOnly": {
+    "description": "Developer builds only: shown on the review screen of a payment request when a wallet on the regtest network is asked to pay an address that is not a testnet Sapling address. Regtest is a developer network name and stays in English."
+  },
+  "zeconnectRequestAnswered": "This request was already answered.",
+  "@zeconnectRequestAnswered": {
+    "description": "Shown in place of the review of a request from a connected app when the app already has an answer to it."
+  },
+  "zeconnectRequestClosedTitle": "Request closed",
+  "@zeconnectRequestClosedTitle": {
+    "description": "Title over zeconnectRequestAnswered, zeconnectRequestMayBePaid and zeconnectRecordsUnreadable."
+  },
+  "zeconnectRequestExpired": "This request expired before you approved it, so nothing was paid.",
+  "@zeconnectRequestExpired": {
+    "description": "Shown in place of the review of a request from a connected app once the end time the app gave it has passed."
+  },
+  "zeconnectRequestExpiredTitle": "Request expired",
+  "@zeconnectRequestExpiredTitle": {
+    "description": "Title over zeconnectRequestExpired."
+  },
+  "zeconnectRequestMayBePaid": "Vizor already started to pay this request. Check Activity before you pay it another way.",
+  "@zeconnectRequestMayBePaid": {
+    "description": "[security] Shown in place of the review of a request from a connected app when signing began earlier and it is not known whether it was paid. Activity is the wallet's list of transactions."
+  },
+  "zeconnectRequestNotRecorded": "Vizor could not record the request: {error}",
+  "@zeconnectRequestNotRecorded": {
+    "description": "Shown when a payment request from a connected app could not be saved before signing, so nothing was sent; {error} is technical error text.",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "zeconnectRequestUnreadable": "Vizor cannot read this request: {error}",
+  "@zeconnectRequestUnreadable": {
+    "description": "Shown on the review screen of a payment request from a connected app when the wallet cannot read the payment request; {error} is technical error text.",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "zeconnectRequestWithdrawn": "{app} withdrew this request before you approved it, so nothing was paid.",
+  "@zeconnectRequestWithdrawn": {
+    "description": "Shown in place of the review of a request from a connected app when the app took the request back; {app} is the name the app sent.",
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "zeconnectRequestWithdrawnTitle": "Request withdrawn",
+  "@zeconnectRequestWithdrawnTitle": {
+    "description": "Title over zeconnectRequestWithdrawn."
+  },
+  "zeconnectRequestWithdrawnUnnamed": "The app withdrew this request before you approved it, so nothing was paid.",
+  "@zeconnectRequestWithdrawnUnnamed": {
+    "description": "As zeconnectRequestWithdrawn, when the app's name is not known."
+  },
+  "zeconnectStoppedWhileSending": "Vizor stopped while sending: {error}",
+  "@zeconnectStoppedWhileSending": {
+    "description": "Shown after a payment request from a connected app when sending stopped part way, so it is not known whether the transaction went out; {error} is technical error text.",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "zeconnectSwapOwed": "Owed, according to {app}",
+  "@zeconnectSwapOwed": {
+    "description": "[security] Label over the amount the recipient is owed, as the connected app says it, on the review of a swap payment; next to it is the amount the swap is quoted to deliver. {app} is the name the app sent.",
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "zeconnectTransactionNotBuilt": "Vizor did not build the transaction.",
+  "@zeconnectTransactionNotBuilt": {
+    "description": "Shown after a payment request from a connected app when the transaction was not built, so nothing was sent."
+  },
+  "zeconnectUnavailableBuild": "Connecting apps is not part of this build.",
+  "@zeconnectUnavailableBuild": {
+    "description": "Shown on the Connect an app screen when this build of the wallet does not include the feature."
+  },
+  "zeconnectUnavailableDevice": "Connecting apps is not available on this device.",
+  "@zeconnectUnavailableDevice": {
+    "description": "Shown on the Connect an app screen when the feature cannot run on this device."
+  },
+  "zeconnectUnavailableNetwork": "Connecting apps works on mainnet and testnet only.",
+  "@zeconnectUnavailableNetwork": {
+    "description": "Shown on the Connect an app screen when the wallet is on a network other than mainnet or testnet."
+  },
+  "zeconnectUnavailableSavedConnection": "The saved connection could not be read: {error}",
+  "@zeconnectUnavailableSavedConnection": {
+    "description": "Shown on the Connect an app screen when the stored pairing with an app could not be read; {error} is technical error text.",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
   }
 }
