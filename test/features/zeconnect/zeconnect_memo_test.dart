@@ -34,6 +34,7 @@ import 'package:zcash_wallet/src/rust/frb_generated.dart';
 import 'package:zeconnect_wallet/testing.dart';
 import 'package:zeconnect_wallet/zeconnect_wallet.dart' hide PreparedPayment;
 
+import 'support/consent.dart';
 import 'support/rig.dart';
 
 const zc = String.fromEnvironment('ZC');
@@ -208,7 +209,7 @@ void main() {
     await until('zeconnect_approve');
     expect(t.widget<SelectableText>(find.byKey(const Key('zeconnect_memo_0'))).data, memo);
     expect(find.byKey(const Key('zeconnect_memo_1')), findsNothing);
-    await t.tap(find.byKey(const Key('zeconnect_approve')));
+    await tapConsent(t, 'zeconnect_approve');
     await until('zeconnect_answer');
     expect(rust.proposed, [uri]);
     expect(rust.executed, [BigInt.from(7)]);

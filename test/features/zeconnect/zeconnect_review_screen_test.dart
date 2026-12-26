@@ -46,6 +46,7 @@ import '../../figma_compare/figma_compare_font_loader.dart';
 
 import '../../support/direct_mailbox_client.dart';
 import '../../support/test_l10n.dart';
+import 'support/consent.dart';
 
 const zc = String.fromEnvironment('ZC');
 
@@ -203,6 +204,7 @@ void main() {
       expect(textOf(t, 'zeconnect_fee'), '0.00015 ZEC');
       expect(textOf(t, 'zeconnect_total'), '0.00315 ZEC');
 
+      await armed(t, 'zeconnect_approve');
       final approve = t.widget<AppButton>(find.byKey(const Key('zeconnect_approve')));
       expect(approve.variant, AppButtonVariant.primary);
       expect(approve.onPressed, isNotNull);
@@ -213,7 +215,7 @@ void main() {
       expect(t.takeException(), isNull);
     });
 
-    testWidgets('while the fee is worked out, approve is held and decline is open', (t) async {
+    testWidgets('while the fee is worked out, neither button shows', (t) async {
       tallView(t);
       final c = container();
       await t.pumpWidget(host(
@@ -221,10 +223,12 @@ void main() {
       // The seam's future has not run: the screen is still preparing.
       expect(find.byKey(const Key('zeconnect_fee')), findsNothing);
       expect(find.byKey(const Key('zeconnect_approve')), findsNothing);
-      final held = t.widget<AppButton>(find.widgetWithText(AppButton, 'Working out the fee…'));
-      expect(held.onPressed, isNull);
-      expect(t.widget<AppButton>(find.byKey(const Key('zeconnect_decline'))).onPressed, isNotNull);
+      expect(find.text('Working out the fee…'), findsOneWidget);
+      expect(find.byKey(const Key('zeconnect_decline')), findsNothing);
+      expect(find.byKey(const Key('zeconnect_not_built')), findsNothing);
       await settle(t, find.byKey(const Key('zeconnect_fee')));
+      expect(find.byKey(const Key('zeconnect_approve')), findsOneWidget);
+      expect(find.byKey(const Key('zeconnect_decline')), findsOneWidget);
     });
 
     testWidgets('the full address opens in Vizor\'s address sheet', (t) async {
@@ -259,7 +263,7 @@ void main() {
       ));
       await t.pumpAndSettle();
       await settle(t, find.byKey(const Key('zeconnect_fee')));
-      await t.tap(find.byKey(const Key('zeconnect_approve')));
+      await tapConsent(t, 'zeconnect_approve');
       await t.pump();
       // A second tap a frame later finds no approve to press.
       expect(find.byKey(const Key('zeconnect_approve')), findsNothing);
@@ -314,7 +318,7 @@ void main() {
       ));
       await t.pumpAndSettle();
       await settle(t, find.byKey(const Key('zeconnect_fee')));
-      await t.tap(find.byKey(const Key('zeconnect_approve')));
+      await tapConsent(t, 'zeconnect_approve');
       await settle(t, find.byKey(const Key('zeconnect_answer')));
       await t.tap(find.byKey(const Key('zeconnect_done')));
       await t.pumpAndSettle();
@@ -354,7 +358,7 @@ void main() {
       ));
       await t.pumpAndSettle();
       await settle(t, find.byKey(const Key('zeconnect_fee')));
-      await t.tap(find.byKey(const Key('zeconnect_approve')));
+      await tapConsent(t, 'zeconnect_approve');
       await settle(t, find.byKey(const Key('zeconnect_answer')));
       await t.tap(find.byKey(const Key('zeconnect_done')));
       await t.pumpAndSettle();
@@ -376,7 +380,7 @@ void main() {
         ),
       ));
       await settle(t, find.byKey(const Key('zeconnect_fee')));
-      await t.tap(find.byKey(const Key('zeconnect_approve')));
+      await tapConsent(t, 'zeconnect_approve');
       await settle(t, find.byKey(const Key('zeconnect_answer')));
       final status =
           t.widget<MobileTransactionProgressScreen>(find.byType(MobileTransactionProgressScreen));
@@ -404,7 +408,7 @@ void main() {
       expect(find.byKey(const Key('zeconnect_approve')), findsNothing);
       expect(find.byKey(const Key('zeconnect_fee')), findsNothing);
       expect(find.byType(SendReviewInfoSection), findsNWidgets(2));
-      expect(t.widget<AppButton>(find.byKey(const Key('zeconnect_not_built'))).onPressed, isNotNull);
+      await armed(t, 'zeconnect_not_built');
       expect(find.byKey(const Key('zeconnect_decline')), findsOneWidget);
       expect(t.takeException(), isNull);
     });
@@ -564,7 +568,7 @@ void main() {
           ));
           await settle(t, find.byKey(Key(stage == 'cannot' ? 'zeconnect_cannot' : 'zeconnect_fee')));
           if (stage == 'sent') {
-            await t.tap(find.byKey(const Key('zeconnect_approve')));
+            await tapConsent(t, 'zeconnect_approve');
             await settle(t, find.byKey(const Key('zeconnect_answer')));
             await t.pump(const Duration(seconds: 2));
           }
@@ -740,7 +744,7 @@ void main() {
             deps: seam(Calls(), cannot: 'Insufficient balance.'),
           )));
       await settle(t, find.byKey(const Key('zeconnect_not_built')));
-      await t.tap(find.byKey(const Key('zeconnect_not_built')));
+      await tapConsent(t, 'zeconnect_not_built');
       final res = await nextResult(t, session, mailbox);
       expect(res.status, ffi.ResultStatus.notBuilt);
       expect(res.reason, 'Insufficient balance.');

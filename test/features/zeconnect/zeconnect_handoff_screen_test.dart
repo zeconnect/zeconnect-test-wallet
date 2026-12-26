@@ -27,6 +27,7 @@ import 'package:zeconnect_wallet/testing.dart' show TestMailbox, startTestMailbo
 import 'package:zeconnect_wallet/zeconnect_wallet.dart';
 
 import '../../support/direct_mailbox_client.dart';
+import 'support/consent.dart';
 
 const zc = String.fromEnvironment('ZC');
 // The directory listens on port, its Oblivious HTTP relay on port + 1.
@@ -149,7 +150,11 @@ void main() {
     await t.pump();
     expect(hub.connector!.phase, WalletPhase.confirming);
     expect((t.widget(find.byKey(const Key('zeconnect_code'))) as Text).data, appCode);
-    expect(find.byKey(const Key('zeconnect_confirm')), findsOneWidget);
+    // A tap meant for Cancel, the button of the screen before, pairs nothing.
+    expect(live(t, 'zeconnect_confirm'), isFalse);
+    await t.tap(find.byKey(const Key('zeconnect_confirm')), warnIfMissed: false);
+    await t.pump();
+    expect(hub.connector!.phase, WalletPhase.confirming);
     expect(find.textContaining('whether transactions it names paid this account'), findsOneWidget);
 
     // A handoff with no valid offer while confirming, then while paired, is
@@ -159,13 +164,13 @@ void main() {
     expect(find.byKey(const Key('zeconnect_error')), findsNothing);
     // A tap whose account cannot be saved pairs nothing, and can be repeated.
     secrets.failsOnce = kZeconnectAccountKey;
-    await t.tap(find.byKey(const Key('zeconnect_confirm')));
+    await tapConsent(t, 'zeconnect_confirm');
     await step();
     expect(find.byKey(const Key('zeconnect_error')), findsOneWidget);
     expect(hub.connector!.phase, WalletPhase.confirming);
     // Tapped twice before the confirmation is stored and sent: one pairing,
     // and no error over it.
-    await t.tap(find.byKey(const Key('zeconnect_confirm')));
+    await tapConsent(t, 'zeconnect_confirm');
     await t.tap(find.byKey(const Key('zeconnect_confirm')));
     final paired = find.byKey(const Key('zeconnect_paired'));
     for (var i = 0; i < 30 && paired.evaluate().isEmpty; i++) {

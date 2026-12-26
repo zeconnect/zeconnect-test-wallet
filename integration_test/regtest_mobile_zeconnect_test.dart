@@ -33,6 +33,7 @@ import 'package:go_router/go_router.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:zcash_wallet/app.dart';
 import 'package:zcash_wallet/src/core/storage/wallet_paths.dart';
+import 'package:zcash_wallet/src/core/widgets/app_button.dart';
 import 'package:zcash_wallet/src/providers/sync_provider.dart';
 import 'package:zcash_wallet/src/features/zeconnect/zeconnect_format.dart'
     show txidForDisplay;
@@ -255,6 +256,16 @@ Future<void> tapKey(WidgetTester tester, String key) async {
         'barriers: ${find.byType(ModalBarrier).evaluate().length}');
     rethrow;
   }
+  // A button that pays or pairs waits before it takes a tap.
+  await pumpUntil(
+    tester,
+    () => switch (tester.widget(find.byKey(Key(key)))) {
+      AppButton(:final onPressed) => onPressed != null,
+      _ => true,
+    },
+    description: '$key to take taps',
+    timeout: const Duration(seconds: 30),
+  );
   await tester.tap(target);
   await tester.pump(const Duration(milliseconds: 300));
 }

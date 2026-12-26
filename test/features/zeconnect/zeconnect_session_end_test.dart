@@ -45,6 +45,7 @@ import 'package:zeconnect_wallet/zeconnect_wallet.dart'
 
 import '../../support/direct_mailbox_client.dart';
 import '../../support/test_l10n.dart';
+import 'support/consent.dart';
 import 'support/signing.dart';
 import 'support/swap_fakes.dart';
 
@@ -482,7 +483,7 @@ void main() {
       await t.runAsync(() => rig.hub.answer(other.requestId, const Declined()));
       await t.pump();
       expect(find.byKey(ended), findsNothing);
-      await t.tap(find.byKey(const Key('zeconnect_approve')));
+      await tapConsent(t, 'zeconnect_approve');
       await until(t, find.byKey(const Key('zeconnect_answer')));
       expect(textOf(t, 'zeconnect_answer'), 'Sent. Transaction $_txid');
       expect(calls.paid, 1);
@@ -501,7 +502,7 @@ void main() {
       ));
       await until(t, find.byKey(const Key('zeconnect_approve')));
       rig.secrets.holdKey = kZeconnectRecordsKey;
-      await t.tap(find.byKey(const Key('zeconnect_approve')));
+      await tapConsent(t, 'zeconnect_approve');
       for (var i = 0; i < 100 && !rig.secrets.held.isCompleted; i++) {
         await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
         await t.pump(const Duration(milliseconds: 20));
@@ -539,7 +540,7 @@ void main() {
           deps: ZeconnectPayDeps(prepare: review.prepare, release: releasePayment, pay: ZeconnectPayDeps.vizor.pay),
         ));
         await until(t, find.byKey(const Key('zeconnect_approve')));
-        await t.tap(find.byKey(const Key('zeconnect_approve')));
+        await tapConsent(t, 'zeconnect_approve');
         for (var i = 0; i < 100 && !accounts.asked.isCompleted; i++) {
           await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
           await t.pump(const Duration(milliseconds: 20));
@@ -637,7 +638,7 @@ void main() {
         }),
       ));
       await until(t, find.byKey(const Key('zeconnect_approve')));
-      await t.tap(find.byKey(const Key('zeconnect_approve')));
+      await tapConsent(t, 'zeconnect_approve');
       await pumped(t, () => began.future);
       await pumped(t, rig.appEnds);
       await t.pump();
@@ -657,7 +658,7 @@ void main() {
       );
       await show(t, rig, ZeconnectSwapReviewScreen(request: r, deps: deps(OneClick(), sender)));
       await until(t, find.byKey(const Key('zeconnect_swap_approve')));
-      await t.tap(find.byKey(const Key('zeconnect_swap_approve')));
+      await tapConsent(t, 'zeconnect_swap_approve');
       await until(t, find.byKey(const Key('zeconnect_swap_answer')));
       expect(textOf(t, 'zeconnect_swap_answer'), endsWith('\n${testL10n.zeconnectAppNotTold}'));
       expect(textOf(t, 'zeconnect_swap_answer'), contains(_txid));

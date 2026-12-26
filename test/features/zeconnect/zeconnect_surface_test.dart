@@ -42,6 +42,7 @@ import 'package:zeconnect_wallet/zeconnect_wallet.dart'
 import '../../fakes/fake_sync_notifier.dart';
 
 import '../../support/direct_mailbox_client.dart';
+import 'support/consent.dart';
 
 const zc = String.fromEnvironment('ZC');
 const skipCore = !kZeconnectEnabled || zc == ''
@@ -533,7 +534,7 @@ void main() {
     Future<void> press(WidgetTester t, String key) async {
       await t.ensureVisible(find.byKey(Key(key)));
       await t.pump();
-      await t.tap(find.byKey(Key(key)));
+      await tapConsent(t, key);
     }
 
     final status = find.byKey(const Key('zeconnect_status_title'));

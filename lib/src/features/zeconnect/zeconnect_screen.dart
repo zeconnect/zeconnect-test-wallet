@@ -27,6 +27,7 @@ import '../../core/widgets/review_wrap_card.dart';
 import '../../providers/account_provider.dart';
 import '../address_scan/widgets/mobile_address_scan_view.dart';
 import '../send/widgets/send_review_layout.dart';
+import 'zeconnect_consent.dart';
 import 'zeconnect_format.dart' show formatZec;
 import 'zeconnect_handoff.dart';
 import 'zeconnect_hub.dart';
@@ -107,29 +108,22 @@ Text _note(BuildContext context, String text, {Key? key, TextAlign? align}) =>
       ),
     );
 
-/// The review's action stack: [ReviewButtonsStack]'s 44px primary pill over
+/// The pairing's action stack: [ReviewButtonsStack]'s 44px primary pill over
 /// its ghost secondary, at its 196px minimum width, with a key on each
-/// button for the device tests that tap them.
+/// button for the device tests that tap them. The primary, which pairs,
+/// waits as [ConsentWait] says.
 class _ReviewActions extends StatelessWidget {
   const _ReviewActions({
     required this.primaryLabel,
+    required this.primaryKey,
     required this.onPrimary,
     required this.secondaryLabel,
     required this.secondaryKey,
     required this.onSecondary,
-    this.primaryKey,
-    this.primaryIconName,
-    this.primaryWraps = false,
   });
 
-  /// Omitted when null.
-  final String? primaryLabel;
-  final Key? primaryKey;
-  final String? primaryIconName;
-
-  /// The primary label carries text from the app, of any length: the pill
-  /// takes the column's width and the label wraps rather than overflowing.
-  final bool primaryWraps;
+  final String primaryLabel;
+  final Key primaryKey;
   final VoidCallback? onPrimary;
   final String secondaryLabel;
   final Key secondaryKey;
@@ -141,18 +135,17 @@ class _ReviewActions extends StatelessWidget {
   Widget build(BuildContext context) => Column(
     mainAxisSize: MainAxisSize.min,
     children: [
-      if (primaryLabel case final label?) ...[
-        AppButton(
+      ConsentWait(
+        action: primaryKey,
+        onPressed: onPrimary,
+        builder: (context, onPressed) => AppButton(
           key: primaryKey,
-          onPressed: onPrimary,
+          onPressed: onPressed,
           minWidth: _minButtonWidth,
-          constrainContent: primaryWraps,
-          growWithContent: primaryWraps,
-          leading: primaryIconName == null ? null : AppIcon(primaryIconName!),
-          child: Text(label, textAlign: TextAlign.center),
+          child: Text(primaryLabel, textAlign: TextAlign.center),
         ),
-        const SizedBox(height: AppSpacing.s),
-      ],
+      ),
+      const SizedBox(height: AppSpacing.s),
       AppButton(
         key: secondaryKey,
         onPressed: onSecondary,
@@ -160,6 +153,81 @@ class _ReviewActions extends StatelessWidget {
         minWidth: _minButtonWidth,
         child: Text(secondaryLabel),
       ),
+    ],
+  );
+}
+
+/// Decline and the review's other answer, shown together once the fee or the
+/// quote is known. They stand side by side: what opens above them (a token
+/// id) moves neither to where the other was. The answer that pays, or says
+/// the request cannot be paid, waits as [ConsentWait] says. Labels wrap; one
+/// carries the app's name, of any length.
+class _ReviewChoice extends StatelessWidget {
+  const _ReviewChoice({
+    required this.declineKey,
+    required this.onDecline,
+    required this.answerKey,
+    required this.answerLabel,
+    required this.onAnswer,
+    this.answerIconName,
+  });
+
+  final Key declineKey;
+  final VoidCallback? onDecline;
+  final Key answerKey;
+  final String answerLabel;
+  final VoidCallback? onAnswer;
+  final String? answerIconName;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    children: [
+      Expanded(
+        flex: 2,
+        child: AppButton(
+          key: declineKey,
+          onPressed: onDecline,
+          variant: AppButtonVariant.ghost,
+          expand: true,
+          constrainContent: true,
+          growWithContent: true,
+          child: const Text('Decline', textAlign: TextAlign.center),
+        ),
+      ),
+      const SizedBox(width: AppSpacing.s),
+      Expanded(
+        flex: 3,
+        child: ConsentWait(
+          action: answerKey,
+          onPressed: onAnswer,
+          builder: (context, onPressed) => AppButton(
+            key: answerKey,
+            onPressed: onPressed,
+            expand: true,
+            constrainContent: true,
+            growWithContent: true,
+            leading: answerIconName == null ? null : AppIcon(answerIconName!),
+            child: Text(answerLabel, textAlign: TextAlign.center),
+          ),
+        ),
+      ),
+    ],
+  );
+}
+
+/// The review while the fee or the quote is worked out: neither answer can be
+/// given yet; Back leaves the request listed on Connect an app.
+class _Working extends StatelessWidget {
+  const _Working(this.what);
+
+  final String what;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    children: [
+      const AppLoadingIcon(size: AppIconSize.large),
+      const SizedBox(height: AppSpacing.s),
+      _note(context, what, align: TextAlign.center),
     ],
   );
 }
@@ -985,7 +1053,7 @@ class _ZeconnectReviewScreenState extends ConsumerState<ZeconnectReviewScreen>
                       .indexed)
                 _payee(context, i, p, appName),
               if (_preparing)
-                const Center(child: AppLoadingIcon(size: AppIconSize.large))
+                const _Working('Working out the fee…')
               else if (prepared != null)
                 ReviewWrapCard(
                   children: [
@@ -1007,30 +1075,23 @@ class _ZeconnectReviewScreenState extends ConsumerState<ZeconnectReviewScreen>
                   'The test wallet cannot pay this request: $_cannot',
                   textKey: const Key('zeconnect_cannot'),
                 ),
-              _ReviewActions(
-                primaryLabel: prepared != null
-                    ? 'Approve and send'
-                    : _cannot != null
-                    ? 'Tell $appName it cannot be paid'
-                    : 'Working out the fee…',
-                primaryKey: prepared != null
-                    ? const Key('zeconnect_approve')
-                    : _cannot != null
-                    ? const Key('zeconnect_not_built')
-                    : null,
-                primaryIconName: prepared != null ? AppIcons.plane : null,
-                primaryWraps: prepared == null && _cannot != null,
-                onPrimary: _sending
-                    ? null
-                    : prepared != null
-                    ? _approve
-                    : _cannot != null
-                    ? _notBuilt
-                    : null,
-                secondaryLabel: 'Decline',
-                secondaryKey: const Key('zeconnect_decline'),
-                onSecondary: _sending ? null : _decline,
-              ),
+              if (!_preparing)
+                _ReviewChoice(
+                  declineKey: const Key('zeconnect_decline'),
+                  onDecline: _sending ? null : _decline,
+                  answerKey: prepared != null
+                      ? const Key('zeconnect_approve')
+                      : const Key('zeconnect_not_built'),
+                  answerLabel: prepared != null
+                      ? 'Approve and send'
+                      : 'Tell $appName it cannot be paid',
+                  answerIconName: prepared != null ? AppIcons.plane : null,
+                  onAnswer: _sending
+                      ? null
+                      : prepared != null
+                      ? _approve
+                      : _notBuilt,
+                ),
             ],
           ),
         )),
@@ -1420,7 +1481,7 @@ class _ZeconnectSwapReviewScreenState
                 ],
               ),
               if (_preparing)
-                const Center(child: AppLoadingIcon(size: AppIconSize.large))
+                const _Working('Getting a quote…')
               else if (p != null) ...[
                 ReviewWrapCard(
                   children: [
@@ -1478,30 +1539,23 @@ class _ZeconnectSwapReviewScreenState
                   'The test wallet cannot pay this swap: $_cannot',
                   textKey: const Key('zeconnect_swap_cannot'),
                 ),
-              _ReviewActions(
-                primaryLabel: p != null
-                    ? 'Approve and send'
-                    : _cannot != null
-                    ? 'Tell $appName it cannot be paid'
-                    : 'Getting a quote…',
-                primaryKey: p != null
-                    ? const Key('zeconnect_swap_approve')
-                    : _cannot != null
-                    ? const Key('zeconnect_swap_not_built')
-                    : null,
-                primaryIconName: p != null ? AppIcons.plane : null,
-                primaryWraps: p == null && _cannot != null,
-                onPrimary: _sending
-                    ? null
-                    : p != null
-                    ? _approve
-                    : _cannot != null
-                    ? _notBuilt
-                    : null,
-                secondaryLabel: 'Decline',
-                secondaryKey: const Key('zeconnect_swap_decline'),
-                onSecondary: _sending ? null : _decline,
-              ),
+              if (!_preparing)
+                _ReviewChoice(
+                  declineKey: const Key('zeconnect_swap_decline'),
+                  onDecline: _sending ? null : _decline,
+                  answerKey: p != null
+                      ? const Key('zeconnect_swap_approve')
+                      : const Key('zeconnect_swap_not_built'),
+                  answerLabel: p != null
+                      ? 'Approve and send'
+                      : 'Tell $appName it cannot be paid',
+                  answerIconName: p != null ? AppIcons.plane : null,
+                  onAnswer: _sending
+                      ? null
+                      : p != null
+                      ? _approve
+                      : _notBuilt,
+                ),
             ],
           ),
         )),
