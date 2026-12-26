@@ -329,11 +329,15 @@ class ZeconnectHub extends ChangeNotifier {
   bool get endedByApp => _connector?.ended == SessionEnd.byApp;
 
   /// The record of [requestId], or null when there is none. Throws when the
-  /// store is needed and cannot be read.
-  Future<RequestRecord?> _recordOf(Uint8List requestId) async {
+  /// store is needed and cannot be read: not for a request of this session,
+  /// one that [holds] lists or that [pending] says the connector still has.
+  Future<RequestRecord?> _recordOf(
+    Uint8List requestId, {
+    bool pending = false,
+  }) async {
     final key = hexOf(requestId);
     if (_recorded[key] case final rec?) return rec;
-    if (_recordsRead && holds(key)) return null;
+    if (_recordsRead && (pending || holds(key))) return null;
     return (await records.load())[requestId];
   }
 
@@ -657,9 +661,10 @@ class ZeconnectHub extends ChangeNotifier {
   /// Records [answer] for [requestId], then sends it. The record is written
   /// first so that a status query, or a restart, reads what was answered. A
   /// request recorded before is answered from that record. Refused, recording
-  /// nothing, when the session no longer holds it or it is being paid.
+  /// nothing, when the session no longer holds it, it is being paid, or its
+  /// signing began and its record is gone: a transaction for it may exist.
   Future<Outcome<void>> answer(Uint8List requestId, Answer answer) async {
-    if (_notAnswerable(requestId) case final why?) return Refused(why);
+    if (await _notAnswerable(requestId) case final why?) return Refused(why);
     final c = _connector!;
     final rec = await _decide(requestId, recordFor(answer));
     return c.answer(requestId, answerFromRecord(rec));
@@ -668,7 +673,7 @@ class ZeconnectHub extends ChangeNotifier {
   /// Records [answer], which built no deposit, for swap request [requestId],
   /// then sends it. As [answer].
   Future<Outcome<void>> answerSwap(Uint8List requestId, Answer answer) async {
-    if (_notAnswerable(requestId) case final why?) return Refused(why);
+    if (await _notAnswerable(requestId) case final why?) return Refused(why);
     final c = _connector!;
     final rec = await _decide(requestId, recordFor(answer));
     return c.answerSwap(
@@ -678,10 +683,14 @@ class ZeconnectHub extends ChangeNotifier {
     );
   }
 
-  Object? _notAnswerable(Uint8List requestId) {
+  Future<Object?> _notAnswerable(Uint8List requestId) async {
     final key = hexOf(requestId);
     if (!holds(key)) return _notHeld;
     if (_paying.containsKey(key)) {
+      return const SigningRefused(SigningBar.begun);
+    }
+    if (signingBar(requestId) == SigningBar.begun &&
+        await _recordOf(requestId) == null) {
       return const SigningRefused(SigningBar.begun);
     }
     return null;
@@ -946,11 +955,14 @@ class ZeconnectHub extends ChangeNotifier {
     if (!r.signing && _ungated.contains(r.requestIdHex)) {
       await _keep(r.requestId, rec = fresh);
     } else {
-      final held = await _recordOf(r.requestId);
+      final held =
+          await _recordOf(r.requestId, pending: true) ??
+          _recorded[r.requestIdHex];
       if (held == null && r.signing) {
         throw StateError('no record of a request being signed');
       }
-      rec = held ?? await _decide(r.requestId, fresh);
+      rec = held ?? fresh;
+      if (held == null) await _keep(r.requestId, fresh);
     }
     return (answer: answerFromRecord(rec), deposit: rec.deposit);
   }

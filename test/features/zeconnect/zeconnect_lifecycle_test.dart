@@ -537,6 +537,26 @@ void main() {
     });
   });
 
+  both('whose signing began and whose record is gone after a restart is never answered declined', (swap) async {
+    final rig = await paired();
+    final r = await rig.receive(swap: swap);
+    unawaited(payWith(rig.hub, r, (_) => Completer<Answer>().future, deposit: depositOf(swap)));
+    await rig.pollUntil(() => rig.hub.signingBar(r.requestId) == SigningBar.begun);
+    rig.secrets.m.remove(kZeconnectRecordsKey);
+    await rig.restart();
+    expect(rig.hub.requests.length + rig.hub.swapRequests.length, 0);
+    if (swap) {
+      for (final a in const [Declined(), NotBuilt('no')]) {
+        final o = await rig.hub.answerSwap(r.requestId, a);
+        expect(o, isA<Refused<void>>().having((o) => (o.cause as SigningRefused).bar, 'bar', SigningBar.begun));
+      }
+      expect(await rig.record(r), isNull);
+      expect(await rig.app.nextEvent(tries: 5), isNull);
+      await rig.hub.disconnect();
+    }
+    expect((await rig.result()).$1, ResultStatus.builtUnsent);
+  });
+
   test('an erase tries once more to tell the app when the network fails once', () async {
     final rig = await paired();
     final r = await rig.receive(swap: false);
