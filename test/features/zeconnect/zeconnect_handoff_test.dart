@@ -1,6 +1,8 @@
 // The handoff intake (zeconnect CONNECT §2.1): an offer from a PAIR intent
 // extra or from the Vizor zeconnect link is parked; anything else becomes a
 // refusal the screen shows, and nothing is parked for pairing.
+import 'dart:convert';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -11,6 +13,13 @@ import 'package:zcash_wallet/src/features/zeconnect/zeconnect_handoff.dart';
 // The shortest offer text (CONNECT §2: 181 characters, a 127-byte offer).
 const offer =
     'zeconnect1:AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyAhIiMkJSYnKCkqKywtLi8wMTIzNDU2Nzg5Ojs8PT4_QEFCQ0RFRkdISUpLTE1OT1BRUlNUVVZXWFlaW1xdXl9gYWJjZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXp7fH1-fw';
+
+/// An offer text whose expiry (§2: the u64 after 65 bytes) is [expiry].
+String offerUntil(int expiry, {int fill = 1}) {
+  final b = Uint8List(127)..fillRange(0, 127, fill);
+  b.buffer.asByteData().setUint64(65, expiry);
+  return 'zeconnect1:${base64Url.encode(b).replaceAll('=', '')}';
+}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -81,6 +90,57 @@ void main() {
     intake.receiveExtra('bad');
     intake.receiveExtra(offer);
     expect((intake.take()! as ZeconnectHandoffOffer).text, offer);
+  });
+
+  group('two at once (§2.2)', () {
+    final now = DateTime.now().millisecondsSinceEpoch ~/ 1000;
+    final other = offerUntil(now + 300);
+
+    test('two offers waiting refuse each other, and a third joins them', () {
+      intake.receiveExtra(offer, from: 'org.example.one');
+      intake.receiveLink('${VizorDeepLink.zeconnectLinkPrefix}#$other');
+      expect(state(), isA<ZeconnectHandoffConcurrent>());
+      intake.receiveExtra(offer, from: 'org.example.one');
+      expect(intake.take(), isA<ZeconnectHandoffConcurrent>());
+      // Read: the next offer is alone.
+      intake.receiveExtra(other);
+      expect((intake.take()! as ZeconnectHandoffOffer).text, other);
+    });
+
+    test('the same offer from the same app twice is one; from another app it is two', () {
+      intake.receiveExtra(offer, from: 'org.example.one');
+      intake.receiveExtra(offer, from: 'org.example.one');
+      expect(state(), isA<ZeconnectHandoffOffer>());
+      intake.receiveExtra(offer, from: 'org.example.two');
+      expect(state(), isA<ZeconnectHandoffConcurrent>());
+    });
+
+    test('what is no offer replaces neither a waiting offer nor that refusal', () {
+      for (final concurrent in [false, true]) {
+        intake.receiveExtra(offer);
+        if (concurrent) intake.receiveExtra(other);
+        for (final no in ['zeconnect1w', 'zeconnect1r:${'A' * 43}', 'junk', null]) {
+          intake.receiveExtra(no);
+          intake.receiveLink('${VizorDeepLink.zeconnectLinkPrefix}#$no');
+        }
+        expect(intake.take(), concurrent ? isA<ZeconnectHandoffConcurrent>() : isA<ZeconnectHandoffOffer>());
+      }
+    });
+
+    test('an offer during a handed-over pairing is refused with it; a wake then is a wake', () {
+      intake.receiveExtra('zeconnect1w', pairing: true);
+      expect(state(), isA<ZeconnectHandoffWake>());
+      intake.receiveExtra(offer, pairing: true);
+      expect(intake.take(), isA<ZeconnectHandoffConcurrent>());
+      intake.receiveLink('${VizorDeepLink.zeconnectLinkPrefix}#$other', pairing: true);
+      expect(intake.take(), isA<ZeconnectHandoffConcurrent>());
+    });
+
+    test('an offer past its expiry no longer waits: the next one replaces it', () {
+      intake.receiveExtra(offerUntil(now - 5));
+      intake.receiveExtra(other);
+      expect((intake.take()! as ZeconnectHandoffOffer).text, other);
+    });
   });
 
   test('the screen count says whether a screen reads in place', () {

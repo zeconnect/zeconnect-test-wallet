@@ -14,6 +14,9 @@ class FakeLedger implements ZeconnectLedger {
 
   /// The answer of [latestExpiry]; null while it is not known.
   int? expiry = 1240;
+
+  /// Runs before each [latestExpiry].
+  Future<void> Function()? onExpiry;
   bool complete = true;
   Map<String, HistoryTx> transactions = {};
   List<MinedPayment> mined = [];
@@ -29,7 +32,11 @@ class FakeLedger implements ZeconnectLedger {
   @override
   Future<int> scannedTo() async => scanned;
   @override
-  Future<int> latestExpiry() async => expiry ?? (throw StateError('no chain tip'));
+  Future<int> latestExpiry() async {
+    await onExpiry?.call();
+    return expiry ?? (throw StateError('no chain tip'));
+  }
+
   @override
   Future<List<MinedPayment>> paying(String account, List<(String, int)> outputs, {required int above}) async {
     if (outputs.isEmpty) throw StateError('no outputs');

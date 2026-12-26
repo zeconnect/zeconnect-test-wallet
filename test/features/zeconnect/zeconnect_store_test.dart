@@ -62,6 +62,15 @@ void main() {
     secure.clearSessionPassword();
     await expectLater(VizorConnectorStore(s).read(), throwsStateError);
   });
+
+  test('an item that is there and cannot be read throws; one that is not there is empty', () async {
+    final s = AppSecretStrings(secure);
+    expect(await s.read(kZeconnectConnectorKey), isNull);
+    await secure.writePlain(kZeconnectConnectorKey, 'not a sealed item');
+    await expectLater(VizorConnectorStore(s).read(), throwsStateError);
+    await s.write(kZeconnectConnectorKey, 'eA==');
+    expect(await VizorConnectorStore(s).read(), [0x78]);
+  });
 }
 
 /// The wallet's Rust secret API, as `test/core/storage/app_secure_store_test.dart`

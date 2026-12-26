@@ -7,9 +7,11 @@
 //     --dart-define=VIZOR_ZECONNECT=true --dart-define=ZC=<zeconnect checkout>
 import 'dart:async';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcash_wallet/src/features/swap/models/swap_deposit_broadcast_result.dart';
+import 'package:zcash_wallet/src/features/zeconnect/zeconnect_hub.dart';
 import 'package:zcash_wallet/src/features/zeconnect/zeconnect_logic.dart';
 import 'package:zcash_wallet/src/features/zeconnect/zeconnect_native.dart';
 import 'package:zcash_wallet/src/features/zeconnect/zeconnect_store.dart';
@@ -204,7 +206,8 @@ void main() {
         }, deposit: depositOf(swap), release: () async => released++);
         expect((end.answer, end.bar), (null, bar));
         expect((signed, released, wrote), (0, 1, true));
-        expect((await rig.record(r))!.state, RecordState.notBuilt);
+        // The records of a pairing go with it.
+        expect((await rig.record(r))?.state, bar == SigningBar.ended ? null : RecordState.notBuilt);
         if (reason != null) {
           final got = await rig.result();
           expect((got.$1, got.$2, got.$3), (ResultStatus.notBuilt, reason, _none));
@@ -569,6 +572,232 @@ void main() {
     expect(await rig.app.nextEvent(tries: 100), isA<EventRevoked>());
     expect(rig.secrets.m, isEmpty);
   }, timeout: limit);
+
+  group('what is stored of a pairing', () {
+    const kept = RequestRecords.unsignedKept;
+    const declined = RequestRecord(RecordState.declined);
+    String wide(int n) => n.toRadixString(16).padLeft(32, '0');
+    final stored = [kZeconnectAccountKey, kZeconnectRecordsKey, kZeconnectTxQueriesKey];
+
+    /// Paired, with one request declined and one id asked about.
+    Future<(Rig, PendingRequest)> used() async {
+      final rig = await paired();
+      final r = await rig.receive(swap: false);
+      await rig.hub.answer(r.requestId, const Declined());
+      await rig.hub.txQueries.admit([explorer], unixNow());
+      expect(rig.secrets.m.keys, containsAll(stored));
+      return (rig, r);
+    }
+
+    Future<void> expectGone(Rig rig) async {
+      for (var i = 0; i < 50 && stored.any(rig.secrets.m.containsKey); i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+      }
+      expect(rig.secrets.m, isEmpty);
+      expect(rig.hub.accountUuid, isNull);
+    }
+
+    test('goes when the app ends the pairing', () async {
+      final (rig, _) = await used();
+      await rig.app.revoke();
+      await rig.pollUntil(() => !rig.hub.paired);
+      await expectGone(rig);
+      expect(rig.hub.endedByApp, isTrue);
+    }, timeout: limit);
+
+    test('goes at the next open when the process died after the end', () async {
+      for (final left in [stored, [kZeconnectRecordsKey], [kZeconnectAccountKey]]) {
+        final (rig, _) = await used();
+        final before = {...rig.secrets.m};
+        await rig.hub.disconnect();
+        expect(rig.secrets.m, isEmpty);
+        for (final key in left) {
+          rig.secrets.m[key] = before[key]!;
+        }
+        await rig.restart();
+        await expectGone(rig);
+      }
+    }, timeout: limit);
+
+    test('goes once the store takes the delete it refused', () async {
+      final (rig, _) = await used();
+      final before = {...rig.secrets.m};
+      await rig.hub.disconnect();
+      rig.secrets.m[kZeconnectRecordsKey] = before[kZeconnectRecordsKey]!;
+      rig.secrets.refusesDelete = true;
+      await rig.restart();
+      expect(rig.secrets.m.keys, [kZeconnectRecordsKey]);
+      rig.secrets.refusesDelete = false;
+      await rig.hub.openForRequests();
+      await expectGone(rig);
+    }, timeout: limit);
+
+    test('stays while a restart opens the pairing again, and while it cannot be read', () async {
+      final (rig, r) = await used();
+      await rig.restart();
+      expect((rig.hub.paired, rig.hub.accountUuid), (true, 'acct-1'));
+      expect((await rig.record(r))!.state, RecordState.declined);
+      final saved = {...rig.secrets.m};
+      for (final damaged in ['', 'not base64', 'e30=']) {
+        rig.secrets.m[kZeconnectConnectorKey] = damaged;
+        await rig.restart();
+        expect(rig.hub.unavailable?.kind, ZeconnectUnavailableKind.savedConnectionUnreadable, reason: damaged);
+        expect(rig.secrets.m, {...saved, kZeconnectConnectorKey: damaged});
+      }
+      rig.secrets.m[kZeconnectConnectorKey] = saved[kZeconnectConnectorKey]!;
+      rig.secrets.refused.add(kZeconnectConnectorKey);
+      await rig.restart();
+      expect(rig.hub.connector, isNull);
+      rig.secrets.refused.clear();
+      expect(rig.secrets.m, saved);
+    }, timeout: limit);
+
+    test('stays while the store refuses its end, and goes before another pairing is confirmed', () async {
+      final (rig, r) = await used();
+      final saved = {...rig.secrets.m};
+      rig.secrets.onWrite = (key, _) async {
+        if (key == kZeconnectConnectorKey) throw StateError('full');
+      };
+      expect(await rig.hub.disconnect(), isA<Refused<void>>());
+      expect((rig.hub.paired, rig.hub.connector!.sessionHeld), (false, true));
+      expect(rig.secrets.m, saved);
+      // No other pairing gets as far as being confirmed meanwhile.
+      final next = TestApp(server!.route, unixNow);
+      addTearDown(next.close);
+      expect(await rig.hub.pair(await next.offer()), isA<Done<String>>());
+      expect(await rig.hub.connector!.poll(), isA<Refused<void>>());
+      expect(rig.hub.connector!.phase, WalletPhase.handshaking);
+      expect(rig.secrets.m, saved);
+      rig.secrets.onWrite = null;
+      await rig.pollUntil(() => rig.secrets.m.isEmpty);
+      for (var i = 0; i < 100 && !await next.acceptMsg1(); i++) {
+        await rig.hub.connector!.poll();
+      }
+      await rig.pollUntil(() => rig.hub.connector!.phase == WalletPhase.confirming);
+      expect(await rig.hub.confirm('acct-2'), isA<Done<HandoffReturn?>>());
+      expect((rig.hub.accountUuid, rig.secrets.m[kZeconnectAccountKey]), ('acct-2', 'acct-2'));
+      expect(await rig.record(r), isNull);
+    }, timeout: limit);
+
+    test('goes before another pairing is confirmed, which waits while its records refuse the delete', () async {
+      final (rig, r) = await used();
+      rig.secrets.refused.add(kZeconnectRecordsKey);
+      await expectLater(rig.hub.disconnect(), throwsStateError);
+      final next = TestApp(server!.route, unixNow);
+      addTearDown(next.close);
+      expect(await rig.hub.pair(await next.offer()), isA<Done<String>>());
+      for (var i = 0; i < 100 && !await next.acceptMsg1(); i++) {
+        await rig.hub.connector!.poll();
+      }
+      await rig.pollUntil(() => rig.hub.connector!.phase == WalletPhase.confirming);
+      await expectLater(rig.hub.confirm('acct-2'), throwsStateError);
+      expect(rig.hub.connector!.phase, WalletPhase.confirming);
+      expect(rig.secrets.m.containsKey(kZeconnectAccountKey), isFalse);
+      rig.secrets.refused.clear();
+      expect(await rig.hub.confirm('acct-2'), isA<Done<HandoffReturn?>>());
+      expect((rig.hub.accountUuid, rig.secrets.m[kZeconnectAccountKey]), ('acct-2', 'acct-2'));
+      expect((await rig.record(r), rig.secrets.m.containsKey(kZeconnectTxQueriesKey)), (null, false));
+    }, timeout: limit);
+
+    test('takes no answer whose record was still being looked for when the pairing ended', () async {
+      final rig = await paired();
+      final r = await rig.receive(swap: false);
+      rig.secrets.refused.add(kZeconnectRecordsKey);
+      await expectLater(rig.restart(), throwsStateError);
+      rig.secrets.refused.clear();
+      var ends = true;
+      rig.secrets.onRead = (key) async {
+        if (key != kZeconnectRecordsKey || !ends) return;
+        ends = false;
+        await rig.app.revoke();
+        await rig.pollUntil(() => !rig.hub.paired);
+      };
+      expect(await rig.hub.answer(r.requestId, const Declined()), isA<Refused<void>>());
+      expect(ends, isFalse);
+      await expectGone(rig);
+    }, timeout: limit);
+
+    test('is bounded: the oldest never signed go, none that waits or may stand for a transaction', () async {
+      final rig = await paired();
+      final waits = await rig.receive(swap: false);
+      final next = await rig.receive(swap: false, zat: 7);
+      final window = SigningWindow(from: 1, until: 2, outputs: const [('a', 5)]);
+      final old = {
+        waits.requestIdHex: declined,
+        's1': const RequestRecord(RecordState.broadcast, txid: explorer),
+        's2': RequestRecord(RecordState.notBuilt, window: window),
+        for (var i = 0; i < kept; i++) wide(i): declined,
+      };
+      rig.secrets.m[kZeconnectRecordsKey] = RequestRecords(old).encode();
+      final held = rig.hub.recordedForTest..addAll(old);
+      await rig.hub.answer(next.requestId, const Declined());
+      for (final now in [(await rig.hub.records.load()).byId, held]) {
+        expect(now.keys, containsAll([waits.requestIdHex, 's1', 's2', next.requestIdHex, wide(kept - 1)]));
+        expect(now.keys, isNot(contains(wide(0))));
+        expect(now.values.where((r) => r.neverSigned).length, kept + 1, reason: 'the one that waits is over it');
+      }
+    }, timeout: limit);
+
+    both('takes nothing from a payment approved as the pairing ended', (swap) async {
+      final rig = await paired();
+      final r = await rig.receive(swap: swap);
+      var signed = 0, released = 0;
+      rig.ledger.onExpiry = () async {
+        await rig.app.revoke();
+        await rig.pollUntil(() => !rig.hub.paired);
+        await expectGone(rig);
+      };
+      final end = await payWith(rig.hub, r, (_) async {
+        signed++;
+        return _paid;
+      }, deposit: depositOf(swap), release: () async => released++);
+      expect((end.bar, signed, released), (SigningBar.ended, 0, 1));
+      expect(rig.secrets.m, isEmpty);
+    });
+
+    both('takes nothing from a payment that ends after the pairing', (swap) async {
+      final rig = await paired();
+      final r = await rig.receive(swap: swap);
+      final signed = Completer<Answer>();
+      final paying = payWith(rig.hub, r, (_) => signed.future, deposit: depositOf(swap));
+      await rig.pollUntil(() => rig.hub.signingBar(r.requestId) == SigningBar.begun);
+      await rig.app.revoke();
+      await rig.pollUntil(() => !rig.hub.paired);
+      signed.complete(_paid);
+      final end = await paying;
+      expect(end.answer, _isPaid);
+      expect(end.told, isFalse);
+      await expectGone(rig);
+    });
+  });
+
+  both('any number of wakes: none is read while the person\'s approval is under way, and one after it', (swap) async {
+    final rig = await paired();
+    final r = await rig.receive(swap: swap);
+    rig.hub.connector!.stop();
+    await rig.hub.connector!.poll();
+    late int atSend, later;
+    late Uint8List next;
+    final wakes = <Future<bool>>[];
+    final paying = payWith(rig.hub, r, (_) async {
+      atSend = rig.network.requests;
+      next = await rig.app.request([PaymentSpec(address: orchardPayee, amountZat: 9, label: null)]);
+      wakes.addAll([for (var i = 0; i < 200; i++) rig.hub.pollOnWake()]);
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+      later = rig.network.requests;
+      return _paid;
+    }, deposit: depositOf(swap));
+    wakes.addAll([for (var i = 0; i < 200; i++) rig.hub.pollOnWake()]);
+    final before = rig.network.requests;
+    expect((await paying).answer, _isPaid);
+    expect((atSend - before, later - atSend), (0, 0));
+    expect(await Future.wait(wakes), everyElement(isTrue));
+    // Not lost: with the timer stopped only the wake reads the request.
+    for (var i = 0; i < 200 && !rig.hub.holds(hexOf(next)); i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+    }
+    expect(rig.hub.holds(hexOf(next)), isTrue);
+  });
 
   test('a disconnect that cannot be saved keeps the records and the account', () async {
     final rig = await paired();

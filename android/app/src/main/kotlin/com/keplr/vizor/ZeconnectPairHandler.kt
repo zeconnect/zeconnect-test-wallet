@@ -4,25 +4,28 @@ import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.os.Build
 import io.flutter.plugin.common.BinaryMessenger
 import io.flutter.plugin.common.MethodChannel
 
 /**
  * zeconnect same-device pairing (zeconnect CONNECT §2.1): forwards the
  * `zeconnect.extra.OFFER` String extra of a `zeconnect.action.PAIR` intent to
- * Dart, which checks it. Only the newest intent is held until Dart is ready,
- * in memory only: the offer is a pairing secret.
+ * Dart, which checks it. Until Dart is ready the newest intent is held, in
+ * memory only: the offer is a pairing secret. Two different offers are both
+ * held, since Dart refuses both (§2.2); what is no offer replaces neither.
  *
  * Same-device approval (§2.2): each offer goes to Dart with `from`, the
  * package [ZeconnectPairActivity] saw start it, or null. `returnTo` sends
  * the return text, or the wake of the §2.2 turns, to that package as the
  * explicit intent `zeconnect.action.RETURN`; `appLabel` names a package for the approval
- * screen.
+ * screen. `approvalShown` keeps other apps' windows off this one while a
+ * button that pays or pairs is on screen.
  */
 class ZeconnectPairHandler(messenger: BinaryMessenger, private val activity: Activity) {
     private val channel = MethodChannel(messenger, CHANNEL)
     private var dartReady = false
-    private var pending: Map<String, String?>? = null
+    private var pending = listOf<Map<String, String?>>()
 
     init {
         channel.setMethodCallHandler { call, result ->
@@ -40,6 +43,10 @@ class ZeconnectPairHandler(messenger: BinaryMessenger, private val activity: Act
                     } else {
                         result.success(returnTo(pkg, ret))
                     }
+                }
+                "approvalShown" -> {
+                    keepUncovered(call.argument<Boolean>("shown") == true)
+                    result.success(null)
                 }
                 "appLabel" -> {
                     val pkg = call.argument<String>("package")
@@ -61,16 +68,31 @@ class ZeconnectPairHandler(messenger: BinaryMessenger, private val activity: Act
         val extra = intent.getStringExtra(EXTRA)?.takeIf { it.length <= MAX_EXTRA_CHARS }
         intent.removeExtra(EXTRA)
         val from = takeLauncher(extra)
-        pending = mapOf("extra" to extra, "from" to from)
+        val next = mapOf("extra" to extra, "from" to from)
+        val offers = pending.filter { OFFER_TEXT.matches(it["extra"].orEmpty()) }
+        pending = when {
+            offers.isEmpty() -> listOf(next)
+            offers.size > 1 || next in offers || !OFFER_TEXT.matches(extra.orEmpty()) -> offers
+            else -> offers + next
+        }
         flush()
         return true
     }
 
     private fun flush() {
-        val p = pending ?: return
         if (!dartReady) return
-        pending = null
-        channel.invokeMethod("onPair", p)
+        val held = pending
+        pending = listOf()
+        held.forEach { channel.invokeMethod("onPair", it) }
+    }
+
+    /**
+     * Every version: a tap where another app's window covers this one is
+     * dropped. Android 12 and later: no other app's overlay is drawn over it.
+     */
+    private fun keepUncovered(shown: Boolean) {
+        activity.window.decorView.filterTouchesWhenObscured = shown
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) activity.window.setHideOverlayWindows(shown)
     }
 
     /**
@@ -120,7 +142,9 @@ class ZeconnectPairHandler(messenger: BinaryMessenger, private val activity: Act
         const val ACTION = "zeconnect.action.PAIR"
         private const val CHANNEL = "com.keplr.vizor/zeconnect_handoff"
         const val EXTRA = "zeconnect.extra.OFFER"
-        /** Memory bound only; Dart refuses anything over 645 characters. */
+        /** The shape of an offer text (CONNECT §2); Dart checks it whole. */
+        private val OFFER_TEXT = Regex("^zeconnect1:[A-Za-z0-9_-]{170,944}$")
+        /** Memory bound only; Dart refuses anything over 955 characters. */
         private const val MAX_EXTRA_CHARS = 4096
     }
 }

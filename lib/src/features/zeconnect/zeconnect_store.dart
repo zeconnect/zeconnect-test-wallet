@@ -22,14 +22,22 @@ const kZeconnectTxQueriesKey = 'zeconnect_tx_queries_v1';
 
 /// Vizor's keychain as the package's records and connector read it. A locked
 /// session throws rather than reading as empty, so a connector opened while
-/// locked is refused and never overwrites a stored session.
+/// locked is refused and never overwrites a stored session. So does an item
+/// that is there and cannot be read: empty, it would say that no pairing is
+/// saved, and its records would be deleted.
 class AppSecretStrings implements SecretStrings {
   AppSecretStrings([AppSecureStore? store])
     : _store = store ?? AppSecureStore.instance;
   final AppSecureStore _store;
 
   @override
-  Future<String?> read(String key) => _store.readSecretStringWithOptions(key);
+  Future<String?> read(String key) async {
+    final value = await _store.readSecretStringWithOptions(key);
+    if (value == null && ((await _store.readString(key)) ?? '').isNotEmpty) {
+      throw StateError('$key cannot be read');
+    }
+    return value;
+  }
 
   @override
   Future<void> write(String key, String value) =>

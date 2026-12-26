@@ -126,6 +126,7 @@ class ZeconnectHub extends ChangeNotifier {
   late final RecordStore records = RecordStore(
     _secrets,
     kZeconnectRecordsKey,
+    pending: _isPending,
   );
   late final TxQueryStore txQueries = TxQueryStore(_secrets);
 
@@ -168,9 +169,12 @@ class ZeconnectHub extends ChangeNotifier {
   /// What this process recorded, and what was recorded for the requests open
   /// when it started, by request id hex: readable while the wallet is locked
   /// or refuses a write, when [records] is not. Once [_recordsRead], an open
-  /// request without an entry here has no record.
+  /// request without an entry here has no record. Bounded as [records] is.
   final Map<String, RequestRecord> _recorded = {};
   bool _recordsRead = false;
+
+  @visibleForTesting
+  Map<String, RequestRecord> get recordedForTest => _recorded;
 
   /// Approved requests being paid, by request id hex. It outlives [close]: a
   /// signing under way goes on without the connection.
@@ -180,9 +184,21 @@ class ZeconnectHub extends ChangeNotifier {
   /// connector's gate: nothing is signed for them.
   final Set<String> _ungated = {};
 
-  /// Counts the times the records were deleted or let go of ([disconnect],
-  /// [close]), so an outcome that comes after one is not written back.
+  /// Counts the times the records were deleted or let go of
+  /// ([_forgetPairing], [close]), so an outcome that comes after one is not
+  /// written back.
   int _wipes = 0;
+
+  /// The store may hold the account and the records of a pairing: they go
+  /// when it ends ([_forgetPairing]).
+  bool _keepsPairing = false;
+
+  /// [_forgetPairing] under way.
+  Future<void>? _forgetting;
+
+  /// Approvals, answers and disconnects under way. A wake waits for them.
+  int _deciding = 0;
+  bool _wakeWaits = false;
 
   VizorConnectorStore? _store;
 
@@ -196,6 +212,7 @@ class ZeconnectHub extends ChangeNotifier {
   Future<void> ensureOpen() async {
     final holds = _holds;
     await _ensureOpen();
+    _forgetEnded();
     if (holds == _holds) _startPolling();
   }
 
@@ -230,6 +247,7 @@ class ZeconnectHub extends ChangeNotifier {
     _reviewing.clear();
     _recorded.clear();
     _recordsRead = false;
+    _keepsPairing = false;
     _wipes++;
     notifyListeners();
   }
@@ -341,10 +359,19 @@ class ZeconnectHub extends ChangeNotifier {
     return (await records.load())[requestId];
   }
 
+  /// Whether the request [idHex] still waits for its result: its record is
+  /// never dropped. So is none while no connection says.
+  bool _isPending(String idHex) => _connector?.isPending(idHex) ?? true;
+
   /// Records [rec] for [requestId]. A store that refuses the write leaves it
-  /// readable in this process ([_recorded]).
+  /// readable in this process ([_recorded]). Nothing is recorded once the
+  /// pairing ended.
   Future<void> _keep(Uint8List requestId, RequestRecord rec) async {
-    _recorded[hexOf(requestId)] = rec;
+    if (!_keepsPairing || _forgetting != null) return;
+    final key = hexOf(requestId);
+    _recorded.remove(key); // the latest decided is the last
+    _recorded[key] = rec;
+    RequestRecords(_recorded).dropOldUnsigned(pending: _isPending);
     try {
       await records.put(requestId, rec);
     } on Object catch (e) {
@@ -387,7 +414,45 @@ class ZeconnectHub extends ChangeNotifier {
   /// The connector announces the end of every action, polls included.
   void _onConnector() {
     _syncTimer();
+    _forgetEnded();
     notifyListeners();
+  }
+
+  /// Forgets a pairing either side ended. A store that refuses is asked again
+  /// at the next action and the next [ensureOpen].
+  void _forgetEnded() {
+    final c = _connector;
+    if (c != null && _keepsPairing && !c.sessionHeld) _forgetPairing().ignore();
+  }
+
+  /// Deletes what is stored of a pairing that ended: its transaction query
+  /// count, its account and its records. The records go last: while they are
+  /// there the next open knows of the rest. Throws what the store throws.
+  Future<void> _forgetPairing() =>
+      _forgetting ??= _forget().whenComplete(() => _forgetting = null);
+
+  Future<void> _forget() async {
+    _wipes++;
+    accountUuid = null;
+    _recorded.clear();
+    await txQueries.clear();
+    await _secrets.delete(kZeconnectAccountKey);
+    await records.clear();
+    _keepsPairing = false;
+  }
+
+  /// Runs [f], an action of the person's, ahead of any wake that comes
+  /// meanwhile, which is then read after it.
+  Future<T> _decision<T>(Future<T> Function() f) async {
+    _deciding++;
+    try {
+      return await f();
+    } finally {
+      if (--_deciding == 0 && _wakeWaits) {
+        _wakeWaits = false;
+        unawaited(pollOnWake());
+      }
+    }
   }
 
   Future<void> _ensureOpen() {
@@ -453,9 +518,17 @@ class ZeconnectHub extends ChangeNotifier {
   /// opens as Vizor comes up. False, reading nothing, unless paired: a wake
   /// during a handshake is the Connect screen's. Locked ([pause]), it reads
   /// nothing either: unlocking starts polling, which reads the request then.
+  /// Any app can send wakes: however many arrive, one read waits, and while an
+  /// approval, answer or disconnect is under way it waits for that.
   Future<bool> pollOnWake() async {
     final c = _connector;
-    if (_paused || c == null || c.phase != WalletPhase.paired) return false;
+    if (_disposed || _paused || c == null || c.phase != WalletPhase.paired) {
+      return false;
+    }
+    if (_deciding > 0) {
+      _wakeWaits = true;
+      return true;
+    }
     await c.onForeground();
     return true;
   }
@@ -494,8 +567,19 @@ class ZeconnectHub extends ChangeNotifier {
   Future<void> _open() async {
     final closes = _closes;
     if (_connector == null) await _openConnector();
-    if (closes != _closes || _connector == null) return;
-    await recoverAnswered();
+    final c = _connector;
+    if (closes != _closes || c == null) return;
+    if (c.sessionHeld) {
+      await recoverAnswered();
+    } else {
+      if (accountUuid != null ||
+          await _secrets.read(kZeconnectRecordsKey) != null) {
+        // The pairing ended before this process could delete them.
+        _keepsPairing = true;
+        await _forgetPairing().catchError((Object _) {}); // [_forgetEnded]
+      }
+      _recordsRead = true;
+    }
     if (closes == _closes) _recovered = true;
   }
 
@@ -547,6 +631,7 @@ class ZeconnectHub extends ChangeNotifier {
     accountUuid = account;
     unavailable = null;
     _connector = c;
+    _keepsPairing = c.sessionHeld;
     c.addListener(_onConnector);
   }
 
@@ -616,17 +701,28 @@ class ZeconnectHub extends ChangeNotifier {
     return o;
   }
 
+  /// Two offers were handed over at once (§2.2): neither pairs, and a
+  /// handed-over pairing under way ends with them.
+  Future<void> refuseConcurrentOffers() async {
+    final c = _connector;
+    await c?.endHandedOverPairing();
+    if (c?.phase == WalletPhase.idle) returnPackage = null;
+  }
+
   /// The codes match, or the person approved the app (§2.2: the value is
   /// the return to deliver). [account] pays this app's requests from now on.
   Future<Outcome<HandoffReturn?>> confirm(String account) async {
     final c = _connector!;
     // Refused by the connector: the account of a pairing it holds stays.
     if (c.phase != WalletPhase.confirming) return c.confirm();
+    // Of the pairing before this one.
+    if (_keepsPairing || _forgetting != null) await _forgetPairing();
     await _secrets.write(kZeconnectAccountKey, account);
     // Set before the connector is paired: it answers for this account from
     // then on.
     accountUuid = account;
     final o = await c.confirm();
+    _keepsPairing = c.sessionHeld;
     if (o is Done) {
       _recorded.clear();
       await txQueries.clear();
@@ -643,45 +739,41 @@ class ZeconnectHub extends ChangeNotifier {
   /// Ends the connection (§5.4): the app hears of every request without an
   /// answer, then of the end. When the end cannot be saved the records stay,
   /// since the stored connection may open again.
-  Future<Outcome<void>> disconnect() async {
+  Future<Outcome<void>> disconnect() => _decision(() async {
     final c = _connector!;
-    final wasPaired = paired;
     final o = await c.revoke();
-    if (o is Refused && wasPaired) return o;
-    await _secrets.delete(kZeconnectAccountKey);
-    _wipes++;
-    await records.clear();
-    await txQueries.clear();
-    _recorded.clear();
-    accountUuid = null;
+    if (c.sessionHeld) return o;
+    await _forgetPairing();
     notifyListeners();
     return o;
-  }
+  });
 
   /// Records [answer] for [requestId], then sends it. The record is written
   /// first so that a status query, or a restart, reads what was answered. A
   /// request recorded before is answered from that record. Refused, recording
   /// nothing, when the session no longer holds it, it is being paid, or its
   /// signing began and its record is gone: a transaction for it may exist.
-  Future<Outcome<void>> answer(Uint8List requestId, Answer answer) async {
-    if (await _notAnswerable(requestId) case final why?) return Refused(why);
-    final c = _connector!;
-    final rec = await _decide(requestId, recordFor(answer));
-    return c.answer(requestId, answerFromRecord(rec));
-  }
+  Future<Outcome<void>> answer(Uint8List requestId, Answer answer) =>
+      _decision(() async {
+        if (await _notAnswerable(requestId) case final why?) return Refused(why);
+        final c = _connector!;
+        final rec = await _decide(requestId, recordFor(answer));
+        return c.answer(requestId, answerFromRecord(rec));
+      });
 
   /// Records [answer], which built no deposit, for swap request [requestId],
   /// then sends it. As [answer].
-  Future<Outcome<void>> answerSwap(Uint8List requestId, Answer answer) async {
-    if (await _notAnswerable(requestId) case final why?) return Refused(why);
-    final c = _connector!;
-    final rec = await _decide(requestId, recordFor(answer));
-    return c.answerSwap(
-      requestId,
-      answerFromRecord(rec),
-      deposit: rec.deposit,
-    );
-  }
+  Future<Outcome<void>> answerSwap(Uint8List requestId, Answer answer) =>
+      _decision(() async {
+        if (await _notAnswerable(requestId) case final why?) return Refused(why);
+        final c = _connector!;
+        final rec = await _decide(requestId, recordFor(answer));
+        return c.answerSwap(
+          requestId,
+          answerFromRecord(rec),
+          deposit: rec.deposit,
+        );
+      });
 
   Future<Object?> _notAnswerable(Uint8List requestId) async {
     final key = hexOf(requestId);
@@ -722,13 +814,15 @@ class ZeconnectHub extends ChangeNotifier {
     if (_paying[key] case final running?) {
       return running.whenComplete(() => release?.call());
     }
-    final paying = _payOnce(
-      request,
-      send,
-      outputs: outputs,
-      notRecorded: notRecorded,
-      release: release,
-      deposit: deposit,
+    final paying = _decision(
+      () => _payOnce(
+        request,
+        send,
+        outputs: outputs,
+        notRecorded: notRecorded,
+        release: release,
+        deposit: deposit,
+      ),
     );
     _paying[key] = paying;
     return paying.whenComplete(() {
@@ -802,6 +896,11 @@ class ZeconnectHub extends ChangeNotifier {
       await release?.call();
       if (signingBar(id) case final bar?) return PayEnd.notSigned(bar);
       return unsigned(notRecorded(e));
+    }
+    // The pairing ended meanwhile: nothing is recorded for it any more.
+    if (wipes != _wipes) {
+      await release?.call();
+      return const PayEnd.notSigned(SigningBar.ended);
     }
     final rec = RequestRecord(
       RecordState.signing,

@@ -3,11 +3,14 @@
 // side by side, and the wait of ConsentWait.
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart' show debugSemanticsDisableAnimations;
+import 'package:flutter/services.dart' show MethodChannel;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcash_wallet/src/features/zeconnect/zeconnect_consent.dart';
+import 'package:zcash_wallet/src/features/zeconnect/zeconnect_handoff.dart' show kZeconnectHandoffChannelName;
 import 'package:zcash_wallet/src/features/zeconnect/zeconnect_hub.dart' show zeconnectHubProvider;
 import 'package:zcash_wallet/src/features/zeconnect/zeconnect_logic.dart' show PayEnd;
 import 'package:zcash_wallet/src/features/zeconnect/zeconnect_screen.dart';
@@ -232,6 +235,37 @@ void main() {
       await t.pumpAndSettle();
       expect(takes(t), isTrue);
     });
+
+    for (final platform in [TargetPlatform.android, TargetPlatform.iOS]) {
+      testWidgets('${platform.name}: other windows are kept off while a button that pays or pairs is shown', (t) async {
+        debugDefaultTargetPlatformOverride = platform;
+        const channel = MethodChannel(kZeconnectHandoffChannelName);
+        final told = <Object?>[];
+        t.binding.defaultBinaryMessenger.setMockMethodCallHandler(channel, (call) async {
+          told.add((call.method, (call.arguments as Map)['shown']));
+          return null;
+        });
+        addTearDown(() => t.binding.defaultBinaryMessenger.setMockMethodCallHandler(channel, null));
+        List<Object?> want(List<bool> shown) =>
+            [if (platform == TargetPlatform.android) for (final s in shown) ('approvalShown', s)];
+        final nav = GlobalKey<NavigatorState>();
+        await t.pumpWidget(MaterialApp(navigatorKey: nav, home: const Text('home')));
+        expect(told, isEmpty);
+        nav.currentState!.push(MaterialPageRoute<void>(builder: (_) => button()));
+        await t.pump();
+        expect(told, want([true]));
+        // A second approval over the first: still kept off until both go.
+        nav.currentState!.push(MaterialPageRoute<void>(builder: (_) => button()));
+        await t.pumpAndSettle();
+        nav.currentState!.pop();
+        await t.pumpAndSettle();
+        expect(told, want([true]));
+        nav.currentState!.pop();
+        await t.pumpAndSettle();
+        expect(told, want([true, false]));
+        debugDefaultTargetPlatformOverride = null;
+      });
+    }
 
     testWidgets('reduced motion does not shorten the wait', (t) async {
       debugSemanticsDisableAnimations = true;

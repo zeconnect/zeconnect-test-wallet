@@ -305,17 +305,23 @@ class _ZeconnectScreenState extends ConsumerState<ZeconnectScreen> {
   bool _busy = false;
   late final ZeconnectHandoffIntake _intake;
   ProviderSubscription<ZeconnectHandoff?>? _handoff;
+  ProviderSubscription<bool>? _lock;
 
   /// Android: the app a pairing of §2.2 returns to, once read: its label and
   /// its package, since any app may choose its label (CONNECT §2.2).
   String? _fromLabel;
 
-  /// The app the approval names (§2.2): on iOS the host of its return link,
-  /// on Android [_fromLabel].
-  String? _openedFrom(WalletConnector c) {
-    if (defaultTargetPlatform != TargetPlatform.iOS) return _fromLabel;
-    final link = c.app?.returnLink;
-    return link == null ? null : Uri.tryParse(link)?.host;
+  /// What the approval says of the app (§2.2). Android says which app handed
+  /// the offer over ([_fromLabel]). On iOS the host of its return link is the
+  /// app's own claim, and nothing says that it is the app at that host.
+  String _source(WalletConnector c) {
+    if (defaultTargetPlatform != TargetPlatform.iOS) {
+      return 'Opened from ${_fromLabel ?? 'an app on this phone'}. Approve only if you just '
+          'tapped Connect there.';
+    }
+    final host = Uri.tryParse(c.app?.returnLink ?? '')?.host ?? '';
+    return '${host.isEmpty ? 'The test wallet cannot check which app this is.' : 'This app says it is $host. The test wallet cannot check that.'} '
+        'Approve only if you just tapped Connect in that app.';
   }
 
   /// Rebuilds each second while a pairing of §2.2 awaits approval, for the
@@ -329,6 +335,9 @@ class _ZeconnectScreenState extends ConsumerState<ZeconnectScreen> {
     _intake = ref.read(zeconnectHandoffIntakeProvider.notifier)..screenOpened();
     _handoff = ref.listenManual(zeconnectHandoffIntakeProvider, (_, next) {
       if (next != null) scheduleMicrotask(_takeHandoff);
+    });
+    _lock = ref.listenManual(zeconnectLockedProvider, (_, locked) {
+      if (!locked) scheduleMicrotask(_takeHandoff);
     });
     WidgetsBinding.instance.addPostFrameCallback((_) => _takeHandoff());
     _hub = ref.read(zeconnectHubProvider)..addListener(_sendWake);
@@ -371,6 +380,7 @@ class _ZeconnectScreenState extends ConsumerState<ZeconnectScreen> {
     _hub.removeListener(_sendWake);
     _tick?.cancel();
     _handoff?.close();
+    _lock?.close();
     _intake.screenClosed();
     _offer.dispose();
     super.dispose();
@@ -380,9 +390,18 @@ class _ZeconnectScreenState extends ConsumerState<ZeconnectScreen> {
   /// confirmation code is the person's consent (zeconnect CONNECT §2.1).
   /// A handoff that carried no valid offer is shown only while nothing is
   /// paired or pairing: over a session it is no pairing attempt, and is
-  /// dropped.
+  /// dropped. While the wallet is locked nothing is read: it waits in the
+  /// intake for the unlock.
   Future<void> _takeHandoff() async {
-    if (!mounted) return;
+    if (!mounted || ref.read(zeconnectHandoffIntakeProvider) == null) return;
+    if (ref.read(zeconnectLockedProvider)) return;
+    try {
+      await _hub.ensureOpen();
+    } on Object catch (e) {
+      debugPrint('zeconnect: not opened for a handoff: ${e.runtimeType}');
+    }
+    // Locked while the hub opened.
+    if (!mounted || ref.read(zeconnectLockedProvider)) return;
     switch (_intake.take()) {
       case null:
         return;
@@ -393,6 +412,10 @@ class _ZeconnectScreenState extends ConsumerState<ZeconnectScreen> {
         setState(() => _error = reason);
       case ZeconnectHandoffOffer(:final text, :final launchedFrom):
         await _pair(text, handedOver: true, from: launchedFrom);
+      case ZeconnectHandoffConcurrent():
+        await _hub.refuseConcurrentOffers();
+        if (!mounted) return;
+        setState(() => _error = _describe(context.l10n, const ConcurrentOffers()));
       case ZeconnectHandoffWake():
         // The app's turn is done: read message 2 now.
         final c = ref.read(zeconnectHubProvider).connector;
@@ -594,8 +617,7 @@ class _ZeconnectScreenState extends ConsumerState<ZeconnectScreen> {
           const SizedBox(height: AppSpacing.s),
           _note(
             context,
-            'Opened from ${_openedFrom(c) ?? 'an app on this phone'}. Approve only if you just '
-            'tapped Connect there. It can then ask the test wallet for payments; you approve each one. $_kCanCheck',
+            '${_source(c)} It can then ask the test wallet for payments; you approve each one. $_kCanCheck',
             align: TextAlign.center,
           ),
           const SizedBox(height: AppSpacing.md),

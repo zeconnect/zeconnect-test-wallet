@@ -2203,6 +2203,7 @@ class _IncomingLinkHostState extends ConsumerState<_IncomingLinkHost> {
   // --- zeconnect request lane ---
   ZeconnectHub? _zeconnectHub;
   ProviderSubscription<bool>? _zeconnectLockSubscription;
+  ProviderSubscription<bool>? _handoffLockSubscription;
   AppLifecycleListener? _zeconnectResume;
   bool _zeconnectReviewScheduled = false;
   StreamSubscription<SharedPaymentOutcome>? _sharedSubscription;
@@ -2256,9 +2257,9 @@ class _IncomingLinkHostState extends ConsumerState<_IncomingLinkHost> {
     final pair = ref.read(zeconnectHandoffChannelProvider);
     _pairSubscription = pair.extras.listen(
       (e) => _handleZeconnectHandoff(
-        () => ref
+        (pairing) => ref
             .read(zeconnectHandoffIntakeProvider.notifier)
-            .receiveExtra(e.extra, from: e.from),
+            .receiveExtra(e.extra, from: e.from, pairing: pairing),
       ),
     );
     unawaited(pair.initialize());
@@ -2277,6 +2278,18 @@ class _IncomingLinkHostState extends ConsumerState<_IncomingLinkHost> {
           }
         },
       );
+      // What waited for the unlock opens now, or, where the unlock owns the
+      // navigation, at its next route change.
+      _handoffLockSubscription = ref.listenManual(zeconnectLockedProvider, (
+        _,
+        locked,
+      ) {
+        if (locked) {
+          _zeconnectPushScheduled = false;
+        } else {
+          _openZeconnectHandoff();
+        }
+      });
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) _openZeconnect();
       });
@@ -2310,6 +2323,7 @@ class _IncomingLinkHostState extends ConsumerState<_IncomingLinkHost> {
     _intakeSubscription?.close();
     _handoffSubscription?.close();
     _zeconnectLockSubscription?.close();
+    _handoffLockSubscription?.close();
     _zeconnectResume?.dispose();
     _zeconnectHub?.removeListener(_surfaceZeconnectRequest);
     super.dispose();
@@ -2496,9 +2510,9 @@ class _IncomingLinkHostState extends ConsumerState<_IncomingLinkHost> {
         _handleGiftCardLink(rawUri);
       case IncomingZeconnectPairLink(:final raw):
         _handleZeconnectHandoff(
-          () => ref
+          (pairing) => ref
               .read(zeconnectHandoffIntakeProvider.notifier)
-              .receiveLink(raw),
+              .receiveLink(raw, pairing: pairing),
         );
       case IncomingVizorHomeLink():
         _handleHomeLink();
@@ -2663,9 +2677,11 @@ class _IncomingLinkHostState extends ConsumerState<_IncomingLinkHost> {
   /// feature in this build it is dropped unread. A locked wallet or one
   /// mid-onboarding keeps it parked; the next route change after unlock
   /// opens the screen.
-  void _handleZeconnectHandoff(void Function() receive) {
+  void _handleZeconnectHandoff(void Function(bool pairing) receive) {
     if (!kZeconnectEnabled) return;
-    receive();
+    receive(
+      ref.read(zeconnectHubProvider).connector?.handedOverPairing ?? false,
+    );
     // A handoff with no valid offer over an open session or pairing is no
     // pairing attempt: drop it rather than open the screen to show it.
     final intake = ref.read(zeconnectHandoffIntakeProvider.notifier);
@@ -2693,7 +2709,7 @@ class _IncomingLinkHostState extends ConsumerState<_IncomingLinkHost> {
     if (_zeconnectPushScheduled ||
         ref.read(zeconnectHandoffIntakeProvider) == null ||
         intake.screenOpen ||
-        ref.read(appSecurityProvider).requiresUnlock) {
+        ref.read(zeconnectLockedProvider)) {
       return;
     }
     final location = _currentLocation;
@@ -2706,6 +2722,7 @@ class _IncomingLinkHostState extends ConsumerState<_IncomingLinkHost> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted ||
           intake.screenOpen ||
+          ref.read(zeconnectLockedProvider) ||
           ref.read(zeconnectHandoffIntakeProvider) == null) {
         _zeconnectPushScheduled = false;
         return;

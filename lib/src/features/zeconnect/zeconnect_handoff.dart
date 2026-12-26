@@ -15,8 +15,21 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:zeconnect_wallet/zeconnect_wallet.dart';
 
 import '../../core/navigation/vizor_deep_link.dart';
+import '../../providers/app_security_provider.dart';
+import '../../providers/sync_keep_awake_provider.dart';
+import '../migration/providers/ironwood_migration_privacy_lock_provider.dart';
 
 const kZeconnectHandoffChannelName = 'com.keplr.vizor/zeconnect_handoff';
+
+/// Whether the wallet is locked: its session, or a privacy lock over the
+/// screen. An offer handed over meanwhile starts no pairing: it waits in
+/// [ZeconnectHandoffIntake] for the unlock.
+final zeconnectLockedProvider = Provider<bool>(
+  (ref) =>
+      ref.watch(appSecurityProvider.select((s) => s.requiresUnlock)) ||
+      ref.watch(syncKeepAwakePrivacyLockVisibleProvider) ||
+      ref.watch(ironwoodMigrationPrivacyLockProvider.select((s) => s.isLocked)),
+);
 
 /// What arrived: an offer to pair with, or why it was refused.
 sealed class ZeconnectHandoff {
@@ -43,38 +56,73 @@ final class ZeconnectHandoffRefusal extends ZeconnectHandoff {
   final String reason;
 }
 
-/// The one handoff waiting to be read, or null. Memory only: an offer is a
-/// one-time pairing secret. A newer handoff replaces an older one; [take]
-/// empties it, so each is read once.
+/// Two offers arrived before either was read, or one during a handed-over
+/// pairing: all are refused, that pairing with them (§2.2).
+final class ZeconnectHandoffConcurrent extends ZeconnectHandoff {
+  const ZeconnectHandoffConcurrent();
+}
+
+/// The one handoff waiting to be read, or null ([_put]). Memory only: an
+/// offer is a one-time pairing secret. [take] empties it, so each is read
+/// once.
 class ZeconnectHandoffIntake extends Notifier<ZeconnectHandoff?> {
   @override
   ZeconnectHandoff? build() => null;
 
   /// The `zeconnect.extra.OFFER` extra of a PAIR intent, null when absent
   /// or not a String, and the package that sent it ([from]), if known.
-  void receiveExtra(Object? extra, {String? from}) {
-    if (isWakeExtra(extra)) {
-      state = const ZeconnectHandoffWake();
-      return;
-    }
-    _receive(() => offerFromIntentExtra(extra), from: from);
+  /// [pairing]: a handed-over pairing is under way.
+  void receiveExtra(Object? extra, {String? from, bool pairing = false}) {
+    if (isWakeExtra(extra)) return _put(const ZeconnectHandoffWake(), pairing);
+    _receive(() => offerFromIntentExtra(extra), pairing, from: from);
   }
 
-  /// A link classified as [VizorDeepLinkRoute.zeconnectPair].
-  void receiveLink(String raw) {
+  /// A link classified as [VizorDeepLinkRoute.zeconnectPair], as
+  /// [receiveExtra].
+  void receiveLink(String raw, {bool pairing = false}) {
     if (isWakeLink(raw, VizorDeepLink.zeconnectLinkPrefix)) {
-      state = const ZeconnectHandoffWake();
-      return;
+      return _put(const ZeconnectHandoffWake(), pairing);
     }
-    _receive(() => offerFromLink(raw, VizorDeepLink.zeconnectLinkPrefix));
+    _receive(
+      () => offerFromLink(raw, VizorDeepLink.zeconnectLinkPrefix),
+      pairing,
+    );
   }
 
-  void _receive(String Function() read, {String? from}) {
+  void _receive(String Function() read, bool pairing, {String? from}) {
+    ZeconnectHandoff next;
     try {
-      state = ZeconnectHandoffOffer(read(), launchedFrom: from);
+      next = ZeconnectHandoffOffer(read(), launchedFrom: from);
     } on HandoffRefused catch (e) {
-      state = ZeconnectHandoffRefusal(e.reason);
+      next = ZeconnectHandoffRefusal(e.reason);
     }
+    _put(next, pairing);
+  }
+
+  /// What waits once [next] arrives (§2.2): two offers refuse each other, and
+  /// one that arrives while a handed-over pairing is under way ([pairing]) is
+  /// refused with it. The same offer from the same app again is that one
+  /// offer. What is no offer replaces neither an offer nor that refusal. An
+  /// offer past its expiry no longer waits.
+  void _put(ZeconnectHandoff next, bool pairing) {
+    final held = state;
+    final now = DateTime.now().millisecondsSinceEpoch ~/ 1000;
+    final waits = switch (held) {
+      ZeconnectHandoffConcurrent() => true,
+      ZeconnectHandoffOffer(:final text) => now <= (offerExpiry(text) ?? now),
+      _ => false,
+    };
+    if (next is! ZeconnectHandoffOffer) {
+      if (!waits) state = next;
+      return;
+    }
+    if (waits &&
+        held is ZeconnectHandoffOffer &&
+        held.text == next.text &&
+        held.launchedFrom == next.launchedFrom) {
+      return;
+    }
+    state = waits || pairing ? const ZeconnectHandoffConcurrent() : next;
   }
 
   ZeconnectHandoff? take() {

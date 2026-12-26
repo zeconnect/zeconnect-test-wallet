@@ -18,7 +18,10 @@ import 'package:zcash_wallet/src/core/l10n/app_language.dart';
 import 'package:zcash_wallet/app.dart';
 import 'package:zcash_wallet/src/app_bootstrap.dart';
 import 'package:zcash_wallet/src/core/config/rpc_endpoint_config.dart';
+import 'package:zcash_wallet/src/core/navigation/vizor_deep_link.dart';
 import 'package:zcash_wallet/src/core/theme/app_theme.dart';
+import 'package:zcash_wallet/src/features/migration/providers/ironwood_migration_privacy_lock_provider.dart';
+import 'package:zcash_wallet/src/features/zeconnect/zeconnect_handoff.dart';
 import 'package:zcash_wallet/src/features/zeconnect/zeconnect_hub.dart';
 import 'package:zcash_wallet/src/features/zeconnect/zeconnect_logic.dart' show PayEnd, ReviewPayment;
 import 'package:zcash_wallet/src/features/zeconnect/zeconnect_native.dart';
@@ -37,7 +40,7 @@ import 'package:zeconnect_wallet/src/ffi/zeconnect_ffi.dart' as ffi;
 import 'package:zeconnect_wallet/src/mailbox.dart' show Mailbox;
 import 'package:zeconnect_wallet/testing.dart' show TestMailbox, startTestMailbox;
 import 'package:zeconnect_wallet/zeconnect_wallet.dart'
-    hide PreparedPayment;
+    hide PreparedPayment, ZeconnectHandoff;
 
 import '../../fakes/fake_sync_notifier.dart';
 
@@ -134,6 +137,9 @@ class _Uris extends IncomingUriService {
   Future<void> initialize() async {}
   @override
   Future<void> dispose() async => _c.close();
+
+  /// Another app opens Vizor's zeconnect link with [fragment].
+  void handOver(String fragment) => _c.add('${VizorDeepLink.zeconnectLinkPrefix}#$fragment');
 }
 
 /// What the review screen asked of its pay seam.
@@ -399,6 +405,63 @@ void main() {
       await go(t, rig, '/unlock');
       await go(t, rig, '/home');
       expect(rig.secrets.lockedReads, 0);
+      await close(t, rig);
+    }, skip: skipCore != null, timeout: const Timeout(Duration(minutes: 2)));
+
+    String offer() {
+      final pairing = ffi.AppPairing.create(
+          server!.route, const ffi.AppHello(appName: 'Other', maxZat: 1, returnLink: null), now(), 300);
+      addTearDown(pairing.close);
+      return pairing.offer().text;
+    }
+
+    _Uris uris(_Rig rig) => rig.container.read(incomingUriServiceProvider) as _Uris;
+    ZeconnectHandoff? waiting(_Rig rig) => rig.container.read(zeconnectHandoffIntakeProvider);
+
+    testWidgets('an offer handed over while locked opens Connect an app after the unlock, not before', (t) async {
+      final rig = await pumpHost(t, unlocked: false, at: '/unlock');
+      uris(rig).handOver(offer());
+      // Neither a wake nor a return text takes its place.
+      uris(rig).handOver('zeconnect1w');
+      uris(rig).handOver('zeconnect1r:${'A' * 43}');
+      await settleFor(t);
+      expect((rig.location, rig.hub.connector), ('/unlock', null));
+      rig.secrets.locked = false;
+      rig.security.set(unlocked: true);
+      await settleFor(t);
+      expect(rig.location, '/unlock', reason: 'unlock owns the navigation');
+      await go(t, rig, '/home');
+      expect(find.text('screen /connect-app'), findsOneWidget);
+      expect(waiting(rig), isA<ZeconnectHandoffOffer>());
+      expect(rig.secrets.lockedReads, 0);
+      await close(t, rig);
+    }, skip: skipCore != null, timeout: const Timeout(Duration(minutes: 2)));
+
+    testWidgets('an offer under a privacy lock waits for it; a second one meanwhile refuses both', (t) async {
+      final rig = await pumpHost(t, unlocked: true, at: '/home');
+      final lock = rig.container.read(ironwoodMigrationPrivacyLockProvider.notifier)..lock();
+      uris(rig).handOver(offer());
+      await settleFor(t);
+      expect(find.text('screen /connect-app'), findsNothing);
+      expect(waiting(rig), isA<ZeconnectHandoffOffer>());
+      uris(rig).handOver(offer());
+      await settleFor(t);
+      lock.clear();
+      await settleFor(t);
+      expect(find.text('screen /connect-app'), findsOneWidget);
+      expect(waiting(rig), isA<ZeconnectHandoffConcurrent>());
+      await close(t, rig);
+    }, skip: skipCore != null, timeout: const Timeout(Duration(minutes: 2)));
+
+    testWidgets('while connected, no wake, return text or junk of another app opens a screen or ends it', (t) async {
+      final rig = await pumpHost(t, unlocked: true, at: '/home');
+      for (final no in ['zeconnect1w', 'zeconnect1r:${'A' * 43}', 'junk', '']) {
+        uris(rig).handOver(no);
+        await settleFor(t);
+      }
+      expect(find.text('screen /home'), findsOneWidget);
+      expect(find.text('screen /connect-app'), findsNothing);
+      expect((waiting(rig), rig.hub.paired), (null, true));
       await close(t, rig);
     }, skip: skipCore != null, timeout: const Timeout(Duration(minutes: 2)));
 

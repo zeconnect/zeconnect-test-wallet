@@ -1,7 +1,41 @@
 /// The wait before a button that pays or pairs takes a tap.
 library;
 
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
+
+import 'zeconnect_handoff.dart' show kZeconnectHandoffChannelName;
+
+/// Android: while a button that pays or pairs is on a screen, no other app's
+/// window may cover this wallet's and leave the button to be tapped
+/// (ZeconnectPairHandler `approvalShown`). iOS lets no app draw over another.
+abstract final class _Uncovered {
+  static int _shown = 0;
+
+  static void enter() {
+    if (_shown++ == 0) unawaited(_tell(true));
+  }
+
+  static void leave() {
+    if (--_shown == 0) unawaited(_tell(false));
+  }
+
+  static Future<void> _tell(bool shown) async {
+    if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) return;
+    try {
+      await const MethodChannel(
+        kZeconnectHandoffChannelName,
+      ).invokeMethod<void>('approvalShown', {'shown': shown});
+    } on MissingPluginException {
+      // A runner without the channel.
+    } on PlatformException catch (e) {
+      debugPrint('zeconnect: overlays not kept off: ${e.code}');
+    }
+  }
+}
 
 /// Gives [builder] the live [onPressed] only once the button has been live,
 /// on a fully opened and uncovered screen, for [armsAfter]; null until then.
@@ -45,6 +79,7 @@ class _ConsentWaitState extends State<ConsentWait>
   @override
   void initState() {
     super.initState();
+    _Uncovered.enter();
     _lifecycle = AppLifecycleListener(onResume: () => setState(_restart));
   }
 
@@ -69,6 +104,7 @@ class _ConsentWaitState extends State<ConsentWait>
 
   @override
   void dispose() {
+    _Uncovered.leave();
     _route?.animation?.removeStatusListener(_onRoute);
     _lifecycle.dispose();
     _wait.dispose();

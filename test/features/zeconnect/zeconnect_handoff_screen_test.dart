@@ -10,9 +10,11 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show MethodChannel;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zcash_wallet/src/core/config/rpc_endpoint_config.dart';
+import 'package:zcash_wallet/src/features/migration/providers/ironwood_migration_privacy_lock_provider.dart';
 import 'package:zcash_wallet/src/features/zeconnect/zeconnect_handoff.dart';
 import 'package:zcash_wallet/src/features/zeconnect/zeconnect_hub.dart';
 import 'package:zcash_wallet/src/features/zeconnect/zeconnect_native.dart';
@@ -20,6 +22,7 @@ import 'package:zcash_wallet/src/features/zeconnect/zeconnect_screen.dart';
 import 'package:zcash_wallet/src/features/zeconnect/zeconnect_store.dart' show kZeconnectAccountKey;
 import 'package:zcash_wallet/src/core/l10n/app_language.dart';
 import 'package:zcash_wallet/src/providers/account_provider.dart';
+import 'package:zcash_wallet/src/providers/app_security_provider.dart';
 import 'package:zcash_wallet/src/providers/rpc_endpoint_provider.dart';
 import 'package:zeconnect_wallet/src/ffi/zeconnect_ffi.dart' as ffi;
 import 'package:zeconnect_wallet/src/mailbox.dart' show Mailbox;
@@ -45,6 +48,12 @@ class _Accounts extends AccountNotifier {
     accounts: [AccountInfo(uuid: 'acct-1', name: 'Test', order: 0)],
     activeAccountUuid: 'acct-1',
   );
+}
+
+class _Security extends AppSecurityNotifier {
+  @override
+  AppSecurityState build() => const AppSecurityState(isPasswordConfigured: true, isUnlocked: true);
+  void set({required bool unlocked}) => state = state.copyWith(isUnlocked: unlocked);
 }
 
 class _Secrets implements SecretStrings {
@@ -86,6 +95,7 @@ void main() {
       if (channel != null) zeconnectHandoffChannelProvider.overrideWithValue(channel),
       rpcEndpointProvider.overrideWith(_Rpc.new),
       accountProvider.overrideWith(_Accounts.new),
+      appSecurityProvider.overrideWith(_Security.new),
       zeconnectHubProvider.overrideWith((ref) {
         final hub = ZeconnectHub(ref, secrets: secrets = _Secrets(), httpClient: directMailboxClient);
         ref.onDispose(hub.dispose);
@@ -203,6 +213,170 @@ void main() {
     await t.pumpWidget(const SizedBox());
     c.dispose();
   }, skip: zc.isEmpty, timeout: const Timeout(Duration(minutes: 2)));
+
+  /// An app's offer of [ttl] seconds, made [age] seconds ago, message 0
+  /// stored.
+  Future<(ffi.AppPairing, Mailbox)> offered(WidgetTester t, {int age = 0, int ttl = 300}) async {
+    final mailbox = Mailbox(server!.route);
+    final pairing = ffi.AppPairing.create(
+        server!.route,
+        const ffi.AppHello(
+            appName: 'Splitz', maxZat: 1, returnLink: 'https://splitz.fyi/zeconnect/return'),
+        DateTime.now().millisecondsSinceEpoch ~/ 1000 - age,
+        ttl);
+    await t.runAsync(() async {
+      final m0 = pairing.msg0();
+      await mailbox.put(m0.id, m0.frame);
+    });
+    return (pairing, mailbox);
+  }
+
+  Future<void> settle(WidgetTester t, {bool Function()? until}) async {
+    for (var i = 0; i < 30 && !(until?.call() ?? false); i++) {
+      await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
+      await t.pump(const Duration(milliseconds: 100));
+    }
+  }
+
+  Future<void> end(WidgetTester t, ProviderContainer c, List<(ffi.AppPairing, Mailbox)> apps) async {
+    for (final (pairing, mailbox) in apps) {
+      pairing.close();
+      mailbox.close();
+    }
+    await t.pumpWidget(const SizedBox());
+    c.dispose();
+    await t.pump(const Duration(seconds: 16)); // an in-flight GET's timeout
+  }
+
+  String? error(WidgetTester t) {
+    final f = find.byKey(const Key('zeconnect_error'));
+    return f.evaluate().isEmpty ? null : (t.widget(f) as Text).data;
+  }
+
+  const concurrent = 'Two apps tried to connect at once, so neither was connected. Try again from the app.';
+
+  for (final privacy in [false, true]) {
+    group('locked (${privacy ? 'a privacy lock' : 'the session'}) with Connect an app open', () {
+      void lock(ProviderContainer c, ZeconnectHub hub, bool locked) {
+        if (privacy) {
+          final n = c.read(ironwoodMigrationPrivacyLockProvider.notifier);
+          locked ? n.lock() : n.clear();
+        } else {
+          if (locked) hub.pause();
+          (c.read(appSecurityProvider.notifier) as _Security).set(unlocked: !locked);
+        }
+      }
+
+      testWidgets('an offer starts nothing, and pairs after the unlock', (t) async {
+        final (c, hub) = await pump(t);
+        await show(t, c);
+        final app = await offered(t);
+        lock(c, hub, true);
+        c.read(zeconnectHandoffIntakeProvider.notifier).receiveExtra(app.$1.offer().text);
+        await settle(t);
+        expect(hub.connector!.phase, WalletPhase.idle);
+        expect(c.read(zeconnectHandoffIntakeProvider), isA<ZeconnectHandoffOffer>());
+        lock(c, hub, false);
+        await settle(t, until: () => hub.connector!.phase == WalletPhase.handshaking);
+        expect(hub.connector!.phase, WalletPhase.handshaking);
+        expect((c.read(zeconnectHandoffIntakeProvider), error(t)), (null, null));
+        await end(t, c, [app]);
+      }, skip: zc.isEmpty, timeout: const Timeout(Duration(minutes: 2)));
+
+      testWidgets('an offer does not open the connection, which opens after the unlock', (t) async {
+        final (c, hub) = await pump(t);
+        await show(t, c);
+        final app = await offered(t);
+        lock(c, hub, true);
+        hub.close();
+        c.read(zeconnectHandoffIntakeProvider.notifier).receiveExtra(app.$1.offer().text);
+        await settle(t);
+        expect(hub.connector, isNull);
+        lock(c, hub, false);
+        await settle(t, until: () => hub.connector?.phase == WalletPhase.handshaking);
+        expect(hub.connector?.phase, WalletPhase.handshaking);
+        await end(t, c, [app]);
+      }, skip: zc.isEmpty, timeout: const Timeout(Duration(minutes: 2)));
+
+      testWidgets('two offers are both refused after the unlock', (t) async {
+        final (c, hub) = await pump(t);
+        await show(t, c);
+        final apps = [await offered(t), await offered(t)];
+        lock(c, hub, true);
+        for (final (pairing, _) in apps) {
+          c.read(zeconnectHandoffIntakeProvider.notifier).receiveExtra(pairing.offer().text);
+        }
+        lock(c, hub, false);
+        await settle(t, until: () => error(t) != null);
+        expect((error(t), hub.connector!.phase), (concurrent, WalletPhase.idle));
+        await end(t, c, apps);
+      }, skip: zc.isEmpty, timeout: const Timeout(Duration(minutes: 2)));
+
+      testWidgets('an offer whose end passed is refused as expired', (t) async {
+        final (c, hub) = await pump(t);
+        await show(t, c);
+        final app = await offered(t, age: 298);
+        lock(c, hub, true);
+        c.read(zeconnectHandoffIntakeProvider.notifier).receiveExtra(app.$1.offer().text);
+        await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 3200)));
+        lock(c, hub, false);
+        await settle(t, until: () => error(t) != null);
+        expect((error(t), hub.connector!.phase),
+            ('That code has expired. Ask the app for a new one.', WalletPhase.idle));
+        await end(t, c, [app]);
+      }, skip: zc.isEmpty, timeout: const Timeout(Duration(minutes: 2)));
+    });
+  }
+
+  testWidgets('Android: the approval names the app the system named; no wake or return ends '
+      'it, a second offer ends both', (t) async {
+    const channel = MethodChannel(kZeconnectHandoffChannelName);
+    final calls = <String>[];
+    t.binding.defaultBinaryMessenger.setMockMethodCallHandler(channel, (call) async {
+      calls.add(call.method);
+      return switch (call.method) { 'returnTo' => 'returned', 'appLabel' => 'Splitz (other)', _ => null };
+    });
+    addTearDown(() => t.binding.defaultBinaryMessenger.setMockMethodCallHandler(channel, null));
+    final (c, hub) = await pump(t);
+    final intake = c.read(zeconnectHandoffIntakeProvider.notifier);
+    final app = await offered(t);
+    final (pairing, mailbox) = app;
+    intake.receiveExtra(pairing.offer().text, from: 'org.example.app');
+    await show(t, c);
+    await settle(t, until: () => calls.contains('returnTo'));
+    expect(calls, contains('returnTo'));
+    // A return text, junk and wakes before the app's turn is done.
+    for (final no in ['zeconnect1r:${'A' * 43}', 'junk', null, 'zeconnect1w', 'zeconnect1w']) {
+      intake.receiveExtra(no, pairing: true);
+      await settle(t);
+    }
+    expect((hub.connector!.phase, error(t)), (WalletPhase.handshaking, null));
+    final id = pairing.offer().msg1Id;
+    await t.runAsync(() async {
+      final f = await mailbox.get(id);
+      final paired = pairing.onMsg1(ffi.Fetched(id: id, frame: f!), DateTime.now().millisecondsSinceEpoch ~/ 1000);
+      await mailbox.put(paired.msg2.id, paired.msg2.frame);
+    });
+    intake.receiveExtra('zeconnect1w', pairing: true);
+    await settle(t, until: () => hub.connector!.phase == WalletPhase.confirming);
+    await t.pump();
+    expect(find.textContaining('Opened from Splitz other (org.example.app). Approve only if you just '
+        'tapped Connect there. It can then ask the test wallet for payments; you approve each one. '), findsOneWidget);
+    expect(find.textContaining('This app says it is'), findsNothing);
+    expect(calls, contains('approvalShown'));
+    for (final no in ['zeconnect1r:${'A' * 43}', 'junk', null, 'zeconnect1w', 'zeconnect1w']) {
+      intake.receiveExtra(no, pairing: true);
+      await settle(t);
+    }
+    expect((hub.connector!.phase, error(t)), (WalletPhase.confirming, null));
+    // CONNECT §2.2: another offer is refused, and the pairing under way with it.
+    final other = await offered(t);
+    intake.receiveExtra(other.$1.offer().text, from: 'org.example.other', pairing: true);
+    await settle(t, until: () => error(t) != null);
+    expect((error(t), hub.connector!.phase, hub.returnPackage), (concurrent, WalletPhase.idle, null));
+    await end(t, c, [app, other]);
+  }, skip: zc.isEmpty, timeout: const Timeout(Duration(minutes: 2)));
+
   for (final (label, delivered) in [('an app takes it', true), ('no app takes it', false)]) {
     testWidgets('iOS: once message 1 is stored the app is woken by its return '
         'link as an app link; $label', (t) async {
@@ -242,7 +416,8 @@ void main() {
         expect(find.byKey(const Key('zeconnect_error')), findsNothing);
         expect(hub.connector!.phase, WalletPhase.handshaking, reason: 'parked for the app\'s turn');
         // The app answers on its turn and wakes the wallet: the approval
-        // names the return link's host and counts down (CONNECT §2.2).
+        // shows the return link's host as the app's own claim and counts
+        // down (CONNECT §2.2).
         final paired = pairing.onMsg1(ffi.Fetched(id: pairing.offer().msg1Id, frame: m1!),
             DateTime.now().millisecondsSinceEpoch ~/ 1000);
         await t.runAsync(() => mailbox.put(paired.msg2.id, paired.msg2.frame));
@@ -252,7 +427,11 @@ void main() {
         }
         await t.pump();
         expect(hub.connector!.phase, WalletPhase.confirming);
-        expect(find.textContaining('Opened from splitz.fyi. '), findsOneWidget);
+        expect(
+            find.textContaining('This app says it is splitz.fyi. The test wallet cannot check that. Approve only if you '
+                'just tapped Connect in that app. It can then ask the test wallet for payments; you approve each one. '),
+            findsOneWidget);
+        expect(find.textContaining('Opened from'), findsNothing);
         expect(find.textContaining('whether transactions it names paid this account'), findsOneWidget);
         expect(find.textContaining('an app on this phone'), findsNothing);
         String approve() => t

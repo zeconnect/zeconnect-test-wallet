@@ -32,16 +32,18 @@ const swapDeposit = SwapDeposit(
 
 int unixNow() => DateTime.now().millisecondsSinceEpoch ~/ 1000;
 
-/// Stored secrets that refuse every read and write of the keys in [refused],
-/// and run [onWrite] before each write.
+/// Stored secrets that refuse every read, write and delete of the keys in
+/// [refused], and run [onRead] and [onWrite] before each read and write.
 class RigSecrets extends TestSecrets {
   final refused = <String>{};
+  Future<void> Function(String key)? onRead;
   Future<void> Function(String key, String value)? onWrite;
   bool refusesDelete = false;
 
   @override
   Future<String?> read(String key) async {
     if (refused.contains(key)) throw StateError('refused');
+    await onRead?.call(key);
     return super.read(key);
   }
 
@@ -54,7 +56,7 @@ class RigSecrets extends TestSecrets {
 
   @override
   Future<void> delete(String key) async {
-    if (refusesDelete) throw StateError('refused');
+    if (refusesDelete || refused.contains(key)) throw StateError('refused');
     await super.delete(key);
   }
 }
@@ -62,6 +64,9 @@ class RigSecrets extends TestSecrets {
 /// The hub's client over a network whose next [failures] requests fail.
 class RigNetwork {
   int failures = 0;
+
+  /// Requests sent so far.
+  int requests = 0;
   http.Client client() => _RigClient(this, directMailboxClient());
 }
 
@@ -72,6 +77,7 @@ class _RigClient extends http.BaseClient {
 
   @override
   Future<http.StreamedResponse> send(http.BaseRequest request) async {
+    _network.requests++;
     if (_network.failures > 0) {
       _network.failures--;
       throw http.ClientException('offline', request.url);
