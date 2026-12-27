@@ -39,13 +39,13 @@ are Vizor's and still carry its name and settings.
 You need [fvm](https://fvm.app), Rust, the Android SDK, and macOS: the
 script that builds zeconnect's native library runs there. Its other
 requirements are in the
-[zeconnect_wallet README](https://github.com/zeconnect/zeconnect/blob/786b260347ee1661226ba3e0b417ffdf5402cb22/dart/zeconnect_wallet/README.md).
+[zeconnect_wallet README](https://github.com/zeconnect/zeconnect/blob/54fb77041315f233ce8accdcf97b2583fc88e49c/dart/zeconnect_wallet/README.md).
 
 Put zeconnect beside this repository, at the commit `pubspec.yaml` names:
 
 ```bash
 git clone https://github.com/zeconnect/zeconnect.git ../zeconnect
-git -C ../zeconnect checkout 786b260347ee1661226ba3e0b417ffdf5402cb22
+git -C ../zeconnect checkout 54fb77041315f233ce8accdcf97b2583fc88e49c
 ```
 
 Build its native library, then the app:

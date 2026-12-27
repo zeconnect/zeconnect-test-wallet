@@ -1373,8 +1373,8 @@ packages:
     dependency: "direct main"
     description:
       path: "dart/zeconnect_wallet"
-      ref: "786b260347ee1661226ba3e0b417ffdf5402cb22"
-      resolved-ref: "786b260347ee1661226ba3e0b417ffdf5402cb22"
+      ref: "54fb77041315f233ce8accdcf97b2583fc88e49c"
+      resolved-ref: "54fb77041315f233ce8accdcf97b2583fc88e49c"
       url: "https://github.com/zeconnect/zeconnect.git"
     source: git
     version: "0.2.1"
