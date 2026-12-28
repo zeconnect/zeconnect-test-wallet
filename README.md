@@ -61,7 +61,8 @@ fvm flutter build apk --release --target-platform android-arm64 \
 
 A release build is signed with your key: set `ANDROID_KEYSTORE_PATH`,
 `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` and `ANDROID_KEY_PASSWORD`.
-The APK is written to `build/app/outputs/flutter-apk/app-release.apk`.
+The APK is written to `build/app/outputs/flutter-apk/app-release.apk`. It runs
+on 64-bit ARM: a phone, or an emulator on a Mac with Apple silicon.
 
 ## Tests
 
