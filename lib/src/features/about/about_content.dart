@@ -13,7 +13,7 @@ class AboutParagraph {
   final String body;
 }
 
-const kVizorGithubUrl = 'https://github.com/chainapsis/vizor-wallet/';
+const kVizorGithubUrl = 'https://github.com/zeconnect/zeconnect-test-wallet';
 const kVizorWebsiteUrl = 'https://github.com/zeconnect/zeconnect';
 
 List<AboutParagraph> aboutParagraphs(AppLocalizations l10n) => [

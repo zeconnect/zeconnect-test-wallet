@@ -133,7 +133,7 @@ abstract class AppLocalizations {
   /// Accessibility label of the button that opens the Vizor GitHub page.
   ///
   /// In en, this message translates to:
-  /// **'Open Vizor GitHub'**
+  /// **'Open GitHub'**
   String get aboutOpenGithub;
 
   /// Body of the third paragraph of the About screen; the line break is intentional.
@@ -20737,24 +20737,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Deposit details copied'**
   String get swapSupportDetailsCopied;
-
-  /// Instructions for copying deposit details into a support email the user writes.
-  ///
-  /// In en, this message translates to:
-  /// **'If you still need help, copy the deposit details and paste them into an email to the address below.'**
-  String get swapSupportDirectHelp;
-
-  /// Toast after the swap support sheet copies the support email address.
-  ///
-  /// In en, this message translates to:
-  /// **'Support email copied'**
-  String get swapSupportEmailCopied;
-
-  /// Error toast when copying the support email address from the swap support sheet fails.
-  ///
-  /// In en, this message translates to:
-  /// **'Couldn’t copy the email address. Try again.'**
-  String get swapSupportEmailCopyFailed;
 
   /// Existing swap refund-policy design: ExpiredBody text in the failed or expired deposit support flow.
   ///

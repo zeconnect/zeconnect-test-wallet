@@ -25,7 +25,7 @@
       }
     }
   },
-  "aboutOpenGithub": "Open Vizor GitHub",
+  "aboutOpenGithub": "Open GitHub",
   "@aboutOpenGithub": {
     "description": "Accessibility label of the button that opens the Vizor GitHub page."
   },
@@ -16316,18 +16316,6 @@
   "swapSupportDetailsCopied": "Deposit details copied",
   "@swapSupportDetailsCopied": {
     "description": "Toast after the swap support sheet copies the deposit details for an email."
-  },
-  "swapSupportDirectHelp": "If you still need help, copy the deposit details and paste them into an email to the address below.",
-  "@swapSupportDirectHelp": {
-    "description": "Instructions for copying deposit details into a support email the user writes."
-  },
-  "swapSupportEmailCopied": "Support email copied",
-  "@swapSupportEmailCopied": {
-    "description": "Toast after the swap support sheet copies the support email address."
-  },
-  "swapSupportEmailCopyFailed": "Couldn’t copy the email address. Try again.",
-  "@swapSupportEmailCopyFailed": {
-    "description": "Error toast when copying the support email address from the swap support sheet fails."
   },
   "swapSupportExpiredBody": "Check the transaction in the wallet you sent from. If your deposit arrived late, NEAR may try to refund it to your refund address.",
   "@swapSupportExpiredBody": {

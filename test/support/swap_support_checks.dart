@@ -135,26 +135,23 @@ void runSwapSupportChecks() {
     );
     await tester.pumpAndSettle();
     expect(launched, isEmpty);
-    for (final key in ['swap_support_copy_address', 'swap_support_copy']) {
-      expect(
-        tester.getSemantics(find.byKey(ValueKey(key))).flagsCollection.isButton,
-        isTrue,
-      );
-    }
+    expect(
+      tester
+          .getSemantics(find.byKey(const ValueKey('swap_support_copy')))
+          .flagsCollection
+          .isButton,
+      isTrue,
+    );
+    expect(find.textContaining('@'), findsNothing);
     expect(copied, isEmpty);
     await tester.sendKeyEvent(LogicalKeyboardKey.tab);
     await tester.sendKeyEvent(LogicalKeyboardKey.enter);
     await tester.pumpAndSettle();
-    expect(copied.single, 'support@vizor.cash');
-    expect(find.text('Support email copied'), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('swap_support_copy')));
-    await tester.pumpAndSettle();
-    expect(copied, hasLength(2));
-    expect(copied.last, contains('Deposit address: 0xdeposit'));
-    expect(copied.last, isNot(contains('99 USDC')));
+    expect(copied.single, contains('Deposit address: 0xdeposit'));
+    expect(copied.single, isNot(contains('99 USDC')));
     expect(find.text('Deposit details copied'), findsOneWidget);
     // Each completed copy taps once on mobile; desktop has no haptics.
-    expect(haptics, hasLength(kAppFormFactor == AppFormFactor.mobile ? 2 : 0));
+    expect(haptics, hasLength(kAppFormFactor == AppFormFactor.mobile ? 1 : 0));
     expect(launched, isEmpty);
     expect(tester.takeException(), isNull);
     semantics.dispose();
@@ -249,7 +246,6 @@ void runSwapSupportChecks() {
         ),
       );
       await tester.pumpAndSettle();
-      expect(find.text('support@vizor.cash'), findsOneWidget);
       await tester.ensureVisible(
         find.byKey(const ValueKey('swap_support_copy')),
       );

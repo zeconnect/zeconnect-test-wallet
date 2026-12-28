@@ -89,7 +89,7 @@ void main() {
       expect(tester.getRect(owed).top - quoted.bottom, inInclusiveRange(0, 24));
     });
 
-    testWidgets('a request it cannot pay offers not built, never approve', (tester) async {
+    testWidgets('a request it cannot pay offers cancel and try again, never approve', (tester) async {
       tester.view.physicalSize = const Size(1200, 4000);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
@@ -112,6 +112,8 @@ void main() {
       }
       expect(find.byKey(const Key('zeconnect_swap_cannot')), findsOneWidget);
       expect(find.byKey(const Key('zeconnect_swap_not_built')), findsOneWidget);
+      expect(find.byKey(const Key('zeconnect_swap_retry')), findsOneWidget);
+      expect(find.byKey(const Key('zeconnect_swap_decline')), findsNothing);
       expect(find.byKey(const Key('zeconnect_swap_approve')), findsNothing);
       expect(find.byKey(const Key('zeconnect_swap_label')), findsNothing);
     });

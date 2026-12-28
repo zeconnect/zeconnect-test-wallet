@@ -157,11 +157,11 @@ class _ReviewActions extends StatelessWidget {
   );
 }
 
-/// Decline and the review's other answer, shown together once the fee or the
-/// quote is known. They stand side by side: what opens above them (a token
-/// id) moves neither to where the other was. The answer that pays, or says
-/// the request cannot be paid, waits as [ConsentWait] says. Labels wrap; one
-/// carries the app's name, of any length.
+/// The two choices of a review, shown together once the fee or the quote is
+/// known: Decline and Approve, or Cancel payment and Try again when the wallet
+/// cannot pay. They stand side by side: what opens above them (a token id)
+/// moves neither to where the other was. The second waits as [ConsentWait]
+/// says. Labels wrap.
 class _ReviewChoice extends StatelessWidget {
   const _ReviewChoice({
     required this.declineKey,
@@ -169,10 +169,12 @@ class _ReviewChoice extends StatelessWidget {
     required this.answerKey,
     required this.answerLabel,
     required this.onAnswer,
+    this.declineLabel = 'Decline',
     this.answerIconName,
   });
 
   final Key declineKey;
+  final String declineLabel;
   final VoidCallback? onDecline;
   final Key answerKey;
   final String answerLabel;
@@ -191,7 +193,7 @@ class _ReviewChoice extends StatelessWidget {
           expand: true,
           constrainContent: true,
           growWithContent: true,
-          child: const Text('Decline', textAlign: TextAlign.center),
+          child: Text(declineLabel, textAlign: TextAlign.center),
         ),
       ),
       const SizedBox(width: AppSpacing.s),
@@ -932,6 +934,15 @@ mixin _ReviewedRequest<W extends ConsumerStatefulWidget> on ConsumerState<W> {
   ];
 }
 
+/// [why] a request cannot be paid, and for a balance too low what may change
+/// it: received coins can be spent only after some confirmations.
+String cannotPayText(String? why) {
+  final text = why ?? 'unknown reason.';
+  return text.contains('Insufficient balance')
+      ? '$text\n\nIf your coins just arrived, wait a few minutes and try again.'
+      : text;
+}
+
 /// One request, approved or declined on Vizor's screen. The proposal is
 /// made when the screen opens, so the fee shown is the fee signed.
 class ZeconnectReviewScreen extends ConsumerStatefulWidget {
@@ -992,6 +1003,16 @@ class _ZeconnectReviewScreenState extends ConsumerState<ZeconnectReviewScreen>
       _cannot = why;
       _preparing = false;
     });
+  }
+
+  /// Prepares the request again, for coins that could not be spent yet.
+  Future<void> _retry() async {
+    if (_sending || _over || _preparing) return;
+    setState(() {
+      _preparing = true;
+      _cannot = null;
+    });
+    await _prepare();
   }
 
   Future<void> _decline() async {
@@ -1094,25 +1115,32 @@ class _ZeconnectReviewScreenState extends ConsumerState<ZeconnectReviewScreen>
                 )
               else
                 ReviewNote(
-                  'The test wallet cannot pay this request: $_cannot',
+                  'The test wallet cannot pay this request: ${cannotPayText(_cannot)}',
                   textKey: const Key('zeconnect_cannot'),
                 ),
               if (!_preparing)
                 _ReviewChoice(
-                  declineKey: const Key('zeconnect_decline'),
-                  onDecline: _sending ? null : _decline,
+                  declineKey: prepared != null
+                      ? const Key('zeconnect_decline')
+                      : const Key('zeconnect_not_built'),
+                  declineLabel: prepared != null ? 'Decline' : 'Cancel payment',
+                  onDecline: _sending
+                      ? null
+                      : prepared != null
+                      ? _decline
+                      : _notBuilt,
                   answerKey: prepared != null
                       ? const Key('zeconnect_approve')
-                      : const Key('zeconnect_not_built'),
+                      : const Key('zeconnect_retry'),
                   answerLabel: prepared != null
                       ? 'Approve and send'
-                      : 'Tell $appName it cannot be paid',
+                      : 'Try again',
                   answerIconName: prepared != null ? AppIcons.plane : null,
                   onAnswer: _sending
                       ? null
                       : prepared != null
                       ? _approve
-                      : _notBuilt,
+                      : _retry,
                 ),
             ],
           ),
@@ -1408,6 +1436,16 @@ class _ZeconnectSwapReviewScreenState
     });
   }
 
+  /// Prepares the request again, for coins that could not be spent yet.
+  Future<void> _retry() async {
+    if (_sending || _over || _preparing) return;
+    setState(() {
+      _preparing = true;
+      _cannot = null;
+    });
+    await _prepare();
+  }
+
   Future<void> _decline() async {
     setState(() => _sending = true);
     await _give(
@@ -1558,25 +1596,30 @@ class _ZeconnectSwapReviewScreenState
                 ),
               ] else
                 ReviewNote(
-                  'The test wallet cannot pay this swap: $_cannot',
+                  'The test wallet cannot pay this swap: ${cannotPayText(_cannot)}',
                   textKey: const Key('zeconnect_swap_cannot'),
                 ),
               if (!_preparing)
                 _ReviewChoice(
-                  declineKey: const Key('zeconnect_swap_decline'),
-                  onDecline: _sending ? null : _decline,
+                  declineKey: p != null
+                      ? const Key('zeconnect_swap_decline')
+                      : const Key('zeconnect_swap_not_built'),
+                  declineLabel: p != null ? 'Decline' : 'Cancel payment',
+                  onDecline: _sending
+                      ? null
+                      : p != null
+                      ? _decline
+                      : _notBuilt,
                   answerKey: p != null
                       ? const Key('zeconnect_swap_approve')
-                      : const Key('zeconnect_swap_not_built'),
-                  answerLabel: p != null
-                      ? 'Approve and send'
-                      : 'Tell $appName it cannot be paid',
+                      : const Key('zeconnect_swap_retry'),
+                  answerLabel: p != null ? 'Approve and send' : 'Try again',
                   answerIconName: p != null ? AppIcons.plane : null,
                   onAnswer: _sending
                       ? null
                       : p != null
                       ? _approve
-                      : _notBuilt,
+                      : _retry,
                 ),
             ],
           ),

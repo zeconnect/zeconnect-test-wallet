@@ -393,7 +393,7 @@ void main() {
       );
     });
 
-    testWidgets('a request it cannot pay offers not built, never approve', (t) async {
+    testWidgets('a request it cannot pay offers cancel and try again, never approve', (t) async {
       tallView(t);
       final c = container();
       await t.pumpWidget(host(
@@ -404,12 +404,64 @@ void main() {
           )));
       await settle(t, find.byKey(const Key('zeconnect_cannot')));
       expect(find.byType(ReviewNote), findsOneWidget);
-      expect(textOf(t, 'zeconnect_cannot'), 'The test wallet cannot pay this request: Insufficient balance.');
+      expect(
+          textOf(t, 'zeconnect_cannot'),
+          'The test wallet cannot pay this request: Insufficient balance.\n\n'
+          'If your coins just arrived, wait a few minutes and try again.');
       expect(find.byKey(const Key('zeconnect_approve')), findsNothing);
       expect(find.byKey(const Key('zeconnect_fee')), findsNothing);
       expect(find.byType(SendReviewInfoSection), findsNWidgets(2));
-      await armed(t, 'zeconnect_not_built');
+      await armed(t, 'zeconnect_retry');
+      expect(find.text('Cancel payment'), findsOneWidget);
+      expect(find.byKey(const Key('zeconnect_not_built')), findsOneWidget);
+      expect(find.byKey(const Key('zeconnect_decline')), findsNothing);
+      expect(t.takeException(), isNull);
+    });
+
+    testWidgets('try again prepares afresh, and offers approve once it can pay', (t) async {
+      tallView(t);
+      final c = container();
+      final calls = Calls();
+      var asked = 0;
+      await t.pumpWidget(host(
+          c,
+          ZeconnectReviewScreen(
+            request: fixtureRequest(),
+            deps: ZeconnectPayDeps(
+              prepare: (ref, hub, r) async => switch (++asked) {
+                1 => (null, 'Insufficient balance (have 0).'),
+                2 => (null, 'The network did not answer.'),
+                _ => (prepared(r), null),
+              },
+              release: (ref, p) async => calls.released.add(p),
+              pay: (ref, hub, p) async {
+                calls.paid.add((hub, p));
+                return const PayEnd(BuiltUnsent(reason: 'not modelled.'));
+              },
+            ),
+          )));
+      await settle(t, find.byKey(const Key('zeconnect_retry')));
+      await tapConsent(t, 'zeconnect_retry');
+      await settle(t, find.textContaining('The network did not answer.'));
+      expect(asked, 2);
+      // Another reason carries no word about coins that just arrived.
+      expect(textOf(t, 'zeconnect_cannot'),
+          'The test wallet cannot pay this request: The network did not answer.');
+      await tapConsent(t, 'zeconnect_retry');
+      await settle(t, find.byKey(const Key('zeconnect_approve')));
+      expect(asked, 3);
+      expect(find.byKey(const Key('zeconnect_cannot')), findsNothing);
+      expect(find.byKey(const Key('zeconnect_retry')), findsNothing);
+      expect(find.byKey(const Key('zeconnect_not_built')), findsNothing);
       expect(find.byKey(const Key('zeconnect_decline')), findsOneWidget);
+      // Approve stands where Try again stood, and waits before it takes a tap.
+      await t.tap(find.byKey(const Key('zeconnect_approve')), warnIfMissed: false);
+      await t.pump();
+      expect(calls.paid, isEmpty);
+      expect(calls.released, isEmpty);
+      await tapConsent(t, 'zeconnect_approve');
+      await t.pump();
+      expect(calls.paid, hasLength(1));
       expect(t.takeException(), isNull);
     });
 

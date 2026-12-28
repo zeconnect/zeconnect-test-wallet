@@ -2,8 +2,6 @@ import '../../../core/l10n/l10n.dart';
 import 'swap_activity_status_mapper.dart' show swapActivityExplorerUri;
 import 'swap_models.dart';
 
-const swapSupportEmail = 'support@vizor.cash';
-
 bool swapNeedsSupportNotice(SwapIntent intent) =>
     !intent.startPending &&
     intent.providerRefundInfo?.hasRecordedRefund != true &&

@@ -91,14 +91,12 @@ class _SwapSupportNoticeState extends State<SwapSupportNotice> {
     }
   }
 
-  Future<void> _copy({bool addressOnly = false}) async {
+  Future<void> _copy() async {
     final l10n = context.l10n;
     try {
       await Clipboard.setData(
         ClipboardData(
-          text: addressOnly
-              ? swapSupportEmail
-              : swapSupportDetails(l10n, widget.intent),
+          text: swapSupportDetails(l10n, widget.intent),
         ),
       );
     } catch (_) {
@@ -108,9 +106,7 @@ class _SwapSupportNoticeState extends State<SwapSupportNotice> {
       if (kAppFormFactor == AppFormFactor.mobile) {
         showAppToast(
           context,
-          addressOnly
-              ? l10n.swapSupportEmailCopyFailed
-              : l10n.swapSupportCopyFailed,
+          l10n.swapSupportCopyFailed,
           iconName: AppIcons.warningCircle,
           tone: AppToastTone.destructive,
         );
@@ -124,7 +120,7 @@ class _SwapSupportNoticeState extends State<SwapSupportNotice> {
     setState(() => _copyFailed = false);
     showAppToast(
       context,
-      addressOnly ? l10n.swapSupportEmailCopied : l10n.swapSupportDetailsCopied,
+      l10n.swapSupportDetailsCopied,
     );
   }
 
@@ -155,30 +151,7 @@ class _SwapSupportNoticeState extends State<SwapSupportNotice> {
           failedSwap ? l10n.swapSupportFailedBody : l10n.swapSupportExpiredBody,
           style: AppTypography.bodyMedium.copyWith(color: colors.text.accent),
         ),
-        const SizedBox(height: AppSpacing.s),
-        Text(
-          l10n.swapSupportDirectHelp,
-          style: AppTypography.bodyMedium.copyWith(
-            color: colors.text.secondary,
-          ),
-        ),
         const SizedBox(height: AppSpacing.md),
-        Semantics(
-          button: true,
-          label: l10n.commonCopyAddress,
-          child: AppButton(
-            key: const ValueKey('swap_support_copy_address'),
-            onPressed: () => _copy(addressOnly: true),
-            variant: AppButtonVariant.secondary,
-            size: mobile ? AppButtonSize.large : AppButtonSize.mediumLarge,
-            expand: true,
-            constrainContent: true,
-            growWithContent: true,
-            trailing: const AppIcon(AppIcons.copy),
-            child: const Text(swapSupportEmail),
-          ),
-        ),
-        const SizedBox(height: AppSpacing.s),
         Semantics(
           button: true,
           child: AppButton(
