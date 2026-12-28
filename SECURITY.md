@@ -1,7 +1,7 @@
 # Security Policy
 
-This is an unofficial test wallet for Zcash testnet, based on Vizor. Its coins
-are worth nothing. Never enter the recovery phrase of a real wallet.
+This is an unofficial Vizor wallet for test coins. Never enter the recovery
+phrase of a real wallet.
 
 - A problem in this wallet or in how it uses zeconnect: use GitHub's
   **Report a vulnerability** button on this repository.
