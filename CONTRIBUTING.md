@@ -1,4 +1,13 @@
-# Contributing to Vizor
+# Contributing
+
+This is the unofficial zeconnect test wallet. For a problem or a change in it,
+open an issue or a pull request in this repository. Do not send them to Vizor,
+and do not ask the Vizor team for help with this wallet.
+
+The rest of this file is Vizor's own guide, kept for how its code is built and
+tested.
+
+## Contributing to Vizor
 
 Thank you for helping improve Vizor. Vizor is a self-custody Zcash wallet, so
 changes that affect keys, wallet state, synchronization, balances, transaction
