@@ -14,6 +14,12 @@ connects an app to a Zcash wallet, with test coins.
 For everyday use, get [Vizor](https://github.com/chainapsis/vizor-wallet)
 itself.
 
+## Try it
+
+[Try it on testnet](https://github.com/Splitzapp/splitz/blob/main/docs/TESTNET.md)
+has the download and every step, from an empty wallet to a paid bill in Splitz,
+an app that connects to it.
+
 ## What differs from Vizor
 
 - **Connect an app**: an app such as Splitz pairs with the wallet over
