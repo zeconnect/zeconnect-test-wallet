@@ -5,8 +5,8 @@ An unofficial Vizor wallet for trying
 
 **[Try it on your Android phone](https://github.com/Splitzapp/splitz/blob/main/docs/TESTNET.md)**
 
-Not made by the [Vizor](https://github.com/chainapsis/vizor-wallet) team. Never
-enter the recovery phrase of a real wallet.
+Not a [Vizor](https://github.com/chainapsis/vizor-wallet) release. Never enter
+the recovery phrase of a real wallet.
 
 ## For developers
 
