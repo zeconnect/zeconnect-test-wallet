@@ -1,7 +1,8 @@
 # zeconnect test wallet
 
 An unofficial Vizor wallet for trying
-[zeconnect](https://github.com/zeconnect/zeconnect) with free test coins.
+[zeconnect](https://github.com/zeconnect/zeconnect), which lets an app ask your
+wallet for a payment. It uses free test coins.
 
 **[Try it on your Android phone](https://github.com/Splitzapp/splitz/blob/main/docs/TESTNET.md)**
 
@@ -10,8 +11,13 @@ the recovery phrase of a real wallet.
 
 ## For developers
 
-Build: `tool/dev.sh apk`. Test: `tool/dev.sh test`. Changes from Vizor:
-`git diff 47c382a86`.
+On a Mac with fvm, Rust and the Android SDK, build with `tool/dev.sh apk` and
+test with `tool/dev.sh test`. `git diff 47c382a86` shows the changes from Vizor.
+
+The Splitz Testnet download opens only the downloaded wallet, not one you build.
+To use your own, build
+[Splitz for testnet](https://github.com/Splitzapp/splitz/blob/main/docs/APP.md)
+too.
 
 ## License
 
