@@ -12,7 +12,8 @@ the recovery phrase of a real wallet.
 ## For developers
 
 On a Mac with fvm, Rust and the Android SDK, build with `tool/dev.sh apk` and
-test with `tool/dev.sh test`. `git diff 47c382a86` shows the changes from Vizor.
+test with `tool/dev.sh test`. To see what differs from Vizor:
+`git diff 47c382a86 -- lib android rust`.
 
 The Splitz Testnet download opens only the downloaded wallet, not one you build.
 To use your own, build
