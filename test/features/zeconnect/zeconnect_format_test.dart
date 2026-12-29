@@ -28,4 +28,14 @@ void main() {
     expect(txidForDisplay(''), '');
     expect(txidForDisplay('G' * 64), 'g' * 64);
   });
+
+  test('a shortened address keeps its first 20 characters', () {
+    final whole = 'utest1${'q' * 100}';
+    expect(shortPayeeAddress(whole), 'utest1${'q' * 14}…');
+    expect(shortPayeeAddress('a' * 23), '${'a' * 20}…');
+    // Nothing is cut where the ellipsis would save nothing.
+    for (final n in [0, 19, 20, 21, 22]) {
+      expect(shortPayeeAddress('a' * n), 'a' * n);
+    }
+  });
 }

@@ -18,7 +18,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:zcash_wallet/src/core/layout/mobile/mobile_top_nav.dart';
 import 'package:zcash_wallet/src/core/config/rpc_endpoint_config.dart';
-import 'package:zcash_wallet/src/core/formatting/address_display.dart';
 import 'package:zcash_wallet/src/core/l10n/app_language.dart';
 import 'package:zcash_wallet/src/core/l10n/l10n.dart';
 import 'package:zcash_wallet/src/core/theme/app_theme.dart';
@@ -187,15 +186,16 @@ void main() {
       expect(find.byType(ReviewFitRow), findsNWidgets(4));
       for (final (i, amount, to) in [
         (0, '0.001 ZEC', 'Asha'),
-        (1, '0.002 ZEC', truncatedAddress(orchardSaplingUa4)),
+        (1, '0.002 ZEC', '${orchardSaplingUa4.substring(0, 20)}…'),
       ]) {
         final payee = find.byKey(Key('zeconnect_payee_$i'));
         expect(find.descendant(of: payee, matching: find.text(amount)), findsOneWidget);
         expect(find.descendant(of: payee, matching: find.textContaining(to)), findsWidgets);
         expect(find.byKey(Key('zeconnect_full_address_$i')), findsOneWidget);
       }
-      // The app's label is beside the address, never instead of it.
-      expect(find.textContaining('named by The app'), findsOneWidget);
+      // The app's label is beside the address, never instead of it, and the address keeps the 20 characters of ZIP 316.
+      final named = fixtureRequest().payments.first.address;
+      expect(find.text('${named.substring(0, 20)}… · named by The app'), findsOneWidget);
 
       final card = find.byType(ReviewWrapCard);
       expect(card, findsOneWidget);

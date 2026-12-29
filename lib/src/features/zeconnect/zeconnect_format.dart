@@ -24,6 +24,17 @@ String formatZec(int zatoshi) {
   return '$whole.$fraction ZEC';
 }
 
+/// The first characters of a Unified Address a shortened form keeps (ZIP 316).
+const int kPayeeAddressHeadLength = 20;
+
+/// [address] as an approval screen shows it on one line: its first
+/// [kPayeeAddressHeadLength] characters and an ellipsis, or the whole of it
+/// when that saves nothing.
+String shortPayeeAddress(String address) =>
+    address.length <= kPayeeAddressHeadLength + 2
+    ? address
+    : '${address.substring(0, kPayeeAddressHeadLength)}…';
+
 /// [storedHex], a transaction id as the wallet's history keeps it (the order
 /// its digest is computed in), in the order a send reports it and a block
 /// explorer shows it: bytes reversed, lower case. An id that is not 64 hex

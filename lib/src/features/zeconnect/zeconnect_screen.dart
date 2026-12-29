@@ -13,7 +13,6 @@ import 'package:go_router/go_router.dart';
 import 'package:zeconnect_wallet/zeconnect_wallet.dart'
     hide PreparedPayment, PreparedSwap, requestTotalZat, ZeconnectHandoff;
 
-import '../../core/formatting/address_display.dart';
 import '../../core/l10n/l10n.dart';
 import '../../core/layout/mobile/mobile_top_nav.dart';
 import '../../core/theme/app_theme.dart';
@@ -28,7 +27,7 @@ import '../../providers/account_provider.dart';
 import '../address_scan/widgets/mobile_address_scan_view.dart';
 import '../send/widgets/send_review_layout.dart';
 import 'zeconnect_consent.dart';
-import 'zeconnect_format.dart' show formatZec;
+import 'zeconnect_format.dart' show formatZec, shortPayeeAddress;
 import 'zeconnect_handoff.dart';
 import 'zeconnect_hub.dart';
 import 'zeconnect_logic.dart'
@@ -1162,7 +1161,7 @@ class _ZeconnectReviewScreenState extends ConsumerState<ZeconnectReviewScreen>
     String appName,
   ) {
     final amount = formatZec(p.amountZat);
-    final short = truncatedAddress(p.address);
+    final short = shortPayeeAddress(p.address);
     return Column(
       key: Key('zeconnect_payee_$i'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
