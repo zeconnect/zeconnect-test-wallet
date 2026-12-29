@@ -50,7 +50,7 @@ dependencies:
   zeconnect_wallet:
     git:
       url: https://github.com/zeconnect/zeconnect.git
-      ref: 54fb77041315f233ce8accdcf97b2583fc88e49c
+      ref: 46f93e87de1994a159a51778c28e1005797c3ef4
       path: dart/zeconnect_wallet
 
   flutter_rust_bridge: 2.11.1
