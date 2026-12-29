@@ -144,7 +144,7 @@ existing title/status area without repeating the same information three times.
   can still run before the prompt appears; the copy explicitly says “when prompted.”
 - No additional device polling, split batches, percentages, timers or automatic
   signing retries were introduced. Physical Nano X timing/reboot verification is
-  deferred in `nano-x-follow-up.md`; this UI change does not claim to fix that issue.
+  deferred; this UI change does not claim to fix that issue.
 - Regression coverage includes live stage changes, account isolation, cancel/retry
   and late events, consecutive mobile rounds, and native review/response ordering.
 

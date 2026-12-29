@@ -599,5 +599,4 @@ slice updates the existing E2E import entries to pass through the new method
 selector and follows the Welcome create button's actual action. Six macOS
 regtest runners (seven native test executions) passed, including creation,
 first/additional import, real sends, Gift claim, and process-restart/unlock
-recovery. Coverage, reproduction commands, and remaining native/hardware gates
-are tracked in [Desktop integration validation](onboarding/desktop-integration-validation.md).
+recovery.
