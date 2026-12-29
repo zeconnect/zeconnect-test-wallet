@@ -17,7 +17,7 @@ test with `tool/dev.sh test`. To see what differs from Vizor:
 
 The Splitz Testnet download opens only the downloaded wallet, not one you build.
 To use your own, build
-[Splitz for testnet](https://github.com/Splitzapp/splitz/blob/main/docs/APP.md)
+[Splitz for testnet](https://github.com/Splitzapp/splitz/blob/main/docs/APP.md#testnet-build)
 too.
 
 ## License
