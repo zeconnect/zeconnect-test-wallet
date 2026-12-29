@@ -231,6 +231,44 @@ fn a_swap_deposit_is_found_by_its_transparent_address() {
     );
 }
 
+/// CONNECT §6.2 rules 1 and 9: one transaction with one output for each
+/// payee, shielded, P2PKH and P2SH.
+#[test]
+fn a_request_pays_shielded_and_transparent_payees_together() {
+    isolated!(a_request_pays_shielded_and_transparent_payees_together);
+    use transparent::address::TransparentAddress::{PublicKeyHash, ScriptHash};
+    let (mut chain, mut wallet, account, payee) = payer_and_payee();
+    let before = chain.tip();
+    let to = unified(payee.account(), 0);
+    let (key, script) = (PublicKeyHash([23; 20]), ScriptHash([24; 20]));
+    let [t_key, t_script] =
+        [key, script].map(|a| zcash_keys::address::Address::Transparent(a).encode(&NETWORK));
+    let uri = format!(
+        "zcash:?address={to}&amount=0.001&address.1={t_key}&amount.1=0.002&address.2={t_script}&amount.2=0.003"
+    );
+    let tx = pay_uri(&wallet, &account, &chain, &uri);
+    let mut public: Vec<_> = tx
+        .transparent_bundle()
+        .unwrap()
+        .vout
+        .iter()
+        .map(|o| (o.value().into_u64(), o.recipient_address()))
+        .collect();
+    public.sort_by_key(|(value, _)| *value);
+    assert_eq!(public, [(200_000, Some(key)), (300_000, Some(script))]);
+    assert!(tx.transparent_bundle().unwrap().vin.is_empty());
+    let height = chain.mine_tx(&tx);
+    assert_eq!(received(&payee, height, &tx).len(), 1);
+    wallet.scan(&chain);
+    let outputs = [(to, 100_000), (t_key, 200_000), (t_script, 300_000)];
+    let find = |outputs: &[(String, u64)]| {
+        transactions_paying(&wallet.path, NETWORK, &account.uuid, before, outputs)
+    };
+    assert_eq!(find(&outputs), Ok(vec![(hex::encode(tx.txid().as_ref()), height)]));
+    let [_, (t_key, _), (t_script, _)] = outputs;
+    assert_eq!(find(&[(t_key, 300_000), (t_script, 200_000)]), Ok(vec![]));
+}
+
 /// The same seed in a wallet that did not make the payment: it sees a spend
 /// and not whom it paid, so it answers neither way.
 #[test]

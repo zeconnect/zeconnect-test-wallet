@@ -33,10 +33,15 @@ class ReviewPayment {
     this.label,
     this.memo,
     this.message,
+    this.transparent = false,
   });
 
   final String address;
   final int amountZat;
+
+  /// [address] is transparent: the review says that the address and the
+  /// amount are public (§6.2 rule 13). As the core read the address.
+  final bool transparent;
 
   /// The app's name for the payee, not checked against [address].
   final String? label;

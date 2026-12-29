@@ -61,6 +61,8 @@ const orchardUa2 =
 const orchardSaplingUa4 =
     'utest1ynl5yltk5cqjkpvxly9539zpe9ljv96zy8d9ghz7hyh6tjsqplrzssp8e0np9fpwfjkkfrz762rh3ym3plk54qw8nadt7axhq3ydqzkpepys6sfx4zhlacjay0aheg8y509ms9qfgukm53chhzely846cas4k2q2u4gguyvuluujr3g7';
 
+const p2pkh = 'tmBGbGFCAGzzZKynp1TD1xVFnmLthXdapG6';
+
 int now() => DateTime.now().millisecondsSinceEpoch ~/ 1000;
 
 class _Rpc extends RpcEndpointNotifier {
@@ -492,6 +494,39 @@ void main() {
       expect(find.byKey(const Key('zeconnect_memo_0')), findsNothing);
       expect(find.byKey(const Key('zeconnect_message_0')), findsNothing);
       expect(t.takeException(), isNull);
+    });
+
+    testWidgets('a transparent payee says it is public, before and after the proposal', (t) async {
+      tallView(t);
+      final c = container();
+      final request = IncomingRequest(
+        Uint8List(16)..[0] = 4,
+        'zcash:?address=$orchardUa2&amount=0.001&address.1=$p2pkh&amount.1=0.002',
+        const [
+          CheckedPayment(address: orchardUa2, amountZat: 100000, label: null, memo: null, message: null),
+          CheckedPayment(
+              address: p2pkh, amountZat: 200000, label: 'Shop', memo: null, message: null, transparent: true),
+        ],
+      );
+      final (read, why) = reviewPayments(testL10n, request.payments, [
+        for (final p in request.payments)
+          rust_sync.PaymentUriOutput(address: p.address, zatoshi: BigInt.from(p.amountZat), label: p.label),
+      ]);
+      expect(why, isNull);
+      await t.pumpWidget(host(
+        c,
+        ZeconnectReviewScreen(request: request, deps: seam(Calls(), prepare: (r) => prepared(r, payments: read))),
+      ));
+      void marked() {
+        expect(find.byKey(const Key('zeconnect_payee_public_0')), findsNothing);
+        expect(find.byKey(const Key('zeconnect_payee_public_1')), findsOneWidget);
+        expect(find.textContaining('Public: anyone can see'), findsOneWidget);
+      }
+
+      marked();
+      await settle(t, find.byKey(const Key('zeconnect_fee')));
+      marked();
+      expect(find.byKey(const Key('zeconnect_approve')), findsOneWidget);
     });
 
     testWidgets('a memo of spaces alone says so', (t) async {

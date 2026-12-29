@@ -51,6 +51,10 @@ class PreparedPayment {
   List<rust_sync.PaymentUriOutput> read,
 ) {
   String? text(String? s) => s == null || s.isEmpty ? null : s;
+  final public = {
+    for (final p in requested)
+      if (p.transparent) p.address,
+  };
   final shown = <ReviewPayment>[];
   for (final o in read) {
     if (o.memoHex != null || !isShownText(o.memo ?? '', lineFeed: true)) {
@@ -66,6 +70,7 @@ class PreparedPayment {
         label: o.label,
         memo: text(o.memo),
         message: text(o.message),
+        transparent: public.contains(o.address),
       ),
     );
   }

@@ -1090,6 +1090,7 @@ class _ZeconnectReviewScreenState extends ConsumerState<ZeconnectReviewScreen>
                                 label: p.label,
                                 memo: p.memo,
                                 message: p.message,
+                                transparent: p.transparent,
                               ),
                           ])
                       .indexed)
@@ -1189,6 +1190,12 @@ class _ZeconnectReviewScreenState extends ConsumerState<ZeconnectReviewScreen>
             ),
           ),
         ),
+        if (p.transparent)
+          ReviewNote(
+            'Public: anyone can see this address and the amount on the Zcash '
+            'chain.',
+            textKey: Key('zeconnect_payee_public_$i'),
+          ),
         for (final (label, text, key) in [
           (context.l10n.zeconnectMemoToPayee, p.memo, 'zeconnect_memo_$i'),
           (
