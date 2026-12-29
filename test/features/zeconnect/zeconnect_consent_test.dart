@@ -90,7 +90,7 @@ void main() {
         final (gate, calls, _) = await open(t);
         await t.pump(const Duration(seconds: 2));
         expect(working(), findsOneWidget);
-        for (final name in ['decline', 'approve', 'not_built']) {
+        for (final name in ['decline', 'approve', 'not_built', 'retry']) {
           expect(key(name), findsNothing);
         }
         expect(find.text('Decline', skipOffstage: false), findsNothing);
@@ -131,11 +131,15 @@ void main() {
       testWidgets('${swap ? 'swap' : 'payment'}: cannot be paid, both answers at once ($phone)', (t) async {
         final (gate, calls, _) = await open(t, cannot: 'Insufficient balance.');
         await ready(t, gate);
-        expect(key('decline'), findsOneWidget);
         expect(key('not_built'), findsOneWidget);
+        expect(key('retry'), findsOneWidget);
+        expect(key('decline'), findsNothing);
         expect(key('approve'), findsNothing);
-        expect(t.getRect(key('decline')).right, lessThan(t.getRect(key('not_built')).left));
-        await armed(t, '${k}not_built');
+        expect(find.descendant(of: key('not_built'), matching: find.text('Cancel payment')), findsOneWidget);
+        expect(find.descendant(of: key('retry'), matching: find.text('Try again')), findsOneWidget);
+        expect(t.getRect(key('not_built')).right, lessThan(t.getRect(key('retry')).left));
+        await armed(t, '${k}retry');
+        expect(live(t, '${k}not_built'), isTrue);
         expect(calls.paid, isEmpty);
         expect(t.takeException(), isNull);
       });
